@@ -43,6 +43,24 @@ export type SetUpdate = components["schemas"]["SetUpdate"];
 export type LoggedSet = components["schemas"]["LoggedSetOut"];
 export type PrInfo = components["schemas"]["PrInfo"];
 
+/**
+ * Planning contracts (Phase 11N shipped the API; this phase adds the UI).
+ *
+ * A prescription is not training: these types describe `planned_sets`, a table no analytics or
+ * PR query joins. `PlannedSetComplete` is the one crossing point — it logs a real set and links
+ * it back to the line it satisfied.
+ */
+export type PlannedSession = components["schemas"]["PlannedSessionOut"];
+export type PlannedItem = components["schemas"]["PlannedItemOut"];
+export type PlannedSet = components["schemas"]["PlannedSetOut"];
+export type PlannedSetCreate = components["schemas"]["PlannedSetCreate"];
+export type PlannedSetUpdate = components["schemas"]["PlannedSetUpdate"];
+export type PlannedSessionCreate = components["schemas"]["PlannedSessionCreate"];
+export type PlannedSetComplete = components["schemas"]["PlannedSetComplete"];
+export type SessionProgress = components["schemas"]["SessionProgressOut"];
+export type ExerciseProgress = components["schemas"]["ExerciseProgressOut"];
+export type Adherence = components["schemas"]["AdherenceOut"];
+
 /** `exercises.illustration_status` values (docs/02). */
 export type IllustrationStatus = "pending" | "generating" | "ready" | "failed";
 

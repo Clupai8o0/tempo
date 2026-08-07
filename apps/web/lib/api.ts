@@ -19,9 +19,12 @@ import type {
   ExerciseList,
   Frequency,
   Me,
+  PlannedSession,
   PrList,
+  Session,
   SessionDetail,
   SessionList,
+  SessionProgress,
   SkillsOverview,
   Volume,
 } from "./types";
@@ -200,5 +203,51 @@ export const getSession = cache(async (sessionId: string): Promise<SessionDetail
   }
   return (await response.json()) as SessionDetail;
 });
+
+// ── Planning (Phase 11N API) ───────────────────────────────────────────────────────────────────
+
+/**
+ * Sessions dated ahead of now: the plans not yet trained.
+ *
+ * Reversed because the service orders `performed_at DESC` (services/sessions.py:225), which is
+ * right for history and backwards for a schedule — the next workout belongs at the top. Done here
+ * rather than as an API parameter because the list is small and bounded.
+ *
+ * This is deliberately *not* `getActiveSession`. A future-dated session is not in progress and the
+ * lifecycle refuses to return it until its start time passes (D36), so the Upcoming section and
+ * the Continue card read different sources and can never both claim the same workout.
+ */
+export async function listUpcomingSessions(limit = 10): Promise<Session[]> {
+  const { items } = await listSessions({ from: new Date().toISOString(), limit });
+  return [...items].reverse();
+}
+
+/** A plan with its lines and their completion state, or `null` if not found / not the user's. */
+export const getPlannedSession = cache(
+  async (sessionId: string): Promise<PlannedSession | null> => {
+    const response = await apiFetch(`/api/sessions/${encodeURIComponent(sessionId)}/planned`);
+    if (response.status === 404) return null;
+    if (!response.ok) {
+      throw new ApiError(response.status, `GET planned session → ${response.status}`);
+    }
+    return (await response.json()) as PlannedSession;
+  },
+);
+
+/**
+ * Planned vs done for one session: adherence, which movements still have work outstanding, and
+ * `next_up`. `adherence.percent` is `null` when nothing was prescribed — both 0% and 100% would
+ * be claims about a plan that never existed.
+ */
+export const getSessionProgress = cache(
+  async (sessionId: string): Promise<SessionProgress | null> => {
+    const response = await apiFetch(`/api/sessions/${encodeURIComponent(sessionId)}/progress`);
+    if (response.status === 404) return null;
+    if (!response.ok) {
+      throw new ApiError(response.status, `GET session progress → ${response.status}`);
+    }
+    return (await response.json()) as SessionProgress;
+  },
+);
 
 export type { Exercise };

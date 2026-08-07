@@ -14,6 +14,12 @@ import type {
   LoggedSet,
   Me,
   MeUpdate,
+  PlannedSession,
+  PlannedSessionCreate,
+  PlannedSet,
+  PlannedSetComplete,
+  PlannedSetCreate,
+  PlannedSetUpdate,
   RevokeConnection,
   Session,
   SetCreate,
@@ -178,5 +184,68 @@ export async function updatePreferences(payload: MeUpdate): Promise<Me> {
 export async function revokeConnection(clientId: string): Promise<RevokeConnection> {
   return request<RevokeConnection>(`/api/connections/${encodeURIComponent(clientId)}`, {
     method: "DELETE",
+  });
+}
+
+// ── Planning (Phase 11N API) ───────────────────────────────────────────────────────────────────
+
+/**
+ * Create a future-dated session and its whole prescription in one transactional call.
+ *
+ * One call, not a session followed by N lines: the service validates every line before writing
+ * any, so a rejected line aborts the request instead of leaving half a workout behind. Pass a
+ * stable `client_key` — a retry (or an impatient second click) then returns the same session
+ * rather than writing the workout twice.
+ */
+export async function planSession(payload: PlannedSessionCreate): Promise<PlannedSession> {
+  return request<PlannedSession>("/api/sessions/planned", { method: "POST", body: payload });
+}
+
+/** Append lines to a plan that already exists. All or nothing, same as `planSession`. */
+export async function addPlannedSets(
+  sessionId: string,
+  plannedSets: PlannedSetCreate[],
+): Promise<PlannedSession> {
+  return request<PlannedSession>(`/api/sessions/${encodeURIComponent(sessionId)}/planned`, {
+    method: "POST",
+    body: { planned_sets: plannedSets },
+  });
+}
+
+/** Correct a prescribed line. Never rewrites the log — for that, use `updateSet`. */
+export async function updatePlannedSet(
+  plannedSetId: string,
+  changes: PlannedSetUpdate,
+): Promise<PlannedSet> {
+  return request<PlannedSet>(`/api/planned-sets/${encodeURIComponent(plannedSetId)}`, {
+    method: "PATCH",
+    body: changes,
+  });
+}
+
+/**
+ * Remove a prescribed line. Symmetrical and non-destructive: the set it recorded stays in the
+ * log as off-plan work, because deleting a plan must not delete the training it captured.
+ */
+export async function deletePlannedSet(plannedSetId: string): Promise<void> {
+  await request<void>(`/api/planned-sets/${encodeURIComponent(plannedSetId)}`, {
+    method: "DELETE",
+  });
+}
+
+/**
+ * Log a real set against a prescribed line — the single door from prescription to training.
+ *
+ * Runs the same PR detection `logSet` does and returns the same verdict, then links the set back
+ * to the line. Nothing is defaulted from the targets: pass what was actually done, because a plan
+ * recording its own targets as results would make adherence agree with itself.
+ */
+export async function completePlannedSet(
+  plannedSetId: string,
+  payload: PlannedSetComplete,
+): Promise<LoggedSet> {
+  return request<LoggedSet>(`/api/planned-sets/${encodeURIComponent(plannedSetId)}/complete`, {
+    method: "POST",
+    body: payload,
   });
 }
