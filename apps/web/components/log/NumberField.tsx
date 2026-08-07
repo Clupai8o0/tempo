@@ -15,8 +15,15 @@ export interface NumberFieldProps {
   max?: number;
   /** Allow fractional entry (weights); reps/seconds stay integer. */
   decimal?: boolean;
-  /** Suffix shown inside the field ("kg", "reps", "s"). */
-  suffix?: string;
+  /**
+   * Unit of measurement ("kg", "lb", "s"), rendered **in the label** rather than inside the
+   * field. It used to sit absolutely-positioned against the input's right edge, but the input is
+   * centred at `--text-2xl`, so a wide value ran straight under it: `102.5` and `kg` overlapped.
+   * Padding the input could not fix that, because centring distributes the free space and a value
+   * wide enough simply reclaims the padding. Putting the unit in the label frees the entire field
+   * for the number, which is the thing being read mid-set.
+   */
+  unit?: string;
   className?: string;
 }
 
@@ -33,7 +40,7 @@ export function NumberField({
   min = 0,
   max,
   decimal = false,
-  suffix,
+  unit,
   className,
 }: NumberFieldProps) {
   const id = useId();
@@ -61,8 +68,11 @@ export function NumberField({
 
   return (
     <div className={cn(styles.field, className)}>
+      {/* The unit rides in the label, so screen readers announce "Weight kg" as one name and the
+          ± buttons keep their plain `Increase Weight` phrasing below. */}
       <label htmlFor={id} className={styles.label}>
         {label}
+        {unit && <span className={styles.unit}>{unit}</span>}
       </label>
       <div className={styles.control}>
         <button
@@ -74,24 +84,16 @@ export function NumberField({
         >
           −
         </button>
-        <span className={styles.inputWrap}>
-          <input
-            id={id}
-            className={`${styles.input} tnum`}
-            type="text"
-            inputMode={decimal ? "decimal" : "numeric"}
-            pattern={decimal ? "[0-9]*[.,]?[0-9]*" : "[0-9]*"}
-            value={value ?? ""}
-            onChange={(e) => onInput(e.target.value)}
-            placeholder="0"
-            aria-describedby={suffix ? `${id}-suffix` : undefined}
-          />
-          {suffix && (
-            <span id={`${id}-suffix`} className={styles.suffix} aria-hidden>
-              {suffix}
-            </span>
-          )}
-        </span>
+        <input
+          id={id}
+          className={`${styles.input} tnum`}
+          type="text"
+          inputMode={decimal ? "decimal" : "numeric"}
+          pattern={decimal ? "[0-9]*[.,]?[0-9]*" : "[0-9]*"}
+          value={value ?? ""}
+          onChange={(e) => onInput(e.target.value)}
+          placeholder="0"
+        />
         <button
           type="button"
           className={styles.step}

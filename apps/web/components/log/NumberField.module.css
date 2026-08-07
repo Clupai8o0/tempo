@@ -6,11 +6,23 @@
 }
 
 .label {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
   color: var(--text-muted);
+}
+
+/*
+ * The unit lives here rather than inside the field. Dimmer than the label so "WEIGHT" still reads
+ * first, but it is a real part of the accessible name rather than an aria-hidden decoration.
+ */
+.unit {
+  color: var(--text-subtle, var(--text-muted));
+  opacity: 0.75;
 }
 
 .control {
@@ -53,12 +65,6 @@
   cursor: not-allowed;
 }
 
-.inputWrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
 .input {
   width: 100%;
   min-height: 3rem;
@@ -82,17 +88,4 @@
   outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--focus-ring);
-}
-
-/* When a suffix is present, pad the value clear of it. */
-.inputWrap:has(.suffix) .input {
-  padding-right: var(--space-8);
-}
-
-.suffix {
-  position: absolute;
-  right: var(--space-3);
-  color: var(--text-muted);
-  font-size: var(--text-sm);
-  pointer-events: none;
 }

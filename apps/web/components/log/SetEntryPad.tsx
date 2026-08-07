@@ -52,20 +52,10 @@ export function SetEntryPad({
   return (
     <div className={styles.pad}>
       <div className={styles.modes} role="group" aria-label="Set type">
-        <button
-          type="button"
-          className={styles.mode}
-          aria-pressed={!holdMode}
-          onClick={enterReps}
-        >
+        <button type="button" className={styles.mode} aria-pressed={!holdMode} onClick={enterReps}>
           Reps
         </button>
-        <button
-          type="button"
-          className={styles.mode}
-          aria-pressed={holdMode}
-          onClick={enterHold}
-        >
+        <button type="button" className={styles.mode} aria-pressed={holdMode} onClick={enterHold}>
           Hold
         </button>
       </div>
@@ -77,7 +67,7 @@ export function SetEntryPad({
           onChange={(v) => set({ weightKg: v })}
           step={2.5}
           decimal
-          suffix={unitPref}
+          unit={unitPref}
         />
         {holdMode ? (
           <NumberField
@@ -85,7 +75,7 @@ export function SetEntryPad({
             value={draft.holdSeconds}
             onChange={(v) => set({ holdSeconds: v })}
             step={5}
-            suffix="s"
+            unit="s"
           />
         ) : (
           <NumberField
