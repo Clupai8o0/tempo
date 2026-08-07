@@ -14,6 +14,15 @@ change: `apps/web/lib/api-types.ts` already carries every planning schema, regen
 **Tech Stack:** Next 16 App Router, React 19, CSS Modules over `design/tokens.css`, `motion` only
 where a primitive already exists.
 
+## Progress (2026-08-07)
+
+**Done:** Task 1 (`3d2a20a`), Task 2 (`003e617`), Task 3 (`21d32f4`), Tasks 4-6 (`88cf114`).
+**Next:** Task 8, then 9, then 7 — the order below is written by dependency, but **Task 7 is
+urgent**: `/log/plan/[sessionId]` does not exist and both the Upcoming rows and the builder's
+post-save redirect already point at it.
+
+Full state, gotchas and the three wrong assumptions: [`HANDOVER-planning-ui.md`](./HANDOVER-planning-ui.md).
+
 ## Testing reality (read before Task 1)
 
 `apps/web` has no test runner. Its gates are:
