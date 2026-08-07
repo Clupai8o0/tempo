@@ -141,7 +141,13 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
     );
   }
 
-  const weekSessions = recent.items.filter((session) => session.performed_at >= weekFrom);
+  // Upper-bounded at `now`, not just floored at `weekFrom`. Since Phase 11N a session may be
+  // dated in the *future* (a plan), and an unbounded filter counted Thursday's prescription as
+  // training done today. `analytics.frequency` applies the same rule server-side (D37); these two
+  // client-side filters over /api/sessions had drifted from it. `weekVolume` was always bounded —
+  // it asks the API for `weekFrom..nowIso` — which is why the tonnage tile never showed the bug.
+  const trained = recent.items.filter((session) => session.performed_at <= nowIso);
+  const weekSessions = trained.filter((session) => session.performed_at >= weekFrom);
   const weekSets = weekVolume.items.reduce((total, item) => total + item.total_sets, 0);
   const weekTonnage = weekVolume.items.reduce(
     (total, item) => total + (item.total_tonnage_kg ?? 0),
@@ -171,7 +177,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       </div>
 
       <div className={styles.strip}>
-        <DayStrip sessionDates={recent.items.map((session) => session.performed_at)} now={nowIso} />
+        <DayStrip sessionDates={trained.map((session) => session.performed_at)} now={nowIso} />
       </div>
 
       <div className={styles.highlights}>
