@@ -1,0 +1,20 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/*
+ * `auto-fit` rather than a fixed count: a hold line has three fields and a rep line four, and the
+ * same grid has to hold both without the caller choosing a column count.
+ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  gap: var(--space-3);
+}
+
+.error {
+  font-size: var(--text-sm);
+  color: var(--danger);
+}

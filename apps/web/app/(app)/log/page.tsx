@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import { SessionStarter } from "@/components/log/SessionStarter";
 import { SessionSummaryCard } from "@/components/log/SessionSummaryCard";
 import { UpcomingList } from "@/components/plan/UpcomingList";
-import { Card, LocalTime } from "@/components/ui";
+import { Button, Card, LocalTime } from "@/components/ui";
 import { getActiveSession, listSessions, listUpcomingSessions } from "@/lib/api";
 import styles from "./page.module.css";
 
@@ -80,6 +80,14 @@ export default async function LogPage({ searchParams }: { searchParams: Promise<
       )}
 
       <UpcomingList sessions={upcoming} />
+
+      {/* Below the plans it acts on, above the history it has nothing to do with. Secondary to
+          the "start training now" path above, which is what most visits to /log are for. */}
+      <div className={styles.planCta}>
+        <Link href="/log/plan/new">
+          <Button variant="outline">Plan a workout</Button>
+        </Link>
+      </div>
 
       {recent.length > 0 && (
         <section className={styles.recent} aria-labelledby="recent-heading">

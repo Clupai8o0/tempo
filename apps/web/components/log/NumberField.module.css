@@ -17,12 +17,13 @@
 }
 
 /*
- * The unit lives here rather than inside the field. Dimmer than the label so "WEIGHT" still reads
- * first, but it is a real part of the accessible name rather than an aria-hidden decoration.
+ * The unit lives here rather than inside the field. Dimmed against the label's own `--text-muted`
+ * so "WEIGHT" still reads first, while staying a real part of the accessible name rather than an
+ * aria-hidden decoration. Opacity rather than a second colour token: there is no lighter neutral
+ * than `--text-muted` in the scale, and inventing one for this would be a token nobody else needs.
  */
 .unit {
-  color: var(--text-subtle, var(--text-muted));
-  opacity: 0.75;
+  opacity: 0.7;
 }
 
 .control {
