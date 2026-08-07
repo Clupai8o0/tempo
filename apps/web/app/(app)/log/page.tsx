@@ -5,8 +5,9 @@ import type { Metadata } from "next";
 // (~42 KB gz) in with it, and this route never animates. See the ESLint guard on the group.
 import { SessionStarter } from "@/components/log/SessionStarter";
 import { SessionSummaryCard } from "@/components/log/SessionSummaryCard";
+import { UpcomingList } from "@/components/plan/UpcomingList";
 import { Card, LocalTime } from "@/components/ui";
-import { getActiveSession, listSessions } from "@/lib/api";
+import { getActiveSession, listSessions, listUpcomingSessions } from "@/lib/api";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -26,11 +27,18 @@ export default async function LogPage({ searchParams }: { searchParams: Promise<
 
   // "In progress" comes from the server's lifecycle flag (`ended_at IS NULL`), never from a
   // date comparison — that used to evaluate in the server's timezone (Phase 11A).
-  const [{ items }, { session: active }] = await Promise.all([
+  const [{ items }, { session: active }, upcoming] = await Promise.all([
     listSessions(20),
     getActiveSession(),
+    listUpcomingSessions(),
   ]);
-  const recent = items.filter((session) => session.id !== active?.id);
+  // Excluded from Recent as well as the Continue card: `listSessions` returns everything the user
+  // has, and since Phase 11N that includes workouts dated ahead of now. A plan appearing under
+  // "Recent workouts" would read as training already done.
+  const upcomingIds = new Set(upcoming.map((session) => session.id));
+  const recent = items.filter(
+    (session) => session.id !== active?.id && !upcomingIds.has(session.id),
+  );
   const continueHref = active
     ? `/log/${active.id}${exerciseSlug ? `?add=${encodeURIComponent(exerciseSlug)}` : ""}`
     : null;
@@ -70,6 +78,8 @@ export default async function LogPage({ searchParams }: { searchParams: Promise<
           <SessionStarter exerciseSlug={exerciseSlug} />
         </Card>
       )}
+
+      <UpcomingList sessions={upcoming} />
 
       {recent.length > 0 && (
         <section className={styles.recent} aria-labelledby="recent-heading">
