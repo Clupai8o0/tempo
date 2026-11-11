@@ -1,0 +1,61 @@
+/* Board content: what the app needs, where it lives, and who argued what. */
+"use strict";
+window.BOARD = {
+  title: "The whole app,<br>every flow",
+  lede: "Four models argued over what Tempo needs. This is the result: what made the cut, where it lives, and thirteen journeys screen by screen.",
+  tiersTitle: "What the app needs",
+  tiersLede: "Ranked by what people would miss first. The cut list matters as much as the rest.",
+  tiers: [
+    { name: "Must have", note: "Without these, people go back to paper.", items: [
+      ["Fast logging", "Start, tick, rest, finish. Loads come from the plan or last time."],
+      ["Honest records", "A best names the old best. Fixing a typo fixes the record too."],
+      ["A library that fits", "Seated, kit and swaps filter every list, plan and suggestion."],
+      ["Plans", "Build a week, then repeat it with a little more."],
+      ["Progress", "A sentence first, then a page per lift. Export any time."],
+      ["Chat that asks first", "Chat writes are marked, big changes wait for a yes, undo is there."],
+      ["One phone, a few people", "Private profiles with a PIN, claimed later with Google."],
+      ["Offline", "Sets queue on the phone, and the queue is visible."],
+    ] },
+    { name: "Should have", note: "The difference between a log and a coach.", items: [
+      ["Numbers while logging", "Last sessions and a suggested load sit on the exercise."],
+      ["Short on time", "\"25 minutes\" trims the plan and says what it dropped."],
+      ["Machine taken", "Swap during rest, keep the slot, match the load."],
+      ["Supersets and holds", "Pairs alternate. Holds log seconds with a big timer."],
+      ["Injury and breaks", "Train around it, or pause the goal. Nothing punishes rest."],
+      ["Sharing, read-only", "Let a physio or family member see what you choose."],
+      ["Large text, calm motion", "Per person, applied at once."],
+    ] },
+    { name: "Delight", note: "Rewards for showing up, not for grinding.", items: [
+      ["A week goal", "Resets every Monday. Rest days never count against it."],
+      ["A record that lasts", "\"Trained in 11 of the last 12 weeks\". A gap never wipes it."],
+      ["Milestones", "Firsts and keeping at it: first session, back at it, a full plan week."],
+      ["Sunday receipt", "One calm summary of the week. Save it as an image if you like."],
+      ["Line art everywhere", "Every exercise drawn, your own moves too, on demand."],
+      ["Skill paths", "A handstand as six drills, each with a clear test."],
+    ] },
+    { name: "Cut", cls: "cut", note: "Argued over, then dropped.", items: [
+      ["XP and levels", "Three of four models said points add tuning and help nobody."],
+      ["Daily quests", "They turn rest days into failures."],
+      ["Household leaderboard", "Ranks people who share a phone. The picker shows names only."],
+      ["Streaks that reset", "A missed week should not erase a year."],
+      ["Feeds, nutrition, billing", "Out of scope for now."],
+    ] },
+  ],
+  mapTitle: "Where things live",
+  mapLede: "Five tabs. Train is the big button in the middle.",
+  map: [
+    { name: "Home", icon: "home", job: "What to do today.", items: ["Today's plan or one ready session", "The week goal", "Up next, from you or chat", "Welcome back after a gap"] },
+    { name: "Library", icon: "book", job: "Find and learn a move.", items: ["812 drawn exercises", "Filtered by your setup", "Swaps that keep the plan", "Add your own"] },
+    { name: "Train", icon: "dumbbell", job: "Log it fast.", items: ["Plan or last time prefilled", "Rest timer, supersets, holds", "Time budget, swaps", "Works offline"] },
+    { name: "Progress", icon: "chart", job: "Is it working?", items: ["A sentence first", "A page per lift", "Sets per muscle", "Skill paths"] },
+    { name: "You", icon: "trophy", job: "Everything about you.", items: ["Goal and milestones", "Sunday receipts", "People, sharing, chat", "Settings and your data"] },
+  ],
+  voicesTitle: "Who argued what",
+  voicesLede: "Two rounds. Codex was out of quota; these four did the work.",
+  voices: [
+    { name: "Grok 4.7", role: "Critic, round 2", said: "A week goal you can miss is still a streak. Reset it each Monday and keep a fact that lasts. Keep stats off the picker, and let a fixed typo roll back its fake record." },
+    { name: "DeepSeek Flash", role: "Planner, both rounds", said: "Offline is a must, with the queue in sight. Add \"I have 25 minutes\", machine-taken swaps, a carer grant, and large text for the older user." },
+    { name: "Muse", role: "Critic, round 2", said: "Hidden levels motivate nobody, so cut them. Show history while logging, and use local profiles with a PIN, not separate sign-ins, on a shared phone." },
+    { name: "Claude", role: "Orchestrator", said: "Kept the Library tab, since the drawings are the brand. Merged profiles: made on the phone, claimed later with Google. Chose no points at all." },
+  ],
+};

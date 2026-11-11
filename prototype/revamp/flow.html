@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="sunset">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0b0a">
+<title>Tempo · the whole app, every flow</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="flow/tempo.css">
+<link rel="stylesheet" href="flow/board.css">
+</head>
+<body class="board">
+<div class="board-wrap" id="board"></div>
+<script src="flow/kit.js"></script>
+<script src="flow/content.js"></script>
+<script src="flow/j-01-first-run.js"></script>
+<script src="flow/j-02-beginner.js"></script>
+<script src="flow/j-03-training-day.js"></script>
+<script src="flow/j-04-plan-week.js"></script>
+<script src="flow/j-05-busy-gym.js"></script>
+<script src="flow/j-06-coming-back.js"></script>
+<script src="flow/j-07-easy-day.js"></script>
+<script src="flow/j-08-progress.js"></script>
+<script src="flow/j-09-library.js"></script>
+<script src="flow/j-10-chat.js"></script>
+<script src="flow/j-11-people.js"></script>
+<script src="flow/j-12-skill.js"></script>
+<script src="flow/j-13-you.js"></script>
+<script>
+"use strict";
+(function ()
+{
+  const B = window.BOARD || { map: [], tiers: [], voices: [] };
+  const map = B.map.map(t => `<div><h3>${T.icon(t.icon)}${t.name}</h3><p>${t.job}</p>
+    <ul>${t.items.map(i => `<li>${i}</li>`).join("")}</ul></div>`).join("");
+  const tiers = B.tiers.map(t => `<div class="tier ${t.cls || ""}"><h3>${t.name}</h3><p>${t.note}</p>
+    <ul>${t.items.map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join("")}</ul></div>`).join("");
+  const voices = B.voices.map(v => `<div class="voice"><b>${v.name}</b><small>${v.role}</small><p>${v.said}</p></div>`).join("");
+  const journeys = JOURNEYS.map((j, n) => `<section class="journey" id="${j.id}">
+      <div class="j-head"><span class="j-num">${String(n + 1).padStart(2, "0")}</span><h2>${j.title}</h2><p>${j.who}</p></div>
+      <div class="strip">${j.steps.map((s, i) => `<figure class="frame" style="margin:0">
+          <figcaption class="f-label"><i>${i + 1}</i><b>${s.label}</b></figcaption>
+          <div class="phone" data-theme="${s.theme || j.theme}" ${s.scroll ? `data-scroll="${s.scroll}"` : ""}>${s.screen}</div>
+          ${s.note ? `<p class="f-note">${s.note}</p>` : ""}</figure>`).join("")}</div></section>`).join("");
+  document.getElementById("board").innerHTML = `<header class="board-head">
+      <div class="brand">${T.LOGO}Tempo</div>
+      <h1>${B.title || "The whole app, every flow"}</h1>
+      <p>${B.lede || ""}</p>
+      <nav class="jump">${JOURNEYS.map((j, n) => `<a href="#${j.id}"><b>${String(n + 1).padStart(2, "0")}</b>${j.short || j.title}</a>`).join("")}</nav>
+    </header>
+    ${B.tiers.length ? `<section class="b-sec"><h2>${B.tiersTitle || "What the app needs"}</h2><p class="lede">${B.tiersLede || ""}</p><div class="tiers">${tiers}</div></section>` : ""}
+    ${B.map.length ? `<section class="b-sec"><h2>${B.mapTitle || "Where things live"}</h2><p class="lede">${B.mapLede || ""}</p><div class="tabs-map">${map}</div></section>` : ""}
+    ${journeys}
+    ${B.voices.length ? `<section class="b-sec"><h2>${B.voicesTitle || "Who argued what"}</h2><p class="lede">${B.voicesLede || ""}</p><div class="voices">${voices}</div></section>` : ""}`;
+  /* Screens that show content further down set data-scroll; scroll their inner list once fonts settle. */
+  const apply = () => document.querySelectorAll(".phone[data-scroll]").forEach(ph => {
+    const sc = ph.querySelector(".scroll, .who, .sheet-body");
+    if (sc) {
+      sc.scrollTop = Number(ph.dataset.scroll);
+    }
+  });
+  /* ?s=1 shows phones at full size (for checking); ?j=id shows one journey. */
+  const q = new URLSearchParams(location.search);
+  if (q.get("s")) {
+    document.querySelectorAll(".strip").forEach(el => el.style.setProperty("--s", q.get("s")));
+  }
+  if (q.get("j")) {
+    document.querySelectorAll(".journey, .b-sec, .board-head").forEach(el => {
+      el.hidden = el.id !== q.get("j");
+    });
+  }
+  apply();
+  document.fonts.ready.then(() => {
+    apply();
+    if (location.hash) {
+      document.querySelector(location.hash)?.scrollIntoView();
+    }
+  });
+})();
+</script>
+</body>
+</html>
