@@ -10,7 +10,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import kotlinx.serialization.json.Json
+import com.clupai.tempo.domain.prepareState
+import java.time.LocalDate
 
 private val Context.dataStore by preferencesDataStore(name = "tempo")
 private val KEY = stringPreferencesKey("state")
@@ -21,14 +22,13 @@ private val KEY = stringPreferencesKey("state")
  * A later backend sync sits behind this class, so screens never change when it arrives.
  */
 class TempoStore(private val context: Context, private val scope: CoroutineScope) {
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
     private val _state = MutableStateFlow(AppState())
     val state: StateFlow<AppState> = _state.asStateFlow()
 
     /** Reads the saved state once at start. Returns false when there was nothing saved (first run). */
-    suspend fun load(): Boolean {
+    suspend fun load(today: LocalDate = LocalDate.now()): Boolean {
         val raw = context.dataStore.data.first()[KEY] ?: return false
-        _state.value = runCatching { json.decodeFromString(AppState.serializer(), raw) }.getOrElse { AppState() }
+        _state.value = runCatching { prepareState(decodeState(raw), today) }.getOrElse { freshState() }
         return true
     }
 
@@ -36,7 +36,7 @@ class TempoStore(private val context: Context, private val scope: CoroutineScope
         val next = change(_state.value)
         _state.value = next
         scope.launch {
-            context.dataStore.edit { it[KEY] = json.encodeToString(AppState.serializer(), next) }
+            context.dataStore.edit { it[KEY] = encodeState(next) }
         }
     }
 
