@@ -30,6 +30,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import com.clupai.tempo.data.Summary
 import com.clupai.tempo.data.me
 import com.clupai.tempo.domain.completeSummary
@@ -99,10 +101,16 @@ fun SummaryScreenContent() {
                     .padding(horizontal = Dimens.gutter)
                     .padding(bottom = 32.dp),
             ) {
-                Text("${sessionPlan(p, today).name},\ndone.", style = TempoType.hero, color = c.text, modifier = Modifier.widthIn(max = 260.dp).padding(top = 76.dp))
+                Text("${sessionPlan(p, today).name},\ndone.", style = TempoType.hero, color = c.text, modifier = Modifier.fillMaxWidth(0.62f).padding(top = 76.dp))
                 Text(
                     formatHero(anim.value, summary),
-                    style = TempoType.hero,
+                    // Prototype `.big`: 600 108px/0.86 display, -0.035em, tabular numbers.
+                    style = TempoType.hero.copy(
+                        fontSize = 108.sp,
+                        lineHeight = 93.sp,
+                        letterSpacing = (-0.035).em,
+                        fontFeatureSettings = "tnum",
+                    ),
                     color = c.accent,
                     modifier = Modifier.padding(top = 112.dp),
                 )
