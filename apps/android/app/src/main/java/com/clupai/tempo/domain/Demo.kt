@@ -113,7 +113,7 @@ fun demoProfiles(today: LocalDate): List<Profile> = listOf(
     SeedProfileOptions("maya", "Maya", "woman", "she/her", "avatar-woman", "tide", "Strength", 3, 11, 1.0),
     SeedProfileOptions("theo", "Theo", "man", "he/him", "avatar-man", "bloom", "Fitness", 4, 23, 0.85),
     SeedProfileOptions("rae", "Rae", "nonbinary", "they/them", "avatar-nb", "aurora", "Skills", 3, 37, 0.95),
-    SeedProfileOptions("june", "June", "woman", "she/her", "avatar-older", "dawn", "Mobility", 2, 51, gap = true)
+    SeedProfileOptions("june", "June", "woman", "she/her", "avatar-older", "dawn", "Consistency", 2, 51, gap = true)
 ).map { seedProfile(it, today) }
 
 /** JS folds in doubles (precision drops past 2^53), then `|0` wraps to Int32. Matches it exactly. */

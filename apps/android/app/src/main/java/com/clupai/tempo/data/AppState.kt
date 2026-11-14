@@ -26,7 +26,7 @@ data class Profile(
     val pronouns: String = "they/them",
     val avatar: String = "initials",
     val theme: String = "sunset",
-    val goal: String = "Mobility",
+    val goal: String = "Consistency",
     val figures: String = "me",
     val weekGoal: Int = 3,
     val history: List<Session> = emptyList(),

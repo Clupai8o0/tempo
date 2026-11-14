@@ -106,7 +106,7 @@ val TEMPLATE = Plan(name = "Full body A", items = listOf(PlanItem("squat", 3), P
 val OB_GOALS = listOf("Get stronger", "Move better and feel well", "Learn a skill", "Get back into it")
 val OB_KIT = listOf("Full gym", "Home dumbbells", "Bands", "Seated setup", "No equipment")
 val GOAL_ICONS = mapOf("Get stronger" to "target", "Move better and feel well" to "heart", "Learn a skill" to "compass", "Get back into it" to "sparkle")
-val GOAL_SHORT = mapOf("Get stronger" to "Strength", "Move better and feel well" to "Fitness", "Learn a skill" to "Skills", "Get back into it" to "Mobility")
+val GOAL_SHORT = mapOf("Get stronger" to "Strength", "Move better and feel well" to "Fitness", "Learn a skill" to "Skills", "Get back into it" to "Consistency")
 val GOAL_ORDER = mapOf(
     "stronger" to listOf("squat", "deadlift", "bench", "hipthrust", "row", "rdl", "curl", "swing", "press", "pullup", "pushup", "plank"),
     "well" to listOf("plank", "swing", "pushup", "row", "curl", "press", "squat", "rdl", "pullup", "deadlift", "bench", "hipthrust"),

@@ -8,6 +8,7 @@ fun prepareState(state: AppState, today: LocalDate): AppState {
     val profiles = state.profiles.map { original ->
         val goal = original.weekGoal.takeUnless { it == 0 } ?: 3
         var profile = original.copy(
+            goal = if (original.goal == "Mobility") "Consistency" else original.goal,
             weekGoal = goal,
             history = original.history.map { session ->
                 if (session.goal == null || session.goal == 0) session.copy(goal = goal) else session

@@ -35,6 +35,13 @@ class PersistenceTest {
         assertEquals(2, changed.history.single().goal)
     }
 
+    @Test fun `saved Mobility goal label becomes Consistency and others stay`() {
+        val s = AppState(profiles = listOf(Profile(id = "a", goal = "Mobility"), Profile(id = "b", goal = "Strength")))
+        val hydrated = prepareState(s, today)
+        assertEquals(listOf("Consistency", "Strength"), hydrated.profiles.map { it.goal })
+        assertEquals("Consistency", GOAL_SHORT["Get back into it"])
+    }
+
     @Test fun `custom exercise defaults load for every profile without replacing saved bests`() {
         val ex = Exercise("c-row", "Own row", "Back", "Dumbbell", base = 20.0, custom = true)
         val state = AppState(profiles = listOf(Profile(id = "a"), Profile(id = "b", bests = mapOf(ex.id to 35.0))), custom = listOf(ex))

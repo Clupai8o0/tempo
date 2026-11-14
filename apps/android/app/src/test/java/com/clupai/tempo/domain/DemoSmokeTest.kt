@@ -17,7 +17,9 @@ class DemoSmokeTest {
         assertEquals(listOf(11, 111, 1), people[3].let { listOf(it.history.size, it.totalSets, it.totalPrs) })
         assertEquals(21167.5, people[3].totalVolume, 0.0)
         val fixture = java.util.zip.GZIPInputStream(java.util.Base64.getDecoder().decode(JS_FIXTURE).inputStream()).bufferedReader().use { it.readText() }
-        assertEquals(StateJson.decodeFromString<List<Profile>>(fixture), people)
+        // The prototype labels "Get back into it" as "Mobility"; the app calls it "Consistency" (docs/15).
+        val expected = StateJson.decodeFromString<List<Profile>>(fixture).map { if (it.goal == "Mobility") it.copy(goal = "Consistency") else it }
+        assertEquals(expected, people)
         assertEquals(people, decodeState(encodeState(AppState(profiles = people))).profiles)
     }
     @Test fun `demo generator uses unsigned mulberry arithmetic`() {
