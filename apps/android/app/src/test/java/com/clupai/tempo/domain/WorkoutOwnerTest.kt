@@ -29,6 +29,17 @@ class WorkoutOwnerTest {
         assertEquals(people[0], bStarts.profiles.first { it.id == a })
     }
 
+    @Test fun `dropping someone else's workout keeps later profile changes like a removed PIN`() {
+        val withPin = people.map { if (it.id == a) it.copy(pin = "1234") else it }
+        val s0 = startWorkout(AppState(profiles = withPin, current = a), today, 0L)
+        val ticked = completeSet(s0, 0, 0, today).state
+        val pinRemoved = ticked.copy(current = b, profiles = ticked.profiles.map { if (it.id == a) it.copy(pin = null) else it })
+        val after = startWorkout(pinRemoved, today, 1L).profiles.first { it.id == a }
+        assertNull(after.pin)
+        assertEquals(people[0].totalSets, after.totalSets)
+        assertEquals(people[0].bests, after.bests)
+    }
+
     @Test fun `no workout means nothing to resume`() {
         val s = AppState(profiles = people, current = a)
         assertFalse(hasOwnWorkout(s))

@@ -123,10 +123,22 @@ fun ExerciseSheet(
             if (key != null) {
                 Art(key, Modifier.fillMaxWidth().height(280.dp))
             } else {
-                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    TIcon("wand", tint = c.muted, size = 40.dp)
-                    Text("No drawing for this one yet.", style = TempoType.body, color = c.muted, textAlign = TextAlign.Center)
-                    TButton("Draw this one", onClick = {}, soft = true)
+                var queued by remember(id) { mutableStateOf(false) }
+                if (queued) {
+                    // Same copy as the library sheet once a drawing is queued.
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            TIcon("check", size = 18.dp)
+                            Text("Queued", style = TempoType.small, color = c.text)
+                        }
+                        Text("Tempo draws it once in the house style and keeps it for everyone.", style = TempoType.small, color = c.muted, textAlign = TextAlign.Center)
+                    }
+                } else {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        TIcon("wand", tint = c.muted, size = 40.dp)
+                        Text("No drawing for this one yet.", style = TempoType.body, color = c.muted, textAlign = TextAlign.Center)
+                        TButton("Draw this one", onClick = { queued = true }, soft = true)
+                    }
                 }
             }
         }

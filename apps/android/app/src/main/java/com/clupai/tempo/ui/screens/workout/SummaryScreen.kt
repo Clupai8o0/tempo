@@ -1,5 +1,6 @@
 package com.clupai.tempo.ui.screens.workout
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -143,15 +144,14 @@ fun SummaryScreenContent() {
                 summary.milestones.forEach { m ->
                     UnlockRow(m.icon, "Milestone: ${m.name}", m.how)
                 }
-                TButton(
-                    "Done",
-                    {
-                        tempo.store.update { completeSummary(it, today) }
-                        tempo.nav.tab = Tab.Home
-                        tempo.nav.reset(Screen.Tabs, NavKind.Back)
-                    },
-                    Modifier.fillMaxWidth().padding(top = 36.dp),
-                )
+                val done = {
+                    tempo.store.update { completeSummary(it, today) }
+                    tempo.nav.tab = Tab.Home
+                    tempo.nav.reset(Screen.Tabs, NavKind.Back)
+                }
+                // The prototype keeps you here until Done, so phone Back saves the feel and next-time bump the same way.
+                BackHandler(enabled = tempo.nav.current == Screen.Summary) { done() }
+                TButton("Done", done, Modifier.fillMaxWidth().padding(top = 36.dp))
             }
         }
     }

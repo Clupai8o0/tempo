@@ -85,8 +85,26 @@ fun dropOthersWorkout(state: AppState): AppState {
     if (state.workout == null || hasOwnWorkout(state)) {
         return state
     }
-    val owner = workoutOwner(state.workout)
-    val profiles = if (owner == null) state.profiles else state.profiles.map { if (it.id == owner.id) owner else it }
+    val snap = workoutOwner(state.workout)
+    // Roll back only what ticking sets changes, so anything changed since (a removed PIN, a new theme) stays.
+    val profiles = if (snap == null) {
+        state.profiles
+    } else {
+        state.profiles.map {
+            if (it.id != snap.id) {
+                it
+            } else {
+                it.copy(
+                    bests = snap.bests,
+                    totalSets = snap.totalSets,
+                    totalPrs = snap.totalPrs,
+                    today = snap.today,
+                    milestones = snap.milestones,
+                    nextBump = snap.nextBump,
+                )
+            }
+        }
+    }
     return state.copy(profiles = profiles, workout = null)
 }
 
