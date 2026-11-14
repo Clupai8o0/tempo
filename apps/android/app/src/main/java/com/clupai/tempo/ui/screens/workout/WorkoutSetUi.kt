@@ -1,0 +1,239 @@
+package com.clupai.tempo.ui.screens.workout
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.clupai.tempo.data.WorkoutSet
+import com.clupai.tempo.domain.number
+import com.clupai.tempo.ui.TIcon
+import com.clupai.tempo.ui.press
+import com.clupai.tempo.ui.theme.Dimens
+import com.clupai.tempo.ui.theme.LocalTempoColors
+import com.clupai.tempo.ui.theme.Shapes
+import com.clupai.tempo.ui.theme.TempoType
+
+@Composable
+fun SetRow(
+    index: Int,
+    set: WorkoutSet,
+    weighted: Boolean,
+    hold: Boolean,
+    holding: Boolean,
+    holdLeft: Int,
+    isNext: Boolean,
+    onAdj: (String, Int) -> Unit,
+    onCommitValue: (String, String) -> Unit,
+    onDone: () -> Unit,
+    onHoldToggle: () -> Unit,
+    prPrevious: Double?,
+) {
+    val c = LocalTempoColors.current
+    val checkBg = if (isNext && !set.done) c.accent else c.surface
+    val checkFg = if (isNext && !set.done) c.onAccent else c.muted
+    if (hold) {
+        HoldSetRow(index, set, holding, holdLeft, isNext, checkBg, checkFg, onAdj, onDone, onHoldToggle)
+        return
+    }
+    Column(Modifier.fillMaxWidth()) {
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                "${index + 1}",
+                style = TempoType.bodyStrong,
+                color = if (isNext && !set.done) c.text else c.muted,
+                modifier = Modifier.size(18.dp),
+                textAlign = TextAlign.Center,
+            )
+            ValueStep(
+                minusLabel = "Less weight",
+                plusLabel = "More weight",
+                enabled = !set.done && weighted,
+                onMinus = { onAdj("w", -1) },
+                onPlus = { onAdj("w", 1) },
+                editable = weighted && !set.done,
+                valueText = if (weighted) number(set.w) else "BW",
+                unit = if (weighted) "kg" else "body",
+                editKey = "w",
+                rawValue = set.w.toString(),
+                onCommit = onCommitValue,
+                done = set.done,
+                accent = set.pr && set.done,
+            )
+            ValueStep(
+                minusLabel = "Fewer reps",
+                plusLabel = "More reps",
+                enabled = !set.done,
+                onMinus = { onAdj("r", -1) },
+                onPlus = { onAdj("r", 1) },
+                editable = !set.done,
+                valueText = set.r.toString(),
+                unit = "reps",
+                editKey = "r",
+                rawValue = set.r.toString(),
+                onCommit = onCommitValue,
+                done = set.done,
+                accent = false,
+            )
+            Box(
+                Modifier.size(width = 54.dp, height = 58.dp).clip(Shapes.md)
+                    .background(if (set.done) androidx.compose.ui.graphics.Color.Transparent else checkBg)
+                    .press(onDone, label = if (set.done) "Set ${index + 1} done, tap to undo" else "Complete set ${index + 1}"),
+                contentAlignment = Alignment.Center,
+            ) {
+                TIcon(if (set.pr) "bolt" else "check", tint = if (set.done) c.text else checkFg, size = 22.dp)
+            }
+        }
+        if (set.pr && set.done && prPrevious != null) {
+            Row(
+                Modifier.padding(start = 26.dp, top = 0.dp, bottom = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                TIcon("bolt", tint = c.accent, size = 16.dp)
+                Text("New best, ${number(set.w)} x ${set.r}", style = TempoType.bodyStrong, color = c.accent)
+                Text("was ${number(prPrevious)}", style = TempoType.body, color = c.text2)
+            }
+        }
+    }
+}
+
+@Composable
+private fun HoldSetRow(
+    index: Int,
+    set: WorkoutSet,
+    holding: Boolean,
+    holdLeft: Int,
+    isNext: Boolean,
+    checkBg: androidx.compose.ui.graphics.Color,
+    checkFg: androidx.compose.ui.graphics.Color,
+    onAdj: (String, Int) -> Unit,
+    onDone: () -> Unit,
+    onHoldToggle: () -> Unit,
+) {
+    val c = LocalTempoColors.current
+    val disp = if (holding) holdLeft else set.r
+    val stepBg = if (holding) c.accent.copy(alpha = 0.12f) else c.surface
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text("${index + 1}", style = TempoType.bodyStrong, color = if (isNext && !set.done) c.text else c.muted, modifier = Modifier.size(18.dp), textAlign = TextAlign.Center)
+        Row(
+            Modifier.weight(1f).height(58.dp).clip(Shapes.md).background(stepBg),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(Modifier.size(Dimens.tap), contentAlignment = Alignment.Center) {
+                TIcon("minus", tint = c.text2, size = 18.dp, modifier = Modifier.press({ onAdj("r", -1) }, enabled = !set.done && !holding, label = "5 seconds less"))
+            }
+            HintPulse(Modifier.weight(1f)) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text("$disp", style = TempoType.section, color = c.text)
+                    Text("s", style = TempoType.small, color = c.muted)
+                }
+            }
+            Box(Modifier.size(Dimens.tap), contentAlignment = Alignment.Center) {
+                TIcon("plus", tint = c.text2, size = 18.dp, modifier = Modifier.press({ onAdj("r", 1) }, enabled = !set.done && !holding, label = "5 seconds more"))
+            }
+        }
+        Box(
+            Modifier.size(width = 54.dp, height = 58.dp).clip(Shapes.md).background(if (set.done) androidx.compose.ui.graphics.Color.Transparent else checkBg)
+                .press(onHoldToggle, label = if (holding) "Stop hold" else "Start ${set.r} second hold"),
+            contentAlignment = Alignment.Center,
+        ) {
+            TIcon(if (holding) "pause" else "play", tint = if (set.done) c.text else checkFg, size = 22.dp)
+        }
+    }
+}
+
+@Composable
+private fun RowScope.ValueStep(
+    minusLabel: String,
+    plusLabel: String,
+    enabled: Boolean,
+    onMinus: () -> Unit,
+    onPlus: () -> Unit,
+    editable: Boolean,
+    valueText: String,
+    unit: String,
+    editKey: String,
+    rawValue: String,
+    onCommit: (String, String) -> Unit,
+    done: Boolean,
+    accent: Boolean,
+) {
+    val c = LocalTempoColors.current
+    var editing by remember { mutableStateOf(false) }
+    var draft by remember(rawValue) { mutableStateOf(rawValue) }
+    Row(
+        Modifier.weight(1f).height(58.dp).clip(Shapes.md).background(if (done) androidx.compose.ui.graphics.Color.Transparent else c.surface),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (!done) {
+            Box(Modifier.defaultMinSize(minHeight = 58.dp), contentAlignment = Alignment.Center) {
+                TIcon("minus", tint = c.text2, size = 18.dp, modifier = Modifier.press(onMinus, enabled = enabled, label = minusLabel).padding(horizontal = 12.dp))
+            }
+        }
+        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+            if (editing && editable) {
+                BasicTextField(
+                    value = draft,
+                    onValueChange = { draft = it },
+                    textStyle = TempoType.section.copy(color = c.text, textAlign = TextAlign.Center),
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = if (editKey == "w") KeyboardType.Decimal else KeyboardType.Number),
+                    modifier = Modifier.fillMaxWidth().semantics { contentDescription = if (editKey == "w") "Weight in kg" else "Reps" },
+                    onTextLayout = {},
+                )
+                androidx.compose.runtime.DisposableEffect(Unit) {
+                    onDispose {
+                        onCommit(editKey, draft)
+                    }
+                }
+            } else if (editable) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .press({ editing = true; draft = rawValue }, label = "$unit, $valueText, tap to type"),
+                ) {
+                    Text(valueText, style = TempoType.section, color = if (accent) c.accent else c.text)
+                    Text(unit, style = TempoType.small, color = c.muted)
+                }
+            } else {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(valueText, style = TempoType.section, color = c.text2)
+                    Text(unit, style = TempoType.small, color = c.muted)
+                }
+            }
+        }
+        if (!done) {
+            Box(Modifier.defaultMinSize(minHeight = 58.dp), contentAlignment = Alignment.Center) {
+                TIcon("plus", tint = c.text2, size = 18.dp, modifier = Modifier.press(onPlus, enabled = enabled, label = plusLabel).padding(horizontal = 12.dp))
+            }
+        }
+    }
+}
