@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -68,7 +69,7 @@ internal fun WeekPlanScreen() {
                 val off = plan == null
                 val todayDay = key == today.toString()
                 val done = key in historyDates
-                PlanDayRow(wd, num, name, off, todayDay, done) {
+                PlanDayRow(i, num, name, off, todayDay, done) {
                     tempo.sheets.open { PlanDaySheet(n, tempo.store, tempo.sheets, tempo.nav) }
                 }
             }
@@ -83,10 +84,9 @@ internal fun WeekPlanScreen() {
 }
 
 @Composable
-private fun PlanDayRow(letter: String, num: Int, name: String, off: Boolean, today: Boolean, done: Boolean, onClick: () -> Unit) {
+private fun PlanDayRow(dayIndex: Int, num: Int, name: String, off: Boolean, today: Boolean, done: Boolean, onClick: () -> Unit) {
     val c = LocalTempoColors.current
     val tint = if (today) c.accent else c.text
-    val dayIndex = ISO_LETTER.indexOf(letter)
     Row(
         Modifier
             .fillMaxWidth()
@@ -95,7 +95,7 @@ private fun PlanDayRow(letter: String, num: Int, name: String, off: Boolean, tod
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Column(Modifier.width(52.dp)) {
-            Text(letter, style = TempoType.mono, color = tint)
+            Text(ISO_LETTER[dayIndex], style = TempoType.mono, color = tint)
             Text(num.toString(), style = TempoType.small, color = if (today) c.accent else c.muted)
         }
         Text(name, style = TempoType.bodyStrong, color = if (off) c.muted else tint, modifier = Modifier.weight(1f))
@@ -137,7 +137,7 @@ internal fun DayEditPlanScreen(day: Int) {
 
     BackHandler { goBack() }
 
-    Column(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Row(
             Modifier
                 .fillMaxWidth()
