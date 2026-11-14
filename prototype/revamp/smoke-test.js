@@ -169,6 +169,9 @@
   ok("bench not in theo plan", !planFor(theo).some(i => i.id === "bench"));
   const goalBefore = trainedThisWeek(me());
   q("[data-act=start]").click();
+  await wait(700);
+  ok("start opens the preview", ui.screen === "preview");
+  q("[data-act=wk-go]")?.click();
   await wait(800);
   ok("workout has 5 blocks", ui.workout.blocks.length === 5);
   q('[data-act=done][data-b="0"][data-s="0"]').click();
@@ -256,14 +259,24 @@
   ok("phone back closes a sheet once", !q("#sheet").classList.contains("open") && trapped === false && ui.screen === "tabs");
   q("[data-act=week-goal]").click();
   ok("sheet open pushes a back entry at once", trapped === true);
+  /* A thumb needs well over 150 ms between a tap and Back; the trap re-arms by stepping forward, which is async. */
+  await wait(150);
   history.back();
   await wait(600);
   ok("phone back right after opening closes it", !q("#sheet").classList.contains("open") && trapped === false);
   ok("leaving rolls back bests and sets", ui.screen === "tabs" && JSON.stringify({ b: pw.bests, t: pw.totalSets, p: pw.totalPrs, m: pw.milestones }) === before);
   q("[data-act=tab][data-tab=you]")?.click();
   await wait(500);
-  q("[data-act=reset]").click();
-  await wait(400);
+  q("[data-act=reset-ask]").click();
+  await wait(450);
+  ok("reset asks first", sheetOpen && !!q('#sheet-body [data-act="reset"]') && state.profiles.length > 0);
+  q('#sheet-body [data-act="close-sheet"]').click();
+  await wait(350);
+  ok("keep my data keeps it", !sheetOpen && state.profiles.length > 0);
+  q("[data-act=reset-ask]").click();
+  await wait(450);
+  q('#sheet-body [data-act="reset"]').click();
+  await wait(500);
   ok("reset to welcome", /Train like yourself/.test(document.body.textContent));
 
   return out.join("\n");

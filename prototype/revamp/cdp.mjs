@@ -1,6 +1,6 @@
 // usage: node tempo_cdp.mjs "<js expression>" ; evaluates in the first Tempo tab, prints result + console errors
 const list = await (await fetch("http://localhost:9446/json")).json();
-const page = list.find(p => p.type === "page" && p.url.includes("8793"));
+const page = list.find(p => p.type === "page" && p.url.includes(process.env.PAGE || "8793/index.html"));
 const ws = new WebSocket(page.webSocketDebuggerUrl);
 let id = 0; const pending = new Map(); const errs = [];
 ws.onmessage = m => { const d = JSON.parse(m.data);
@@ -10,6 +10,10 @@ ws.onmessage = m => { const d = JSON.parse(m.data);
 const send = (method, params = {}) => new Promise(r => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 await new Promise(r => ws.onopen = r);
 await send("Runtime.enable");
+// A tab behind others is hidden, and Chrome slows a hidden page's timers to one a minute after 5 min, so test waits crawl.
+await send("Page.bringToFront");
+// Background tabs never get focus, so blur-driven commits and focus() silently fail; emulate focus.
+await send("Emulation.setFocusEmulationEnabled", { enabled: true });
 // Optional VW=320 env: emulate a narrow phone (headless windows stop at 500px).
 if (process.env.VW) {
   await send("Emulation.setDeviceMetricsOverride", { width: Number(process.env.VW), height: 800, deviceScaleFactor: 2, mobile: true });
