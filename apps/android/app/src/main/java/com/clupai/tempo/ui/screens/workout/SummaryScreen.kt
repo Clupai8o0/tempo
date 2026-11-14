@@ -66,7 +66,7 @@ fun SummaryScreenContent() {
     val haptic = rememberHaptic()
     val calm = LocalCalm.current
     if (summary == null || p == null) {
-        LaunchedEffect(Unit) { tempo.nav.back() }
+        LaunchedEffect(Unit) { tempo.nav.leave(Screen.Summary) }
         return
     }
     WorkoutScale(state.bigText) {

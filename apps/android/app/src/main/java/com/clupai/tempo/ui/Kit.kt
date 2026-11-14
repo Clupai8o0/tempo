@@ -20,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
@@ -68,6 +69,23 @@ fun Modifier.press(
         .graphicsLayer { scaleX = scale; scaleY = scale }
         .then(semantic)
         .clickable(interactionSource = source, indication = null, enabled = enabled, role = role, onClick = onClick)
+}
+
+/**
+ * Lets a row run edge to edge inside a padded column (the prototype's negative-margin chip rows).
+ * Compose padding can't be negative, so this widens the measured width and recentres it.
+ */
+fun Modifier.bleed(horizontal: Dp): Modifier = layout { measurable, constraints ->
+    val extra = (horizontal * 2).roundToPx()
+    val wide = constraints.copy(
+        minWidth = (constraints.minWidth + extra).coerceAtLeast(0),
+        maxWidth = if (constraints.hasBoundedWidth) constraints.maxWidth + extra else constraints.maxWidth,
+    )
+    val placeable = measurable.measure(wide)
+    val width = (placeable.width - extra).coerceAtLeast(0)
+    layout(width, placeable.height) {
+        placeable.place(-extra / 2, 0)
+    }
 }
 
 /** A light tick on set done, PRs and toggles, like the prototype's `haptic()`. */

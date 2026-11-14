@@ -41,6 +41,7 @@ import com.clupai.tempo.domain.exerciseCatalog
 import com.clupai.tempo.domain.kitFilterOn
 import com.clupai.tempo.domain.kitOf
 import com.clupai.tempo.domain.libFilteredList
+import com.clupai.tempo.ui.bleed
 import com.clupai.tempo.ui.Art
 import com.clupai.tempo.ui.LocalTempo
 import com.clupai.tempo.ui.TChip
@@ -146,7 +147,7 @@ private fun LibraryChips(kit: List<String>, kitOnly: Boolean, onKitToggle: () ->
         modifier = Modifier
             .fillMaxWidth()
             .padding(top = 14.dp, bottom = 28.dp)
-            .padding(horizontal = -Dimens.gutter),
+            .bleed(Dimens.gutter),
     ) {
         if (!kit.contains("Full gym")) {
             item {

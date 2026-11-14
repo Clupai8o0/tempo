@@ -94,7 +94,7 @@ fun WorkoutScreenContent() {
     }
     if (w == null || p == null) {
         LaunchedEffect(Unit) {
-            tempo.nav.back()
+            tempo.nav.leave(Screen.Workout)
         }
         return
     }
@@ -263,13 +263,13 @@ fun WorkoutScreenContent() {
                                 tempo.sheets.close()
                                 rest.stop()
                                 tempo.store.update { finishWorkout(it, today, System.currentTimeMillis(), hour) }
-                                tempo.nav.go(Screen.Summary)
+                                tempo.nav.replace(Screen.Summary)
                             }, onKeep = { tempo.sheets.close() })
                         }
                     } else if (progress.canFinish) {
                         rest.stop()
                         tempo.store.update { s -> stopHold(s).let { finishWorkout(it, today, System.currentTimeMillis(), hour) } }
-                        tempo.nav.go(Screen.Summary)
+                        tempo.nav.replace(Screen.Summary)
                     }
                 },
                 enabled = progress.canFinish,

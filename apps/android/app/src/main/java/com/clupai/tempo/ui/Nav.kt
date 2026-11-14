@@ -45,6 +45,22 @@ class Nav(start: Screen) {
         stack.add(screen)
     }
 
+    /** Swaps the top screen, e.g. Workout for Summary, so Back never lands on a finished workout. */
+    fun replace(screen: Screen, how: NavKind = NavKind.Forward) {
+        kind = how
+        stack[stack.lastIndex] = screen
+    }
+
+    /**
+     * Back for a screen whose data has gone (no workout, no summary). Only acts while that screen is on top:
+     * during a transition the outgoing screen is still composed and must not pop the incoming one.
+     */
+    fun leave(screen: Screen) {
+        if (current == screen) {
+            back()
+        }
+    }
+
     /** Replaces the whole stack, e.g. after onboarding or picking a profile. */
     fun reset(screen: Screen, how: NavKind = NavKind.Fade) {
         kind = how
