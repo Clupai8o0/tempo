@@ -180,8 +180,10 @@ fun WelcomeScreen() {
                                             scope.launch {
                                                 delay(600)
                                                 signingIn = false
-                                                OnboardSession.draft = startOb("first")
-                                                nav.go(Screen.Onboarding(0), NavKind.Forward)
+                                                if (nav.current == Screen.Welcome && tempo.store.state.value.profiles.isEmpty()) {
+                                                    OnboardSession.draft = startOb("first")
+                                                    nav.go(Screen.Onboarding(0), NavKind.Forward)
+                                                }
                                             }
                                         }
                                     })
@@ -710,7 +712,9 @@ fun PinScreen(profileId: String) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             TIconButton(icon = "back", label = "Back to people", onClick = {
                 OnboardSession.clearPin()
-                nav.go(Screen.Who, NavKind.Back)
+                if (!nav.back()) {
+                    nav.reset(Screen.Who, NavKind.Back)
+                }
             })
         }
         ProfileAvatar(profile.avatar, profile.name, Modifier.padding(top = 8.dp, bottom = 18.dp), large = true)

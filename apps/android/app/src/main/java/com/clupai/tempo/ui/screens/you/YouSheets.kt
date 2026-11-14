@@ -141,12 +141,12 @@ internal fun PlanTargetSheet(
     SheetTitle(ex.name)
     Row(Modifier.fillMaxWidth().padding(vertical = 22.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         if (!ex.hold) {
-            TargetStep("Less weight", w, "kg", onMinus = { bumpTarget(edit, p, index, "w", -1); onRefresh() }, onPlus = { bumpTarget(edit, p, index, "w", 1); onRefresh() })
+            TargetStep("Less weight", w, "kg", onMinus = { bumpTarget(edit, p, catalog, index, "w", -1); onRefresh() }, onPlus = { bumpTarget(edit, p, catalog, index, "w", 1); onRefresh() })
         }
-        TargetStep("Fewer sets", item.sets.toDouble(), "sets", onMinus = { bumpTarget(edit, p, index, "sets", -1); onRefresh() }, onPlus = { bumpTarget(edit, p, index, "sets", 1); onRefresh() })
+        TargetStep("Fewer sets", item.sets.toDouble(), "sets", onMinus = { bumpTarget(edit, p, catalog, index, "sets", -1); onRefresh() }, onPlus = { bumpTarget(edit, p, catalog, index, "sets", 1); onRefresh() })
         val repUnit = if (ex.hold) "sec" else "reps"
         val repVal = reps.toDouble()
-        TargetStep("Fewer $repUnit", repVal, repUnit, onMinus = { bumpTarget(edit, p, index, "reps", -1); onRefresh() }, onPlus = { bumpTarget(edit, p, index, "reps", 1); onRefresh() })
+        TargetStep("Fewer $repUnit", repVal, repUnit, onMinus = { bumpTarget(edit, p, catalog, index, "reps", -1); onRefresh() }, onPlus = { bumpTarget(edit, p, catalog, index, "reps", 1); onRefresh() })
     }
     if (hint.isNotEmpty()) {
         Text(hint, style = TempoType.small, color = LocalTempoColors.current.muted, modifier = Modifier.padding(bottom = 8.dp))
@@ -170,9 +170,9 @@ internal fun PlanTargetSheet(
     )
 }
 
-private fun bumpTarget(edit: EditPlanState, p: Profile, index: Int, key: String, delta: Int) {
+private fun bumpTarget(edit: EditPlanState, p: Profile, catalog: Map<String, com.clupai.tempo.data.Exercise>, index: Int, key: String, delta: Int) {
     val items = edit.plan.items.toMutableList()
-    items[index] = stepPlanTarget(p, items[index], key, delta)
+    items[index] = stepPlanTarget(p, items[index], key, delta, catalog)
     edit.plan = edit.plan.copy(items = items)
     edit.dirty = true
     edit.bumpSheet()

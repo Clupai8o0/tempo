@@ -29,7 +29,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -111,7 +110,6 @@ fun WorkoutScreenContent() {
             )
         }
     }
-    val latestState = rememberUpdatedState(state)
     val catalog = exerciseMap(state.custom)
     val progress = workoutProgress(w)
     val nextLoc = remember(w) { revealNextSet(w) }
@@ -123,7 +121,7 @@ fun WorkoutScreenContent() {
                 return@LaunchedEffect
             }
             while (true) {
-                val current = latestState.value
+                val current = tempo.store.state.value
                 if (current.workout?.hold == null) {
                     break
                 }
@@ -217,12 +215,12 @@ fun WorkoutScreenContent() {
                                 onAdj = { k, d -> tempo.store.update { adjustWorkoutValue(it, bi, si, k, d) } },
                                 onCommitValue = { k, raw -> tempo.store.update { setWorkoutValue(it, bi, si, k, raw) } },
                                 onDone = {
-                                    val result = completeSet(latestState.value, bi, si, today)
+                                    val result = completeSet(tempo.store.state.value, bi, si, today)
                                     onSetDone(tempo, haptic, result, rest, today) { scrollNonce++ }
                                 },
                                 onHoldToggle = {
                                     if (holding) {
-                                        val result = stopHoldEarly(latestState.value, bi, si, today, System.currentTimeMillis())
+                                        val result = stopHoldEarly(tempo.store.state.value, bi, si, today, System.currentTimeMillis())
                                         onSetDone(tempo, haptic, result, rest, today) { scrollNonce++ }
                                     } else if (!set.done) {
                                         tempo.store.update { startHoldCountdown(it, bi, si, System.currentTimeMillis()) }

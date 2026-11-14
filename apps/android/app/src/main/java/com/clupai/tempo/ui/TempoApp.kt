@@ -1,5 +1,7 @@
 package com.clupai.tempo.ui
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
@@ -206,7 +208,11 @@ private fun SheetHost(sheets: Sheets) {
         contentColor = c.text,
         shape = Shapes.xl.copy(bottomStart = androidx.compose.foundation.shape.CornerSize(0), bottomEnd = androidx.compose.foundation.shape.CornerSize(0)),
     ) {
-        Column(Modifier.fillMaxWidth().padding(start = Dimens.gutter, end = Dimens.gutter, bottom = 28.dp)) {
+        Column(
+            Modifier.fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(start = Dimens.gutter, end = Dimens.gutter, bottom = 28.dp),
+        ) {
             body()
         }
     }

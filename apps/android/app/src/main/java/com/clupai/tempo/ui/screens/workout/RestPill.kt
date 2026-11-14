@@ -18,6 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,7 +38,8 @@ class RestController {
         private set
     var totalSec by mutableStateOf(60)
         private set
-    val active: Boolean get() = endMillis > System.currentTimeMillis()
+    /** True from start until the pill has handled expiry (or the rest is skipped). */
+    val active: Boolean get() = endMillis != 0L
 
     fun start(seconds: Int) {
         totalSec = seconds
@@ -66,13 +68,15 @@ fun RestPill(
     val c = LocalTempoColors.current
     val calm = LocalCalm.current
     var leftMs by remember { mutableLongStateOf(0L) }
-    val show = controller.active
-  LaunchedEffect(show, controller.endMillis) {
-        while (controller.active) {
+    val show = controller.endMillis != 0L
+    val latestDone by rememberUpdatedState(onDone)
+    LaunchedEffect(controller.endMillis) {
+        // Expiry is handled inside the loop, so the sound, notice and cleanup always run once.
+        while (controller.endMillis != 0L) {
             leftMs = (controller.endMillis - System.currentTimeMillis()).coerceAtLeast(0L)
             if (leftMs == 0L) {
                 controller.stop()
-                onDone()
+                latestDone()
                 break
             }
             kotlinx.coroutines.delay(250)

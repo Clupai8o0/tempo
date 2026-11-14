@@ -24,6 +24,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.clupai.tempo.data.Profile
 import com.clupai.tempo.data.me
+import com.clupai.tempo.domain.startOb
+import com.clupai.tempo.ui.screens.onboarding.OnboardSession
 import com.clupai.tempo.domain.PRONOUNS
 import com.clupai.tempo.domain.exportProfile
 import com.clupai.tempo.domain.fmtDate
@@ -87,7 +89,10 @@ internal fun YouTabContent() {
             tempo.store.patchApp { it.copy(current = null) }
             nav.reset(Screen.Who, NavKind.Fade)
         }, icon = "users", title = "Switch person", subtitle = "Who is training")
-        IconListRow(onClick = { nav.go(Screen.Onboarding(0), NavKind.Forward) }, icon = "plus", title = "Add someone", subtitle = "New profile on this phone", modifier = Modifier.padding(top = 4.dp))
+        IconListRow(onClick = {
+            OnboardSession.draft = startOb("add")
+            nav.go(Screen.Onboarding(0), NavKind.Forward)
+        }, icon = "plus", title = "Add someone", subtitle = "New profile on this phone", modifier = Modifier.padding(top = 4.dp))
         if (p.id == state.owner && state.profiles.any { it.pin != null && it.id != p.id }) {
             IconListRow(onClick = { sheets.open { PinsSheet(tempo.store, sheets, tempo.toasts) } }, icon = "lock", title = "PINs", subtitle = "Remove a PIN someone forgot", modifier = Modifier.padding(top = 4.dp))
         }

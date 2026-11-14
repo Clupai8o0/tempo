@@ -234,7 +234,7 @@ fun WorkoutAddSheet(state: AppState, onAdd: (String) -> Unit) {
         if (pool.isEmpty()) {
             Text("No matches.", style = TempoType.body, color = c.muted, modifier = Modifier.padding(top = 16.dp))
         } else {
-            Column(Modifier.verticalScroll(rememberScrollState()).height(320.dp)) {
+            Column(Modifier.height(320.dp).verticalScroll(rememberScrollState())) {
                 choices.fit.forEach { ex ->
                     ListRow(ex.name, { Text("${ex.muscle}, ${ex.equip.lowercase()}", style = TempoType.small, color = c.muted) }, { onAdd(ex.id) }, img = ex.img, muscleIcon = MUSCLE_ICON[ex.muscle] ?: "body")
                 }

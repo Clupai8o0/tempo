@@ -12,7 +12,16 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -52,6 +61,11 @@ fun SetRow(
     prPrevious: Double?,
 ) {
     val c = LocalTempoColors.current
+    val focusManager = LocalFocusManager.current
+    val tick = {
+        focusManager.clearFocus()
+        onDone()
+    }
     // Prototype: the one next set is accent, done sets are clear with text colour, the rest are surface/muted.
     val checkBg = when {
         set.done -> androidx.compose.ui.graphics.Color.Transparent
@@ -90,7 +104,7 @@ fun SetRow(
                 valueText = if (weighted) number(set.w) else "BW",
                 unit = if (weighted) "kg" else "body",
                 editKey = "w",
-                rawValue = set.w.toString(),
+                rawValue = number(set.w),
                 onCommit = onCommitValue,
                 done = set.done,
                 accent = set.pr && set.done,
@@ -113,7 +127,7 @@ fun SetRow(
             Box(
                 Modifier.size(width = 54.dp, height = 58.dp).clip(Shapes.md)
                     .background(if (set.done) androidx.compose.ui.graphics.Color.Transparent else checkBg)
-                    .press(onDone, label = if (set.done) "Set ${index + 1} done, tap to undo" else "Complete set ${index + 1}"),
+                    .press(tick, label = if (set.done) "Set ${index + 1} done, tap to undo" else "Complete set ${index + 1}"),
                 contentAlignment = Alignment.Center,
             ) {
                 TIcon(if (set.pr) "bolt" else "check", tint = if (set.done) c.text else checkFg, size = 22.dp)
@@ -196,7 +210,8 @@ private fun RowScope.ValueStep(
 ) {
     val c = LocalTempoColors.current
     var editing by remember { mutableStateOf(false) }
-    var draft by remember(rawValue) { mutableStateOf(rawValue) }
+    // The prototype selects the number on open, so typing replaces it.
+    var draft by remember(rawValue) { mutableStateOf(TextFieldValue(rawValue, TextRange(0, rawValue.length))) }
     Row(
         Modifier.weight(1f).height(58.dp).clip(Shapes.md).background(if (done) androidx.compose.ui.graphics.Color.Transparent else c.surface),
         verticalAlignment = Alignment.CenterVertically,
@@ -208,26 +223,44 @@ private fun RowScope.ValueStep(
         }
         Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
             if (editing && editable) {
+                val focus = remember { FocusRequester() }
+                var hadFocus by remember { mutableStateOf(false) }
+                val commit = {
+                    if (editing) {
+                        editing = false
+                        onCommit(editKey, draft.text)
+                    }
+                }
+                LaunchedEffect(Unit) { focus.requestFocus() }
                 BasicTextField(
                     value = draft,
                     onValueChange = { draft = it },
+                    keyboardActions = KeyboardActions(onDone = { commit() }),
                     textStyle = TempoType.section.copy(color = c.text, textAlign = TextAlign.Center),
                     singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = if (editKey == "w") KeyboardType.Decimal else KeyboardType.Number),
-                    modifier = Modifier.fillMaxWidth().semantics { contentDescription = if (editKey == "w") "Weight in kg" else "Reps" },
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = if (editKey == "w") KeyboardType.Decimal else KeyboardType.Number,
+                        imeAction = ImeAction.Done,
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .focusRequester(focus)
+                        .onFocusChanged {
+                            if (it.isFocused) {
+                                hadFocus = true
+                            } else if (hadFocus) {
+                                commit()
+                            }
+                        }
+                        .semantics { contentDescription = if (editKey == "w") "Weight in kg" else "Reps" },
                     onTextLayout = {},
                 )
-                androidx.compose.runtime.DisposableEffect(Unit) {
-                    onDispose {
-                        onCommit(editKey, draft)
-                    }
-                }
             } else if (editable) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .press({ editing = true; draft = rawValue }, label = "$unit, $valueText, tap to type"),
+                        .press({ editing = true; draft = TextFieldValue(rawValue, TextRange(0, rawValue.length)) }, label = "$unit, $valueText, tap to type"),
                 ) {
                     Text(valueText, style = TempoType.section, color = if (accent) c.accent else c.text)
                     Text(unit, style = TempoType.small, color = c.muted)

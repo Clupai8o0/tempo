@@ -42,7 +42,12 @@ private object TempoHolder {
             "pin" -> Screen.Pin(start.pinTarget ?: "")
             else -> Screen.Tabs
         }
-        return Tempo(store, Nav(screen), Sheets(), Toasts()).also { tempo = it }
+        val nav = Nav(screen)
+        // A workout is saved as it goes, so one left open when the app was closed picks up where it was.
+        if (screen == Screen.Tabs && store.state.value.workout != null) {
+            nav.go(Screen.Workout)
+        }
+        return Tempo(store, nav, Sheets(), Toasts()).also { tempo = it }
     }
 }
 

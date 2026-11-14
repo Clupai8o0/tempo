@@ -108,11 +108,17 @@ fun PreviewScreenContent() {
                                     inWorkoutBlock = null,
                                     onSwapFromSheet = null,
                                     onAddToday = null,
-                                    onLift = { tempo.nav.go(Screen.Lift(it)) },
+                                    onLift = {
+                                        tempo.sheets.close()
+                                        tempo.nav.go(Screen.Lift(it))
+                                    },
                                     onSwapPick = {
                                         tempo.sheets.close()
                                         tempo.sheets.open {
-                                            ExerciseSheet(it, p, state.custom, null, null, null, { id -> tempo.nav.go(Screen.Lift(id)) }, null)
+                                            ExerciseSheet(it, p, state.custom, null, null, null, { id ->
+                                                tempo.sheets.close()
+                                                tempo.nav.go(Screen.Lift(id))
+                                            }, null)
                                         }
                                     },
                                 )

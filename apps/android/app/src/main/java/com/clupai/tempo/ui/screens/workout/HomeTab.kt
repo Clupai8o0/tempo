@@ -18,6 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -257,7 +258,20 @@ private fun TodayHeroField(
 }
 
 @Composable
-fun rememberToday(): LocalDate = androidx.compose.runtime.remember { LocalDate.now() }
+fun rememberToday(): LocalDate {
+    // A live date: the app can stay open across midnight, so check again at least once a minute (a timer
+    // alone falls behind while the phone sleeps).
+    var today by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(LocalDate.now()) }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        while (true) {
+            today = LocalDate.now()
+            val now = java.time.LocalDateTime.now()
+            val toMidnight = java.time.Duration.between(now, today.plusDays(1).atStartOfDay()).toMillis()
+            kotlinx.coroutines.delay(toMidnight.coerceIn(1_000L, 60_000L))
+        }
+    }
+    return today
+}
 
 @Composable
 fun rememberHour(): Int = androidx.compose.runtime.remember { java.time.LocalTime.now().hour }
