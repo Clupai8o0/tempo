@@ -18,7 +18,7 @@ and update training over an OAuth connection.
 | | |
 |---|---|
 | Scope | Personal-first, **share-ready** (real accounts + OAuth; no billing/teams yet) |
-| UI | One unified app: **library + logging + dashboard** |
+| UI | One unified app: **library + logging + dashboard**, as a **native Android app (Kotlin + Jetpack Compose)**, replacing the web UI (D39, 14 Nov 2026) |
 | Catalog | **General gym**, ~800+ exercises from **free-exercise-db** (Unlicense) |
 | Backend | **"One Python brain"** — FastAPI `services/` shared by REST **and** the MCP server |
 | Images | Batch seed + on-demand fallback; **minimal monochrome line-art**; model **GPT Image 2** |
@@ -30,7 +30,8 @@ and update training over an OAuth connection.
 
 ## Stack & domains
 - **Monorepo:** pnpm + Turborepo; Python via **uv**.
-- **web** (Next.js App Router) → **`tempo.clupai.com`**
+- **android** (Kotlin + Jetpack Compose, `apps/android`) is the app UI (D39). Plan: [`docs/13-android-app.md`](./docs/13-android-app.md).
+- **web** (Next.js App Router) → **`tempo.clupai.com`**: frozen since D39; no new UI work there.
 - **api** (FastAPI, Python 3.13, Vercel Fluid Compute) → **`api.tempo.clupai.com`** — serves
   REST + `/mcp` + `/oauth/*` + `/.well-known/*`. OAuth issuer = `https://api.tempo.clupai.com`.
 - **DB:** Neon (SQLAlchemy 2.0 async + Alembic). **Blob:** Vercel Blob (illustrations).
