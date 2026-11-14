@@ -32,4 +32,20 @@ class CopySmokeTest {
         assertEquals("See the session", homeCopy(Profile(), today, 9).startLabel)
         assertEquals("Week goal paused", goalLine(Profile(brk = Break("2026-11-15")), "Line", today).head)
     }
+    @Test fun `hero shows the user's figure, on a planned hero lift when the usual one is not planned`() {
+        val today = LocalDate.of(2026, 11, 14)
+        fun plan(vararg ids: String) = Plan(name = "Day", items = ids.map { PlanItem(it, 3) })
+        assertEquals("squat-woman", heroExercise(Profile(identity = "woman"), today).img)
+        assertEquals("squat-man", heroExercise(Profile(identity = "man"), today).img) // the starter template has no deadlift
+        assertEquals("deadlift-man", heroExercise(Profile(identity = "man", plan = plan("squat", "deadlift")), today).img)
+        assertEquals("kettlebell-older", heroExercise(Profile(identity = "unsaid"), today).img)
+        assertEquals("deadlift-woman", heroExercise(Profile(identity = "woman", plan = plan("bench", "deadlift")), today).img)
+        assertEquals("pushup-nb", heroExercise(Profile(identity = "nonbinary", plan = plan("squat", "pushup")), today).img)
+        assertEquals("pushup-nb", heroExercise(Profile(identity = "nonbinary", plan = plan("bench")), today).img)
+    }
+    @Test fun `every hero lift is drawn for every figure`() {
+        val missing = HERO_ART.values.flatMap { art -> HERO_FIGURE.values.map { "art_${art}_$it.webp" } }
+            .filterNot { java.io.File("src/main/res/drawable/$it").exists() }
+        assertEquals(emptyList<String>(), missing)
+    }
 }

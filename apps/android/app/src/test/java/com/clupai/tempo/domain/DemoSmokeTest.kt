@@ -17,7 +17,7 @@ class DemoSmokeTest {
         assertEquals(listOf(11, 111, 1), people[3].let { listOf(it.history.size, it.totalSets, it.totalPrs) })
         assertEquals(21167.5, people[3].totalVolume, 0.0)
         val fixture = java.util.zip.GZIPInputStream(java.util.Base64.getDecoder().decode(JS_FIXTURE).inputStream()).bufferedReader().use { it.readText() }
-        // The prototype labels "Get back into it" as "Mobility"; the app calls it "Consistency" (docs/15).
+        // The fixture was captured when "Get back into it" was labelled "Mobility"; it is "Consistency" now (docs/15).
         val expected = StateJson.decodeFromString<List<Profile>>(fixture).map { if (it.goal == "Mobility") it.copy(goal = "Consistency") else it }
         assertEquals(expected, people)
         assertEquals(people, decodeState(encodeState(AppState(profiles = people))).profiles)

@@ -17,6 +17,9 @@ val PRONOUNS = mapOf(
 )
 val AVATARS = listOf("avatar-woman", "avatar-man", "avatar-nb", "avatar-older", "initials")
 val HERO_FOR = mapOf("woman" to "squat", "man" to "deadlift", "nonbinary" to "pushup", "unsaid" to "swing")
+/** Every hero lift is drawn for every figure, as `<art>-<figure>` (docs/15: no lift belongs to one gender). */
+val HERO_ART = mapOf("squat" to "squat", "deadlift" to "deadlift", "pushup" to "pushup", "swing" to "kettlebell")
+val HERO_FIGURE = mapOf("woman" to "woman", "man" to "man", "nonbinary" to "nb", "unsaid" to "older")
 val EXERCISES = listOf(
     Exercise(id = "squat", name = "Back squat", muscle = "Legs", equip = "Barbell", img = "squat-woman", base = 60.0, reps = 5, cues = listOf(
         "Bar sits on the upper back, not the neck",

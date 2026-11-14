@@ -38,7 +38,12 @@ fun heroExercise(p: Profile, today: LocalDate, catalog: Map<String, Exercise> = 
             return images[today.dayOfMonth % images.size]
         }
     }
-    return catalog[HERO_FOR[p.identity] ?: "swing"] ?: EX.getValue("swing")
+    val figure = HERO_FIGURE[p.identity] ?: "older"
+    val usual = HERO_FOR[p.identity] ?: "swing"
+    val planned = sessionPlan(p, today).items.map { it.id }.filter { it in HERO_ART }
+    val lift = if (planned.isEmpty() || usual in planned) usual else planned.first()
+    val ex = catalog[lift] ?: catalog[usual] ?: EX.getValue("swing")
+    return HERO_ART[ex.id]?.let { ex.copy(img = "$it-$figure") } ?: ex
 }
 fun weekLine(p: Profile, today: LocalDate): String = "Trained in ${weeksTrained(p, today, 12)} of the last 12 weeks."
 data class GoalLine(val head: String, val sub: String?, val done: Int, val target: Int)
