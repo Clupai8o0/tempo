@@ -24,7 +24,7 @@ The full flow, 13 journeys and 77 screens, is on the board: `flow.html` (`?s=1` 
 Tests: serve on 8793, run headless Chrome with `--remote-debugging-port=9446` and
 `--disable-background-timer-throttling`, then `node cdp.mjs "$(cat smoke-test.js)" 300` (`VW=320` for a narrow phone).
 `smoke-w.js` workout, `smoke-l.js` library and progress, `smoke-p.js` planner, `smoke-x.js` where they meet,
-`smoke-r.js` review fixes. 183 checks, all passing at 390 and 320 wide (14 Nov 2026).
+`smoke-r.js` review fixes. 190 checks, all passing at 390 and 320 wide (14 Nov 2026).
 
 Images in `img/` are GPT Image 2 line art (black ink, transparent), flipped to white on dark themes.
 "Calm motion" in You turns off slides and confetti; `prefers-reduced-motion` does the same.

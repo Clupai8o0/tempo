@@ -72,14 +72,14 @@
   --bg: #f6f0e8; --surface: #ece4d9; --surface-2: #e2d8cb; --surface-3: #d3c7b8;
   --text: #1d1612; --text-2: #40352e; --muted: #64574e;
   --accent: #c43d1a; --accent-2: #e8935a; --on-accent: #fff5ec;
-  --success: #2f7d46; --danger: #b3261e; --ink: none; --ink-on: invert(1);
+  --success: #2f7d46; --danger: #b3261e; --ink: invert(0); --ink-on: invert(1);
 }
 [data-theme="chalk"] {
   color-scheme: light;
   --bg: #f2f1ed; --surface: #e7e6e1; --surface-2: #dcdbd5; --surface-3: #cccbc4;
   --text: #141413; --text-2: #3a3a37; --muted: #5f5f5a;
   --accent: #141413; --accent-2: #8a8a84; --on-accent: #f2f1ed;
-  --success: #2f7d46; --danger: #b3261e; --ink: none; --ink-on: invert(1);
+  --success: #2f7d46; --danger: #b3261e; --ink: invert(0); --ink-on: invert(1);
 }
 
 /* ── Base ───────────────────────────────────────────── */
@@ -242,6 +242,10 @@ button.lrow { width: 100%; text-align: left; }
 .pic img[src*="squat"] { left: -39%; top: -28%; width: 156%; height: 156%; }
 .pic img[src*="deadlift"] { left: -24%; top: -20%; width: 156%; height: 156%; }
 .pic img[src*="pushup"] { left: -8%; top: 0; width: 170%; height: 102%; }
+/* Those crops are for the big cards; list thumbnails keep their own centred framing. */
+.lrow .pic > img[src] { left: 50%; top: 50%; width: 210%; height: 210%; max-width: none; transform: translate(-50%, -46%); }
+/* At 52px the hairline art fades into the tile; a soft halo in the text colour gives the strokes weight. */
+.lrow .pic > .ink { filter: var(--ink) drop-shadow(0 0 0.5px var(--text)) drop-shadow(0 0 0.5px var(--text)); }
 .ex b { display: block; font-weight: 600; font-size: 16px; line-height: 1.25; }
 .ex small { display: block; margin-top: 3px; font-size: 13px; color: var(--muted); }
 .bare-list { grid-column: 1 / -1; display: grid; gap: 4px; margin-top: 12px; }
@@ -3927,6 +3931,37 @@ function completeSet(bi, si, btn)
   if (!btn || !btn.isConnected) {
     rerenderWorkoutKeepScroll();
   }
+  if (!last) {
+    revealNextSet();
+  }
+}
+
+/* The rest pill floats over the list; scroll the next open set up so it sits clear of the pill. */
+function revealNextSet()
+{
+  const w = ui.workout;
+  const sc = $(".wk-scroll");
+  const pill = $("#rest");
+  if (!w || !sc || !pill) {
+    return;
+  }
+  let row = null;
+  w.blocks.some((b, bi) => b.sets.some((st, si) => {
+    if (!st.done) {
+      row = $(`#s-${bi}-${si}`);
+      return true;
+    }
+    return false;
+  }));
+  if (!row) {
+    return;
+  }
+  /* The pill is still sliding up 16px as it shows, so aim for where it will stop. */
+  const clear = pill.getBoundingClientRect().top - 16 - 12;
+  const over = row.getBoundingClientRect().bottom - clear;
+  if (over > 0) {
+    sc.scrollBy({ top: over, behavior: calm() ? "auto" : "smooth" });
+  }
 }
 
 function makeValBtn(bi, si, k, s)
@@ -4099,7 +4134,8 @@ function finishWorkout()
   const mins = Math.max(1, Math.round((Date.now() - w.started) / 60000));
   const lifts = {};
   const prBy = {};
-  for (const s of done) {
+  /* Store sets in the order they were ticked, so a later record recheck replays them the way the workout counted them. */
+  for (const s of [...done].sort((a, b) => (a.at || 0) - (b.at || 0))) {
     (lifts[s.id] = lifts[s.id] || []).push({ w: s.w, r: s.r });
     if (s.pr) {
       prBy[s.id] = (prBy[s.id] || 0) + 1;
@@ -5276,7 +5312,21 @@ document.addEventListener("click", e => {
   case "rest-skip":
     stopRest();
     break;
-  case "finish":
+  case "finish": {
+    /* One stray tap should not end a workout with sets still open, so ask first. */
+    const all = ui.workout ? ui.workout.blocks.flatMap(b => b.sets) : [];
+    const left = all.filter(st => !st.done).length;
+    if (left) {
+      const did = all.length - left;
+      openSheet(`<h2>Finish with ${did} of ${all.length} sets?</h2><p class="muted">The ${left} open set${left === 1 ? "" : "s"} won't be saved.</p>
+      <div class="sheet-actions"><button class="btn soft press" data-act="finish-yes">Finish now</button><button class="btn press" data-act="close-sheet">Keep going</button></div>`);
+    } else {
+      finishWorkout();
+    }
+    break;
+  }
+  case "finish-yes":
+    closeSheet();
     finishWorkout();
     break;
   case "leave":

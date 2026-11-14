@@ -121,6 +121,8 @@
     await wait(400);
   }
   q('[data-act="finish"]')?.click();
+  await wait(350);
+  q('#sheet [data-act="finish-yes"]')?.click();
   await wait(450);
   q('[data-act="feel"][data-v="Easy"]')?.click();
   await wait(100);

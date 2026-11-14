@@ -133,5 +133,65 @@
   ok("reopened sheet shows the saved weight", /105/.test(shown()) && !/107\.5/.test(shown()));
   closeSheet();
   await wait(300);
+
+  /* Device polish: finish asks when sets are open, list thumbnails keep their framing, the next set clears the rest pill. */
+  ui.liftId = null;
+  ui.screen = "tabs";
+  render();
+  await wait(300);
+  startWorkout([{ id: "squat", sets: 3 }, { id: "bench", sets: 3 }, { id: "deadlift", sets: 3 }]);
+  await wait(700);
+  q('[data-act=done][data-b="0"][data-s="0"]').click();
+  await wait(700);
+  const pill = q("#rest")?.getBoundingClientRect();
+  const next = q("#s-0-1")?.getBoundingClientRect();
+  ok("next set sits clear of the rest pill", !!pill && !!next && next.bottom <= pill.top);
+  q('[data-act="finish"]').click();
+  await wait(400);
+  ok("finish with open sets asks first", /Finish with 1 of 9 sets/.test(q("#sheet-body")?.textContent || "") && !!ui.workout);
+  q('#sheet [data-act="close-sheet"]').click();
+  await wait(400);
+  ok("keep going keeps the workout", !!ui.workout && ui.screen !== "summary");
+  q('[data-act="finish"]').click();
+  await wait(400);
+  q('#sheet [data-act="finish-yes"]').click();
+  await wait(900);
+  ok("finish now ends it", !ui.workout && ui.screen === "summary");
+  q("[data-act=summary-done]")?.click();
+  await wait(900);
+  openPreview();
+  await wait(900);
+  const imgs = [...document.querySelectorAll(".lrow .pic img[src]")];
+  ok("list thumbnails keep their framing", imgs.length > 0 && imgs.every(img => {
+    const box = img.parentElement.getBoundingClientRect();
+    return Math.abs(img.getBoundingClientRect().width / box.width - 2.1) < 0.1;
+  }));
+  ui.screen = "tabs";
+  ui.preview = null;
+  render();
+  await wait(300);
+
+  /* Codex round 3: sets ticked out of order are stored in tick order, so a later fix does not invent a record. */
+  me().history = [];
+  me().bests = { squat: EX.squat.base };
+  me().totalPrs = 0;
+  startWorkout([{ id: "squat", sets: 2 }]);
+  await wait(700);
+  ui.workout.blocks[0].sets[0].w = 100;
+  ui.workout.blocks[0].sets[1].w = 110;
+  q('[data-act=done][data-b="0"][data-s="1"]').click();
+  await wait(200);
+  q('[data-act=done][data-b="0"][data-s="0"]').click();
+  await wait(200);
+  q('[data-act="finish"]').click();
+  await wait(900);
+  const row = me().history[me().history.length - 1];
+  const prsBefore = me().totalPrs;
+  ok("out-of-order ticks count one record", prsBefore === 1 && row.prBy.squat === 1);
+  row.lifts.squat.find(x => x.w === 100).r += 1;
+  recheckLiftPrs(me(), "squat");
+  ok("out-of-order sets keep one record after a fix", row.lifts.squat[0].w === 110 && me().totalPrs === prsBefore && row.prBy.squat === 1);
+  q("[data-act=summary-done]")?.click();
+  await wait(600);
   return out.join("\n");
 })()
