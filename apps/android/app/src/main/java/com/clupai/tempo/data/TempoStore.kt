@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -32,17 +33,38 @@ class TempoStore(private val context: Context, private val scope: CoroutineScope
         return true
     }
 
+    /**
+     * Saves go through one conflated queue with a single writer, so they land in order and only the newest
+     * waiting state is written. `null` means "reset": remove the saved state.
+     */
+    private val pending = Channel<Saved>(Channel.CONFLATED)
+
+    private class Saved(val state: AppState?)
+
+    init {
+        scope.launch {
+            for (save in pending) {
+                val next = save.state
+                context.dataStore.edit {
+                    if (next == null) {
+                        it.remove(KEY)
+                    } else {
+                        it[KEY] = json.encodeToString(AppState.serializer(), next)
+                    }
+                }
+            }
+        }
+    }
+
     fun update(change: (AppState) -> AppState) {
         val next = change(_state.value)
         _state.value = next
-        scope.launch {
-            context.dataStore.edit { it[KEY] = json.encodeToString(AppState.serializer(), next) }
-        }
+        pending.trySend(Saved(next))
     }
 
     /** "Reset everything" in You. */
     fun reset() {
         _state.value = AppState()
-        scope.launch { context.dataStore.edit { it.remove(KEY) } }
+        pending.trySend(Saved(null))
     }
 }
