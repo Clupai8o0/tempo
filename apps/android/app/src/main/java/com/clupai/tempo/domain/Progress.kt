@@ -57,7 +57,7 @@ fun progressData(p: Profile, today: LocalDate, catalog: Map<String, Exercise> = 
         "Your first session starts this page."
     } else if (gain != null) {
         val first = liftRows12Weeks(p, gain.id, today).first { !it.h.quiet }
-        val monthName = LocalDate.parse(first.date).month.getDisplayName(TextStyle.FULL, locale)
+        val monthName = LocalDate.parse(first.date).month.getDisplayName(TextStyle.FULL_STANDALONE, locale)
         "${gain.name} is up ${number(gain.gain)} kg since $monthName. You trained in $weeks of the last 12 weeks."
     } else if (month.sessions > 0) {
         "${month.sessions} session${if (month.sessions == 1) { "" } else { "s" }} and ${fmtK(month.volume)} kg moved in the last 30 days. You trained in $weeks of the last 12 weeks."

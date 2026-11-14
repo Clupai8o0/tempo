@@ -27,7 +27,7 @@ fun pronoun(p: Profile, kind: String): String {
 fun ownerName(state: AppState): String = state.profiles.find { it.id == state.owner }?.name ?: "the account owner"
 fun trainingSince(p: Profile, locale: Locale = Locale.getDefault()): String {
     val first = p.history.minByOrNull { it.date } ?: return "New here"
-    val month = LocalDate.parse(first.date).format(DateTimeFormatter.ofPattern("MMMM", locale))
+    val month = LocalDate.parse(first.date).format(DateTimeFormatter.ofPattern("LLLL", locale))
     return "Training since $month"
 }
 

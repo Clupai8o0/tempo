@@ -68,7 +68,7 @@ fun gain12Week(p: Profile, id: String, today: LocalDate, catalog: Map<String, Ex
     if (gain <= 0) {
         return null
     }
-    return LiftGain(gain, LocalDate.parse(rows.first().date).month.getDisplayName(java.time.format.TextStyle.FULL, locale))
+    return LiftGain(gain, LocalDate.parse(rows.first().date).month.getDisplayName(java.time.format.TextStyle.FULL_STANDALONE, locale))
 }
 fun biggestGain12Week(p: Profile, today: LocalDate, catalog: Map<String, Exercise> = EX): BiggestLiftGain? = catalog.values.mapNotNull { e -> gain12Week(p, e.id, today, catalog)?.let { BiggestLiftGain(it.gain, it.month, e.id, e.name) } }.maxByOrNull { it.gain }
 fun bestLiftRowLine(p: Profile, id: String, catalog: Map<String, Exercise> = EX): String {
@@ -80,7 +80,7 @@ fun bestLiftRowLine(p: Profile, id: String, catalog: Map<String, Exercise> = EX)
 }
 fun exercisesWithLifts(p: Profile, catalog: Map<String, Exercise> = EX): List<Exercise> {
     val known = catalog.values.filter { liftHistory(p, it.id).isNotEmpty() }
-    return known.filter { it.base > 0 }.sortedByDescending { p.bests[it.id] ?: 0.0 } + known.filter { it.base <= 0 }.sortedBy { it.name }
+    return known.filter { it.base > 0 }.sortedByDescending { p.bests[it.id] ?: 0.0 } + known.filter { it.base <= 0 }.sortedWith(compareBy(java.text.Collator.getInstance()) { it.name })
 }
 fun setsPerMuscle30(p: Profile, today: LocalDate, catalog: Map<String, Exercise> = EX): Map<String, Int> {
     val counts = listOf("Legs", "Back", "Chest", "Shoulders", "Glutes", "Core", "Arms").associateWith { 0 }.toMutableMap()
@@ -196,7 +196,8 @@ fun fixSet(p: Profile, id: String, historyIndex: Int, setIndex: Int, replacement
     if (setIndex !in sets.indices || replacement == null && sets.size <= 1) {
         return p
     }
-    if (replacement != null && (!replacement.w.isFinite() || replacement.w !in 0.0..500.0 || replacement.r !in if (ex.hold) { 5..600 } else { 1..100 })) {
+    // The prototype has no upper cap here (the steppers can log past any cap), so only reject nonsense.
+    if (replacement != null && (!replacement.w.isFinite() || replacement.w < 0.0 || replacement.r < 1)) {
         return p
     }
     val changed = sets.toMutableList()

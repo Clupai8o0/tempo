@@ -116,11 +116,14 @@ fun demoProfiles(today: LocalDate): List<Profile> = listOf(
     SeedProfileOptions("june", "June", "woman", "she/her", "avatar-older", "dawn", "Mobility", 2, 51, gap = true)
 ).map { seedProfile(it, today) }
 
+/** JS folds in doubles (precision drops past 2^53), then `|0` wraps to Int32. Matches it exactly. */
+fun synthSeed(id: String): Int = id.fold(7.0) { a, c -> a * 31 + c.code }.rem(4294967296.0).toLong().toInt()
+
 fun synthLifts(p: Profile, custom: List<Exercise> = emptyList()): Profile {
     if (p.history.none { it.lifts == null }) {
         return p
     }
-    val rnd = mulberry(p.id.fold(7) { a, c -> a * 31 + c.code })
+    val rnd = mulberry(synthSeed(p.id))
     val sorted = p.history.indices.sortedBy { p.history[it].date }
     val lifts = p.history.map { (it.lifts ?: emptyMap()).toMutableMap() }
     for (e in exerciseCatalog(custom)) {
@@ -156,6 +159,7 @@ fun exportProfileFilename(p: Profile): String = "tempo-${p.name.lowercase().repl
 
 fun exportProfileData(p: Profile): String = kotlinx.serialization.json.Json(StateJson) {
     prettyPrint = true
+    prettyPrintIndent = "  "
 }.encodeToString(p)
 
 fun exportProfile(p: Profile): ProfileExport = ProfileExport(exportProfileFilename(p), exportProfileData(p))
