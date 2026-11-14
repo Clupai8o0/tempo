@@ -1,5 +1,6 @@
 package com.clupai.tempo.ui.screens.workout
 
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -87,7 +88,12 @@ fun PreviewScreenContent() {
                     )
                 }
                 Text("How long have you got?", style = TempoType.small, color = c.muted, modifier = Modifier.padding(bottom = 10.dp))
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                // .opt-row wraps (flex-wrap) instead of squeezing a chip onto two lines.
+                FlowRow(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     OptChoice("Full, $full min", budget == full) { budget = full }
                     WK_TIME_CHIPS.filter { it < full }.forEach { m ->
                         OptChoice("$m min", budget == m) { budget = m }

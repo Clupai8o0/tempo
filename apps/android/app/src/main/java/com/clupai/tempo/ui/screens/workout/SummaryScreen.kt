@@ -1,5 +1,6 @@
 package com.clupai.tempo.ui.screens.workout
 
+import androidx.compose.foundation.layout.FlowRow
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -127,7 +128,7 @@ fun SummaryScreenContent() {
                 SummaryStats(summary)
                 WeekUnlock(summary)
                 Text("How did it feel?", style = TempoType.small, color = c.muted, modifier = Modifier.padding(top = 24.dp))
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("Easy", "Good", "Hard").forEach { feel ->
                         OptChoice(feel, summary.feel == feel) {
                             tempo.store.update { setSummaryFeel(it, feel) }

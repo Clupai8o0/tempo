@@ -1,5 +1,6 @@
 package com.clupai.tempo.ui.screens.workout
 
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -59,7 +60,7 @@ fun WeekGoalSheet(p: Profile, today: LocalDate, onGoal: (Int) -> Unit, onDone: (
         Text("Your week goal", style = TempoType.title, color = c.text)
         Text("Resets every Monday. Changing it never resets your record.", style = TempoType.body, color = c.muted)
         Text("Days a week", style = TempoType.small, color = c.muted, modifier = Modifier.padding(top = 8.dp))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             (1..7).forEach { n ->
                 OptChoice("$n", p.weekGoal == n) { onGoal(n) }
             }

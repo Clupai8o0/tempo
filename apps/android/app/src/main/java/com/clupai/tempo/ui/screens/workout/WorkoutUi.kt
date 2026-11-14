@@ -163,7 +163,7 @@ fun OptChoice(text: String, selected: Boolean, onClick: () -> Unit) {
             .padding(horizontal = 17.dp, vertical = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, style = TempoType.body, color = if (selected) c.bg else c.text2)
+        Text(text, style = TempoType.body, color = if (selected) c.bg else c.text2, maxLines = 1, softWrap = false)
     }
 }
 

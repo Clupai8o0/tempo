@@ -1,5 +1,7 @@
 package com.clupai.tempo.ui.screens.workout
 
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.foundation.layout.heightIn
 import android.media.AudioManager
 import android.media.ToneGenerator
 import androidx.activity.compose.BackHandler
@@ -350,7 +352,19 @@ private fun WorkoutBlockHeader(
         blockHint(p, w, block, catalog)
     }
     Column(Modifier.fillMaxWidth().padding(top = 32.dp)) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
+        // Under 375dp the Swap button sits below the text, so the name keeps room and never splits mid-word.
+        val narrow = LocalConfiguration.current.screenWidthDp < 375
+        val swap: @Composable (Modifier) -> Unit = { m ->
+            Box(m.defaultMinSize(minHeight = Dimens.tap).clip(Shapes.pill).background(c.surface).press(onSwap, label = "Swap ${e.name}").padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
+                Text("Swap", style = TempoType.bodyStrong, color = c.text2)
+            }
+        }
+        // .block-h: 12px gap, min-height 96px, 18px under it.
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 96.dp).padding(bottom = 18.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.Bottom,
+        ) {
             Column(Modifier.weight(1f)) {
                 Text(e.name, style = TempoType.title, color = c.text, modifier = Modifier.press(onExercise, label = "${e.name} details"))
                 Text(
@@ -363,9 +377,12 @@ private fun WorkoutBlockHeader(
                     Text("Last time ${fmtSets(block.id, ll.sets, catalog)}", style = TempoType.body, color = c.text2, modifier = Modifier.padding(top = 4.dp))
                 }
                 Text(hint, style = TempoType.body, color = c.muted, modifier = Modifier.padding(top = 6.dp))
+                if (narrow) {
+                    swap(Modifier.padding(top = 12.dp))
+                }
             }
-            Box(Modifier.defaultMinSize(minHeight = Dimens.tap).clip(Shapes.pill).background(c.surface).press(onSwap, label = "Swap ${e.name}").padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
-                Text("Swap", style = TempoType.bodyStrong, color = c.text2)
+            if (!narrow) {
+                swap(Modifier)
             }
             val key = artKey(e.img)
             if (key != null) {

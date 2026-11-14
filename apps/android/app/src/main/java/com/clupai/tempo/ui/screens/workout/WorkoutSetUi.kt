@@ -1,11 +1,17 @@
 package com.clupai.tempo.ui.screens.workout
 
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -81,9 +87,47 @@ fun SetRow(
         HoldSetRow(index, set, holding, holdLeft, isNext, checkBg, checkFg, onAdj, onDone, onHoldToggle)
         return
     }
+    // Narrow phones (under 375dp, the prototype's media query) stack weight over reps so the check stays on screen.
+    val narrow = LocalConfiguration.current.screenWidthDp < 375
+    val weight: @Composable (Modifier) -> Unit = { m ->
+        ValueStep(
+            modifier = m,
+            minusLabel = "Less weight",
+            plusLabel = "More weight",
+            enabled = !set.done && weighted,
+            onMinus = { onAdj("w", -1) },
+            onPlus = { onAdj("w", 1) },
+            editable = weighted && !set.done,
+            valueText = if (weighted) number(set.w) else "BW",
+            unit = if (weighted) "kg" else "body",
+            editKey = "w",
+            rawValue = number(set.w),
+            onCommit = onCommitValue,
+            done = set.done,
+            accent = set.pr && set.done,
+        )
+    }
+    val reps: @Composable (Modifier) -> Unit = { m ->
+        ValueStep(
+            modifier = m,
+            minusLabel = "Fewer reps",
+            plusLabel = "More reps",
+            enabled = !set.done,
+            onMinus = { onAdj("r", -1) },
+            onPlus = { onAdj("r", 1) },
+            editable = !set.done,
+            valueText = set.r.toString(),
+            unit = "reps",
+            editKey = "r",
+            rawValue = set.r.toString(),
+            onCommit = onCommitValue,
+            done = set.done,
+            accent = false,
+        )
+    }
     Column(Modifier.fillMaxWidth()) {
         Row(
-            Modifier.fillMaxWidth(),
+            Modifier.fillMaxWidth().padding(bottom = 8.dp).height(IntrinsicSize.Min),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -94,38 +138,17 @@ fun SetRow(
                 modifier = Modifier.size(18.dp),
                 textAlign = TextAlign.Center,
             )
-            ValueStep(
-                minusLabel = "Less weight",
-                plusLabel = "More weight",
-                enabled = !set.done && weighted,
-                onMinus = { onAdj("w", -1) },
-                onPlus = { onAdj("w", 1) },
-                editable = weighted && !set.done,
-                valueText = if (weighted) number(set.w) else "BW",
-                unit = if (weighted) "kg" else "body",
-                editKey = "w",
-                rawValue = number(set.w),
-                onCommit = onCommitValue,
-                done = set.done,
-                accent = set.pr && set.done,
-            )
-            ValueStep(
-                minusLabel = "Fewer reps",
-                plusLabel = "More reps",
-                enabled = !set.done,
-                onMinus = { onAdj("r", -1) },
-                onPlus = { onAdj("r", 1) },
-                editable = !set.done,
-                valueText = set.r.toString(),
-                unit = "reps",
-                editKey = "r",
-                rawValue = set.r.toString(),
-                onCommit = onCommitValue,
-                done = set.done,
-                accent = false,
-            )
+            if (narrow) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    weight(Modifier.fillMaxWidth())
+                    reps(Modifier.fillMaxWidth())
+                }
+            } else {
+                weight(Modifier.weight(1f))
+                reps(Modifier.weight(1f))
+            }
             Box(
-                Modifier.size(width = 54.dp, height = 58.dp).clip(Shapes.md)
+                Modifier.width(54.dp).then(if (narrow) Modifier.fillMaxHeight() else Modifier.height(58.dp)).clip(Shapes.md)
                     .background(if (set.done) androidx.compose.ui.graphics.Color.Transparent else checkBg)
                     .press(tick, label = if (set.done) "Set ${index + 1} done, tap to undo" else "Complete set ${index + 1}"),
                 contentAlignment = Alignment.Center,
@@ -163,7 +186,7 @@ private fun HoldSetRow(
     val c = LocalTempoColors.current
     val disp = if (holding) holdLeft else set.r
     val stepBg = if (holding) c.accent.copy(alpha = 0.12f) else c.surface
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         Text("${index + 1}", style = TempoType.bodyStrong, color = if (isNext && !set.done) c.text else c.muted, modifier = Modifier.size(18.dp), textAlign = TextAlign.Center)
         Row(
             Modifier.weight(1f).height(58.dp).clip(Shapes.md).background(stepBg),
@@ -193,7 +216,8 @@ private fun HoldSetRow(
 }
 
 @Composable
-private fun RowScope.ValueStep(
+private fun ValueStep(
+    modifier: Modifier,
     minusLabel: String,
     plusLabel: String,
     enabled: Boolean,
@@ -213,7 +237,7 @@ private fun RowScope.ValueStep(
     // The prototype selects the number on open, so typing replaces it.
     var draft by remember(rawValue) { mutableStateOf(TextFieldValue(rawValue, TextRange(0, rawValue.length))) }
     Row(
-        Modifier.weight(1f).height(58.dp).clip(Shapes.md).background(if (done) androidx.compose.ui.graphics.Color.Transparent else c.surface),
+        modifier.height(58.dp).clip(Shapes.md).background(if (done) androidx.compose.ui.graphics.Color.Transparent else c.surface),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (!done) {
@@ -262,12 +286,12 @@ private fun RowScope.ValueStep(
                         .fillMaxWidth()
                         .press({ editing = true; draft = TextFieldValue(rawValue, TextRange(0, rawValue.length)) }, label = "$unit, $valueText, tap to type"),
                 ) {
-                    Text(valueText, style = TempoType.section, color = if (accent) c.accent else c.text)
+                    StepValue(valueText, if (accent) c.accent else c.text)
                     Text(unit, style = TempoType.small, color = c.muted)
                 }
             } else {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(valueText, style = TempoType.section, color = c.text2)
+                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+                    StepValue(valueText, c.text2)
                     Text(unit, style = TempoType.small, color = c.muted)
                 }
             }
@@ -278,4 +302,18 @@ private fun RowScope.ValueStep(
             }
         }
     }
+}
+
+/** The number in a step. Only ~50dp sit between the two buttons, so "102.5" shrinks to fit on one line. */
+@Composable
+private fun StepValue(text: String, color: androidx.compose.ui.graphics.Color) {
+    val style = TempoType.section
+    BasicText(
+        text,
+        style = style.copy(color = color, textAlign = TextAlign.Center),
+        maxLines = 1,
+        softWrap = false,
+        autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = style.fontSize, stepSize = 1.sp),
+        modifier = Modifier.fillMaxWidth(),
+    )
 }
