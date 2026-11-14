@@ -115,29 +115,7 @@ internal fun SheetMeta(text: String, modifier: Modifier = Modifier) {
 
 @Composable
 internal fun ProfileAvatar(p: Profile, large: Boolean = false) {
-    val c = LocalTempoColors.current
-    val size = if (large) 64.dp else 52.dp
-  val art = when (p.avatar) {
-        "avatar-woman" -> "avatar_woman"
-        "avatar-man" -> "avatar_man"
-        "avatar-nb" -> "avatar_nb"
-        "avatar-older" -> "avatar_older"
-        else -> null
-    }
-    Box(
-        Modifier.size(size).clip(Shapes.md).background(c.surface2),
-        contentAlignment = Alignment.Center,
-    ) {
-        if (art != null) {
-            Art(art, modifier = Modifier.size(size))
-        } else {
-            Text(
-                p.name.take(1).uppercase(),
-                style = TextStyle(fontFamily = TempoFonts.display, fontWeight = FontWeight.SemiBold, fontSize = if (large) 28.sp else 22.sp),
-                color = c.text,
-            )
-        }
-    }
+    com.clupai.tempo.ui.TAvatar(p.avatar, p.name, size = if (large) 64.dp else 44.dp)
 }
 
 @Composable
@@ -372,13 +350,8 @@ internal fun PlanScreenTop(title: String, subtitle: String? = null, onBack: () -
 
 @Composable
 internal fun YouTopBar(p: Profile) {
-    val c = LocalTempoColors.current
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Top) {
-        Text("Tempo", style = TextStyle(fontFamily = TempoFonts.display, fontWeight = FontWeight.SemiBold, fontSize = 18.sp), color = c.muted)
-        Spacer(Modifier.weight(1f))
-    }
-    Text(p.name, style = TempoType.title, color = c.text, modifier = Modifier.padding(top = 8.dp))
-    Text(trainingSince(p), style = TextStyle(fontFamily = TempoFonts.sans, fontSize = 15.sp), color = c.muted, modifier = Modifier.padding(top = 12.dp))
+    // The prototype's `topBar(name, trainingSince)`, the same header as Library and Progress.
+    com.clupai.tempo.ui.screens.library.TempoTopBar(p.name, trainingSince(p))
 }
 
 @Composable

@@ -1,5 +1,6 @@
 package com.clupai.tempo.ui.screens
 
+import com.clupai.tempo.ui.enterTabs
 import kotlin.math.roundToInt
 import kotlin.math.max
 import com.clupai.tempo.ui.bleed
@@ -621,8 +622,7 @@ fun WhoScreen() {
                                 }
                                 "tabs" -> {
                                     tempo.store.update { picked.state }
-                                    nav.tab = Tab.Home
-                                    nav.reset(Screen.Tabs, NavKind.Fade)
+                                    tempo.enterTabs()
                                 }
                             }
                     },
@@ -747,8 +747,7 @@ fun PinScreen(profileId: String) {
                     if (result.accepted) {
                         tempo.store.update { result.state }
                         OnboardSession.clearPin()
-                        nav.tab = Tab.Home
-                        nav.reset(Screen.Tabs, NavKind.Fade)
+                        tempo.enterTabs()
                     } else {
                         pinBuf = ""
                         OnboardSession.pinBuf = ""

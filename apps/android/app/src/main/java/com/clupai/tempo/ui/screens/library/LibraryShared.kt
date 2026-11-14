@@ -1,5 +1,7 @@
 package com.clupai.tempo.ui.screens.library
 
+import com.clupai.tempo.ui.TAvatar
+import com.clupai.tempo.ui.TempoLogo
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -68,17 +70,9 @@ internal fun TempoTopBar(title: String, subtitle: String = "") {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                TIcon("chart", tint = c.accent, size = 26.dp)
-                Text("Tempo", color = c.text, style = TempoType.section.copy(fontWeight = FontWeight.SemiBold))
-            }
+            TempoLogo()
             if (profile != null) {
-                Box(
-                    Modifier.size(44.dp).press(onClick = { nav.tab = Tab.You }, label = "You").clip(CircleShape).background(c.surface),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    ProfileAvatar(profile, 36.dp)
-                }
+                TAvatar(profile.avatar, profile.name, Modifier.clip(CircleShape).press(onClick = { nav.tab = Tab.You }, label = "You"))
             }
         }
         Text(title, style = TempoType.title, color = c.text, modifier = Modifier.semantics { heading() })

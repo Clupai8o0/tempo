@@ -1,5 +1,7 @@
 package com.clupai.tempo.ui.screens.workout
 
+import com.clupai.tempo.ui.TAvatar
+import com.clupai.tempo.ui.TempoLogo
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -62,16 +64,8 @@ fun HomeTopBar(greetingLine: String, name: String, dateSub: String, onYou: () ->
     val c = LocalTempoColors.current
   Column(Modifier.fillMaxWidth().padding(bottom = 28.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                TIcon("dumbbell", tint = c.accent, size = 26.dp)
-                Text("Tempo", style = TempoType.section, color = c.text)
-            }
-            Box(
-                Modifier.size(Dimens.tap).clip(Shapes.pill).background(c.surface2).press(onClick = onYou, label = "You"),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(profile.name.take(1).uppercase(), style = TempoType.bodyStrong, color = c.text)
-            }
+            TempoLogo()
+            TAvatar(profile.avatar, profile.name, Modifier.clip(Shapes.pill).press(onClick = onYou, label = "You"))
         }
         Spacer(Modifier.height(22.dp))
         Text("$greetingLine,\n$name", style = TempoType.hero, color = c.text)

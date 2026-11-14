@@ -1,5 +1,12 @@
 package com.clupai.tempo.ui
 
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
@@ -189,5 +196,54 @@ fun TChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifi
 fun TCard(modifier: Modifier = Modifier, color: Color = LocalTempoColors.current.surface, content: @Composable () -> Unit) {
     Box(modifier = modifier.clip(Shapes.xl).background(color).padding(20.dp)) {
         content()
+    }
+}
+
+private val LOGO: ImageVector = ImageVector.Builder(
+    name = "logo",
+    defaultWidth = 32.dp,
+    defaultHeight = 32.dp,
+    viewportWidth = 32f,
+    viewportHeight = 32f,
+).addPath(
+    pathData = PathParser().parsePathString("M5 16h4l3-8 4 16 4-12 2 4h5").toNodes(),
+    fill = null,
+    stroke = SolidColor(Color.Black),
+    strokeLineWidth = 2.6f,
+    strokeLineCap = StrokeCap.Round,
+    strokeLineJoin = StrokeJoin.Round,
+).build()
+
+/** The prototype's `LOGO` mark, as `.brand svg`: 26dp in the accent colour. */
+@Composable
+fun TempoLogo(modifier: Modifier = Modifier, size: Dp = 26.dp) {
+    Icon(LOGO, contentDescription = "Tempo", tint = LocalTempoColors.current.accent, modifier = modifier.size(size))
+}
+
+/**
+ * `.avatar`: a circle on surface-2. A portrait is cropped as `object-fit: cover; scale(1.12) translateY(5%)`;
+ * "initials" shows the first letter in the accent (`.initials`, 19px, or 28px at the 64dp `.lg` size).
+ */
+@Composable
+fun TAvatar(avatar: String, name: String, modifier: Modifier = Modifier, size: Dp = 44.dp) {
+    val c = LocalTempoColors.current
+    Box(modifier.size(size).clip(CircleShape).background(c.surface2), contentAlignment = Alignment.Center) {
+        if (avatar == "initials") {
+            Text(
+                name.trim().take(1).uppercase(),
+                style = TempoType.section.copy(fontSize = if (size >= 64.dp) 28.sp else 19.sp, lineHeight = if (size >= 64.dp) 28.sp else 19.sp),
+                color = c.accent,
+            )
+        } else {
+            Art(
+                avatar.replace('-', '_'),
+                modifier = Modifier.size(size).graphicsLayer {
+                    scaleX = 1.12f
+                    scaleY = 1.12f
+                    translationY = this.size.height * 0.05f
+                },
+                scale = ContentScale.Crop,
+            )
+        }
     }
 }

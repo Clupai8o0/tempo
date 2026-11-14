@@ -58,16 +58,36 @@ fun startWorkout(
     nowMillis: Long,
     items: List<PlanItem>? = null,
 ): AppState {
-    val p = state.me() ?: return state
-    val catalog = exerciseMap(state.custom)
+    val settled = dropOthersWorkout(state)
+    val p = settled.me() ?: return settled
+    val catalog = exerciseMap(settled.custom)
     val plan = items ?: planFor(p, today, catalog)
-    return state.copy(workout = Workout(
+    return settled.copy(workout = Workout(
         started = nowMillis,
         prevBests = p.bests,
         profileSnap = StateJson.encodeToString(p),
         quiet = isQuietDay(p, today),
         blocks = plan.map { WorkoutBlock(it.id, blockSetsFor(p, it, today, catalog)) },
     ))
+}
+
+/** Whose open workout this is: the profile in its snapshot. Null when there is none or it can't be read. */
+fun workoutOwner(w: Workout?): Profile? = w?.profileSnap?.let { runCatching { StateJson.decodeFromString<Profile>(it) }.getOrNull() }
+
+/** True when the open workout belongs to the person now training, so it can be resumed. */
+fun hasOwnWorkout(state: AppState): Boolean = state.workout != null && workoutOwner(state.workout)?.id == state.current
+
+/**
+ * A saved workout outlives the app, so it can belong to someone other than the person now training. Starting a
+ * new one drops it and puts its owner's profile back as it was before it began, as leaving it would.
+ */
+fun dropOthersWorkout(state: AppState): AppState {
+    if (state.workout == null || hasOwnWorkout(state)) {
+        return state
+    }
+    val owner = workoutOwner(state.workout)
+    val profiles = if (owner == null) state.profiles else state.profiles.map { if (it.id == owner.id) owner else it }
+    return state.copy(profiles = profiles, workout = null)
 }
 
 fun workoutIds(w: Workout?): List<String> = w?.blocks?.map { it.id }.orEmpty()

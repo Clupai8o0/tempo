@@ -1,5 +1,6 @@
 package com.clupai.tempo
 
+import com.clupai.tempo.domain.hasOwnWorkout
 import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -44,7 +45,7 @@ private object TempoHolder {
         }
         val nav = Nav(screen)
         // A workout is saved as it goes, so one left open when the app was closed picks up where it was.
-        if (screen == Screen.Tabs && store.state.value.workout != null) {
+        if (screen == Screen.Tabs && hasOwnWorkout(store.state.value)) {
             nav.go(Screen.Workout)
         }
         return Tempo(store, nav, Sheets(), Toasts()).also { tempo = it }

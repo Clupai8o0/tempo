@@ -1,5 +1,6 @@
 package com.clupai.tempo.ui
 
+import com.clupai.tempo.domain.hasOwnWorkout
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import android.provider.Settings
@@ -111,6 +112,15 @@ class Toasts {
 }
 
 /** What every screen can reach: state, navigation, sheets and toasts. Read it with `LocalTempo.current`. */
+/** Lands on the tabs after picking a person, and reopens their workout if one was left open. */
+fun Tempo.enterTabs() {
+    nav.tab = Tab.Home
+    nav.reset(Screen.Tabs, NavKind.Fade)
+    if (hasOwnWorkout(store.state.value)) {
+        nav.go(Screen.Workout)
+    }
+}
+
 class Tempo(val store: TempoStore, val nav: Nav, val sheets: Sheets, val toasts: Toasts)
 
 val LocalTempo = staticCompositionLocalOf<Tempo> { error("No Tempo provided") }
