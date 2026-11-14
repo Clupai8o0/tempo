@@ -172,13 +172,14 @@ p { margin: 0; }
   margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter);
 }
 .poster {
-  position: relative; isolation: isolate; overflow: hidden; flex: 0 0 78%;
+  position: relative; isolation: isolate; overflow: hidden; flex: 0 0 78%; container-type: inline-size;
   display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 22px;
   border-radius: var(--r-xl); background: var(--pa); color: var(--po); scroll-snap-align: start;
 }
 .poster-name { max-width: 100%; font: 600 50px/0.94 var(--font-display); letter-spacing: -0.02em; overflow-wrap: anywhere; }
 .poster-sub { margin-top: 10px; font-size: 14px; font-weight: 500; line-height: 1.3; }
-.poster-art { position: absolute; z-index: -1; right: -24%; bottom: -17%; width: 132%; aspect-ratio: 1; pointer-events: none; }
+/* Size the portrait from the card height, so a tall card on a tall phone is filled, not left empty above the face. */
+.poster-art { position: absolute; z-index: -1; left: 50%; bottom: -12%; height: max(78%, 132cqw); aspect-ratio: 1; translate: -44% 0; pointer-events: none; }
 .poster-art img { width: 100%; height: 100%; object-fit: contain; filter: var(--pf); }
 .poster-initial { position: absolute; z-index: -1; right: 6%; bottom: -8%; font: 600 260px/1 var(--font-display); letter-spacing: -0.04em; opacity: 0.22; }
 .poster.add { flex-basis: 58%; background: var(--surface); color: var(--text); justify-content: flex-end; }
@@ -530,8 +531,10 @@ html[data-vt="reveal"] .dock { view-transition-name: none; }
 .modal-card p { margin: 8px 0 24px; color: var(--muted); }
 
 .toast {
-  position: fixed; left: 0; right: 0; top: calc(var(--safe-t) + 12px); z-index: var(--z-toast); width: fit-content; max-width: min(92vw, 400px); margin-inline: auto;
-  display: flex; align-items: center; gap: 12px; padding: 8px 20px 8px 8px; border-radius: var(--r-pill);
+  /* A full-width banner over the top bar reads as deliberate; a half-width pill looked like it was in the way. */
+  position: fixed; left: var(--gutter); right: var(--gutter); top: calc(var(--safe-t) + 10px); z-index: var(--z-toast); max-width: 420px; margin-inline: auto;
+  display: flex; align-items: center; gap: 12px; padding: 10px 20px 10px 10px; border-radius: var(--r-lg);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.28);
   background: var(--text); color: var(--bg); font-weight: 600; font-size: 15px; line-height: 1.25;
   transform: translateY(calc(-100% - 48px)); transition: transform 200ms ease-in;
 }
