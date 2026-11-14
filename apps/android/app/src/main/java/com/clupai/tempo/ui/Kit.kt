@@ -1,0 +1,175 @@
+package com.clupai.tempo.ui
+
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import com.clupai.tempo.ui.theme.Dimens
+import com.clupai.tempo.ui.theme.LocalCalm
+import com.clupai.tempo.ui.theme.LocalTempoColors
+import com.clupai.tempo.ui.theme.Motion
+import com.clupai.tempo.ui.theme.Shapes
+import com.clupai.tempo.ui.theme.TempoIcons
+import com.clupai.tempo.ui.theme.TempoType
+
+/*
+ * Shared parts every screen uses, matching the prototype's CSS classes. Build screens from these, and from
+ * TempoType / LocalTempoColors / Dimens / Shapes / Motion, never from raw colours or Material defaults.
+ */
+
+/** The prototype's `.press`: a quick scale-down while pressed. Off under calm motion. */
+@Composable
+fun Modifier.press(
+    onClick: () -> Unit,
+    enabled: Boolean = true,
+    role: Role = Role.Button,
+    label: String? = null,
+): Modifier {
+    val source = remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    val calm = LocalCalm.current
+    val scale by animateFloatAsState(
+        targetValue = if (pressed && !calm) 0.97f else 1f,
+        animationSpec = tween(if (calm) Motion.CALM_MS else Motion.FAST, easing = Motion.easeOut),
+        label = "press",
+    )
+    val semantic = if (label != null) Modifier.semantics { contentDescription = label } else Modifier
+    return this
+        .graphicsLayer { scaleX = scale; scaleY = scale }
+        .then(semantic)
+        .clickable(interactionSource = source, indication = null, enabled = enabled, role = role, onClick = onClick)
+}
+
+/** A light tick on set done, PRs and toggles, like the prototype's `haptic()`. */
+@Composable
+fun rememberHaptic(): (strong: Boolean) -> Unit {
+    val h = LocalHapticFeedback.current
+    return remember(h) { { strong -> h.performHapticFeedback(if (strong) HapticFeedbackType.LongPress else HapticFeedbackType.TextHandleMove) } }
+}
+
+@Composable
+fun TIcon(name: String, modifier: Modifier = Modifier, tint: Color = LocalTempoColors.current.text, size: Dp = 24.dp) {
+    Icon(TempoIcons.get(name), contentDescription = null, modifier = modifier.size(size), tint = tint)
+}
+
+/**
+ * Line art from `res/drawable/art_*.webp` (the prototype's `img/`), e.g. `Art("squat_woman")`.
+ * Black ink on transparent, tinted to the theme's ink colour, or [onAccent] when it sits on an accent field.
+ */
+@Composable
+fun Art(name: String, modifier: Modifier = Modifier, onAccent: Boolean = false, scale: ContentScale = ContentScale.Fit) {
+    val c = LocalTempoColors.current
+    val ctx = LocalContext.current
+    val id = remember(name) { ctx.resources.getIdentifier("art_$name", "drawable", ctx.packageName) }
+    if (id == 0) {
+        return
+    }
+    Image(
+        painter = painterResource(id),
+        contentDescription = null,
+        modifier = modifier,
+        contentScale = scale,
+        colorFilter = ColorFilter.tint(if (onAccent) c.inkOnAccent else c.ink),
+    )
+}
+
+/** `.btn`: the accent pill. `.btn.soft` when [soft]. `.btn.block` with Modifier.fillMaxWidth(). */
+@Composable
+fun TButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    soft: Boolean = false,
+    enabled: Boolean = true,
+    icon: String? = null,
+) {
+    val c = LocalTempoColors.current
+    val bg = if (soft) c.surface2 else c.accent
+    val fg = if (soft) c.text else c.onAccent
+    Row(
+        modifier = modifier
+            .defaultMinSize(minHeight = 52.dp)
+            .clip(Shapes.pill)
+            .background(if (enabled) bg else c.surface2)
+            .press(onClick, enabled)
+            .padding(horizontal = 22.dp, vertical = 14.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(text, style = TempoType.bodyStrong, color = if (enabled) fg else c.muted)
+        if (icon != null) {
+            TIcon(icon, tint = if (enabled) fg else c.muted, size = 20.dp)
+        }
+    }
+}
+
+/** `.icon-btn`: a 44dp round button on the surface colour. */
+@Composable
+fun TIconButton(icon: String, label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val c = LocalTempoColors.current
+    Box(
+        modifier = modifier
+            .size(Dimens.tap)
+            .clip(Shapes.pill)
+            .background(c.surface)
+            .press(onClick, label = label),
+        contentAlignment = Alignment.Center,
+    ) {
+        TIcon(icon, size = 20.dp)
+    }
+}
+
+/** `.chip`: a pill that is filled when [selected] (time choices, filters, goal picks). */
+@Composable
+fun TChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val c = LocalTempoColors.current
+    Box(
+        modifier = modifier
+            .defaultMinSize(minHeight = Dimens.tap)
+            .clip(Shapes.pill)
+            .background(if (selected) c.text else c.surface2)
+            .press(onClick, role = Role.RadioButton)
+            .padding(horizontal = 18.dp, vertical = 10.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(text, style = TempoType.bodyStrong, color = if (selected) c.bg else c.text)
+    }
+}
+
+/** `.card`: a rounded surface block. */
+@Composable
+fun TCard(modifier: Modifier = Modifier, color: Color = LocalTempoColors.current.surface, content: @Composable () -> Unit) {
+    Box(modifier = modifier.clip(Shapes.xl).background(color).padding(20.dp)) {
+        content()
+    }
+}

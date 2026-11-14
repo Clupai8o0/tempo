@@ -14,7 +14,7 @@ browser (`python3 /tmp/tempo_serve.py 8765 127.0.0.1 prototype/revamp`) and copy
 |---|---|
 | Language | Kotlin 2.x, JDK from Android Studio (`/Applications/Android Studio.app/Contents/jbr/Contents/Home`) |
 | UI | Jetpack Compose (BOM), Material 3 as a base only. All colours, type and shapes come from Tempo tokens |
-| Navigation | Navigation Compose. Phone Back pops one screen or closes one sheet, never leaves mid-workout without the Leave sheet |
+| Navigation | A small custom back stack (`ui/Nav.kt`), mirroring the prototype's `go()`. Navigation Compose is not in the offline cache and isn't needed. Phone Back pops one screen or closes one sheet, never leaves mid-workout without the Leave sheet |
 | State | One `AppState` (kotlinx.serialization) saved with DataStore. Same shape as the prototype's `tempo-revamp-v2` JSON |
 | Logic | Pure Kotlin in `domain/` (no Android imports), JUnit tests |
 | Fonts | Clash Display (Fontshare, free licence) and Geist (OFL), bundled in `res/font` |
