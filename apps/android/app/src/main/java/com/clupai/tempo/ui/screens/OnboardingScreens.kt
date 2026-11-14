@@ -1,5 +1,12 @@
 package com.clupai.tempo.ui.screens
 
+import kotlin.math.roundToInt
+import kotlin.math.max
+import com.clupai.tempo.ui.bleed
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.layout.layout
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
@@ -589,9 +596,11 @@ fun WhoScreen() {
             style = TempoType.hero.copy(fontSize = 60.sp, lineHeight = 54.sp),
             modifier = Modifier.padding(top = 32.dp, bottom = 26.dp),
         )
+        // `.stage`: fills the rest of the screen (at least 360dp) and runs edge to edge past the gutter.
         LazyRow(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.fillMaxWidth().height(360.dp),
+            contentPadding = PaddingValues(horizontal = Dimens.gutter),
+            modifier = Modifier.bleed(Dimens.gutter).weight(1f).heightIn(min = 360.dp),
         ) {
             itemsIndexed(state.profiles) { i, profile ->
                 val (bg, fg, invert) = posterColorsFor(profile.theme)
@@ -664,9 +673,26 @@ private fun PosterCard(
             .background(bg)
             .press(onClick),
     ) {
+        if (avatar != "initials") {
+            // `.poster-art`: a square sized from the card, max(78% of its height, 132% of its width), its left edge
+            // at 50% less 44% of its own size, its bottom 12% below the card. The card clips the overflow.
+            Art(
+                avatar.replace('-', '_'),
+                modifier = Modifier.layout { m, cons ->
+                    val w = cons.maxWidth
+                    val h = cons.maxHeight
+                    val size = max(h * 0.78f, w * 1.32f).roundToInt()
+                    val placeable = m.measure(Constraints.fixed(size, size))
+                    layout(w, h) {
+                        placeable.place((w / 2f - 0.44f * size).roundToInt(), (h * 1.12f - size).roundToInt())
+                    }
+                },
+                onAccent = !invertArt,
+            )
+        }
         Text(
             name,
-            style = TempoType.title.copy(fontSize = 44.sp, lineHeight = 41.sp),
+            style = TempoType.title.copy(fontSize = 50.sp, lineHeight = 47.sp),
             color = fg,
             modifier = Modifier.padding(22.dp),
         )
@@ -676,15 +702,6 @@ private fun PosterCard(
                 style = TempoType.hero.copy(fontSize = 200.sp),
                 color = fg.copy(alpha = 0.22f),
                 modifier = Modifier.align(Alignment.BottomEnd).padding(end = 12.dp, bottom = 8.dp),
-            )
-        } else {
-            Art(
-                avatar.replace('-', '_'),
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth(0.9f)
-                    .offset(x = (-20).dp, y = 24.dp),
-                onAccent = !invertArt,
             )
         }
     }
