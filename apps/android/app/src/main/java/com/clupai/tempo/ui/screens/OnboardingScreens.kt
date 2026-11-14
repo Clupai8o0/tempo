@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
@@ -132,6 +133,7 @@ fun WelcomeScreen() {
                     .defaultMinSize(minHeight = 420.dp)
                     .clip(Shapes.xl.copy(topStart = androidx.compose.foundation.shape.CornerSize(0), topEnd = androidx.compose.foundation.shape.CornerSize(0)))
                     .background(c.accent)
+                    .statusBarsPadding()
                     .padding(top = 12.dp, bottom = 32.dp)
                     .padding(horizontal = Dimens.gutter),
             ) {

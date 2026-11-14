@@ -6,6 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.clupai.tempo.data.TempoStore
+import com.clupai.tempo.domain.initialScreen
 import com.clupai.tempo.ui.Nav
 import com.clupai.tempo.ui.Screen
 import com.clupai.tempo.ui.Sheets
@@ -29,8 +30,19 @@ private object TempoHolder {
         tempo?.let { return it }
         val store = TempoStore(context.applicationContext, CoroutineScope(SupervisorJob() + Dispatchers.IO))
         // One small JSON read; the first frame needs to know which screen to open.
-        val hasData = runBlocking { store.load() }
-        return Tempo(store, Nav(if (hasData) Screen.Tabs else Screen.Welcome), Sheets(), Toasts()).also { tempo = it }
+        runBlocking { store.load() }
+        // Same rules as the prototype's initialScreen: welcome, the picker, a PIN, or straight to the tabs.
+        val start = initialScreen(store.state.value)
+        if (start.state != store.state.value) {
+            store.update { start.state }
+        }
+        val screen = when (start.screen) {
+            "welcome" -> Screen.Welcome
+            "who" -> Screen.Who
+            "pin" -> Screen.Pin(start.pinTarget ?: "")
+            else -> Screen.Tabs
+        }
+        return Tempo(store, Nav(screen), Sheets(), Toasts()).also { tempo = it }
     }
 }
 

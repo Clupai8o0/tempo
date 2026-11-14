@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -53,7 +54,8 @@ fun TabsScreen() {
         AnimatedContent(
             targetState = nav.tab,
             transitionSpec = { fadeIn(tween(if (calm) Motion.CALM_MS else Motion.BASE)) togetherWith fadeOut(tween(if (calm) Motion.CALM_MS else Motion.FAST)) },
-            modifier = Modifier.weight(1f),
+            // Tabs draw their own top bars; keep them clear of the status bar.
+            modifier = Modifier.weight(1f).statusBarsPadding(),
             label = "tab",
         ) { tab ->
             when (tab) {

@@ -26,6 +26,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -123,6 +125,9 @@ fun TempoApp(tempo: Tempo) {
         LocalTempo provides tempo,
         LocalTempoColors provides theme.colors,
         LocalCalm provides (state.calm || systemCalm),
+        // A Text with no colour gets the theme's text colour, never Material's default black.
+        LocalContentColor provides theme.colors.text,
+        LocalTextStyle provides TempoType.body.copy(color = theme.colors.text),
     ) {
         Box(Modifier.fillMaxSize().background(theme.colors.bg)) {
             ScreenHost(tempo.nav)
