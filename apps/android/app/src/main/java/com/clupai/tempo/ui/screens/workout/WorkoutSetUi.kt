@@ -52,8 +52,17 @@ fun SetRow(
     prPrevious: Double?,
 ) {
     val c = LocalTempoColors.current
-    val checkBg = if (isNext && !set.done) c.accent else c.surface
-    val checkFg = if (isNext && !set.done) c.onAccent else c.muted
+    // Prototype: the one next set is accent, done sets are clear with text colour, the rest are surface/muted.
+    val checkBg = when {
+        set.done -> androidx.compose.ui.graphics.Color.Transparent
+        isNext -> c.accent
+        else -> c.surface
+    }
+    val checkFg = when {
+        set.done -> c.text
+        isNext -> c.onAccent
+        else -> c.muted
+    }
     if (hold) {
         HoldSetRow(index, set, holding, holdLeft, isNext, checkBg, checkFg, onAdj, onDone, onHoldToggle)
         return

@@ -203,7 +203,8 @@ fun WorkoutScreenContent() {
                     block.sets.forEachIndexed { si, set ->
                         item(key = "set-$bi-$si") {
                             val holding = w.hold?.bi == bi && w.hold.si == si
-                            val isNext = firstOpen == true && set == block.sets.firstOrNull { !it.done }
+                            // By index: sets with the same numbers are equal as data, so `==` lit every one.
+                            val isNext = firstOpen == true && si == block.sets.indexOfFirst { !it.done }
                             val prevBest = w.prevBests[block.id]
                             SetRow(
                                 si,
