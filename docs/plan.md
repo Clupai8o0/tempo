@@ -6,7 +6,7 @@ iPhone first (D42), then sync, sharing and Android. Detail: `docs/21-ios-app.md`
 | Phase | What | Done when | Status |
 |---|---|---|---|
 | 0 Owner setup | Step 0. Two test iPhones (the slowest supported and a 120 Hz one), app name and bundle id, privacy page | Two test iPhones in hand; app name and bundle id reserved; privacy page live | Not started (owner, 4 Dec) |
-| 1 Data contract | Step A. Tables, ids, units and canonical rules (D43), plus fixtures v1 made from the frozen Kotlin | ✓ docs/22 and D43 committed; ✓ fixtures v1 committed (1225 cases); ✓ Codex high-effort review folded in; owner has read docs/22; merged to main | Built (Phase 1 chat, 4 Dec) |
+| 1 Data contract | Step A. Tables, ids, units and canonical rules (D43), plus fixtures v1 made from the frozen Kotlin | ✓ docs/22 and D43 committed; ✓ fixtures v1 committed (1225 cases); ✓ Codex high-effort review folded in; owner has read docs/22; ✓ merged to main | Done (Phase 1 chat, 4 Dec) |
 | 2 Scaffold | Step B. Xcode project, `TempoCore` package, GRDB, perf harness, privacy manifest, encryption flag | Empty app on internal TestFlight; launch within budget on a real iPhone | Not started (4 Dec) |
 | 3 Catalogue | Step C. Map all 873 moves to Tempo's fields; plans and swaps chosen by attribute. Script by Cursor Composer, checked by Opus | Every move has every field; plans and swaps pick by attribute | Not started (4 Dec) |
 | 4 Images | Step D. One tintable line-art style, generated offline with GPT Image 2 (costs money), one small thumbnail per move | Owner approves 8 samples; all moves generated; thumbnails bundled within the size budget | Not started (4 Dec) |
