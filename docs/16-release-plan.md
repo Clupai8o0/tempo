@@ -101,7 +101,7 @@ Also done in these branches: Android build, tests and lint run in CI; AI waitlis
 ### Still open, blocks R1 (Android 1.0)
 | Item | Owner |
 |---|---|
-| Privacy policy and terms: fill name, place, date and contact email in `apps/web/lib/legal.ts`, then ship | You fill, Claude ships |
+| Privacy policy and terms: fill name, place, date and contact email in `apps/web/lib/legal.ts` (not on `main` yet: drafted, uncommitted, in the `mc/web-legal` worktree), then ship | You fill, Claude ships |
 | Play Console: closed test, Data safety, Health declaration, listing art | You |
 | Crash reports for 1.0: use Play Console's Android vitals (no SDK; the app's only network call is the AI waitlist). An SDK such as Sentry comes in R2 with sign-in | You read them in Play Console |
 
@@ -111,8 +111,8 @@ Also done in these branches: Android build, tests and lint run in CI; AI waitlis
 | Human security sign-off on the OAuth server (docs/05) | You or a reviewer you pick |
 | Phone sign-in and sync | Claude |
 | RevenueCat project, store products, webhook secret | You set up, Claude wires |
-| API error alerts and an uptime check (Sentry is built; set `SENTRY_DSN` to turn it on) | Claude, you set the key |
-| Set `CRON_SECRET` in Vercel so the daily cleanup runs | You |
+| API error alerts and an uptime check (Sentry is built on branch `mc/api-ops`, not on `main` yet; merge it, then set `SENTRY_DSN`) | Claude, you set the key |
+| Set `CRON_SECRET` in Vercel so the daily cleanup runs (the cleanup job is not on `main` or any branch yet; build it first) | You |
 | Neon backups: confirm point-in-time restore, run one restore drill | You (dashboard) |
 
 ### Later (not blocking a store)

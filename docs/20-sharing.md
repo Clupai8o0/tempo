@@ -75,16 +75,16 @@ the server, or levels 1 and 3 can't show them.
 **Before R1**
 | Step | What | Built by | Checked by | Done when |
 |---|---|---|---|---|
-| S0 | Android: remove picker, PINs, "add someone" and the demo household. Saved state keeps the owner's profile | `cursor:composer-2.5`, tests `dsh:deepseek-flash` | Opus, Codex, Grok, Maestro | No profile or PIN code left; an old install opens with the owner's data |
+| S0 | Android: remove picker, PINs, "add someone" and the demo household. Saved state keeps the owner's profile | `cursor:composer-2.5`, tests too | Opus, Codex, Grok, Maestro | No profile or PIN code left; an old install opens with the owner's data |
 | S1 | Contract: one access function, a minimum level for every service function and MCP tool, REST and MCP shapes | Opus | Owner, Codex (high effort) | Every function classified; open questions answered |
 
 **Alongside R2 (API only)**
 | Step | What | Built by | Checked by | Done when |
 |---|---|---|---|---|
 | S2 | Migration 0011: `shares`, `share_events`, `created_by`, `client_key` per writer | `codex:gpt-6.1-sol` | Opus (high), Grok | Up and down run clean; old rows read as the owner's |
-| S3 | Authorization layer: `services/access.py` and `services/shares.py` (invite, accept, approve, change, revoke, leave) | Sol | Opus (high), Grok, DeepSeek | Each level, expired or reused invite, revoke and self-invite tested |
-| S4 | Test matrix: every function as owner, each level, revoked and stranger, read-only and write tokens. A guard test fails on any unlisted function | `dsh:deepseek-flash` | Opus against S1 | Fails only where S5 is not done yet |
-| S5a | Reads go through the check (levels 1 and 2); reads by others never write | Sol | Opus (high), Grok, DeepSeek | Read rows of the matrix pass |
+| S3 | Authorization layer: `services/access.py` and `services/shares.py` (invite, accept, approve, change, revoke, leave) | Sol | Opus (high), Grok | Each level, expired or reused invite, revoke and self-invite tested |
+| S4 | Test matrix: every function as owner, each level, revoked and stranger, read-only and write tokens. A guard test fails on any unlisted function | `cursor:composer-2.5` | Opus against S1 | Fails only where S5 is not done yet |
+| S5a | Reads go through the check (levels 1 and 2); reads by others never write | Sol | Opus (high), Grok | Read rows of the matrix pass |
 | S5b | Writes (levels 3 and 4): stamp `created_by`, helpers edit only their own rows, owner undo, record lock | Sol | Same | A helper logs a best, the owner undoes it, the record goes back |
 | S6 | REST share routes (chat tokens refused), a person on data routes, account deletion removes shares | Sol | Opus (high), Grok | Phone token works, chat token refused |
 | S7 | MCP: `list_people`, optional `person` on read tools only. Update the consent page and scopes in `docs/05` | Sol | Opus (high), Grok | Lockstep tests pass; chat writes to another person refused |

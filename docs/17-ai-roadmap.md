@@ -16,7 +16,7 @@ the AI needs the training data on the server.
 |---|---|---|---|---|
 | A1 | Weekly insights | Sunday: what moved, what stalled, one thing to try | Lowest risk: no chat, no user prompt, runs once a week | Sync, a nightly or Sunday job (offline script or cron, not a Vercel request) |
 | A2 | Log by talking | "Three sets of eight at sixty" becomes sets, shown for a tap to confirm | Small, clear output we can check against a schema | Phone speech-to-text, one parse call per phrase |
-| A3 | Plans that fit your week | Goal + days + kit in, a plan out, adjusted as you train | Output is a plan we can validate against the catalog before showing it | `docs/15` training research as rules, plan schema |
+| A3 | Plans that fit your week | Goal + days + kit in, a plan out, adjusted as you train | Output is a plan we can validate against the catalog before showing it | `docs/15` training research (not on `main` yet: branch `mc/research-workouts-men-women-goals-3bc10b`) as rules, plan schema |
 | A4 | Coach | Ask anything; it answers from your own history | Highest risk: open-ended chat, cost and safety | Everything above, usage caps, evals |
 
 ## How each one is built (same for all four)

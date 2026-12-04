@@ -1,6 +1,7 @@
 # 13 - Native Android app (D39)
 
 > **Frozen (D42, 4 Dec 2026):** iPhone comes first (`21-ios-app.md`). Android catches up after iOS.
+> `apps/android` and `prototype/revamp` are not on `main` yet; they are on the `feat/android-app` branch.
 
 **Goal:** rebuild the revamp prototype (`prototype/revamp/index.html`, 5.5k lines) as a native Android app in
 Kotlin + Jetpack Compose, all in one build. **UI only:** the Python backend is not touched. The first build keeps
@@ -49,7 +50,7 @@ Personal folder, so outside models build (global rules). Opus writes the scaffol
 | 5 | You, week planner, day editor, something hurts, break, larger text, export, delete | `cursor:composer-2.5` | Maestro flow |
 
 Order: 0, then 1, then 2-5 in parallel worktrees (each owns only its `ui/screens` and `ui/sheets` files).
-Reviews: Codex (both logins), plus Grok 4.7; DeepSeek once its balance is topped up.
+Reviews: Codex (both logins), plus Grok 4.7. DeepSeek was dropped on 4 Dec 2026.
 
 ## Done when
 - Every prototype screen and sheet exists natively, on all 7 themes, at 320dp and 412dp wide.
