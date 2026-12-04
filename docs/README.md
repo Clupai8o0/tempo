@@ -42,6 +42,7 @@ Do not start coding until you have read both, plus the reference docs your phase
 | 13 | [`13-performance.md`](./13-performance.md) | Measured load-time audit + the ranked fix plan |
 | 20 | [`20-sharing.md`](./20-sharing.md) | Sharing training between accounts with permission levels (D41) |
 | 21 | [`21-ios-app.md`](./21-ios-app.md) | **iPhone first** (D42): the SwiftUI app roadmap and speed budgets |
+| 22 | [`22-data-contract.md`](./22-data-contract.md) | Data contract (D43): tables, ids, units, canonical rules, fixtures v1 |
 
 ---
 
