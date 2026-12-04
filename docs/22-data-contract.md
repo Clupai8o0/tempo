@@ -149,8 +149,21 @@ simpler (for example each session carries its week goal); the Swift side convert
 
 **Format:** `{"fn": "...", "version": 1, "source": "kotlin@c625a9b" or "contract", "cases": [{"name", "in", "out"}]}`.
 Field names are `snake_case`, matching the tables. Days are `YYYY-MM-DD`, weights kg, numbers
-compared within 0.000001. No display text: a parse error is an error code. Each file has hand-picked
-edge cases plus seeded random cases. Changing any rule means new fixtures and a decision log row.
+compared within 0.000001; whole numbers stay whole and match exactly. No display text: a parse error
+is an error code. Inputs that are not finite numbers are written as the strings `"NaN"`, `"Infinity"`
+and `"-Infinity"`. Each file has hand-picked edge cases plus seeded random cases. Changing any rule
+means new fixtures and a decision log row.
+
+**`records` in fixtures** is Kotlin's internal lift record state: built from each set's weight and its
+one number (reps, or seconds for holds) for every move type. Screens show only the fields that fit
+the move (for example no e1RM on a hold).
+
+**Fixtures v2 candidates** (pinned as Android does today; decide before I4):
+| Case | Today |
+|---|---|
+| Bodyweight prefill | 0 kg, even when the person logged added load last time |
+| "Easy" bump after a 0 kg set | The heaviest move gets 2.5 kg even if it was done with no load |
+| Bump reason | Not pinned. Add `why` (`rpe` or `easy`) once the RPE branch (a403252) is on main |
 
 **Fixtures v1.1 (with step F):** sequences run through the real storage path: finish, leave, untick,
 fix a set, goal change, break cleared, bump used, import, and incremental equals rebuild. I2 adds
