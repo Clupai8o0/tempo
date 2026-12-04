@@ -40,6 +40,11 @@ Do not start coding until you have read both, plus the reference docs your phase
 | 11 | [`11-agent-workflow.md`](./11-agent-workflow.md) | Orchestrator/Codex/Antigravity roles & review gates |
 | 12 | [`12-conventions.md`](./12-conventions.md) | Code style, testing, commits, folder rules |
 | 13 | [`13-performance.md`](./13-performance.md) | Measured load-time audit + the ranked fix plan |
+| 13 | [`13-android-app.md`](./13-android-app.md) | Native Android app (D39), frozen until iOS is done (D42) |
+| 16 | [`16-release-plan.md`](./16-release-plan.md) | Release plan: Play Store and App Store, one Pro plan (D40) |
+| 17 | [`17-ai-roadmap.md`](./17-ai-roadmap.md) | AI features roadmap |
+| 18 | [`18-logging.md`](./18-logging.md) | Faster logging and rewards (Android) |
+| 19 | [`19-rpe-and-fast-input.md`](./19-rpe-and-fast-input.md) | RPE and fast set input (Android) |
 | 20 | [`20-sharing.md`](./20-sharing.md) | Sharing training between accounts with permission levels (D41) |
 | 21 | [`21-ios-app.md`](./21-ios-app.md) | **iPhone first** (D42): the SwiftUI app roadmap and speed budgets |
 | 22 | [`22-data-contract.md`](./22-data-contract.md) | Data contract (D43): tables, ids, units, canonical rules, fixtures v1 |

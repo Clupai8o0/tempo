@@ -1,0 +1,385 @@
+{
+  "fn": "rpe",
+  "version": 1,
+  "source": "kotlin@c625a9b",
+  "cases": [
+    {
+      "name": "nan",
+      "in": {
+        "value": "NaN"
+      },
+      "out": {
+        "snapped": null
+      }
+    },
+    {
+      "name": "positive_infinity",
+      "in": {
+        "value": "Infinity"
+      },
+      "out": {
+        "snapped": null
+      }
+    },
+    {
+      "name": "negative_infinity",
+      "in": {
+        "value": "-Infinity"
+      },
+      "out": {
+        "snapped": null
+      }
+    },
+    {
+      "name": "below_range",
+      "in": {
+        "value": -2.0
+      },
+      "out": {
+        "snapped": 1.0
+      }
+    },
+    {
+      "name": "zero",
+      "in": {
+        "value": 0.0
+      },
+      "out": {
+        "snapped": 1.0
+      }
+    },
+    {
+      "name": "minimum",
+      "in": {
+        "value": 1.0
+      },
+      "out": {
+        "snapped": 1.0
+      }
+    },
+    {
+      "name": "below_quarter",
+      "in": {
+        "value": 8.24
+      },
+      "out": {
+        "snapped": 8.0
+      }
+    },
+    {
+      "name": "quarter_rounds_up",
+      "in": {
+        "value": 8.25
+      },
+      "out": {
+        "snapped": 8.5
+      }
+    },
+    {
+      "name": "half_step",
+      "in": {
+        "value": 8.5
+      },
+      "out": {
+        "snapped": 8.5
+      }
+    },
+    {
+      "name": "three_quarters_round_up",
+      "in": {
+        "value": 8.75
+      },
+      "out": {
+        "snapped": 9.0
+      }
+    },
+    {
+      "name": "maximum",
+      "in": {
+        "value": 10.0
+      },
+      "out": {
+        "snapped": 10.0
+      }
+    },
+    {
+      "name": "above_range",
+      "in": {
+        "value": 11.0
+      },
+      "out": {
+        "snapped": 10.0
+      }
+    },
+    {
+      "name": "random_0000",
+      "in": {
+        "value": 0.745
+      },
+      "out": {
+        "snapped": 1.0
+      }
+    },
+    {
+      "name": "random_0001",
+      "in": {
+        "value": 11.88
+      },
+      "out": {
+        "snapped": 10.0
+      }
+    },
+    {
+      "name": "random_0002",
+      "in": {
+        "value": 12.445
+      },
+      "out": {
+        "snapped": 10.0
+      }
+    },
+    {
+      "name": "random_0003",
+      "in": {
+        "value": 12.25
+      },
+      "out": {
+        "snapped": 10.0
+      }
+    },
+    {
+      "name": "random_0004",
+      "in": {
+        "value": 12.86
+      },
+      "out": {
+        "snapped": 10.0
+      }
+    },
+    {
+      "name": "random_0005",
+      "in": {
+        "value": 7.7
+      },
+      "out": {
+        "snapped": 7.5
+      }
+    },
+    {
+      "name": "random_0006",
+      "in": {
+        "value": 0.585
+      },
+      "out": {
+        "snapped": 1.0
+      }
+    },
+    {
+      "name": "random_0007",
+      "in": {
+        "value": 12.055
+      },
+      "out": {
+        "snapped": 10.0
+      }
+    },
+    {
+      "name": "random_0008",
+      "in": {
+        "value": 13.96
+      },
+      "out": {
+        "snapped": 10.0
+      }
+    },
+    {
+      "name": "random_0009",
+      "in": {
+        "value": 10.4
+      },
+      "out": {
+        "snapped": 10.0
+      }
+    },
+    {
+      "name": "random_0010",
+      "in": {
+        "value": -1.965
+      },
+      "out": {
+        "snapped": 1.0
+      }
+    },
+    {
+      "name": "random_0011",
+      "in": {
+        "value": 11.005
+      },
+      "out": {
+        "snapped": 10.0
+      }
+    },
+    {
+      "name": "random_0012",
+      "in": {
+        "value": 3.38
+      },
+      "out": {
+        "snapped": 3.5
+      }
+    },
+    {
+      "name": "random_0013",
+      "in": {
+        "value": -0.675
+      },
+      "out": {
+        "snapped": 1.0
+      }
+    },
+    {
+      "name": "random_0014",
+      "in": {
+        "value": 10.305
+      },
+      "out": {
+        "snapped": 10.0
+      }
+    },
+    {
+      "name": "random_0015",
+      "in": {
+        "value": 4.645
+      },
+      "out": {
+        "snapped": 4.5
+      }
+    },
+    {
+      "name": "random_0016",
+      "in": {
+        "value": 5.915
+      },
+      "out": {
+        "snapped": 6.0
+      }
+    },
+    {
+      "name": "random_0017",
+      "in": {
+        "value": 13.325
+      },
+      "out": {
+        "snapped": 10.0
+      }
+    },
+    {
+      "name": "random_0018",
+      "in": {
+        "value": 13.04
+      },
+      "out": {
+        "snapped": 10.0
+      }
+    },
+    {
+      "name": "random_0019",
+      "in": {
+        "value": 4.02
+      },
+      "out": {
+        "snapped": 4.0
+      }
+    },
+    {
+      "name": "random_0020",
+      "in": {
+        "value": 1.045
+      },
+      "out": {
+        "snapped": 1.0
+      }
+    },
+    {
+      "name": "random_0021",
+      "in": {
+        "value": 11.62
+      },
+      "out": {
+        "snapped": 10.0
+      }
+    },
+    {
+      "name": "random_0022",
+      "in": {
+        "value": 11.09
+      },
+      "out": {
+        "snapped": 10.0
+      }
+    },
+    {
+      "name": "random_0023",
+      "in": {
+        "value": 13.275
+      },
+      "out": {
+        "snapped": 10.0
+      }
+    },
+    {
+      "name": "random_0024",
+      "in": {
+        "value": 12.385
+      },
+      "out": {
+        "snapped": 10.0
+      }
+    },
+    {
+      "name": "random_0025",
+      "in": {
+        "value": -0.655
+      },
+      "out": {
+        "snapped": 1.0
+      }
+    },
+    {
+      "name": "random_0026",
+      "in": {
+        "value": 1.955
+      },
+      "out": {
+        "snapped": 2.0
+      }
+    },
+    {
+      "name": "random_0027",
+      "in": {
+        "value": 0.94
+      },
+      "out": {
+        "snapped": 1.0
+      }
+    },
+    {
+      "name": "random_0028",
+      "in": {
+        "value": 8.025
+      },
+      "out": {
+        "snapped": 8.0
+      }
+    },
+    {
+      "name": "random_0029",
+      "in": {
+        "value": 5.71
+      },
+      "out": {
+        "snapped": 5.5
+      }
+    }
+  ]
+}

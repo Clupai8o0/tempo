@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "source": "kotlin@c625a9b",
+  "files": {
+    "e1rm.json": 72,
+    "judge_set.json": 336,
+    "replay.json": 48,
+    "volume.json": 50,
+    "weeks.json": 113,
+    "streak.json": 170,
+    "milestones.json": 75,
+    "prefill.json": 100,
+    "bump.json": 78,
+    "defaults.json": 23,
+    "shorthand.json": 118,
+    "rpe.json": 42
+  }
+}

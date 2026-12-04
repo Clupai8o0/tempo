@@ -1,0 +1,6691 @@
+{
+  "fn": "volume",
+  "version": 1,
+  "source": "contract",
+  "cases": [
+    {
+      "name": "no_sets",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": []
+      },
+      "out": {
+        "volume_kg": 0.0
+      }
+    },
+    {
+      "name": "barbell_volume",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 10.0,
+            "reps": 8,
+            "exercise": "barbell"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 80.0
+      }
+    },
+    {
+      "name": "dumbbell_volume",
+      "in": {
+        "moves": [
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 10.0,
+            "reps": 8,
+            "exercise": "dumbbell"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 80.0
+      }
+    },
+    {
+      "name": "kettle_volume",
+      "in": {
+        "moves": [
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 10.0,
+            "reps": 8,
+            "exercise": "kettle"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 80.0
+      }
+    },
+    {
+      "name": "machine_volume",
+      "in": {
+        "moves": [
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 10.0,
+            "reps": 8,
+            "exercise": "machine"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 80.0
+      }
+    },
+    {
+      "name": "cable_volume",
+      "in": {
+        "moves": [
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 10.0,
+            "reps": 8,
+            "exercise": "cable"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 80.0
+      }
+    },
+    {
+      "name": "bodyweight_volume",
+      "in": {
+        "moves": [
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 10.0,
+            "reps": 8,
+            "exercise": "bodyweight"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 80.0
+      }
+    },
+    {
+      "name": "hold_volume",
+      "in": {
+        "moves": [
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 10.0,
+            "hold_seconds": 8,
+            "exercise": "hold"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 0.0
+      }
+    },
+    {
+      "name": "assisted_volume",
+      "in": {
+        "moves": [
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 10.0,
+            "reps": 8,
+            "exercise": "assisted"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 0.0
+      }
+    },
+    {
+      "name": "mixed_assisted_and_holds_excluded_added_load_included",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 12.5,
+            "reps": 8,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 12.5,
+            "reps": 8,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 12.5,
+            "reps": 8,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 12.5,
+            "reps": 8,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 12.5,
+            "reps": 8,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 12.5,
+            "reps": 8,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 12.5,
+            "hold_seconds": 8,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 12.5,
+            "reps": 8,
+            "exercise": "assisted"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 600.0
+      }
+    },
+    {
+      "name": "random_0000",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 135.0,
+            "reps": 7,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 76,
+            "rpe": 8.5,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 82.5,
+            "reps": 5,
+            "rpe": 5.5,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 167,
+            "rpe": 8.0,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 127.5,
+            "reps": 20,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 102.5,
+            "reps": 17,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 137.5,
+            "reps": 3,
+            "rpe": 3.0,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 120.0,
+            "reps": 17,
+            "rpe": 2.5,
+            "exercise": "bodyweight"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 8102.5
+      }
+    },
+    {
+      "name": "random_0001",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 25.0,
+            "reps": 5,
+            "rpe": 5.0,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 72.5,
+            "reps": 15,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 70.0,
+            "reps": 2,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 246,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 97.5,
+            "reps": 6,
+            "rpe": 10.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 110.0,
+            "reps": 1,
+            "rpe": 1.0,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 82.5,
+            "reps": 6,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 57.5,
+            "reps": 13,
+            "rpe": 2.0,
+            "exercise": "assisted"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 2542.5
+      }
+    },
+    {
+      "name": "random_0002",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 50.0,
+            "reps": 1,
+            "rpe": 5.5,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 137.5,
+            "reps": 1,
+            "rpe": 9.5,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 52.5,
+            "reps": 7,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 105.0,
+            "reps": 9,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 70.0,
+            "reps": 12,
+            "rpe": 7.5,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 75.0,
+            "reps": 20,
+            "rpe": 3.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 173,
+            "rpe": 9.0,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 105.0,
+            "reps": 16,
+            "rpe": 1.5,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 177,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 90.0,
+            "reps": 18,
+            "rpe": 4.5,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 215,
+            "rpe": 3.5,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 37.5,
+            "reps": 4,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 1,
+            "rpe": 3.0,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 108,
+            "rpe": 8.0,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 189,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 80.0,
+            "reps": 11,
+            "rpe": 1.0,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 87.5,
+            "reps": 4,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 40.0,
+            "reps": 13,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 57.5,
+            "reps": 20,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 67.5,
+            "reps": 19,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 50.0,
+            "reps": 1,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 82.5,
+            "reps": 7,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 120.0,
+            "reps": 10,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 95.0,
+            "reps": 5,
+            "rpe": 2.0,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 100.0,
+            "reps": 2,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 107.5,
+            "reps": 19,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 126,
+            "rpe": 1.0,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 87.5,
+            "reps": 7,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 150.0,
+            "reps": 17,
+            "rpe": 2.5,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 5.0,
+            "reps": 13,
+            "rpe": 2.0,
+            "exercise": "bodyweight"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 17367.5
+      }
+    },
+    {
+      "name": "random_0003",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 57.5,
+            "reps": 2,
+            "rpe": 1.0,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 5.0,
+            "reps": 2,
+            "rpe": 10.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 20.0,
+            "reps": 17,
+            "rpe": 9.5,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 70.0,
+            "reps": 17,
+            "rpe": 6.5,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 102.5,
+            "reps": 19,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 110.0,
+            "reps": 14,
+            "rpe": 7.5,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 187,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 5.0,
+            "reps": 6,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 280,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 12.5,
+            "reps": 5,
+            "rpe": 3.5,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 95.0,
+            "reps": 7,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 260,
+            "rpe": 10.0,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 75.0,
+            "reps": 16,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 130.0,
+            "reps": 2,
+            "rpe": 8.0,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 117.5,
+            "reps": 5,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 14,
+            "rpe": 3.5,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 75.0,
+            "reps": 9,
+            "rpe": 8.5,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 70.0,
+            "reps": 11,
+            "rpe": 2.5,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 130.0,
+            "reps": 3,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 100.0,
+            "reps": 6,
+            "rpe": 4.0,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 115.0,
+            "reps": 9,
+            "rpe": 2.0,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 122.5,
+            "reps": 7,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 10,
+            "exercise": "hold"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 12275.0
+      }
+    },
+    {
+      "name": "random_0004",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 77.5,
+            "reps": 1,
+            "rpe": 1.5,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 125.0,
+            "reps": 13,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 127.5,
+            "reps": 7,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 15.0,
+            "reps": 7,
+            "rpe": 3.0,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 120.0,
+            "reps": 18,
+            "rpe": 2.0,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 72.5,
+            "reps": 9,
+            "rpe": 8.5,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 102.5,
+            "reps": 7,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 90.0,
+            "reps": 10,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 82.5,
+            "reps": 7,
+            "rpe": 1.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 22.5,
+            "reps": 6,
+            "rpe": 9.0,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 102.5,
+            "reps": 3,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 80.0,
+            "reps": 2,
+            "rpe": 7.5,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 45.0,
+            "reps": 17,
+            "rpe": 1.5,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 97.5,
+            "reps": 6,
+            "rpe": 8.0,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 117.5,
+            "reps": 17,
+            "rpe": 2.0,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 117.5,
+            "reps": 1,
+            "rpe": 7.0,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 11,
+            "rpe": 5.5,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 125.0,
+            "reps": 12,
+            "rpe": 4.5,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 14,
+            "rpe": 7.0,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 97.5,
+            "reps": 11,
+            "rpe": 10.0,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 109,
+            "rpe": 3.0,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 52.5,
+            "reps": 6,
+            "exercise": "assisted"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 14347.5
+      }
+    },
+    {
+      "name": "random_0005",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 57.5,
+            "reps": 9,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 142.5,
+            "reps": 15,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 65.0,
+            "reps": 7,
+            "rpe": 8.0,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 35.0,
+            "reps": 7,
+            "rpe": 7.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 75.0,
+            "reps": 16,
+            "rpe": 5.5,
+            "exercise": "cable"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 4555.0
+      }
+    },
+    {
+      "name": "random_0006",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 40.0,
+            "reps": 14,
+            "rpe": 1.5,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 57.5,
+            "reps": 18,
+            "rpe": 2.5,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 55.0,
+            "reps": 17,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 137.5,
+            "reps": 13,
+            "rpe": 8.5,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 42.5,
+            "reps": 7,
+            "rpe": 6.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 82.5,
+            "reps": 4,
+            "rpe": 2.5,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 67.5,
+            "reps": 3,
+            "rpe": 1.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 112.5,
+            "reps": 11,
+            "rpe": 2.0,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 135.0,
+            "reps": 18,
+            "rpe": 7.5,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 145.0,
+            "reps": 5,
+            "rpe": 2.0,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 168,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 95.0,
+            "reps": 3,
+            "rpe": 1.5,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 12.5,
+            "reps": 18,
+            "rpe": 2.5,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 6,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 142.5,
+            "reps": 4,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 145.0,
+            "reps": 9,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 81,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 112.5,
+            "reps": 18,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 249,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 147.5,
+            "reps": 17,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 147.5,
+            "reps": 5,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 97.5,
+            "reps": 14,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 7.5,
+            "reps": 12,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 85.0,
+            "reps": 6,
+            "rpe": 3.5,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 140.0,
+            "reps": 14,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 20,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 16,
+            "exercise": "dumbbell"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 20505.0
+      }
+    },
+    {
+      "name": "random_0007",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 107.5,
+            "reps": 3,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 107.5,
+            "reps": 10,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 97.5,
+            "reps": 12,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 127.5,
+            "reps": 7,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 40.0,
+            "reps": 16,
+            "rpe": 8.5,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 90.0,
+            "reps": 14,
+            "rpe": 5.5,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 8,
+            "rpe": 5.0,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 27.5,
+            "reps": 2,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 80.0,
+            "reps": 1,
+            "rpe": 5.5,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 27.5,
+            "reps": 1,
+            "rpe": 2.0,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 40.0,
+            "reps": 13,
+            "rpe": 8.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 158,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 30.0,
+            "reps": 3,
+            "rpe": 3.5,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 132.5,
+            "reps": 8,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 110.0,
+            "reps": 3,
+            "rpe": 7.0,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 14,
+            "rpe": 10.0,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 87.5,
+            "reps": 17,
+            "rpe": 8.5,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 17.5,
+            "reps": 18,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 110.0,
+            "reps": 20,
+            "rpe": 6.5,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 92.5,
+            "reps": 16,
+            "rpe": 9.5,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 125.0,
+            "reps": 10,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 297,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 140.0,
+            "reps": 7,
+            "rpe": 7.5,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 85,
+            "exercise": "hold"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 13065.0
+      }
+    },
+    {
+      "name": "random_0008",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 3,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 95.0,
+            "reps": 2,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 67.5,
+            "reps": 2,
+            "rpe": 9.0,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 114,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 5.0,
+            "reps": 4,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 42.5,
+            "reps": 9,
+            "exercise": "dumbbell"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 537.5
+      }
+    },
+    {
+      "name": "random_0009",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 15.0,
+            "reps": 16,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 25.0,
+            "reps": 19,
+            "rpe": 8.5,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 45.0,
+            "reps": 4,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 17.5,
+            "reps": 3,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 135.0,
+            "reps": 17,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 87.5,
+            "reps": 7,
+            "rpe": 8.0,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 115.0,
+            "reps": 12,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 32.5,
+            "reps": 15,
+            "rpe": 5.5,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 17.5,
+            "reps": 13,
+            "rpe": 7.5,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 2.5,
+            "reps": 3,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 67.5,
+            "reps": 9,
+            "rpe": 4.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 54,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 165,
+            "rpe": 2.0,
+            "exercise": "hold"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 6565.0
+      }
+    },
+    {
+      "name": "random_0010",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 142.5,
+            "reps": 8,
+            "rpe": 1.0,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 2.5,
+            "reps": 11,
+            "rpe": 7.0,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 184,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 100.0,
+            "reps": 12,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 97.5,
+            "reps": 10,
+            "rpe": 3.5,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 82.5,
+            "reps": 3,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 57.5,
+            "reps": 4,
+            "rpe": 7.5,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 52.5,
+            "reps": 10,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 42.5,
+            "reps": 20,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 45.0,
+            "reps": 15,
+            "rpe": 2.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 42.5,
+            "reps": 19,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 30.0,
+            "reps": 16,
+            "rpe": 9.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 5.0,
+            "reps": 16,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 67.5,
+            "reps": 14,
+            "exercise": "dumbbell"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 8182.5
+      }
+    },
+    {
+      "name": "random_0011",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 120.0,
+            "reps": 16,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 120.0,
+            "reps": 20,
+            "rpe": 5.0,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 45.0,
+            "reps": 1,
+            "rpe": 5.0,
+            "exercise": "kettle"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 4365.0
+      }
+    },
+    {
+      "name": "random_0012",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": []
+      },
+      "out": {
+        "volume_kg": 0.0
+      }
+    },
+    {
+      "name": "random_0013",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 255,
+            "rpe": 8.5,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 123,
+            "rpe": 9.5,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 145.0,
+            "reps": 19,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 67.5,
+            "reps": 7,
+            "rpe": 7.5,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 17.5,
+            "reps": 2,
+            "rpe": 8.5,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 192,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 62.5,
+            "reps": 18,
+            "rpe": 3.5,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 97.5,
+            "reps": 5,
+            "rpe": 3.0,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 57.5,
+            "reps": 19,
+            "rpe": 1.5,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 189,
+            "rpe": 2.5,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 77.5,
+            "reps": 4,
+            "rpe": 1.5,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 51,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 137.5,
+            "reps": 8,
+            "rpe": 1.0,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 7.5,
+            "reps": 9,
+            "rpe": 4.0,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 25.0,
+            "reps": 13,
+            "rpe": 1.5,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 80.0,
+            "reps": 10,
+            "exercise": "dumbbell"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 4207.5
+      }
+    },
+    {
+      "name": "random_0014",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 65.0,
+            "reps": 20,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 65.0,
+            "reps": 10,
+            "rpe": 6.5,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 98,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 40.0,
+            "reps": 11,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 32.5,
+            "reps": 11,
+            "rpe": 1.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 130.0,
+            "reps": 17,
+            "rpe": 6.0,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 5.0,
+            "reps": 13,
+            "rpe": 5.0,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 9,
+            "rpe": 5.0,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 55.0,
+            "reps": 19,
+            "rpe": 9.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 37.5,
+            "reps": 18,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 17.5,
+            "reps": 14,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 80.0,
+            "reps": 13,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 50.0,
+            "reps": 2,
+            "rpe": 6.5,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 177,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 15.0,
+            "reps": 18,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 15,
+            "rpe": 3.0,
+            "exercise": "kettle"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 4977.5
+      }
+    },
+    {
+      "name": "random_0015",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 87,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 87.5,
+            "reps": 8,
+            "rpe": 6.5,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 142.5,
+            "reps": 11,
+            "rpe": 7.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 107.5,
+            "reps": 12,
+            "rpe": 7.5,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 122.5,
+            "reps": 4,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 100.0,
+            "reps": 6,
+            "rpe": 4.0,
+            "exercise": "cable"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 4157.5
+      }
+    },
+    {
+      "name": "random_0016",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 42.5,
+            "reps": 17,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 115.0,
+            "reps": 8,
+            "rpe": 6.5,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 18,
+            "rpe": 4.5,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 125.0,
+            "reps": 16,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 65.0,
+            "reps": 1,
+            "rpe": 7.5,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 92.5,
+            "reps": 20,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 25.0,
+            "reps": 8,
+            "rpe": 3.0,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 22.5,
+            "reps": 7,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 93,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 7.5,
+            "reps": 3,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 80.0,
+            "reps": 20,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 97.5,
+            "reps": 13,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 102.5,
+            "reps": 2,
+            "rpe": 6.5,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 112.5,
+            "reps": 8,
+            "rpe": 10.0,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 47.5,
+            "reps": 13,
+            "rpe": 8.0,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 130.0,
+            "reps": 17,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 77.5,
+            "reps": 1,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 47.5,
+            "reps": 19,
+            "rpe": 4.5,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 57.5,
+            "reps": 11,
+            "exercise": "bodyweight"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 11442.5
+      }
+    },
+    {
+      "name": "random_0017",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 30.0,
+            "reps": 11,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 67.5,
+            "reps": 6,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 150.0,
+            "reps": 5,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 147.5,
+            "reps": 18,
+            "rpe": 3.5,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 130.0,
+            "reps": 10,
+            "rpe": 1.0,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 139,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 107.5,
+            "reps": 9,
+            "rpe": 4.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 85.0,
+            "reps": 8,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 15.0,
+            "reps": 2,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 145.0,
+            "reps": 8,
+            "rpe": 3.0,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 35.0,
+            "reps": 9,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 107,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 140.0,
+            "reps": 16,
+            "rpe": 6.5,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 12.5,
+            "reps": 8,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 117.5,
+            "reps": 5,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 115.0,
+            "reps": 7,
+            "rpe": 1.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 122.5,
+            "reps": 4,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 85.0,
+            "reps": 13,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 47.5,
+            "reps": 14,
+            "rpe": 9.5,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 135.0,
+            "reps": 9,
+            "rpe": 5.0,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 14,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 72.5,
+            "reps": 16,
+            "rpe": 1.0,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 142.5,
+            "reps": 2,
+            "rpe": 4.0,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 35.0,
+            "reps": 15,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 40.0,
+            "reps": 18,
+            "rpe": 1.0,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 147.5,
+            "reps": 13,
+            "rpe": 5.0,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 145.0,
+            "reps": 15,
+            "rpe": 7.0,
+            "exercise": "barbell"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 22582.5
+      }
+    },
+    {
+      "name": "random_0018",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 92.5,
+            "reps": 16,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 9,
+            "rpe": 8.0,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 12.5,
+            "reps": 2,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 57.5,
+            "reps": 2,
+            "rpe": 8.5,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 52.5,
+            "reps": 18,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 19,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 19,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 100.0,
+            "reps": 19,
+            "rpe": 4.0,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 105.0,
+            "reps": 16,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 15.0,
+            "reps": 5,
+            "rpe": 5.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 130.0,
+            "reps": 15,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 80.0,
+            "reps": 10,
+            "exercise": "machine"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 9160.0
+      }
+    },
+    {
+      "name": "random_0019",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 145.0,
+            "reps": 6,
+            "rpe": 2.5,
+            "exercise": "assisted"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 0.0
+      }
+    },
+    {
+      "name": "random_0020",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 25.0,
+            "reps": 14,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 22.5,
+            "reps": 13,
+            "rpe": 7.5,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 120.0,
+            "reps": 5,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 95.0,
+            "reps": 2,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 45.0,
+            "reps": 20,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 97.5,
+            "reps": 20,
+            "rpe": 8.0,
+            "exercise": "cable"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 4282.5
+      }
+    },
+    {
+      "name": "random_0021",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 62.5,
+            "reps": 8,
+            "rpe": 9.5,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 32.5,
+            "reps": 6,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 2.5,
+            "reps": 19,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 142.5,
+            "reps": 17,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 97.5,
+            "reps": 16,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 203,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 30.0,
+            "reps": 11,
+            "rpe": 3.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 136,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 52.5,
+            "reps": 12,
+            "rpe": 6.0,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 209,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 35.0,
+            "reps": 2,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 92.5,
+            "reps": 4,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 32.5,
+            "reps": 9,
+            "rpe": 10.0,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 97.5,
+            "reps": 14,
+            "rpe": 4.5,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 115.0,
+            "reps": 6,
+            "rpe": 9.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 211,
+            "rpe": 4.0,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 67,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 32.5,
+            "reps": 15,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 72.5,
+            "reps": 11,
+            "rpe": 8.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 1,
+            "rpe": 7.5,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 112.5,
+            "reps": 14,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 52.5,
+            "reps": 2,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 47.5,
+            "reps": 3,
+            "rpe": 5.5,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 144,
+            "rpe": 7.5,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 112.5,
+            "reps": 4,
+            "rpe": 4.5,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 184,
+            "rpe": 8.5,
+            "exercise": "hold"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 7357.5
+      }
+    },
+    {
+      "name": "random_0022",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 82.5,
+            "reps": 15,
+            "rpe": 3.0,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 85.0,
+            "reps": 6,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 16,
+            "rpe": 3.5,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 102.5,
+            "reps": 14,
+            "rpe": 1.0,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 293,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 42.5,
+            "reps": 16,
+            "rpe": 2.5,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 17.5,
+            "reps": 10,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 107.5,
+            "reps": 18,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 80.0,
+            "reps": 15,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 127.5,
+            "reps": 2,
+            "rpe": 8.5,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 77.5,
+            "reps": 13,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 112.5,
+            "reps": 14,
+            "rpe": 2.5,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 210,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 87.5,
+            "reps": 7,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 110.0,
+            "reps": 20,
+            "rpe": 5.0,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 137.5,
+            "reps": 8,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 87.5,
+            "reps": 16,
+            "rpe": 3.0,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 75.0,
+            "reps": 5,
+            "rpe": 2.5,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 86,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 47.5,
+            "reps": 12,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 5.0,
+            "reps": 12,
+            "rpe": 9.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 62.5,
+            "reps": 17,
+            "rpe": 2.0,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 75,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 135.0,
+            "reps": 17,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 37.5,
+            "reps": 8,
+            "rpe": 4.5,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 150.0,
+            "reps": 20,
+            "rpe": 6.0,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 30.0,
+            "reps": 8,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 5.0,
+            "reps": 7,
+            "rpe": 10.0,
+            "exercise": "kettle"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 23670.0
+      }
+    },
+    {
+      "name": "random_0023",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 90.0,
+            "reps": 16,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 65.0,
+            "reps": 7,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 157,
+            "rpe": 10.0,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 100.0,
+            "reps": 1,
+            "rpe": 5.0,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 122.5,
+            "reps": 17,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 130.0,
+            "reps": 18,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 37.5,
+            "reps": 7,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 102,
+            "rpe": 9.0,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 140.0,
+            "reps": 18,
+            "rpe": 6.0,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 95.0,
+            "reps": 4,
+            "exercise": "assisted"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 7117.5
+      }
+    },
+    {
+      "name": "random_0024",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 50.0,
+            "reps": 2,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 85.0,
+            "reps": 1,
+            "rpe": 8.5,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 48,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 91,
+            "rpe": 4.0,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 2.5,
+            "reps": 5,
+            "rpe": 2.0,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 117.5,
+            "reps": 2,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 117.5,
+            "reps": 3,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 15.0,
+            "reps": 4,
+            "rpe": 7.5,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 17.5,
+            "reps": 12,
+            "rpe": 10.0,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 112.5,
+            "reps": 5,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 110.0,
+            "reps": 4,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 110.0,
+            "reps": 7,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 52.5,
+            "reps": 4,
+            "rpe": 2.0,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 70.0,
+            "reps": 6,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 45.0,
+            "reps": 10,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 45.0,
+            "reps": 11,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 55.0,
+            "reps": 13,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 102.5,
+            "reps": 15,
+            "rpe": 7.0,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 95.0,
+            "reps": 12,
+            "rpe": 7.0,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 15.0,
+            "reps": 4,
+            "rpe": 4.5,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 125.0,
+            "reps": 6,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 85.0,
+            "reps": 20,
+            "rpe": 6.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 207,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 65.0,
+            "reps": 16,
+            "exercise": "machine"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 11345.0
+      }
+    },
+    {
+      "name": "random_0025",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 30.0,
+            "reps": 18,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 127.5,
+            "reps": 20,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 19,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 260,
+            "rpe": 6.5,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 11,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 145.0,
+            "reps": 10,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 32.5,
+            "reps": 3,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 85.0,
+            "reps": 16,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 112,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 20,
+            "rpe": 10.0,
+            "exercise": "dumbbell"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 4857.5
+      }
+    },
+    {
+      "name": "random_0026",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 42.5,
+            "reps": 14,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 95.0,
+            "reps": 12,
+            "rpe": 6.0,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 100.0,
+            "reps": 8,
+            "rpe": 6.0,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 82.5,
+            "reps": 17,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 115,
+            "rpe": 2.0,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 35.0,
+            "reps": 7,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 137.5,
+            "reps": 17,
+            "rpe": 2.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 55.0,
+            "reps": 6,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 45.0,
+            "reps": 14,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 95.0,
+            "reps": 16,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 115.0,
+            "reps": 2,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 45.0,
+            "reps": 19,
+            "rpe": 8.0,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 62.5,
+            "reps": 17,
+            "rpe": 5.0,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 75.0,
+            "reps": 4,
+            "rpe": 4.0,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 132.5,
+            "reps": 14,
+            "rpe": 3.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 100.0,
+            "reps": 10,
+            "rpe": 1.0,
+            "exercise": "machine"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 14302.5
+      }
+    },
+    {
+      "name": "random_0027",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 57.5,
+            "reps": 18,
+            "rpe": 5.0,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 30.0,
+            "reps": 14,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 32,
+            "exercise": "hold"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 1035.0
+      }
+    },
+    {
+      "name": "random_0028",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 7.5,
+            "reps": 9,
+            "rpe": 8.5,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 5,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 100.0,
+            "reps": 8,
+            "rpe": 9.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 32.5,
+            "reps": 12,
+            "rpe": 8.5,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 117.5,
+            "reps": 16,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 105.0,
+            "reps": 8,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 140.0,
+            "reps": 3,
+            "rpe": 8.0,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 122.5,
+            "reps": 17,
+            "rpe": 8.5,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 139,
+            "rpe": 5.5,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 1,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 25.0,
+            "reps": 13,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 20.0,
+            "reps": 5,
+            "rpe": 3.5,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 40.0,
+            "reps": 6,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 25.0,
+            "reps": 16,
+            "rpe": 3.0,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 19,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 62.5,
+            "reps": 18,
+            "rpe": 9.5,
+            "exercise": "dumbbell"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 8430.0
+      }
+    },
+    {
+      "name": "random_0029",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 135.0,
+            "reps": 10,
+            "rpe": 7.5,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 62.5,
+            "reps": 16,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 100.0,
+            "reps": 16,
+            "rpe": 4.0,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 65.0,
+            "reps": 18,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 80.0,
+            "reps": 6,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 80.0,
+            "reps": 9,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 105.0,
+            "reps": 8,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 11,
+            "rpe": 1.5,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 142.5,
+            "reps": 2,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 4,
+            "rpe": 5.5,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 85.0,
+            "reps": 15,
+            "exercise": "machine"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 7960.0
+      }
+    },
+    {
+      "name": "random_0030",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 264,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 260,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 87.5,
+            "reps": 8,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 14,
+            "exercise": "bodyweight"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 1540.0
+      }
+    },
+    {
+      "name": "random_0031",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 95.0,
+            "reps": 18,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 147.5,
+            "reps": 3,
+            "rpe": 3.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 45.0,
+            "reps": 12,
+            "rpe": 5.5,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 2.5,
+            "reps": 20,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 95.0,
+            "reps": 19,
+            "rpe": 6.0,
+            "exercise": "bodyweight"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 2297.5
+      }
+    },
+    {
+      "name": "random_0032",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 72.5,
+            "reps": 7,
+            "rpe": 9.5,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 55.0,
+            "reps": 11,
+            "rpe": 9.5,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 82.5,
+            "reps": 11,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 32.5,
+            "reps": 1,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 2.5,
+            "reps": 20,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 5,
+            "rpe": 9.0,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 142.5,
+            "reps": 1,
+            "rpe": 2.0,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 105.0,
+            "reps": 1,
+            "rpe": 2.5,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 15.0,
+            "reps": 2,
+            "exercise": "kettle"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 1775.0
+      }
+    },
+    {
+      "name": "random_0033",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 50.0,
+            "reps": 20,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 132.5,
+            "reps": 20,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 5,
+            "rpe": 1.5,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 90.0,
+            "reps": 14,
+            "rpe": 10.0,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 127.5,
+            "reps": 19,
+            "rpe": 6.0,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 33,
+            "rpe": 9.5,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 75.0,
+            "reps": 4,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 130.0,
+            "reps": 19,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 102.5,
+            "reps": 20,
+            "rpe": 4.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 72.5,
+            "reps": 7,
+            "rpe": 4.0,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 35.0,
+            "reps": 10,
+            "rpe": 7.0,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 65.0,
+            "reps": 9,
+            "rpe": 4.0,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 87.5,
+            "reps": 7,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 145.0,
+            "reps": 11,
+            "rpe": 3.0,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 105.0,
+            "reps": 3,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 65.0,
+            "reps": 17,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 50.0,
+            "reps": 2,
+            "rpe": 6.5,
+            "exercise": "cable"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 16372.5
+      }
+    },
+    {
+      "name": "random_0034",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 137.5,
+            "reps": 5,
+            "rpe": 6.0,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 55.0,
+            "reps": 3,
+            "rpe": 5.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 140.0,
+            "reps": 9,
+            "rpe": 4.0,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 1,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 127.5,
+            "reps": 7,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 213,
+            "rpe": 1.0,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 72.5,
+            "reps": 4,
+            "rpe": 6.5,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 75.0,
+            "reps": 5,
+            "rpe": 5.0,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 135.0,
+            "reps": 4,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 72.5,
+            "reps": 11,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 122.5,
+            "reps": 2,
+            "rpe": 6.5,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 35.0,
+            "reps": 7,
+            "rpe": 6.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 281,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 47.5,
+            "reps": 2,
+            "rpe": 1.5,
+            "exercise": "kettle"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 5407.5
+      }
+    },
+    {
+      "name": "random_0035",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 40.0,
+            "reps": 6,
+            "rpe": 8.5,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 178,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 145.0,
+            "reps": 4,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 90.0,
+            "reps": 14,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 95.0,
+            "reps": 8,
+            "rpe": 6.5,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 35.0,
+            "reps": 8,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 117.5,
+            "reps": 6,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 65.0,
+            "reps": 11,
+            "rpe": 9.0,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 85.0,
+            "reps": 1,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 62.5,
+            "reps": 5,
+            "rpe": 3.5,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 37.5,
+            "reps": 1,
+            "rpe": 4.5,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 102.5,
+            "reps": 20,
+            "rpe": 2.5,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 140,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 72.5,
+            "reps": 15,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 80.0,
+            "reps": 6,
+            "rpe": 8.5,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 132.5,
+            "reps": 6,
+            "rpe": 2.5,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 52.5,
+            "reps": 6,
+            "rpe": 8.0,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 67.5,
+            "reps": 6,
+            "exercise": "machine"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 9827.5
+      }
+    },
+    {
+      "name": "random_0036",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 40.0,
+            "reps": 14,
+            "rpe": 9.5,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 249,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 37.5,
+            "reps": 3,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 156,
+            "rpe": 6.5,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 42.5,
+            "reps": 10,
+            "rpe": 4.0,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 55.0,
+            "reps": 13,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 97.5,
+            "reps": 14,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 72.5,
+            "reps": 7,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 17,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 32.5,
+            "reps": 11,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 120.0,
+            "reps": 15,
+            "rpe": 3.5,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 47.5,
+            "reps": 10,
+            "rpe": 7.5,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 2,
+            "rpe": 4.0,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 52.5,
+            "reps": 4,
+            "rpe": 10.0,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 62.5,
+            "reps": 8,
+            "rpe": 8.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 15.0,
+            "reps": 15,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 100.0,
+            "reps": 19,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 137.5,
+            "reps": 10,
+            "rpe": 4.5,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 125.0,
+            "reps": 9,
+            "rpe": 5.0,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 50.0,
+            "reps": 2,
+            "rpe": 5.5,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 142.5,
+            "reps": 10,
+            "rpe": 7.5,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 115.0,
+            "reps": 18,
+            "rpe": 6.0,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 130.0,
+            "reps": 6,
+            "rpe": 5.0,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 150.0,
+            "reps": 11,
+            "rpe": 10.0,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 45.0,
+            "reps": 20,
+            "rpe": 8.5,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 20.0,
+            "reps": 9,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 115.0,
+            "reps": 7,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 42.5,
+            "reps": 5,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 80.0,
+            "reps": 5,
+            "exercise": "barbell"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 15232.5
+      }
+    },
+    {
+      "name": "random_0037",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 36,
+            "rpe": 9.5,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 72.5,
+            "reps": 11,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 159,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 65,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 148,
+            "rpe": 1.0,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 19,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 85.0,
+            "reps": 1,
+            "rpe": 1.0,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 4,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 42.5,
+            "reps": 13,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 137.5,
+            "reps": 11,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 14,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 115.0,
+            "reps": 7,
+            "rpe": 3.5,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 232,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 35.0,
+            "reps": 8,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 87.5,
+            "reps": 18,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 77.5,
+            "reps": 3,
+            "rpe": 3.5,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 40.0,
+            "reps": 3,
+            "rpe": 9.0,
+            "exercise": "dumbbell"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 6840.0
+      }
+    },
+    {
+      "name": "random_0038",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 115.0,
+            "reps": 14,
+            "rpe": 8.5,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 105.0,
+            "reps": 10,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 135.0,
+            "reps": 14,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 280,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 37.5,
+            "reps": 7,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 95.0,
+            "reps": 9,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 140.0,
+            "reps": 10,
+            "rpe": 1.5,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 137.5,
+            "reps": 9,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 137.5,
+            "reps": 3,
+            "rpe": 4.5,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 37.5,
+            "reps": 11,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 26,
+            "rpe": 8.5,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 14,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 130.0,
+            "reps": 12,
+            "rpe": 4.5,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 67.5,
+            "reps": 1,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 148,
+            "rpe": 7.0,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 42.5,
+            "reps": 20,
+            "rpe": 5.5,
+            "exercise": "kettle"
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 14,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 125.0,
+            "reps": 15,
+            "rpe": 5.5,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 47.5,
+            "reps": 11,
+            "rpe": 5.5,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 127.5,
+            "reps": 13,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 42.5,
+            "reps": 10,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 70.0,
+            "reps": 7,
+            "rpe": 6.5,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 229,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 117.5,
+            "reps": 8,
+            "rpe": 2.5,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 75.0,
+            "reps": 4,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 75.0,
+            "reps": 16,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 110.0,
+            "reps": 19,
+            "rpe": 9.5,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 87.5,
+            "reps": 12,
+            "exercise": "barbell"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 20792.5
+      }
+    },
+    {
+      "name": "random_0039",
+      "in": {
+        "moves": [
+          {
+            "slug": "barbell",
+            "equipment": "Barbell",
+            "base_kg": 20.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "dumbbell",
+            "equipment": "Dumbbell",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "kettle",
+            "equipment": "Kettlebell",
+            "base_kg": 12.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "machine",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "cable",
+            "equipment": "Cable",
+            "base_kg": 10.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "bodyweight",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": false
+          },
+          {
+            "slug": "hold",
+            "equipment": "Bodyweight",
+            "base_kg": 0.0,
+            "reps": 45,
+            "hold": true,
+            "assisted": false
+          },
+          {
+            "slug": "assisted",
+            "equipment": "Machine",
+            "base_kg": 30.0,
+            "reps": 8,
+            "hold": false,
+            "assisted": true
+          }
+        ],
+        "sets": [
+          {
+            "weight_kg": 35.0,
+            "reps": 15,
+            "rpe": 10.0,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 87.5,
+            "reps": 15,
+            "rpe": 6.0,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 5.0,
+            "reps": 7,
+            "rpe": 2.5,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 122.5,
+            "reps": 3,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 57.5,
+            "reps": 11,
+            "rpe": 6.0,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 135.0,
+            "reps": 6,
+            "rpe": 6.0,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 20.0,
+            "reps": 17,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 55.0,
+            "reps": 16,
+            "rpe": 6.0,
+            "exercise": "machine"
+          },
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 215,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 40.0,
+            "reps": 9,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 37.5,
+            "reps": 12,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 37.5,
+            "reps": 19,
+            "exercise": "dumbbell"
+          },
+          {
+            "weight_kg": 122.5,
+            "reps": 11,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 125.0,
+            "reps": 5,
+            "rpe": 2.0,
+            "exercise": "barbell"
+          },
+          {
+            "weight_kg": 62.5,
+            "reps": 8,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 57.5,
+            "reps": 9,
+            "rpe": 7.5,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 211,
+            "exercise": "hold"
+          },
+          {
+            "weight_kg": 147.5,
+            "reps": 12,
+            "rpe": 1.5,
+            "exercise": "cable"
+          },
+          {
+            "weight_kg": 112.5,
+            "reps": 14,
+            "rpe": 6.5,
+            "exercise": "assisted"
+          },
+          {
+            "weight_kg": 92.5,
+            "reps": 6,
+            "exercise": "bodyweight"
+          },
+          {
+            "weight_kg": 72.5,
+            "reps": 5,
+            "exercise": "assisted"
+          }
+        ]
+      },
+      "out": {
+        "volume_kg": 10432.5
+      }
+    }
+  ]
+}

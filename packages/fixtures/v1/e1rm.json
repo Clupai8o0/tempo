@@ -1,0 +1,727 @@
+{
+  "fn": "e1rm",
+  "version": 1,
+  "source": "kotlin@c625a9b",
+  "cases": [
+    {
+      "name": "single_rep",
+      "in": {
+        "weight_kg": 60.0,
+        "reps": 1
+      },
+      "out": {
+        "e1rm": 60.0
+      }
+    },
+    {
+      "name": "two_reps",
+      "in": {
+        "weight_kg": 60.0,
+        "reps": 2
+      },
+      "out": {
+        "e1rm": 64.0
+      }
+    },
+    {
+      "name": "twelve_reps",
+      "in": {
+        "weight_kg": 60.0,
+        "reps": 12
+      },
+      "out": {
+        "e1rm": 84.0
+      }
+    },
+    {
+      "name": "thirteen_reps",
+      "in": {
+        "weight_kg": 60.0,
+        "reps": 13
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "zero_load",
+      "in": {
+        "weight_kg": 0.0,
+        "reps": 8
+      },
+      "out": {
+        "e1rm": 0.0
+      }
+    },
+    {
+      "name": "negative_load",
+      "in": {
+        "weight_kg": -1.0,
+        "reps": 8
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "zero_reps",
+      "in": {
+        "weight_kg": 60.0,
+        "reps": 0
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "negative_reps",
+      "in": {
+        "weight_kg": 60.0,
+        "reps": -1
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "fractional_load",
+      "in": {
+        "weight_kg": 22.25,
+        "reps": 8
+      },
+      "out": {
+        "e1rm": 28.183333333333334
+      }
+    },
+    {
+      "name": "nan_load",
+      "in": {
+        "weight_kg": "NaN",
+        "reps": 8
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "infinite_load",
+      "in": {
+        "weight_kg": "Infinity",
+        "reps": 8
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "negative_infinite_load",
+      "in": {
+        "weight_kg": "-Infinity",
+        "reps": 8
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0000",
+      "in": {
+        "weight_kg": 235.0,
+        "reps": 4
+      },
+      "out": {
+        "e1rm": 266.3333333333333
+      }
+    },
+    {
+      "name": "random_0001",
+      "in": {
+        "weight_kg": 192.5,
+        "reps": 14
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0002",
+      "in": {
+        "weight_kg": -3.75,
+        "reps": 7
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0003",
+      "in": {
+        "weight_kg": 8.75,
+        "reps": 19
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0004",
+      "in": {
+        "weight_kg": 125.0,
+        "reps": 14
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0005",
+      "in": {
+        "weight_kg": 102.5,
+        "reps": 1
+      },
+      "out": {
+        "e1rm": 102.5
+      }
+    },
+    {
+      "name": "random_0006",
+      "in": {
+        "weight_kg": 45.0,
+        "reps": 13
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0007",
+      "in": {
+        "weight_kg": 230.0,
+        "reps": 11
+      },
+      "out": {
+        "e1rm": 314.3333333333333
+      }
+    },
+    {
+      "name": "random_0008",
+      "in": {
+        "weight_kg": 61.25,
+        "reps": 7
+      },
+      "out": {
+        "e1rm": 75.54166666666667
+      }
+    },
+    {
+      "name": "random_0009",
+      "in": {
+        "weight_kg": 113.75,
+        "reps": 7
+      },
+      "out": {
+        "e1rm": 140.29166666666669
+      }
+    },
+    {
+      "name": "random_0010",
+      "in": {
+        "weight_kg": 171.25,
+        "reps": 20
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0011",
+      "in": {
+        "weight_kg": 12.5,
+        "reps": 7
+      },
+      "out": {
+        "e1rm": 15.416666666666668
+      }
+    },
+    {
+      "name": "random_0012",
+      "in": {
+        "weight_kg": 177.5,
+        "reps": 9
+      },
+      "out": {
+        "e1rm": 230.75
+      }
+    },
+    {
+      "name": "random_0013",
+      "in": {
+        "weight_kg": 71.25,
+        "reps": 14
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0014",
+      "in": {
+        "weight_kg": 122.5,
+        "reps": 21
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0015",
+      "in": {
+        "weight_kg": 131.25,
+        "reps": 11
+      },
+      "out": {
+        "e1rm": 179.375
+      }
+    },
+    {
+      "name": "random_0016",
+      "in": {
+        "weight_kg": 55.0,
+        "reps": 6
+      },
+      "out": {
+        "e1rm": 66.0
+      }
+    },
+    {
+      "name": "random_0017",
+      "in": {
+        "weight_kg": 35.0,
+        "reps": 1
+      },
+      "out": {
+        "e1rm": 35.0
+      }
+    },
+    {
+      "name": "random_0018",
+      "in": {
+        "weight_kg": 47.5,
+        "reps": 8
+      },
+      "out": {
+        "e1rm": 60.166666666666664
+      }
+    },
+    {
+      "name": "random_0019",
+      "in": {
+        "weight_kg": 96.25,
+        "reps": 21
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0020",
+      "in": {
+        "weight_kg": 100.0,
+        "reps": 3
+      },
+      "out": {
+        "e1rm": 110.00000000000001
+      }
+    },
+    {
+      "name": "random_0021",
+      "in": {
+        "weight_kg": 160.0,
+        "reps": 19
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0022",
+      "in": {
+        "weight_kg": 8.75,
+        "reps": 2
+      },
+      "out": {
+        "e1rm": 9.333333333333334
+      }
+    },
+    {
+      "name": "random_0023",
+      "in": {
+        "weight_kg": 11.25,
+        "reps": 15
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0024",
+      "in": {
+        "weight_kg": 170.0,
+        "reps": 15
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0025",
+      "in": {
+        "weight_kg": 207.5,
+        "reps": 19
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0026",
+      "in": {
+        "weight_kg": -1.25,
+        "reps": 20
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0027",
+      "in": {
+        "weight_kg": 218.75,
+        "reps": 2
+      },
+      "out": {
+        "e1rm": 233.33333333333334
+      }
+    },
+    {
+      "name": "random_0028",
+      "in": {
+        "weight_kg": 13.75,
+        "reps": 1
+      },
+      "out": {
+        "e1rm": 13.75
+      }
+    },
+    {
+      "name": "random_0029",
+      "in": {
+        "weight_kg": 221.25,
+        "reps": 17
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0030",
+      "in": {
+        "weight_kg": 96.25,
+        "reps": 18
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0031",
+      "in": {
+        "weight_kg": 222.5,
+        "reps": 4
+      },
+      "out": {
+        "e1rm": 252.16666666666666
+      }
+    },
+    {
+      "name": "random_0032",
+      "in": {
+        "weight_kg": 13.75,
+        "reps": 5
+      },
+      "out": {
+        "e1rm": 16.041666666666668
+      }
+    },
+    {
+      "name": "random_0033",
+      "in": {
+        "weight_kg": 20.0,
+        "reps": 17
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0034",
+      "in": {
+        "weight_kg": 71.25,
+        "reps": 10
+      },
+      "out": {
+        "e1rm": 95.0
+      }
+    },
+    {
+      "name": "random_0035",
+      "in": {
+        "weight_kg": 93.75,
+        "reps": 19
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0036",
+      "in": {
+        "weight_kg": 43.75,
+        "reps": 19
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0037",
+      "in": {
+        "weight_kg": -2.5,
+        "reps": 7
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0038",
+      "in": {
+        "weight_kg": 15.0,
+        "reps": 6
+      },
+      "out": {
+        "e1rm": 18.0
+      }
+    },
+    {
+      "name": "random_0039",
+      "in": {
+        "weight_kg": 45.0,
+        "reps": 16
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0040",
+      "in": {
+        "weight_kg": 192.5,
+        "reps": -1
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0041",
+      "in": {
+        "weight_kg": 63.75,
+        "reps": 10
+      },
+      "out": {
+        "e1rm": 85.0
+      }
+    },
+    {
+      "name": "random_0042",
+      "in": {
+        "weight_kg": 175.0,
+        "reps": 17
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0043",
+      "in": {
+        "weight_kg": 107.5,
+        "reps": 21
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0044",
+      "in": {
+        "weight_kg": 125.0,
+        "reps": 14
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0045",
+      "in": {
+        "weight_kg": 242.5,
+        "reps": 13
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0046",
+      "in": {
+        "weight_kg": 133.75,
+        "reps": 20
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0047",
+      "in": {
+        "weight_kg": 247.5,
+        "reps": 8
+      },
+      "out": {
+        "e1rm": 313.5
+      }
+    },
+    {
+      "name": "random_0048",
+      "in": {
+        "weight_kg": 58.75,
+        "reps": 17
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0049",
+      "in": {
+        "weight_kg": 241.25,
+        "reps": 13
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0050",
+      "in": {
+        "weight_kg": 37.5,
+        "reps": 16
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0051",
+      "in": {
+        "weight_kg": 162.5,
+        "reps": 0
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0052",
+      "in": {
+        "weight_kg": 201.25,
+        "reps": 17
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0053",
+      "in": {
+        "weight_kg": 117.5,
+        "reps": 2
+      },
+      "out": {
+        "e1rm": 125.33333333333333
+      }
+    },
+    {
+      "name": "random_0054",
+      "in": {
+        "weight_kg": 75.0,
+        "reps": 18
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0055",
+      "in": {
+        "weight_kg": 76.25,
+        "reps": 13
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0056",
+      "in": {
+        "weight_kg": 25.0,
+        "reps": 15
+      },
+      "out": {
+        "e1rm": null
+      }
+    },
+    {
+      "name": "random_0057",
+      "in": {
+        "weight_kg": 18.75,
+        "reps": 6
+      },
+      "out": {
+        "e1rm": 22.5
+      }
+    },
+    {
+      "name": "random_0058",
+      "in": {
+        "weight_kg": 132.5,
+        "reps": 11
+      },
+      "out": {
+        "e1rm": 181.08333333333334
+      }
+    },
+    {
+      "name": "random_0059",
+      "in": {
+        "weight_kg": 65.0,
+        "reps": 11
+      },
+      "out": {
+        "e1rm": 88.83333333333333
+      }
+    }
+  ]
+}

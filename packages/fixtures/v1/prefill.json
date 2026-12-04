@@ -1,0 +1,5147 @@
+{
+  "fn": "prefill",
+  "version": 1,
+  "source": "kotlin@c625a9b",
+  "cases": [
+    {
+      "name": "start_weight_and_reps",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 20.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 20.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 20.0,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "best_without_history",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [],
+        "best_kg": 80.0,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 80.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 80.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 80.0,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "zero_best_falls_back_to_start",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [],
+        "best_kg": 0.0,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 20.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 20.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 20.0,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "negative_best_falls_back_to_start",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [],
+        "best_kg": -5.0,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 20.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 20.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 20.0,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "last_sets_keep_individual_weights_and_reps",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 60.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 55.0,
+            "reps": 7
+          },
+          {
+            "weight_kg": 50.0,
+            "reps": 6
+          }
+        ],
+        "best_kg": 100.0,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 60.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 55.0,
+            "reps": 7
+          },
+          {
+            "weight_kg": 50.0,
+            "reps": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "extra_sets_repeat_last_set",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 4,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 60.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 55.0,
+            "reps": 6
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 60.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 55.0,
+            "reps": 6
+          },
+          {
+            "weight_kg": 55.0,
+            "reps": 6
+          },
+          {
+            "weight_kg": 55.0,
+            "reps": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "plan_weight_and_reps_win",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": 10,
+          "weight_kg": 70.0
+        },
+        "last_sets": [
+          {
+            "weight_kg": 60.0,
+            "reps": 8
+          }
+        ],
+        "best_kg": 100.0,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 70.0,
+            "reps": 10
+          },
+          {
+            "weight_kg": 70.0,
+            "reps": 10
+          },
+          {
+            "weight_kg": 70.0,
+            "reps": 10
+          }
+        ]
+      }
+    },
+    {
+      "name": "plan_zero_weight_wins",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": null,
+          "weight_kg": 0.0
+        },
+        "last_sets": [],
+        "best_kg": 100.0,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "plan_reps_only_keeps_last_weight",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": 12,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 60.0,
+            "reps": 8
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 60.0,
+            "reps": 12
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 12
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 12
+          }
+        ]
+      }
+    },
+    {
+      "name": "plan_weight_only_keeps_last_reps",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": null,
+          "weight_kg": 70.0
+        },
+        "last_sets": [
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 70.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 70.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 70.0,
+            "reps": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "bump_applies_to_every_last_set",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 60.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 55.0,
+            "reps": 7
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": 2.5,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 62.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 57.5,
+            "reps": 7
+          },
+          {
+            "weight_kg": 57.5,
+            "reps": 7
+          }
+        ]
+      }
+    },
+    {
+      "name": "quiet_weight_rounds_to_two_point_five",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": null,
+          "weight_kg": 61.25
+        },
+        "last_sets": [],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 55.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 55.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 55.0,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "quiet_applies_after_bump",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": null,
+          "weight_kg": 60.0
+        },
+        "last_sets": [],
+        "best_kg": null,
+        "next_bump_kg": 2.5,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 57.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 57.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 57.5,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "quiet_assisted_adds_help",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "assisted",
+          "equipment": "Machine",
+          "base_kg": 30.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": true
+        },
+        "item": {
+          "sets": 3,
+          "reps": null,
+          "weight_kg": 30.0
+        },
+        "last_sets": [],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 32.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 32.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 32.5,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "assisted_last_and_bump",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "assisted",
+          "equipment": "Machine",
+          "base_kg": 30.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": true
+        },
+        "item": {
+          "sets": 3,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 20.0,
+            "reps": 7
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": 5.0,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 25.0,
+            "reps": 7
+          },
+          {
+            "weight_kg": 25.0,
+            "reps": 7
+          },
+          {
+            "weight_kg": 25.0,
+            "reps": 7
+          }
+        ]
+      }
+    },
+    {
+      "name": "bodyweight_ignores_added_load_and_bump",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "bodyweight",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": null,
+          "weight_kg": 10.0
+        },
+        "last_sets": [],
+        "best_kg": null,
+        "next_bump_kg": 2.5,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "bodyweight_last_added_load_becomes_zero",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "bodyweight",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 10.0,
+            "reps": 10
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 10
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 10
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 10
+          }
+        ]
+      }
+    },
+    {
+      "name": "hold_seconds_from_last",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "hold",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 45,
+          "hold": true,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 60
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 60
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 60
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 60
+          }
+        ]
+      }
+    },
+    {
+      "name": "hold_plan_seconds_win",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "hold",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 45,
+          "hold": true,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": 90,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 60
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 90
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 90
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 90
+          }
+        ]
+      }
+    },
+    {
+      "name": "zero_planned_sets",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 0,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": []
+      }
+    },
+    {
+      "name": "random_0000",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 8,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 17.5,
+            "reps": 15
+          }
+        ],
+        "best_kg": 5.0,
+        "next_bump_kg": null,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 15.0,
+            "reps": 15
+          },
+          {
+            "weight_kg": 15.0,
+            "reps": 15
+          },
+          {
+            "weight_kg": 15.0,
+            "reps": 15
+          },
+          {
+            "weight_kg": 15.0,
+            "reps": 15
+          },
+          {
+            "weight_kg": 15.0,
+            "reps": 15
+          },
+          {
+            "weight_kg": 15.0,
+            "reps": 15
+          },
+          {
+            "weight_kg": 15.0,
+            "reps": 15
+          },
+          {
+            "weight_kg": 15.0,
+            "reps": 15
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0001",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "dumbbell",
+          "equipment": "Dumbbell",
+          "base_kg": 10.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 7,
+          "reps": 11,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 12.5,
+            "reps": 1
+          }
+        ],
+        "best_kg": 27.5,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 12.5,
+            "reps": 11
+          },
+          {
+            "weight_kg": 12.5,
+            "reps": 11
+          },
+          {
+            "weight_kg": 12.5,
+            "reps": 11
+          },
+          {
+            "weight_kg": 12.5,
+            "reps": 11
+          },
+          {
+            "weight_kg": 12.5,
+            "reps": 11
+          },
+          {
+            "weight_kg": 12.5,
+            "reps": 11
+          },
+          {
+            "weight_kg": 12.5,
+            "reps": 11
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0002",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "kettle",
+          "equipment": "Kettlebell",
+          "base_kg": 12.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 1,
+          "reps": 27,
+          "weight_kg": null
+        },
+        "last_sets": [],
+        "best_kg": 77.5,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 77.5,
+            "reps": 27
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0003",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "machine",
+          "equipment": "Machine",
+          "base_kg": 30.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 4,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 117.5,
+            "reps": 14
+          },
+          {
+            "weight_kg": 45.0,
+            "reps": 9
+          },
+          {
+            "weight_kg": 145.0,
+            "reps": 3
+          },
+          {
+            "weight_kg": 62.5,
+            "reps": 2,
+            "rpe": 4.5
+          }
+        ],
+        "best_kg": 180.0,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 117.5,
+            "reps": 14
+          },
+          {
+            "weight_kg": 45.0,
+            "reps": 9
+          },
+          {
+            "weight_kg": 145.0,
+            "reps": 3
+          },
+          {
+            "weight_kg": 62.5,
+            "reps": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0004",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "cable",
+          "equipment": "Cable",
+          "base_kg": 10.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 6,
+          "reps": 23,
+          "weight_kg": 95.0
+        },
+        "last_sets": [
+          {
+            "weight_kg": 37.5,
+            "reps": 7,
+            "rpe": 7.0
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": 2.5,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 97.5,
+            "reps": 23
+          },
+          {
+            "weight_kg": 97.5,
+            "reps": 23
+          },
+          {
+            "weight_kg": 97.5,
+            "reps": 23
+          },
+          {
+            "weight_kg": 97.5,
+            "reps": 23
+          },
+          {
+            "weight_kg": 97.5,
+            "reps": 23
+          },
+          {
+            "weight_kg": 97.5,
+            "reps": 23
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0005",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "bodyweight",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 8,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 77.5,
+            "reps": 11
+          },
+          {
+            "weight_kg": 135.0,
+            "reps": 20
+          },
+          {
+            "weight_kg": 62.5,
+            "reps": 13,
+            "rpe": 2.0
+          },
+          {
+            "weight_kg": 132.5,
+            "reps": 18,
+            "rpe": 10.0
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 11
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 20
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 13
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 18
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 18
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 18
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 18
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 18
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0006",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "hold",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 45,
+          "hold": true,
+          "assisted": false
+        },
+        "item": {
+          "sets": 6,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 163,
+            "rpe": 6.5
+          }
+        ],
+        "best_kg": 177.5,
+        "next_bump_kg": null,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 163
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 163
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 163
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 163
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 163
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 163
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0007",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "assisted",
+          "equipment": "Machine",
+          "base_kg": 30.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": true
+        },
+        "item": {
+          "sets": 4,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 77.5,
+            "reps": 18,
+            "rpe": 2.5
+          },
+          {
+            "weight_kg": 2.5,
+            "reps": 7
+          }
+        ],
+        "best_kg": 30.0,
+        "next_bump_kg": 0.0,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 85.0,
+            "reps": 18
+          },
+          {
+            "weight_kg": 2.5,
+            "reps": 7
+          },
+          {
+            "weight_kg": 2.5,
+            "reps": 7
+          },
+          {
+            "weight_kg": 2.5,
+            "reps": 7
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0008",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 4,
+          "reps": 29,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 90.0,
+            "reps": 4,
+            "rpe": 1.0
+          },
+          {
+            "weight_kg": 40.0,
+            "reps": 12,
+            "rpe": 6.0
+          }
+        ],
+        "best_kg": 115.0,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 90.0,
+            "reps": 29
+          },
+          {
+            "weight_kg": 40.0,
+            "reps": 29
+          },
+          {
+            "weight_kg": 40.0,
+            "reps": 29
+          },
+          {
+            "weight_kg": 40.0,
+            "reps": 29
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0009",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "dumbbell",
+          "equipment": "Dumbbell",
+          "base_kg": 10.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 8,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 10.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0010",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "kettle",
+          "equipment": "Kettlebell",
+          "base_kg": 12.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 7,
+          "reps": null,
+          "weight_kg": 105.0
+        },
+        "last_sets": [
+          {
+            "weight_kg": 7.5,
+            "reps": 11,
+            "rpe": 8.5
+          },
+          {
+            "weight_kg": 120.0,
+            "reps": 4
+          },
+          {
+            "weight_kg": 40.0,
+            "reps": 19
+          },
+          {
+            "weight_kg": 85.0,
+            "reps": 14
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 95.0,
+            "reps": 11
+          },
+          {
+            "weight_kg": 95.0,
+            "reps": 4
+          },
+          {
+            "weight_kg": 95.0,
+            "reps": 19
+          },
+          {
+            "weight_kg": 95.0,
+            "reps": 14
+          },
+          {
+            "weight_kg": 95.0,
+            "reps": 14
+          },
+          {
+            "weight_kg": 95.0,
+            "reps": 14
+          },
+          {
+            "weight_kg": 95.0,
+            "reps": 14
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0011",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "machine",
+          "equipment": "Machine",
+          "base_kg": 30.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 8,
+          "reps": null,
+          "weight_kg": 30.0
+        },
+        "last_sets": [],
+        "best_kg": null,
+        "next_bump_kg": 2.5,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 32.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 32.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 32.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 32.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 32.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 32.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 32.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 32.5,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0012",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "cable",
+          "equipment": "Cable",
+          "base_kg": 10.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 6,
+          "reps": 20,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 105.0,
+            "reps": 6
+          },
+          {
+            "weight_kg": 50.0,
+            "reps": 17
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": 5.0,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 110.0,
+            "reps": 20
+          },
+          {
+            "weight_kg": 55.0,
+            "reps": 20
+          },
+          {
+            "weight_kg": 55.0,
+            "reps": 20
+          },
+          {
+            "weight_kg": 55.0,
+            "reps": 20
+          },
+          {
+            "weight_kg": 55.0,
+            "reps": 20
+          },
+          {
+            "weight_kg": 55.0,
+            "reps": 20
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0013",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "bodyweight",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 6,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 80.0,
+            "reps": 15,
+            "rpe": 7.5
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 4
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 15
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 4
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 4
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 4
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 4
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 4
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0014",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "hold",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 45,
+          "hold": true,
+          "assisted": false
+        },
+        "item": {
+          "sets": 1,
+          "reps": 14,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 161,
+            "rpe": 1.0
+          }
+        ],
+        "best_kg": 60.0,
+        "next_bump_kg": null,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 14
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0015",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "assisted",
+          "equipment": "Machine",
+          "base_kg": 30.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": true
+        },
+        "item": {
+          "sets": 1,
+          "reps": null,
+          "weight_kg": 120.0
+        },
+        "last_sets": [
+          {
+            "weight_kg": 70.0,
+            "reps": 16
+          }
+        ],
+        "best_kg": 162.5,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 120.0,
+            "reps": 16
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0016",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 5,
+          "reps": null,
+          "weight_kg": 90.0
+        },
+        "last_sets": [],
+        "best_kg": 47.5,
+        "next_bump_kg": 1.25,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 82.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 82.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 82.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 82.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 82.5,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0017",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "dumbbell",
+          "equipment": "Dumbbell",
+          "base_kg": 10.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": 23,
+          "weight_kg": 130.0
+        },
+        "last_sets": [
+          {
+            "weight_kg": 62.5,
+            "reps": 11
+          },
+          {
+            "weight_kg": 122.5,
+            "reps": 4
+          },
+          {
+            "weight_kg": 130.0,
+            "reps": 20
+          },
+          {
+            "weight_kg": 67.5,
+            "reps": 11,
+            "rpe": 6.0
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": 3.75,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 133.75,
+            "reps": 23
+          },
+          {
+            "weight_kg": 133.75,
+            "reps": 23
+          },
+          {
+            "weight_kg": 133.75,
+            "reps": 23
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0018",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "kettle",
+          "equipment": "Kettlebell",
+          "base_kg": 12.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 7,
+          "reps": 10,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 97.5,
+            "reps": 4,
+            "rpe": 1.0
+          },
+          {
+            "weight_kg": 85.0,
+            "reps": 9
+          },
+          {
+            "weight_kg": 135.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 77.5,
+            "reps": 7,
+            "rpe": 2.0
+          }
+        ],
+        "best_kg": 137.5,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 97.5,
+            "reps": 10
+          },
+          {
+            "weight_kg": 85.0,
+            "reps": 10
+          },
+          {
+            "weight_kg": 135.0,
+            "reps": 10
+          },
+          {
+            "weight_kg": 77.5,
+            "reps": 10
+          },
+          {
+            "weight_kg": 77.5,
+            "reps": 10
+          },
+          {
+            "weight_kg": 77.5,
+            "reps": 10
+          },
+          {
+            "weight_kg": 77.5,
+            "reps": 10
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0019",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "machine",
+          "equipment": "Machine",
+          "base_kg": 30.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 1,
+          "reps": null,
+          "weight_kg": 107.5
+        },
+        "last_sets": [
+          {
+            "weight_kg": 100.0,
+            "reps": 20
+          },
+          {
+            "weight_kg": 40.0,
+            "reps": 13
+          },
+          {
+            "weight_kg": 5.0,
+            "reps": 13
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": 0.0,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 97.5,
+            "reps": 20
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0020",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "cable",
+          "equipment": "Cable",
+          "base_kg": 10.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": 4,
+          "weight_kg": null
+        },
+        "last_sets": [],
+        "best_kg": 110.0,
+        "next_bump_kg": 5.0,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 102.5,
+            "reps": 4
+          },
+          {
+            "weight_kg": 102.5,
+            "reps": 4
+          },
+          {
+            "weight_kg": 102.5,
+            "reps": 4
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0021",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "bodyweight",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 8,
+          "reps": 13,
+          "weight_kg": null
+        },
+        "last_sets": [],
+        "best_kg": 137.5,
+        "next_bump_kg": 0.0,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 13
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 13
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 13
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 13
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 13
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 13
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 13
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 13
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0022",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "hold",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 45,
+          "hold": true,
+          "assisted": false
+        },
+        "item": {
+          "sets": 1,
+          "reps": null,
+          "weight_kg": 92.5
+        },
+        "last_sets": [
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 61
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 298
+          }
+        ],
+        "best_kg": 70.0,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 61
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0023",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "assisted",
+          "equipment": "Machine",
+          "base_kg": 30.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": true
+        },
+        "item": {
+          "sets": 3,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 75.0,
+            "reps": 17
+          },
+          {
+            "weight_kg": 20.0,
+            "reps": 4
+          }
+        ],
+        "best_kg": 87.5,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 75.0,
+            "reps": 17
+          },
+          {
+            "weight_kg": 20.0,
+            "reps": 4
+          },
+          {
+            "weight_kg": 20.0,
+            "reps": 4
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0024",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 2,
+          "reps": 11,
+          "weight_kg": 10.0
+        },
+        "last_sets": [],
+        "best_kg": 135.0,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 10.0,
+            "reps": 11
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 11
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0025",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "dumbbell",
+          "equipment": "Dumbbell",
+          "base_kg": 10.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 4,
+          "reps": 5,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 102.5,
+            "reps": 1
+          },
+          {
+            "weight_kg": 102.5,
+            "reps": 18
+          },
+          {
+            "weight_kg": 70.0,
+            "reps": 7
+          },
+          {
+            "weight_kg": 80.0,
+            "reps": 11,
+            "rpe": 9.0
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": 2.5,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 95.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 95.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 65.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 75.0,
+            "reps": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0026",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "kettle",
+          "equipment": "Kettlebell",
+          "base_kg": 12.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 1,
+          "reps": 6,
+          "weight_kg": null
+        },
+        "last_sets": [],
+        "best_kg": 182.5,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 182.5,
+            "reps": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0027",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "machine",
+          "equipment": "Machine",
+          "base_kg": 30.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 6,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 132.5,
+            "reps": 17,
+            "rpe": 8.0
+          },
+          {
+            "weight_kg": 125.0,
+            "reps": 20
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 132.5,
+            "reps": 17
+          },
+          {
+            "weight_kg": 125.0,
+            "reps": 20
+          },
+          {
+            "weight_kg": 125.0,
+            "reps": 20
+          },
+          {
+            "weight_kg": 125.0,
+            "reps": 20
+          },
+          {
+            "weight_kg": 125.0,
+            "reps": 20
+          },
+          {
+            "weight_kg": 125.0,
+            "reps": 20
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0028",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "cable",
+          "equipment": "Cable",
+          "base_kg": 10.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 6,
+          "reps": 21,
+          "weight_kg": 142.5
+        },
+        "last_sets": [
+          {
+            "weight_kg": 100.0,
+            "reps": 1,
+            "rpe": 2.0
+          },
+          {
+            "weight_kg": 57.5,
+            "reps": 15
+          },
+          {
+            "weight_kg": 92.5,
+            "reps": 15
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": 0.0,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 142.5,
+            "reps": 21
+          },
+          {
+            "weight_kg": 142.5,
+            "reps": 21
+          },
+          {
+            "weight_kg": 142.5,
+            "reps": 21
+          },
+          {
+            "weight_kg": 142.5,
+            "reps": 21
+          },
+          {
+            "weight_kg": 142.5,
+            "reps": 21
+          },
+          {
+            "weight_kg": 142.5,
+            "reps": 21
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0029",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "bodyweight",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 6,
+          "reps": null,
+          "weight_kg": 77.5
+        },
+        "last_sets": [],
+        "best_kg": null,
+        "next_bump_kg": 3.75,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0030",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "hold",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 45,
+          "hold": true,
+          "assisted": false
+        },
+        "item": {
+          "sets": 4,
+          "reps": 21,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 282,
+            "rpe": 1.5
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 194,
+            "rpe": 1.5
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 66
+          }
+        ],
+        "best_kg": 45.0,
+        "next_bump_kg": 5.0,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 21
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 21
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 21
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 21
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0031",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "assisted",
+          "equipment": "Machine",
+          "base_kg": 30.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": true
+        },
+        "item": {
+          "sets": 7,
+          "reps": 23,
+          "weight_kg": 57.5
+        },
+        "last_sets": [
+          {
+            "weight_kg": 25.0,
+            "reps": 15,
+            "rpe": 7.0
+          },
+          {
+            "weight_kg": 125.0,
+            "reps": 5,
+            "rpe": 2.5
+          },
+          {
+            "weight_kg": 150.0,
+            "reps": 6
+          },
+          {
+            "weight_kg": 62.5,
+            "reps": 18,
+            "rpe": 3.0
+          }
+        ],
+        "best_kg": 177.5,
+        "next_bump_kg": 0.0,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 65.0,
+            "reps": 23
+          },
+          {
+            "weight_kg": 65.0,
+            "reps": 23
+          },
+          {
+            "weight_kg": 65.0,
+            "reps": 23
+          },
+          {
+            "weight_kg": 65.0,
+            "reps": 23
+          },
+          {
+            "weight_kg": 65.0,
+            "reps": 23
+          },
+          {
+            "weight_kg": 65.0,
+            "reps": 23
+          },
+          {
+            "weight_kg": 65.0,
+            "reps": 23
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0032",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 1,
+          "reps": 24,
+          "weight_kg": 75.0
+        },
+        "last_sets": [
+          {
+            "weight_kg": 52.5,
+            "reps": 4,
+            "rpe": 1.0
+          }
+        ],
+        "best_kg": 200.0,
+        "next_bump_kg": null,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 67.5,
+            "reps": 24
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0033",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "dumbbell",
+          "equipment": "Dumbbell",
+          "base_kg": 10.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 8,
+          "reps": 27,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 150.0,
+            "reps": 10,
+            "rpe": 4.0
+          },
+          {
+            "weight_kg": 87.5,
+            "reps": 13
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": 3.75,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 137.5,
+            "reps": 27
+          },
+          {
+            "weight_kg": 82.5,
+            "reps": 27
+          },
+          {
+            "weight_kg": 82.5,
+            "reps": 27
+          },
+          {
+            "weight_kg": 82.5,
+            "reps": 27
+          },
+          {
+            "weight_kg": 82.5,
+            "reps": 27
+          },
+          {
+            "weight_kg": 82.5,
+            "reps": 27
+          },
+          {
+            "weight_kg": 82.5,
+            "reps": 27
+          },
+          {
+            "weight_kg": 82.5,
+            "reps": 27
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0034",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "kettle",
+          "equipment": "Kettlebell",
+          "base_kg": 12.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 2,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 102.5,
+            "reps": 3
+          },
+          {
+            "weight_kg": 30.0,
+            "reps": 11
+          },
+          {
+            "weight_kg": 97.5,
+            "reps": 15
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": 1.25,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 103.75,
+            "reps": 3
+          },
+          {
+            "weight_kg": 31.25,
+            "reps": 11
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0035",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "machine",
+          "equipment": "Machine",
+          "base_kg": 30.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 2,
+          "reps": 30,
+          "weight_kg": null
+        },
+        "last_sets": [],
+        "best_kg": null,
+        "next_bump_kg": 0.0,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 30.0,
+            "reps": 30
+          },
+          {
+            "weight_kg": 30.0,
+            "reps": 30
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0036",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "cable",
+          "equipment": "Cable",
+          "base_kg": 10.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": 1,
+          "weight_kg": 137.5
+        },
+        "last_sets": [
+          {
+            "weight_kg": 87.5,
+            "reps": 7,
+            "rpe": 5.0
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 125.0,
+            "reps": 1
+          },
+          {
+            "weight_kg": 125.0,
+            "reps": 1
+          },
+          {
+            "weight_kg": 125.0,
+            "reps": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0037",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "bodyweight",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 4,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 32.5,
+            "reps": 8
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": 5.0,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0038",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "hold",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 45,
+          "hold": true,
+          "assisted": false
+        },
+        "item": {
+          "sets": 4,
+          "reps": null,
+          "weight_kg": 135.0
+        },
+        "last_sets": [
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 3
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 140
+          }
+        ],
+        "best_kg": 187.5,
+        "next_bump_kg": null,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 3
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 140
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 140
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 140
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0039",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "assisted",
+          "equipment": "Machine",
+          "base_kg": 30.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": true
+        },
+        "item": {
+          "sets": 4,
+          "reps": 17,
+          "weight_kg": 85.0
+        },
+        "last_sets": [
+          {
+            "weight_kg": 70.0,
+            "reps": 19,
+            "rpe": 6.0
+          }
+        ],
+        "best_kg": 12.5,
+        "next_bump_kg": 1.25,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 86.25,
+            "reps": 17
+          },
+          {
+            "weight_kg": 86.25,
+            "reps": 17
+          },
+          {
+            "weight_kg": 86.25,
+            "reps": 17
+          },
+          {
+            "weight_kg": 86.25,
+            "reps": 17
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0040",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [],
+        "best_kg": 185.0,
+        "next_bump_kg": 3.75,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 188.75,
+            "reps": 8
+          },
+          {
+            "weight_kg": 188.75,
+            "reps": 8
+          },
+          {
+            "weight_kg": 188.75,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0041",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "dumbbell",
+          "equipment": "Dumbbell",
+          "base_kg": 10.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 8,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [],
+        "best_kg": null,
+        "next_bump_kg": 0.0,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 10.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0042",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "kettle",
+          "equipment": "Kettlebell",
+          "base_kg": 12.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 7,
+          "reps": 22,
+          "weight_kg": 35.0
+        },
+        "last_sets": [],
+        "best_kg": 72.5,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 35.0,
+            "reps": 22
+          },
+          {
+            "weight_kg": 35.0,
+            "reps": 22
+          },
+          {
+            "weight_kg": 35.0,
+            "reps": 22
+          },
+          {
+            "weight_kg": 35.0,
+            "reps": 22
+          },
+          {
+            "weight_kg": 35.0,
+            "reps": 22
+          },
+          {
+            "weight_kg": 35.0,
+            "reps": 22
+          },
+          {
+            "weight_kg": 35.0,
+            "reps": 22
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0043",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "machine",
+          "equipment": "Machine",
+          "base_kg": 30.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 5,
+          "reps": 9,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 22.5,
+            "reps": 3,
+            "rpe": 2.0
+          }
+        ],
+        "best_kg": 177.5,
+        "next_bump_kg": 5.0,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 25.0,
+            "reps": 9
+          },
+          {
+            "weight_kg": 25.0,
+            "reps": 9
+          },
+          {
+            "weight_kg": 25.0,
+            "reps": 9
+          },
+          {
+            "weight_kg": 25.0,
+            "reps": 9
+          },
+          {
+            "weight_kg": 25.0,
+            "reps": 9
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0044",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "cable",
+          "equipment": "Cable",
+          "base_kg": 10.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 2,
+          "reps": 13,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 82.5,
+            "reps": 16,
+            "rpe": 6.0
+          },
+          {
+            "weight_kg": 42.5,
+            "reps": 18
+          },
+          {
+            "weight_kg": 17.5,
+            "reps": 2
+          },
+          {
+            "weight_kg": 70.0,
+            "reps": 17,
+            "rpe": 1.5
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 82.5,
+            "reps": 13
+          },
+          {
+            "weight_kg": 42.5,
+            "reps": 13
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0045",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "bodyweight",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 7,
+          "reps": 29,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 135.0,
+            "reps": 4
+          },
+          {
+            "weight_kg": 40.0,
+            "reps": 20,
+            "rpe": 6.0
+          },
+          {
+            "weight_kg": 17.5,
+            "reps": 11,
+            "rpe": 9.5
+          },
+          {
+            "weight_kg": 95.0,
+            "reps": 2,
+            "rpe": 2.0
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 29
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 29
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 29
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 29
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 29
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 29
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 29
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0046",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "hold",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 45,
+          "hold": true,
+          "assisted": false
+        },
+        "item": {
+          "sets": 2,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 173,
+            "rpe": 4.5
+          },
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 15
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 242,
+            "rpe": 8.5
+          }
+        ],
+        "best_kg": 52.5,
+        "next_bump_kg": null,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 173
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 15
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0047",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "assisted",
+          "equipment": "Machine",
+          "base_kg": 30.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": true
+        },
+        "item": {
+          "sets": 3,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 150.0,
+            "reps": 13,
+            "rpe": 8.5
+          },
+          {
+            "weight_kg": 90.0,
+            "reps": 2,
+            "rpe": 4.0
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": 0.0,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 167.5,
+            "reps": 13
+          },
+          {
+            "weight_kg": 100.0,
+            "reps": 2
+          },
+          {
+            "weight_kg": 100.0,
+            "reps": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0048",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 6,
+          "reps": null,
+          "weight_kg": 50.0
+        },
+        "last_sets": [
+          {
+            "weight_kg": 92.5,
+            "reps": 5
+          },
+          {
+            "weight_kg": 105.0,
+            "reps": 1,
+            "rpe": 2.5
+          },
+          {
+            "weight_kg": 7.5,
+            "reps": 4,
+            "rpe": 5.0
+          },
+          {
+            "weight_kg": 125.0,
+            "reps": 10
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": 0.0,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 45.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 45.0,
+            "reps": 1
+          },
+          {
+            "weight_kg": 45.0,
+            "reps": 4
+          },
+          {
+            "weight_kg": 45.0,
+            "reps": 10
+          },
+          {
+            "weight_kg": 45.0,
+            "reps": 10
+          },
+          {
+            "weight_kg": 45.0,
+            "reps": 10
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0049",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "dumbbell",
+          "equipment": "Dumbbell",
+          "base_kg": 10.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 1,
+          "reps": 17,
+          "weight_kg": 2.5
+        },
+        "last_sets": [],
+        "best_kg": null,
+        "next_bump_kg": 1.25,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 3.75,
+            "reps": 17
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0050",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "kettle",
+          "equipment": "Kettlebell",
+          "base_kg": 12.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 6,
+          "reps": null,
+          "weight_kg": 77.5
+        },
+        "last_sets": [
+          {
+            "weight_kg": 57.5,
+            "reps": 2,
+            "rpe": 8.0
+          },
+          {
+            "weight_kg": 57.5,
+            "reps": 4
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 70.0,
+            "reps": 2
+          },
+          {
+            "weight_kg": 70.0,
+            "reps": 4
+          },
+          {
+            "weight_kg": 70.0,
+            "reps": 4
+          },
+          {
+            "weight_kg": 70.0,
+            "reps": 4
+          },
+          {
+            "weight_kg": 70.0,
+            "reps": 4
+          },
+          {
+            "weight_kg": 70.0,
+            "reps": 4
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0051",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "machine",
+          "equipment": "Machine",
+          "base_kg": 30.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 7,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [],
+        "best_kg": null,
+        "next_bump_kg": 5.0,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 32.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 32.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 32.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 32.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 32.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 32.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 32.5,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0052",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "cable",
+          "equipment": "Cable",
+          "base_kg": 10.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 6,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 137.5,
+            "reps": 10
+          },
+          {
+            "weight_kg": 75.0,
+            "reps": 11,
+            "rpe": 1.0
+          },
+          {
+            "weight_kg": 130.0,
+            "reps": 16,
+            "rpe": 2.0
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 137.5,
+            "reps": 10
+          },
+          {
+            "weight_kg": 75.0,
+            "reps": 11
+          },
+          {
+            "weight_kg": 130.0,
+            "reps": 16
+          },
+          {
+            "weight_kg": 130.0,
+            "reps": 16
+          },
+          {
+            "weight_kg": 130.0,
+            "reps": 16
+          },
+          {
+            "weight_kg": 130.0,
+            "reps": 16
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0053",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "bodyweight",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 8,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 12.5,
+            "reps": 8,
+            "rpe": 8.0
+          },
+          {
+            "weight_kg": 130.0,
+            "reps": 11,
+            "rpe": 2.5
+          },
+          {
+            "weight_kg": 120.0,
+            "reps": 14,
+            "rpe": 5.5
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 11
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 14
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 14
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 14
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 14
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 14
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 14
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0054",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "hold",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 45,
+          "hold": true,
+          "assisted": false
+        },
+        "item": {
+          "sets": 8,
+          "reps": 26,
+          "weight_kg": 30.0
+        },
+        "last_sets": [
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 288
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 77,
+            "rpe": 3.5
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": 2.5,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 26
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 26
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 26
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 26
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 26
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 26
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 26
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 26
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0055",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "assisted",
+          "equipment": "Machine",
+          "base_kg": 30.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": true
+        },
+        "item": {
+          "sets": 7,
+          "reps": 29,
+          "weight_kg": null
+        },
+        "last_sets": [],
+        "best_kg": 175.0,
+        "next_bump_kg": 5.0,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 200.0,
+            "reps": 29
+          },
+          {
+            "weight_kg": 200.0,
+            "reps": 29
+          },
+          {
+            "weight_kg": 200.0,
+            "reps": 29
+          },
+          {
+            "weight_kg": 200.0,
+            "reps": 29
+          },
+          {
+            "weight_kg": 200.0,
+            "reps": 29
+          },
+          {
+            "weight_kg": 200.0,
+            "reps": 29
+          },
+          {
+            "weight_kg": 200.0,
+            "reps": 29
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0056",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 1,
+          "reps": 1,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 102.5,
+            "reps": 20
+          },
+          {
+            "weight_kg": 17.5,
+            "reps": 5,
+            "rpe": 1.0
+          },
+          {
+            "weight_kg": 52.5,
+            "reps": 1
+          },
+          {
+            "weight_kg": 147.5,
+            "reps": 2
+          }
+        ],
+        "best_kg": 187.5,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 102.5,
+            "reps": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0057",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "dumbbell",
+          "equipment": "Dumbbell",
+          "base_kg": 10.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 6,
+          "reps": 25,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 142.5,
+            "reps": 19,
+            "rpe": 8.5
+          },
+          {
+            "weight_kg": 35.0,
+            "reps": 3,
+            "rpe": 3.0
+          },
+          {
+            "weight_kg": 77.5,
+            "reps": 19,
+            "rpe": 8.5
+          },
+          {
+            "weight_kg": 40.0,
+            "reps": 20,
+            "rpe": 9.5
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 142.5,
+            "reps": 25
+          },
+          {
+            "weight_kg": 35.0,
+            "reps": 25
+          },
+          {
+            "weight_kg": 77.5,
+            "reps": 25
+          },
+          {
+            "weight_kg": 40.0,
+            "reps": 25
+          },
+          {
+            "weight_kg": 40.0,
+            "reps": 25
+          },
+          {
+            "weight_kg": 40.0,
+            "reps": 25
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0058",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "kettle",
+          "equipment": "Kettlebell",
+          "base_kg": 12.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 22.5,
+            "reps": 8,
+            "rpe": 3.5
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": 2.5,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 22.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 22.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 22.5,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0059",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "machine",
+          "equipment": "Machine",
+          "base_kg": 30.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 5,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 35.0,
+            "reps": 11,
+            "rpe": 7.0
+          },
+          {
+            "weight_kg": 80.0,
+            "reps": 12,
+            "rpe": 3.5
+          },
+          {
+            "weight_kg": 17.5,
+            "reps": 16
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": 0.0,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 32.5,
+            "reps": 11
+          },
+          {
+            "weight_kg": 72.5,
+            "reps": 12
+          },
+          {
+            "weight_kg": 15.0,
+            "reps": 16
+          },
+          {
+            "weight_kg": 15.0,
+            "reps": 16
+          },
+          {
+            "weight_kg": 15.0,
+            "reps": 16
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0060",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "cable",
+          "equipment": "Cable",
+          "base_kg": 10.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": 17,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 115.0,
+            "reps": 11
+          },
+          {
+            "weight_kg": 140.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 55.0,
+            "reps": 12
+          }
+        ],
+        "best_kg": 52.5,
+        "next_bump_kg": null,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 102.5,
+            "reps": 17
+          },
+          {
+            "weight_kg": 125.0,
+            "reps": 17
+          },
+          {
+            "weight_kg": 50.0,
+            "reps": 17
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0061",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "bodyweight",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": null,
+          "weight_kg": 82.5
+        },
+        "last_sets": [
+          {
+            "weight_kg": 90.0,
+            "reps": 2,
+            "rpe": 2.0
+          }
+        ],
+        "best_kg": 50.0,
+        "next_bump_kg": 5.0,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 2
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 2
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0062",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "hold",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 45,
+          "hold": true,
+          "assisted": false
+        },
+        "item": {
+          "sets": 6,
+          "reps": 28,
+          "weight_kg": 40.0
+        },
+        "last_sets": [
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 37,
+            "rpe": 3.5
+          },
+          {
+            "weight_kg": 2.5,
+            "hold_seconds": 248,
+            "rpe": 8.0
+          },
+          {
+            "weight_kg": 5.0,
+            "hold_seconds": 135
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 28
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 28
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 28
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 28
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 28
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 28
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0063",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "assisted",
+          "equipment": "Machine",
+          "base_kg": 30.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": true
+        },
+        "item": {
+          "sets": 7,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 95.0,
+            "reps": 13,
+            "rpe": 7.0
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": 3.75,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 98.75,
+            "reps": 13
+          },
+          {
+            "weight_kg": 98.75,
+            "reps": 13
+          },
+          {
+            "weight_kg": 98.75,
+            "reps": 13
+          },
+          {
+            "weight_kg": 98.75,
+            "reps": 13
+          },
+          {
+            "weight_kg": 98.75,
+            "reps": 13
+          },
+          {
+            "weight_kg": 98.75,
+            "reps": 13
+          },
+          {
+            "weight_kg": 98.75,
+            "reps": 13
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0064",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 7,
+          "reps": 22,
+          "weight_kg": 2.5
+        },
+        "last_sets": [
+          {
+            "weight_kg": 92.5,
+            "reps": 19,
+            "rpe": 7.5
+          },
+          {
+            "weight_kg": 15.0,
+            "reps": 7,
+            "rpe": 5.0
+          },
+          {
+            "weight_kg": 135.0,
+            "reps": 2,
+            "rpe": 3.0
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": 1.25,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 2.5,
+            "reps": 22
+          },
+          {
+            "weight_kg": 2.5,
+            "reps": 22
+          },
+          {
+            "weight_kg": 2.5,
+            "reps": 22
+          },
+          {
+            "weight_kg": 2.5,
+            "reps": 22
+          },
+          {
+            "weight_kg": 2.5,
+            "reps": 22
+          },
+          {
+            "weight_kg": 2.5,
+            "reps": 22
+          },
+          {
+            "weight_kg": 2.5,
+            "reps": 22
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0065",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "dumbbell",
+          "equipment": "Dumbbell",
+          "base_kg": 10.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 1,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 70.0,
+            "reps": 10,
+            "rpe": 5.0
+          },
+          {
+            "weight_kg": 52.5,
+            "reps": 14
+          },
+          {
+            "weight_kg": 75.0,
+            "reps": 13
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 62.5,
+            "reps": 10
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0066",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "kettle",
+          "equipment": "Kettlebell",
+          "base_kg": 12.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": 26,
+          "weight_kg": 122.5
+        },
+        "last_sets": [
+          {
+            "weight_kg": 40.0,
+            "reps": 7,
+            "rpe": 10.0
+          }
+        ],
+        "best_kg": 85.0,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 122.5,
+            "reps": 26
+          },
+          {
+            "weight_kg": 122.5,
+            "reps": 26
+          },
+          {
+            "weight_kg": 122.5,
+            "reps": 26
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0067",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "machine",
+          "equipment": "Machine",
+          "base_kg": 30.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 5,
+          "reps": null,
+          "weight_kg": 45.0
+        },
+        "last_sets": [
+          {
+            "weight_kg": 105.0,
+            "reps": 15,
+            "rpe": 6.5
+          }
+        ],
+        "best_kg": 190.0,
+        "next_bump_kg": 1.25,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 46.25,
+            "reps": 15
+          },
+          {
+            "weight_kg": 46.25,
+            "reps": 15
+          },
+          {
+            "weight_kg": 46.25,
+            "reps": 15
+          },
+          {
+            "weight_kg": 46.25,
+            "reps": 15
+          },
+          {
+            "weight_kg": 46.25,
+            "reps": 15
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0068",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "cable",
+          "equipment": "Cable",
+          "base_kg": 10.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 5,
+          "reps": 19,
+          "weight_kg": 142.5
+        },
+        "last_sets": [
+          {
+            "weight_kg": 107.5,
+            "reps": 7
+          },
+          {
+            "weight_kg": 140.0,
+            "reps": 14,
+            "rpe": 3.0
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": 2.5,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 130.0,
+            "reps": 19
+          },
+          {
+            "weight_kg": 130.0,
+            "reps": 19
+          },
+          {
+            "weight_kg": 130.0,
+            "reps": 19
+          },
+          {
+            "weight_kg": 130.0,
+            "reps": 19
+          },
+          {
+            "weight_kg": 130.0,
+            "reps": 19
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0069",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "bodyweight",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": 9,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 47.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 27.5,
+            "reps": 6,
+            "rpe": 6.0
+          },
+          {
+            "weight_kg": 100.0,
+            "reps": 17
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": 1.25,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 9
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 9
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 9
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0070",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "hold",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 45,
+          "hold": true,
+          "assisted": false
+        },
+        "item": {
+          "sets": 4,
+          "reps": 25,
+          "weight_kg": null
+        },
+        "last_sets": [],
+        "best_kg": 92.5,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 25
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 25
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 25
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 25
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0071",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "assisted",
+          "equipment": "Machine",
+          "base_kg": 30.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": true
+        },
+        "item": {
+          "sets": 2,
+          "reps": 7,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 55.0,
+            "reps": 13
+          },
+          {
+            "weight_kg": 110.0,
+            "reps": 1,
+            "rpe": 7.0
+          },
+          {
+            "weight_kg": 32.5,
+            "reps": 18,
+            "rpe": 8.5
+          },
+          {
+            "weight_kg": 70.0,
+            "reps": 17
+          }
+        ],
+        "best_kg": 125.0,
+        "next_bump_kg": 5.0,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 67.5,
+            "reps": 7
+          },
+          {
+            "weight_kg": 127.5,
+            "reps": 7
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0072",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": null,
+          "weight_kg": 20.0
+        },
+        "last_sets": [],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 17.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 17.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 17.5,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0073",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "dumbbell",
+          "equipment": "Dumbbell",
+          "base_kg": 10.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 8,
+          "reps": null,
+          "weight_kg": 105.0
+        },
+        "last_sets": [],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 105.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 105.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 105.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 105.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 105.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 105.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 105.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 105.0,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0074",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "kettle",
+          "equipment": "Kettlebell",
+          "base_kg": 12.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 2,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 22.5,
+            "reps": 3
+          },
+          {
+            "weight_kg": 65.0,
+            "reps": 15,
+            "rpe": 1.0
+          },
+          {
+            "weight_kg": 35.0,
+            "reps": 10
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": 1.25,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 22.5,
+            "reps": 3
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 15
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0075",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "machine",
+          "equipment": "Machine",
+          "base_kg": 30.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 1,
+          "reps": 16,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 2.5,
+            "reps": 17,
+            "rpe": 10.0
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 2.5,
+            "reps": 16
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0076",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "cable",
+          "equipment": "Cable",
+          "base_kg": 10.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 4,
+          "reps": null,
+          "weight_kg": null
+        },
+        "last_sets": [
+          {
+            "weight_kg": 32.5,
+            "reps": 5,
+            "rpe": 3.5
+          },
+          {
+            "weight_kg": 45.0,
+            "reps": 3
+          },
+          {
+            "weight_kg": 92.5,
+            "reps": 3,
+            "rpe": 1.5
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": null,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 30.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 40.0,
+            "reps": 3
+          },
+          {
+            "weight_kg": 82.5,
+            "reps": 3
+          },
+          {
+            "weight_kg": 82.5,
+            "reps": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0077",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "bodyweight",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "item": {
+          "sets": 2,
+          "reps": 2,
+          "weight_kg": 15.0
+        },
+        "last_sets": [
+          {
+            "weight_kg": 135.0,
+            "reps": 9
+          }
+        ],
+        "best_kg": 112.5,
+        "next_bump_kg": 2.5,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 2
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0078",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "hold",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 45,
+          "hold": true,
+          "assisted": false
+        },
+        "item": {
+          "sets": 3,
+          "reps": 12,
+          "weight_kg": 77.5
+        },
+        "last_sets": [],
+        "best_kg": 200.0,
+        "next_bump_kg": 1.25,
+        "quiet_day": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 12
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 12
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 12
+          }
+        ]
+      }
+    },
+    {
+      "name": "random_0079",
+      "in": {
+        "today": "2026-01-05",
+        "move": {
+          "slug": "assisted",
+          "equipment": "Machine",
+          "base_kg": 30.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": true
+        },
+        "item": {
+          "sets": 8,
+          "reps": null,
+          "weight_kg": 10.0
+        },
+        "last_sets": [
+          {
+            "weight_kg": 100.0,
+            "reps": 19
+          }
+        ],
+        "best_kg": null,
+        "next_bump_kg": 0.0,
+        "quiet_day": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 10.0,
+            "reps": 19
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 19
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 19
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 19
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 19
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 19
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 19
+          },
+          {
+            "weight_kg": 10.0,
+            "reps": 19
+          }
+        ]
+      }
+    }
+  ]
+}

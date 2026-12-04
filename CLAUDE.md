@@ -30,6 +30,8 @@ and update training over an OAuth connection.
 
 ## Stack & domains
 - **Monorepo:** pnpm + Turborepo; Python via **uv**.
+- **ios** (SwiftUI, `apps/ios`, not started) is next (D42). Plan: [`docs/21-ios-app.md`](./docs/21-ios-app.md); data contract: [`docs/22-data-contract.md`](./docs/22-data-contract.md).
+- **android** (Kotlin + Jetpack Compose, `apps/android`, not on `main` yet) is frozen until iOS is done (D39, D42). Plan: [`docs/13-android-app.md`](./docs/13-android-app.md). Store release plan: [`docs/16-release-plan.md`](./docs/16-release-plan.md); AI roadmap: [`docs/17-ai-roadmap.md`](./docs/17-ai-roadmap.md).
 - **web** (Next.js App Router) → **`tempo.clupai.com`**
 - **api** (FastAPI, Python 3.13, Vercel Fluid Compute) → **`api.tempo.clupai.com`** — serves
   REST + `/mcp` + `/oauth/*` + `/.well-known/*`. OAuth issuer = `https://api.tempo.clupai.com`.

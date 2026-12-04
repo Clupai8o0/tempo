@@ -1,0 +1,444 @@
+{
+  "fn": "defaults",
+  "version": 1,
+  "source": "kotlin@c625a9b",
+  "cases": [
+    {
+      "name": "barbell_defaults",
+      "in": {
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "weight_step_override": null,
+        "rest_override": null
+      },
+      "out": {
+        "weight_step_kg": 2.5,
+        "rest_seconds": 120
+      }
+    },
+    {
+      "name": "dumbbell_defaults",
+      "in": {
+        "move": {
+          "slug": "dumbbell",
+          "equipment": "Dumbbell",
+          "base_kg": 10.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "weight_step_override": null,
+        "rest_override": null
+      },
+      "out": {
+        "weight_step_kg": 2.0,
+        "rest_seconds": 90
+      }
+    },
+    {
+      "name": "kettle_defaults",
+      "in": {
+        "move": {
+          "slug": "kettle",
+          "equipment": "Kettlebell",
+          "base_kg": 12.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "weight_step_override": null,
+        "rest_override": null
+      },
+      "out": {
+        "weight_step_kg": 4.0,
+        "rest_seconds": 60
+      }
+    },
+    {
+      "name": "machine_defaults",
+      "in": {
+        "move": {
+          "slug": "machine",
+          "equipment": "Machine",
+          "base_kg": 30.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "weight_step_override": null,
+        "rest_override": null
+      },
+      "out": {
+        "weight_step_kg": 5.0,
+        "rest_seconds": 90
+      }
+    },
+    {
+      "name": "cable_defaults",
+      "in": {
+        "move": {
+          "slug": "cable",
+          "equipment": "Cable",
+          "base_kg": 10.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "weight_step_override": null,
+        "rest_override": null
+      },
+      "out": {
+        "weight_step_kg": 2.5,
+        "rest_seconds": 90
+      }
+    },
+    {
+      "name": "bodyweight_defaults",
+      "in": {
+        "move": {
+          "slug": "bodyweight",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "weight_step_override": null,
+        "rest_override": null
+      },
+      "out": {
+        "weight_step_kg": 2.5,
+        "rest_seconds": 60
+      }
+    },
+    {
+      "name": "hold_defaults",
+      "in": {
+        "move": {
+          "slug": "hold",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 45,
+          "hold": true,
+          "assisted": false
+        },
+        "weight_step_override": null,
+        "rest_override": null
+      },
+      "out": {
+        "weight_step_kg": 2.5,
+        "rest_seconds": 45
+      }
+    },
+    {
+      "name": "assisted_defaults",
+      "in": {
+        "move": {
+          "slug": "assisted",
+          "equipment": "Machine",
+          "base_kg": 30.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": true
+        },
+        "weight_step_override": null,
+        "rest_override": null
+      },
+      "out": {
+        "weight_step_kg": 5.0,
+        "rest_seconds": 90
+      }
+    },
+    {
+      "name": "barbell_six_reps_heavy_rest",
+      "in": {
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 6,
+          "hold": false,
+          "assisted": false
+        },
+        "weight_step_override": null,
+        "rest_override": null
+      },
+      "out": {
+        "weight_step_kg": 2.5,
+        "rest_seconds": 150
+      }
+    },
+    {
+      "name": "barbell_seven_reps_normal_rest",
+      "in": {
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 7,
+          "hold": false,
+          "assisted": false
+        },
+        "weight_step_override": null,
+        "rest_override": null
+      },
+      "out": {
+        "weight_step_kg": 2.5,
+        "rest_seconds": 120
+      }
+    },
+    {
+      "name": "hold_rest_precedes_barbell",
+      "in": {
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": true,
+          "assisted": false
+        },
+        "weight_step_override": null,
+        "rest_override": null
+      },
+      "out": {
+        "weight_step_kg": 2.5,
+        "rest_seconds": 45
+      }
+    },
+    {
+      "name": "hold_rest_precedes_kettlebell",
+      "in": {
+        "move": {
+          "slug": "kettle",
+          "equipment": "Kettlebell",
+          "base_kg": 12.0,
+          "reps": 8,
+          "hold": true,
+          "assisted": false
+        },
+        "weight_step_override": null,
+        "rest_override": null
+      },
+      "out": {
+        "weight_step_kg": 4.0,
+        "rest_seconds": 45
+      }
+    },
+    {
+      "name": "positive_overrides",
+      "in": {
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "weight_step_override": 1.25,
+        "rest_override": 75
+      },
+      "out": {
+        "weight_step_kg": 1.25,
+        "rest_seconds": 75
+      }
+    },
+    {
+      "name": "zero_step_ignored",
+      "in": {
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "weight_step_override": 0.0,
+        "rest_override": null
+      },
+      "out": {
+        "weight_step_kg": 2.5,
+        "rest_seconds": 120
+      }
+    },
+    {
+      "name": "negative_step_ignored",
+      "in": {
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "weight_step_override": -2.5,
+        "rest_override": null
+      },
+      "out": {
+        "weight_step_kg": 2.5,
+        "rest_seconds": 120
+      }
+    },
+    {
+      "name": "nan_step_ignored",
+      "in": {
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "weight_step_override": "NaN",
+        "rest_override": null
+      },
+      "out": {
+        "weight_step_kg": 2.5,
+        "rest_seconds": 120
+      }
+    },
+    {
+      "name": "infinite_step_ignored",
+      "in": {
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "weight_step_override": "Infinity",
+        "rest_override": null
+      },
+      "out": {
+        "weight_step_kg": 2.5,
+        "rest_seconds": 120
+      }
+    },
+    {
+      "name": "negative_infinite_step_ignored",
+      "in": {
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "weight_step_override": "-Infinity",
+        "rest_override": null
+      },
+      "out": {
+        "weight_step_kg": 2.5,
+        "rest_seconds": 120
+      }
+    },
+    {
+      "name": "rest_below_minimum_clamped",
+      "in": {
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "weight_step_override": null,
+        "rest_override": 0
+      },
+      "out": {
+        "weight_step_kg": 2.5,
+        "rest_seconds": 30
+      }
+    },
+    {
+      "name": "rest_above_maximum_clamped",
+      "in": {
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "weight_step_override": null,
+        "rest_override": 600
+      },
+      "out": {
+        "weight_step_kg": 2.5,
+        "rest_seconds": 300
+      }
+    },
+    {
+      "name": "rest_at_minimum",
+      "in": {
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "weight_step_override": null,
+        "rest_override": 30
+      },
+      "out": {
+        "weight_step_kg": 2.5,
+        "rest_seconds": 30
+      }
+    },
+    {
+      "name": "rest_at_maximum",
+      "in": {
+        "move": {
+          "slug": "barbell",
+          "equipment": "Barbell",
+          "base_kg": 20.0,
+          "reps": 8,
+          "hold": false,
+          "assisted": false
+        },
+        "weight_step_override": null,
+        "rest_override": 300
+      },
+      "out": {
+        "weight_step_kg": 2.5,
+        "rest_seconds": 300
+      }
+    },
+    {
+      "name": "hold_rest_can_be_overridden",
+      "in": {
+        "move": {
+          "slug": "hold",
+          "equipment": "Bodyweight",
+          "base_kg": 0.0,
+          "reps": 45,
+          "hold": true,
+          "assisted": false
+        },
+        "weight_step_override": null,
+        "rest_override": 120
+      },
+      "out": {
+        "weight_step_kg": 2.5,
+        "rest_seconds": 120
+      }
+    }
+  ]
+}

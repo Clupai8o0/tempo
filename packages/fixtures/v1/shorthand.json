@@ -1,0 +1,2068 @@
+{
+  "fn": "shorthand",
+  "version": 1,
+  "source": "kotlin@c625a9b",
+  "cases": [
+    {
+      "name": "decimal_weight_rep_list",
+      "in": {
+        "text": "22.5 8-8-7",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 22.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 22.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 22.5,
+            "reps": 7
+          }
+        ]
+      }
+    },
+    {
+      "name": "one_set",
+      "in": {
+        "text": "70x3",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 70.0,
+            "reps": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "triple",
+      "in": {
+        "text": "70x5x3",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 70.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 70.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 70.0,
+            "reps": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "space_sets",
+      "in": {
+        "text": "60 3x5",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "bw_rep_list",
+      "in": {
+        "text": "bw 6-5-5",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 6
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "uppercase_x",
+      "in": {
+        "text": "70X3",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 70.0,
+            "reps": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "multiply_sign",
+      "in": {
+        "text": "70×3",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 70.0,
+            "reps": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "asterisk",
+      "in": {
+        "text": "70*3",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 70.0,
+            "reps": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "extra_spaces",
+      "in": {
+        "text": "  60   3x5  ",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "kg_suffix",
+      "in": {
+        "text": "60 kg 3x5",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "comma_reps",
+      "in": {
+        "text": "50 8,8,7",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 50.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 50.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 50.0,
+            "reps": 7
+          }
+        ]
+      }
+    },
+    {
+      "name": "slash_reps",
+      "in": {
+        "text": "50 8/8/7",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 50.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 50.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 50.0,
+            "reps": 7
+          }
+        ]
+      }
+    },
+    {
+      "name": "decimal_comma",
+      "in": {
+        "text": "22,5 8-8-7",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 22.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 22.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 22.5,
+            "reps": 7
+          }
+        ]
+      }
+    },
+    {
+      "name": "semicolon_groups",
+      "in": {
+        "text": "60 3x5; 70x3",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 70.0,
+            "reps": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "newline_groups",
+      "in": {
+        "text": "60 3x5\n70x3",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 70.0,
+            "reps": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "need_weight",
+      "in": {
+        "text": "6-5-5",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "need_weight"
+      }
+    },
+    {
+      "name": "reps_too_high_list",
+      "in": {
+        "text": "60 101",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "reps_too_high"
+      }
+    },
+    {
+      "name": "reps_too_high_sets",
+      "in": {
+        "text": "60 3x101",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "reps_too_high"
+      }
+    },
+    {
+      "name": "weight_too_high",
+      "in": {
+        "text": "501 5",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "weight_too_high"
+      }
+    },
+    {
+      "name": "empty",
+      "in": {
+        "text": "",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "bad_input"
+      }
+    },
+    {
+      "name": "unreadable",
+      "in": {
+        "text": "???",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "bad_input"
+      }
+    },
+    {
+      "name": "bw_sets_on_loaded",
+      "in": {
+        "text": "bw 3x10",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 10
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 10
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 10
+          }
+        ]
+      }
+    },
+    {
+      "name": "huge_triple_count",
+      "in": {
+        "text": "70x5x99999999",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "too_many"
+      }
+    },
+    {
+      "name": "huge_space_count",
+      "in": {
+        "text": "60 99999999x5",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "too_many"
+      }
+    },
+    {
+      "name": "huge_bw_count",
+      "in": {
+        "text": "bw 99999999x5",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "too_many"
+      }
+    },
+    {
+      "name": "spaces_between_reps",
+      "in": {
+        "text": "22.5 8 8 7",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 22.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 22.5,
+            "reps": 8
+          },
+          {
+            "weight_kg": 22.5,
+            "reps": 7
+          }
+        ]
+      }
+    },
+    {
+      "name": "quarter_rounding",
+      "in": {
+        "text": "22.4x8",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 22.5,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "quarter_exact",
+      "in": {
+        "text": "61.25x5",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 61.25,
+            "reps": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "bw_spaced_dashes",
+      "in": {
+        "text": "bw 6 - 5 - 5",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 6
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "negative_rep",
+      "in": {
+        "text": "60 -5",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "need_weight"
+      }
+    },
+    {
+      "name": "missing_middle_rep",
+      "in": {
+        "text": "60 8--7",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "bad_input"
+      }
+    },
+    {
+      "name": "missing_final_rep",
+      "in": {
+        "text": "60 8-8-",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "bad_input"
+      }
+    },
+    {
+      "name": "uppercase_spaced_x",
+      "in": {
+        "text": "70 X 3",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 70.0,
+            "reps": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "uppercase_kg_and_x",
+      "in": {
+        "text": "60KG 3 X 5",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "comma_reps_need_weight",
+      "in": {
+        "text": "8, 8, 7",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "need_weight"
+      }
+    },
+    {
+      "name": "decimal_comma_one_set",
+      "in": {
+        "text": "22,5x8",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 22.5,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "bw_spaces",
+      "in": {
+        "text": "bw 8 8",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "decimal_comma_spaced_x",
+      "in": {
+        "text": "22,5 x 8",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 22.5,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "decimal_comma_triple",
+      "in": {
+        "text": "22,5 x 5 x 3",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 22.5,
+            "reps": 5
+          },
+          {
+            "weight_kg": 22.5,
+            "reps": 5
+          },
+          {
+            "weight_kg": 22.5,
+            "reps": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "zero_reps",
+      "in": {
+        "text": "60x0",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "reps_too_low"
+      }
+    },
+    {
+      "name": "zero_set_count_triple",
+      "in": {
+        "text": "60x8x0",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "bad_input"
+      }
+    },
+    {
+      "name": "zero_set_count_space",
+      "in": {
+        "text": "60 0x8",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "bad_input"
+      }
+    },
+    {
+      "name": "zero_set_count_bw",
+      "in": {
+        "text": "bw 0x8",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "bad_input"
+      }
+    },
+    {
+      "name": "bw_triple_rejected",
+      "in": {
+        "text": "bw 60x8x3",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "bad_input"
+      }
+    },
+    {
+      "name": "bw_weight_space_rejected",
+      "in": {
+        "text": "bw 60 3x8",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "bad_input"
+      }
+    },
+    {
+      "name": "negative_weight",
+      "in": {
+        "text": "-60x8",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "bad_input"
+      }
+    },
+    {
+      "name": "max_weight_and_reps",
+      "in": {
+        "text": "500x100",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 500.0,
+            "reps": 100
+          }
+        ]
+      }
+    },
+    {
+      "name": "max_set_count",
+      "in": {
+        "text": "60x5x20",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "too_many_triple",
+      "in": {
+        "text": "60x5x21",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "too_many"
+      }
+    },
+    {
+      "name": "too_many_combined_groups",
+      "in": {
+        "text": "60x5x20;60x5",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "too_many"
+      }
+    },
+    {
+      "name": "weight_rounds_to_cap",
+      "in": {
+        "text": "500.1x8",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 500.0,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "weight_rounds_past_cap",
+      "in": {
+        "text": "500.2x8",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "weight_too_high"
+      }
+    },
+    {
+      "name": "overflow_rep",
+      "in": {
+        "text": "60x99999999999999999999",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "bad_input"
+      }
+    },
+    {
+      "name": "overflow_set_count",
+      "in": {
+        "text": "60x5x99999999999999999999",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "bad_input"
+      }
+    },
+    {
+      "name": "only_separators",
+      "in": {
+        "text": ";;\n",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "bad_input"
+      }
+    },
+    {
+      "name": "empty_groups_ignored",
+      "in": {
+        "text": ";60x5;;",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 60.0,
+            "reps": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "bare_bw",
+      "in": {
+        "text": "bw",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "bad_input"
+      }
+    },
+    {
+      "name": "only_weight",
+      "in": {
+        "text": "60",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "need_weight"
+      }
+    },
+    {
+      "name": "leading_rep_separator",
+      "in": {
+        "text": "60 ,8",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "bad_input"
+      }
+    },
+    {
+      "name": "trailing_rep_separator",
+      "in": {
+        "text": "60 8/",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "bad_input"
+      }
+    },
+    {
+      "name": "double_rep_separator",
+      "in": {
+        "text": "60 8,,7",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "bad_input"
+      }
+    },
+    {
+      "name": "rpe_one_set",
+      "in": {
+        "text": "70x3 @9.5",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 70.0,
+            "reps": 3,
+            "rpe": 9.5
+          }
+        ]
+      }
+    },
+    {
+      "name": "rpe_triple",
+      "in": {
+        "text": "70x5x3 @7",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 70.0,
+            "reps": 5,
+            "rpe": 7.0
+          },
+          {
+            "weight_kg": 70.0,
+            "reps": 5,
+            "rpe": 7.0
+          },
+          {
+            "weight_kg": 70.0,
+            "reps": 5,
+            "rpe": 7.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "rpe_space_sets",
+      "in": {
+        "text": "60 3x5 @7",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 60.0,
+            "reps": 5,
+            "rpe": 7.0
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5,
+            "rpe": 7.0
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5,
+            "rpe": 7.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "rpe_bw_sets",
+      "in": {
+        "text": "bw 3x10 @6.5",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 10,
+            "rpe": 6.5
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 10,
+            "rpe": 6.5
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 10,
+            "rpe": 6.5
+          }
+        ]
+      }
+    },
+    {
+      "name": "rpe_bwx",
+      "in": {
+        "text": "bwx8 @8",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 8,
+            "rpe": 8.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "rpe_groups_with_unrated",
+      "in": {
+        "text": "70x3 @9.5; 60 3x5 @7\n50x8",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 70.0,
+            "reps": 3,
+            "rpe": 9.5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5,
+            "rpe": 7.0
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5,
+            "rpe": 7.0
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5,
+            "rpe": 7.0
+          },
+          {
+            "weight_kg": 50.0,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "rpe_minimum",
+      "in": {
+        "text": "70x3 @1",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 70.0,
+            "reps": 3,
+            "rpe": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "rpe_maximum",
+      "in": {
+        "text": "70x3 @10",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 70.0,
+            "reps": 3,
+            "rpe": 10.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "rpe_rounds_up",
+      "in": {
+        "text": "70x3 @8.25",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 70.0,
+            "reps": 3,
+            "rpe": 8.5
+          }
+        ]
+      }
+    },
+    {
+      "name": "rpe_rounds_down",
+      "in": {
+        "text": "70x3 @8.24",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 70.0,
+            "reps": 3,
+            "rpe": 8.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "rpe_missing_value",
+      "in": {
+        "text": "70x3 @",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "bad_input"
+      }
+    },
+    {
+      "name": "rpe_word_missing_value",
+      "in": {
+        "text": "70x3 rpe",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "bad_input"
+      }
+    },
+    {
+      "name": "rpe_unreadable",
+      "in": {
+        "text": "70x3 @eight",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "bad_input"
+      }
+    },
+    {
+      "name": "rpe_repeated",
+      "in": {
+        "text": "70x3 @8 @9",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "bad_input"
+      }
+    },
+    {
+      "name": "rpe_not_final",
+      "in": {
+        "text": "70x3 @8 5",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "bad_input"
+      }
+    },
+    {
+      "name": "rpe_set_limit",
+      "in": {
+        "text": "60 21x5 @8",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "too_many"
+      }
+    },
+    {
+      "name": "rpe_rep_limit",
+      "in": {
+        "text": "60x101 @8",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "reps_too_high"
+      }
+    },
+    {
+      "name": "rpe_need_weight",
+      "in": {
+        "text": "8-7 @8",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "need_weight"
+      }
+    },
+    {
+      "name": "rpe_shared_preview_input",
+      "in": {
+        "text": "22.5 8-8-7 @9",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 22.5,
+            "reps": 8,
+            "rpe": 9.0
+          },
+          {
+            "weight_kg": 22.5,
+            "reps": 8,
+            "rpe": 9.0
+          },
+          {
+            "weight_kg": 22.5,
+            "reps": 7,
+            "rpe": 9.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "voice_digits_result",
+      "in": {
+        "text": "70x3 @8",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 70.0,
+            "reps": 3,
+            "rpe": 8.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "voice_half_result",
+      "in": {
+        "text": "70x3 @8.5",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 70.0,
+            "reps": 3,
+            "rpe": 8.5
+          }
+        ]
+      }
+    },
+    {
+      "name": "voice_nine_result",
+      "in": {
+        "text": "70x3 @9",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 70.0,
+            "reps": 3,
+            "rpe": 9.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "voice_space_sets_result",
+      "in": {
+        "text": "60 3x5 @9.5",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 60.0,
+            "reps": 5,
+            "rpe": 9.5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5,
+            "rpe": 9.5
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5,
+            "rpe": 9.5
+          }
+        ]
+      }
+    },
+    {
+      "name": "voice_group_result",
+      "in": {
+        "text": "70x3 @9; 60x5 @7",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 70.0,
+            "reps": 3,
+            "rpe": 9.0
+          },
+          {
+            "weight_kg": 60.0,
+            "reps": 5,
+            "rpe": 7.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "twenty_one_rep_list",
+      "in": {
+        "text": "60 1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "too_many"
+      }
+    },
+    {
+      "name": "twenty_one_equal_rep_list",
+      "in": {
+        "text": "60 5-5-5-5-5-5-5-5-5-5-5-5-5-5-5-5-5-5-5-5-5",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "too_many"
+      }
+    },
+    {
+      "name": "rpe_suffix_form_0",
+      "in": {
+        "text": "22.5 8-8-7 @8",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 22.5,
+            "reps": 8,
+            "rpe": 8.0
+          },
+          {
+            "weight_kg": 22.5,
+            "reps": 8,
+            "rpe": 8.0
+          },
+          {
+            "weight_kg": 22.5,
+            "reps": 7,
+            "rpe": 8.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "rpe_suffix_form_1",
+      "in": {
+        "text": "22.5 8-8-7 @ 8.5",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 22.5,
+            "reps": 8,
+            "rpe": 8.5
+          },
+          {
+            "weight_kg": 22.5,
+            "reps": 8,
+            "rpe": 8.5
+          },
+          {
+            "weight_kg": 22.5,
+            "reps": 7,
+            "rpe": 8.5
+          }
+        ]
+      }
+    },
+    {
+      "name": "rpe_suffix_form_2",
+      "in": {
+        "text": "22.5 8-8-7 @8,5",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 22.5,
+            "reps": 8,
+            "rpe": 8.5
+          },
+          {
+            "weight_kg": 22.5,
+            "reps": 8,
+            "rpe": 8.5
+          },
+          {
+            "weight_kg": 22.5,
+            "reps": 7,
+            "rpe": 8.5
+          }
+        ]
+      }
+    },
+    {
+      "name": "rpe_suffix_form_3",
+      "in": {
+        "text": "22.5 8-8-7 rpe8",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 22.5,
+            "reps": 8,
+            "rpe": 8.0
+          },
+          {
+            "weight_kg": 22.5,
+            "reps": 8,
+            "rpe": 8.0
+          },
+          {
+            "weight_kg": 22.5,
+            "reps": 7,
+            "rpe": 8.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "rpe_suffix_form_4",
+      "in": {
+        "text": "22.5 8-8-7 RPE 9.5",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 22.5,
+            "reps": 8,
+            "rpe": 9.5
+          },
+          {
+            "weight_kg": 22.5,
+            "reps": 8,
+            "rpe": 9.5
+          },
+          {
+            "weight_kg": 22.5,
+            "reps": 7,
+            "rpe": 9.5
+          }
+        ]
+      }
+    },
+    {
+      "name": "rpe_out_of_range_0",
+      "in": {
+        "text": "70x3 @0",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "rpe_out_of_range"
+      }
+    },
+    {
+      "name": "rpe_out_of_range_1",
+      "in": {
+        "text": "70x3 @0.9",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "rpe_out_of_range"
+      }
+    },
+    {
+      "name": "rpe_out_of_range_2",
+      "in": {
+        "text": "70x3 @10.1",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "rpe_out_of_range"
+      }
+    },
+    {
+      "name": "rpe_out_of_range_3",
+      "in": {
+        "text": "70x3 @11",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "rpe_out_of_range"
+      }
+    },
+    {
+      "name": "rpe_out_of_range_4",
+      "in": {
+        "text": "70x3 @-1",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "rpe_out_of_range"
+      }
+    },
+    {
+      "name": "rpe_out_of_range_5",
+      "in": {
+        "text": "70x3 @999999999999999999999999",
+        "weighted": true,
+        "hold": false
+      },
+      "out": {
+        "error": "rpe_out_of_range"
+      }
+    },
+    {
+      "name": "bw_sets",
+      "in": {
+        "text": "bw 3x10",
+        "weighted": false,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 10
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 10
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 10
+          }
+        ]
+      }
+    },
+    {
+      "name": "bwx",
+      "in": {
+        "text": "bwx8",
+        "weighted": false,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "unloaded_reps",
+      "in": {
+        "text": "6-5-5",
+        "weighted": false,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 6
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "uppercase_bw",
+      "in": {
+        "text": "BW 3x10",
+        "weighted": false,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 10
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 10
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 10
+          }
+        ]
+      }
+    },
+    {
+      "name": "unloaded_sets",
+      "in": {
+        "text": "3x10",
+        "weighted": false,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 10
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 10
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 10
+          }
+        ]
+      }
+    },
+    {
+      "name": "unloaded_spaced_dashes",
+      "in": {
+        "text": "6 - 5 - 5",
+        "weighted": false,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 6
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "unloaded_spaces",
+      "in": {
+        "text": "6 5 5",
+        "weighted": false,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 6
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 5
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "unloaded_comma_reps",
+      "in": {
+        "text": "8, 8, 7",
+        "weighted": false,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 8
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 7
+          }
+        ]
+      }
+    },
+    {
+      "name": "unloaded_rpe_list",
+      "in": {
+        "text": "6-5 @9",
+        "weighted": false,
+        "hold": false
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "reps": 6,
+            "rpe": 9.0
+          },
+          {
+            "weight_kg": 0.0,
+            "reps": 5,
+            "rpe": 9.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "unloaded_zero_rep",
+      "in": {
+        "text": "0",
+        "weighted": false,
+        "hold": false
+      },
+      "out": {
+        "error": "reps_too_low"
+      }
+    },
+    {
+      "name": "weighted_hold_over_limit",
+      "in": {
+        "text": "60 301",
+        "weighted": true,
+        "hold": true
+      },
+      "out": {
+        "error": "hold_too_high"
+      }
+    },
+    {
+      "name": "unloaded_hold_over_limit",
+      "in": {
+        "text": "301",
+        "weighted": false,
+        "hold": true
+      },
+      "out": {
+        "error": "hold_too_high"
+      }
+    },
+    {
+      "name": "hold_list",
+      "in": {
+        "text": "45-40",
+        "weighted": false,
+        "hold": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 45
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 40
+          }
+        ]
+      }
+    },
+    {
+      "name": "hold_at_limit",
+      "in": {
+        "text": "300",
+        "weighted": false,
+        "hold": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 300
+          }
+        ]
+      }
+    },
+    {
+      "name": "hold_spaces",
+      "in": {
+        "text": "45 40",
+        "weighted": false,
+        "hold": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 45
+          },
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 40
+          }
+        ]
+      }
+    },
+    {
+      "name": "hold_rpe",
+      "in": {
+        "text": "45 rpe7",
+        "weighted": false,
+        "hold": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 45,
+            "rpe": 7.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "hold_zero",
+      "in": {
+        "text": "0",
+        "weighted": false,
+        "hold": true
+      },
+      "out": {
+        "error": "hold_too_low"
+      }
+    },
+    {
+      "name": "weighted_hold_zero",
+      "in": {
+        "text": "5x0",
+        "weighted": true,
+        "hold": true
+      },
+      "out": {
+        "error": "hold_too_low"
+      }
+    },
+    {
+      "name": "hold_limit_with_rpe",
+      "in": {
+        "text": "300 @7",
+        "weighted": false,
+        "hold": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 300,
+            "rpe": 7.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "hold_seconds_not_reps_limit",
+      "in": {
+        "text": "150",
+        "weighted": false,
+        "hold": true
+      },
+      "out": {
+        "sets": [
+          {
+            "weight_kg": 0.0,
+            "hold_seconds": 150
+          }
+        ]
+      }
+    }
+  ]
+}
