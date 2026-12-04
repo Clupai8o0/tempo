@@ -11,6 +11,9 @@ mkdir -p "$BUILD_DIR"
 if [[ $# -ge 1 ]]; then
   [[ -n "$TEMPO_IOS_TEAM" ]] || { echo "Set TEMPO_IOS_TEAM for a device run" >&2; exit 2; }
   DEST="platform=iOS,id=$1"
+  # The gate stamp names the commit tested, so the tree must be clean and stay on it.
+  [[ -z "$(git -C "$IOS_DIR" status --porcelain -- .)" ]] || { echo "Commit apps/ios first; the device gate stamps a commit" >&2; exit 2; }
+  COMMIT="$(git -C "$IOS_DIR" rev-parse HEAD)"
   SIGN=(-allowProvisioningUpdates)
 else
   DEST="platform=iOS Simulator,name=iPhone 17 Pro"
@@ -30,11 +33,11 @@ if [[ $STATUS -ne 0 ]]; then
 fi
 echo "Result bundle: $RESULT"
 if [[ $# -ge 1 ]]; then
-  COMMIT="$(git -C "$IOS_DIR" rev-parse HEAD)"
-  if [[ -z "$(git -C "$IOS_DIR" status --porcelain -- .)" ]]; then
+  if [[ "$(git -C "$IOS_DIR" rev-parse HEAD)" == "$COMMIT" && -z "$(git -C "$IOS_DIR" status --porcelain -- .)" ]]; then
     { echo "device $1"; grep TEMPO_LAUNCH_MS "$LOG" | head -1; date; } > "$BUILD_DIR/perf-pass-$COMMIT"
     echo "Device gate passed for $COMMIT"
   else
-    echo "Device run passed, but apps/ios has uncommitted changes, so no gate stamp was written."
+    echo "Device run passed, but HEAD or apps/ios changed during the run, so no gate stamp was written." >&2
+    exit 1
   fi
 fi

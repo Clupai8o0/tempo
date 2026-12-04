@@ -40,13 +40,15 @@ enum LaunchClock {
     }
 }
 
-/// Calls back once, at the first display refresh after it is started. Started from the root
-/// view's onAppear, that refresh is when the first committed frame reaches the screen, so the
-/// time read there is the first frame (at most one refresh late, never early).
+/// Calls back once, at the second display refresh after it is started. Started from the root
+/// view's onAppear, the first frame is committed in that run-loop turn, rendered during the next
+/// refresh and on screen by the one after. Reading the time there errs late by at most one
+/// refresh (8 ms at 120 Hz), never early, so a passing launch is a real pass.
 @MainActor
 final class FirstFrameProbe: NSObject {
     private var link: CADisplayLink?
     private var onFrame: ((Date) -> Void)?
+    private var ticks = 0
 
     func start(_ onFrame: @escaping (Date) -> Void) {
         guard link == nil else {
@@ -59,6 +61,10 @@ final class FirstFrameProbe: NSObject {
     }
 
     @objc private func tick(_ link: CADisplayLink) {
+        ticks += 1
+        guard ticks >= 2 else {
+            return
+        }
         let now = Date()
         link.invalidate()
         self.link = nil
