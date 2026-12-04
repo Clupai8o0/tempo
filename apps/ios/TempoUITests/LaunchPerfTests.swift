@@ -1,0 +1,40 @@
+import XCTest
+
+/// Launch checks. Run on a real iPhone with scripts/perf.sh; the simulator numbers are
+/// only a smoke test (docs/21: budgets are judged on the two named phones).
+final class LaunchPerfTests: XCTestCase {
+    override func setUp() {
+        continueAfterFailure = false
+    }
+
+    /// The app's own first-frame time must be inside the budget for this phone.
+    @MainActor
+    func testFirstFrameWithinBudget() throws {
+        let app = XCUIApplication()
+        app.launch()
+        let readout = app.staticTexts["launch-ms"]
+        XCTAssertTrue(readout.waitForExistence(timeout: 10), "launch readout missing")
+        // Value is "<ms> <budget>"; the app picks the budget from the screen's refresh rate.
+        let parts = (readout.value as? String ?? "").split(separator: " ").compactMap { Double($0) }
+        XCTAssertEqual(parts.count, 2, "launch-ms value malformed")
+        let ms = parts[0]
+        let budget = parts[1]
+        print("TEMPO_LAUNCH_MS=\(Int(ms)) TEMPO_LAUNCH_BUDGET_MS=\(Int(budget))")
+        #if targetEnvironment(simulator)
+        // The simulator is not a phone; record only.
+        XCTAssertGreaterThan(ms, 0)
+        #else
+        XCTAssertLessThan(ms, budget, "first frame \(ms) ms, budget \(budget) ms")
+        #endif
+        XCTAssertTrue(app.staticTexts["db-status"].waitForExistence(timeout: 5))
+    }
+
+    /// Apple's launch metric (cold launch to first frame), five runs. Compare against the budget in
+    /// the xcresult on a device; the baseline lives in Xcode once the owner sets one per phone.
+    @MainActor
+    func testLaunchMetric() throws {
+        measure(metrics: [XCTApplicationLaunchMetric()]) {
+            XCUIApplication().launch()
+        }
+    }
+}
