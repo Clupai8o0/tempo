@@ -25,7 +25,9 @@ The same data and business logic are exposed through an **MCP server**, so a cha
 - **Share-ready:** the architecture supports multiple real user accounts from day one
   (proper `users` table, per-user data isolation, OAuth), so inviting a few friends later is
   a config/marketing step, **not** a re-architecture.
-- **Explicitly out of scope for v1:** teams/orgs, billing/subscriptions, social feed,
+- **Friends and family sharing (D41):** each person has their own account and can let others
+  see or help with their training at a level they pick. Plan: `20-sharing.md`.
+- **Explicitly out of scope for v1:** teams/orgs, billing beyond the one Pro plan (D40), social feed,
   coaching/marketplace features. Build seams for them; don't build them.
 
 ## Why rebuild (vs. extend the current MCP)

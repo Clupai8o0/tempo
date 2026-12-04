@@ -17,8 +17,8 @@ and update training over an OAuth connection.
 ## Locked decisions (don't silently re-litigate; changes go in the `01` Decision Log)
 | | |
 |---|---|
-| Scope | Personal-first, **share-ready** (real accounts + OAuth; no billing/teams yet) |
-| UI | One unified app: **library + logging + dashboard** |
+| Scope | Personal-first, **share-ready** (real accounts + OAuth); one **Pro** subscription through the app stores for sync + chat connections, admin dashboard, free passes (D40, 26 Nov 2026). People share their training between accounts at a level they pick (D41, `docs/20-sharing.md`); one signed-in person per phone. No teams |
+| UI | One unified app: **library + logging + dashboard**. **iPhone first as a native SwiftUI app** (D42, 4 Dec 2026; plan `docs/21-ios-app.md`), single person, extremely fast; Android (Kotlin + Compose, D39) is frozen until it catches up after iOS |
 | Catalog | **General gym**, ~800+ exercises from **free-exercise-db** (Unlicense) |
 | Backend | **"One Python brain"** — FastAPI `services/` shared by REST **and** the MCP server |
 | Images | Batch seed + on-demand fallback; **minimal monochrome line-art**; model **GPT Image 2** |
@@ -52,7 +52,7 @@ and update training over an OAuth connection.
 - **No batch image/seed jobs on Vercel** (300s limit) — they are offline scripts in `scripts/`.
 - **Idempotent** seeds/migrations; correct **pooled vs unpooled** Neon URLs (app vs migrations).
 - **Tokens-only styling** + the motion rulebook on UI (`docs/08`).
-- **No non-goals** (teams, billing, social, nutrition). Flag scope creep and stop.
+- **No non-goals** (teams, social feeds, nutrition). Invite-only sharing between accounts (D41) is in scope; public profiles, people search, likes, comments and leaderboards are not. Billing is limited to the one Pro plan in D40 / `docs/16`. Flag scope creep and stop.
 - **No secrets in the repo**; keep `.env.example` current.
 
 ## Conventions

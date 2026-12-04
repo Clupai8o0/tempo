@@ -40,6 +40,8 @@ Do not start coding until you have read both, plus the reference docs your phase
 | 11 | [`11-agent-workflow.md`](./11-agent-workflow.md) | Orchestrator/Codex/Antigravity roles & review gates |
 | 12 | [`12-conventions.md`](./12-conventions.md) | Code style, testing, commits, folder rules |
 | 13 | [`13-performance.md`](./13-performance.md) | Measured load-time audit + the ranked fix plan |
+| 20 | [`20-sharing.md`](./20-sharing.md) | Sharing training between accounts with permission levels (D41) |
+| 21 | [`21-ios-app.md`](./21-ios-app.md) | **iPhone first** (D42): the SwiftUI app roadmap and speed budgets |
 
 ---
 
