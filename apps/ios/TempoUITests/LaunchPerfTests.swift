@@ -19,14 +19,16 @@ final class LaunchPerfTests: XCTestCase {
         XCTAssertEqual(parts.count, 2, "launch-ms value malformed")
         let ms = parts[0]
         let budget = parts[1]
-        print("TEMPO_LAUNCH_MS=\(Int(ms)) TEMPO_LAUNCH_BUDGET_MS=\(Int(budget))")
+        print("TEMPO_LAUNCH_MS=\(ms) TEMPO_LAUNCH_BUDGET_MS=\(Int(budget))")
         #if targetEnvironment(simulator)
         // The simulator is not a phone; record only.
         XCTAssertGreaterThan(ms, 0)
         #else
-        XCTAssertLessThan(ms, budget, "first frame \(ms) ms, budget \(budget) ms")
+        XCTAssertLessThanOrEqual(ms, budget, "first frame \(ms) ms, budget \(budget) ms")
         #endif
-        XCTAssertTrue(app.staticTexts["db-status"].waitForExistence(timeout: 5))
+        // The database opens after the first frame; wait for it to report success, not just exist.
+        let opened = app.staticTexts.matching(NSPredicate(format: "identifier == 'db-status' AND label BEGINSWITH 'SQLite '")).firstMatch
+        XCTAssertTrue(opened.waitForExistence(timeout: 10), "database did not open: \(app.staticTexts["db-status"].label)")
     }
 
     /// Apple's launch metric (cold launch to first frame), five runs. Compare against the budget in

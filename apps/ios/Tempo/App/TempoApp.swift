@@ -6,6 +6,10 @@ import UIKit
 struct TempoApp: App {
     @State private var launch = LaunchState()
 
+    init() {
+        LaunchClock.appInit = Date()
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()
@@ -22,17 +26,25 @@ final class LaunchState {
     private(set) var budgetMs: Double = SpeedBudget.launchMsSlowest
     private(set) var databaseStatus = "not opened"
     private(set) var database: AppDatabase?
+    private let probe = FirstFrameProbe()
 
-    func firstFrameShown(maxFramesPerSecond: Int) {
+    /// Call from the root view's onAppear; records the time at the next display refresh.
+    func rootAppeared(maxFramesPerSecond: Int) {
+        probe.start { [weak self] shownAt in
+            self?.firstFrameShown(at: shownAt, maxFramesPerSecond: maxFramesPerSecond)
+        }
+    }
+
+    private func firstFrameShown(at shownAt: Date, maxFramesPerSecond: Int) {
         guard firstFrameMs == nil else {
             return
         }
-        let ms = LaunchClock.millisecondsSinceStart()
+        let ms = LaunchClock.millisecondsSinceStart(now: shownAt)
         firstFrameMs = ms
         budgetMs = SpeedBudget.launchMs(maxFramesPerSecond: maxFramesPerSecond)
         LaunchClock.signposter.emitEvent("first-frame")
         if let ms {
-            LaunchClock.log.notice("first frame \(ms, format: .fixed(precision: 0)) ms, budget \(self.budgetMs, format: .fixed(precision: 0)) ms")
+            LaunchClock.log.notice("first frame \(ms, format: .fixed(precision: 0)) ms, budget \(self.budgetMs, format: .fixed(precision: 0)) ms, prewarmed \(LaunchClock.isPrewarmed)")
         }
         Task {
             await openDatabase()
@@ -69,13 +81,8 @@ struct RootView: View {
             LaunchReadout()
         }
         .onAppear {
-            // onAppear runs as the first frame is committed; the next main-queue turn is
-            // after it has been handed to the render server.
             let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene
-            let fps = scene?.screen.maximumFramesPerSecond ?? 60
-            DispatchQueue.main.async {
-                launch.firstFrameShown(maxFramesPerSecond: fps)
-            }
+            launch.rootAppeared(maxFramesPerSecond: scene?.screen.maximumFramesPerSecond ?? 60)
         }
     }
 }
@@ -89,7 +96,7 @@ private struct LaunchReadout: View {
             if let ms = launch.firstFrameMs {
                 Text("First frame \(Int(ms.rounded())) ms, budget \(Int(launch.budgetMs)) ms")
                     .accessibilityIdentifier("launch-ms")
-                    .accessibilityValue(Text(verbatim: "\(Int(ms.rounded())) \(Int(launch.budgetMs))"))
+                    .accessibilityValue(Text(verbatim: String(format: "%.1f %.0f", ms, launch.budgetMs)))
             }
             Text(launch.databaseStatus)
                 .accessibilityIdentifier("db-status")

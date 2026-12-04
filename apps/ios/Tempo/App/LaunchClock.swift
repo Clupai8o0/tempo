@@ -1,5 +1,6 @@
 import Darwin
 import Foundation
+import QuartzCore
 import os
 
 /// Measures launch to first frame: from the kernel's process start time to the first
@@ -22,11 +23,46 @@ enum LaunchClock {
         return Date(timeIntervalSince1970: TimeInterval(start.tv_sec) + TimeInterval(start.tv_usec) / 1_000_000)
     }()
 
-    /// Milliseconds from process start to `now`, or nil if the start time is unknown.
-    static func millisecondsSinceStart(now: Date = Date()) -> Double? {
-        guard let start = processStart else {
+    /// iOS may prewarm the process long before the person taps the icon; then the kernel start
+    /// time includes that idle wait. Prewarming stops before main(), so we fall back to `appInit`.
+    static let isPrewarmed = ProcessInfo.processInfo.environment["ActivePrewarm"] == "1"
+
+    /// Set from `TempoApp.init`, the first app code that runs after main().
+    @MainActor static var appInit: Date?
+
+    /// Milliseconds from launch start to `now`, or nil if the start time is unknown.
+    @MainActor static func millisecondsSinceStart(now: Date = Date()) -> Double? {
+        let start = isPrewarmed ? appInit : processStart
+        guard let start else {
             return nil
         }
         return now.timeIntervalSince(start) * 1000
+    }
+}
+
+/// Calls back once, at the first display refresh after it is started. Started from the root
+/// view's onAppear, that refresh is when the first committed frame reaches the screen, so the
+/// time read there is the first frame (at most one refresh late, never early).
+@MainActor
+final class FirstFrameProbe: NSObject {
+    private var link: CADisplayLink?
+    private var onFrame: ((Date) -> Void)?
+
+    func start(_ onFrame: @escaping (Date) -> Void) {
+        guard link == nil else {
+            return
+        }
+        self.onFrame = onFrame
+        let link = CADisplayLink(target: self, selector: #selector(tick(_:)))
+        link.add(to: .main, forMode: .common)
+        self.link = link
+    }
+
+    @objc private func tick(_ link: CADisplayLink) {
+        let now = Date()
+        link.invalidate()
+        self.link = nil
+        onFrame?(now)
+        onFrame = nil
     }
 }

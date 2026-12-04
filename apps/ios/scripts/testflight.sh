@@ -4,13 +4,18 @@
 # Needs TEMPO_IOS_TEAM, the app record for TEMPO_IOS_BUNDLE_ID in App Store Connect, and either
 # Xcode signed in to the team account or an App Store Connect API key:
 #   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH (the .p8 file, kept outside the repo)
-# The build number is the commit count, so every upload from a newer commit is higher.
+# Gate: scripts/perf.sh <udid> must have passed on a real iPhone for this exact commit.
+# The build number is the UTC upload time (YYYYMMDD.HHMMSS), so it always rises.
 set -euo pipefail
 source "$(dirname "$0")/env.sh"
 [[ "${1:-}" == "--yes" ]] || { echo "Uploads go to App Store Connect. Re-run with --yes once the owner OKs it." >&2; exit 2; }
 [[ -n "$TEMPO_IOS_TEAM" ]] || { echo "Set TEMPO_IOS_TEAM" >&2; exit 2; }
+[[ -z "$(git -C "$IOS_DIR" status --porcelain -- .)" ]] || { echo "Commit apps/ios first; uploads come from a clean tree" >&2; exit 2; }
+COMMIT="$(git -C "$IOS_DIR" rev-parse HEAD)"
+[[ -f "$BUILD_DIR/perf-pass-$COMMIT" ]] || { echo "No device launch pass for $COMMIT. Run scripts/perf.sh <udid> on a real iPhone first." >&2; exit 2; }
+mkdir -p "$BUILD_DIR"
 "$IOS_DIR/scripts/gen.sh"
-BUILD_NUMBER="$(git -C "$IOS_DIR" rev-list --count HEAD)"
+BUILD_NUMBER="$(date -u +%Y%m%d.%H%M%S)"
 ARCHIVE="$BUILD_DIR/Tempo-$BUILD_NUMBER.xcarchive"
 AUTH=(-allowProvisioningUpdates)
 if [[ -n "${ASC_KEY_ID:-}" ]]; then

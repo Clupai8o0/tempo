@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Launch budget check: runs the launch UI tests (Release build) on a device or simulator.
-# On a real iPhone this is the gate before every TestFlight upload (docs/21).
+# On a real iPhone this is the gate before every TestFlight upload (docs/21): a pass writes
+# build/perf-pass-<commit>, and scripts/testflight.sh refuses to upload a commit without one.
 #   scripts/perf.sh                      simulator smoke run (numbers are not judged)
 #   scripts/perf.sh <device udid>        real iPhone; needs TEMPO_IOS_TEAM and a registered device
 set -euo pipefail
 source "$(dirname "$0")/env.sh"
+mkdir -p "$BUILD_DIR"
 "$IOS_DIR/scripts/gen.sh"
 if [[ $# -ge 1 ]]; then
   [[ -n "$TEMPO_IOS_TEAM" ]] || { echo "Set TEMPO_IOS_TEAM for a device run" >&2; exit 2; }
@@ -15,8 +17,24 @@ else
   SIGN=()
 fi
 RESULT="$BUILD_DIR/perf-$(date +%Y%m%d-%H%M%S).xcresult"
+LOG="$BUILD_DIR/perf.log"
+set +e
 xcodebuild test -project "$IOS_DIR/Tempo.xcodeproj" -scheme Tempo -destination "$DEST" \
-  -derivedDataPath "$BUILD_DIR/dd" -resultBundlePath "$RESULT" ${SIGN[@]+"${SIGN[@]}"} 2>&1 \
-  | tee "$BUILD_DIR/perf.log" | grep -E 'TEMPO_LAUNCH_MS|Test Case .* (passed|failed)|average:|error:' || true
-grep -q 'TEST SUCCEEDED' "$BUILD_DIR/perf.log" || { echo "FAILED: see $BUILD_DIR/perf.log" >&2; exit 1; }
+  -derivedDataPath "$BUILD_DIR/dd" -resultBundlePath "$RESULT" ${SIGN[@]+"${SIGN[@]}"} > "$LOG" 2>&1
+STATUS=$?
+set -e
+grep -E 'TEMPO_LAUNCH_MS|Test Case .* (passed|failed)|average:|error:' "$LOG" || true
+if [[ $STATUS -ne 0 ]]; then
+  echo "FAILED (xcodebuild exit $STATUS): see $LOG" >&2
+  exit 1
+fi
 echo "Result bundle: $RESULT"
+if [[ $# -ge 1 ]]; then
+  COMMIT="$(git -C "$IOS_DIR" rev-parse HEAD)"
+  if [[ -z "$(git -C "$IOS_DIR" status --porcelain -- .)" ]]; then
+    { echo "device $1"; grep TEMPO_LAUNCH_MS "$LOG" | head -1; date; } > "$BUILD_DIR/perf-pass-$COMMIT"
+    echo "Device gate passed for $COMMIT"
+  else
+    echo "Device run passed, but apps/ios has uncommitted changes, so no gate stamp was written."
+  fi
+fi
