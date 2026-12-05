@@ -94,6 +94,7 @@ sessions are skipped when judging records, but their sets count toward totals.
 | Next bump | From the latest finished session only. A loaded move whose heaviest sets were all rated RPE 7 or lower gets one weight step; "Easy" feel gives the heaviest move 2.5 kg instead. A bump is used up once that move has a ticked set in the open session | `Records.kt` `rpeBumps`, `completeSummary`, `consumeNextBump` |
 | Weight step and rest | Per-move override, else by equipment (dumbbell 2, kettlebell 4, machine 5, other 2.5 kg; rest 45 s holds, 60 bodyweight and kettlebell, 150 heavy barbell, 120 barbell, 90 other) | `Plans.kt` |
 | Quick entry | `parseShorthand` (`22.5 8-8-7 @9`), including RPE, in the display unit | `Shorthand.kt` |
+| Catalogue and picks | 873 moves, each with every field (muscle, equipment, pattern, start weight, reps, hold, assisted, cues, loads, seated, kit). Starter plans, swaps and "Something hurts" pick by those attributes, not fixed id lists | **Contract** (`packages/catalog`, step C) |
 
 **Android differences the contract fixes (Android adopts them in I4)**
 | Android today | Contract |
@@ -104,12 +105,13 @@ sessions are skipped when judging records, but their sets count toward totals.
 | A session is dated the day it finished | The day it started |
 | Changing the goal rewrites this week's stored sessions | Goal changes are their own rows |
 | Bests, totals, milestones and bumps are stored and patched | Rebuilt from facts |
+| 12 moves; starter plans, swaps and hurt areas are fixed id lists (`GOAL_ORDER`, `SEATED_IDS`, `AREA_LOADS`) | 873 moves; picks by attribute (`packages/catalog/README.md`) |
 
 ## Import from Android (step F)
 - Ids: UUIDv5 from the export's profile id and the session's position, so importing twice changes nothing.
 - Time: Android keeps only the day and hour. `started_at` = that day and hour in the phone's current
   time zone; `ended_at` = start plus `mins`; `source` = `import`.
-- Moves: Android's 14 short ids map to catalogue slugs (table made in step C). Custom moves are not in
+- Moves: Android's 12 short ids map to catalogue slugs (`packages/catalog/v1/android_ids.json`). Custom moves are not in
   a profile export, so unknown ids become custom moves named after the id, marked loaded.
 - Holds: Android keeps seconds in reps; they move to `hold_seconds`.
 - Sessions with no sets (old Android history) keep their totals in `legacy_sets` and

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "ids": {
+    "squat": "barbell-full-squat",
+    "deadlift": "barbell-deadlift",
+    "pushup": "pushups",
+    "swing": "one-arm-kettlebell-swings",
+    "press": "seated-dumbbell-press",
+    "pullup": "pullups",
+    "bench": "barbell-bench-press-medium-grip",
+    "rdl": "romanian-deadlift",
+    "row": "seated-cable-rows",
+    "plank": "plank",
+    "curl": "dumbbell-bicep-curl",
+    "hipthrust": "barbell-hip-thrust"
+  }
+}

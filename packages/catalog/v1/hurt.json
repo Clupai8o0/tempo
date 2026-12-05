@@ -1,0 +1,2205 @@
+{
+  "fn": "hurt",
+  "version": 1,
+  "source": "catalog-v1",
+  "cases": [
+    {
+      "name": "hurt_Knee_stronger_Fullgym",
+      "in": {
+        "items": [
+          {
+            "slug": "barbell-full-squat",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "area": "Knee",
+        "kit": [
+          "Full gym"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "calf-raises-with-bands",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "alternating-kettlebell-row",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "barbell-full-squat",
+            "to": "calf-raises-with-bands",
+            "kind": "swap"
+          },
+          {
+            "from": "barbell-bench-press-medium-grip",
+            "to": "barbell-bench-press-medium-grip",
+            "kind": "kept"
+          },
+          {
+            "from": "barbell-deadlift",
+            "to": "alternating-kettlebell-row",
+            "kind": "swap"
+          },
+          {
+            "from": "bent-over-barbell-row",
+            "to": "bent-over-barbell-row",
+            "kind": "kept"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Knee_stronger_Noequipment",
+      "in": {
+        "items": [
+          {
+            "slug": "barbell-full-squat",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "area": "Knee",
+        "kit": [
+          "No equipment"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "body-up",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "barbell-full-squat",
+            "to": null,
+            "kind": "removed"
+          },
+          {
+            "from": "barbell-bench-press-medium-grip",
+            "to": "barbell-bench-press-medium-grip",
+            "kind": "kept"
+          },
+          {
+            "from": "barbell-deadlift",
+            "to": "body-up",
+            "kind": "swap"
+          },
+          {
+            "from": "bent-over-barbell-row",
+            "to": "bent-over-barbell-row",
+            "kind": "kept"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Knee_back_Fullgym",
+      "in": {
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ],
+        "area": "Knee",
+        "kit": [
+          "Full gym"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "calf-raises-with-bands",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "incline-push-up",
+            "to": "incline-push-up",
+            "kind": "kept"
+          },
+          {
+            "from": "crunches",
+            "to": "crunches",
+            "kind": "kept"
+          },
+          {
+            "from": "stiff-legged-dumbbell-deadlift",
+            "to": "calf-raises-with-bands",
+            "kind": "swap"
+          },
+          {
+            "from": "seated-dumbbell-press",
+            "to": "seated-dumbbell-press",
+            "kind": "kept"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Knee_back_Noequipment",
+      "in": {
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ],
+        "area": "Knee",
+        "kit": [
+          "No equipment"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "incline-push-up",
+            "to": "incline-push-up",
+            "kind": "kept"
+          },
+          {
+            "from": "crunches",
+            "to": "crunches",
+            "kind": "kept"
+          },
+          {
+            "from": "stiff-legged-dumbbell-deadlift",
+            "to": null,
+            "kind": "removed"
+          },
+          {
+            "from": "seated-dumbbell-press",
+            "to": "seated-dumbbell-press",
+            "kind": "kept"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Back_stronger_Fullgym",
+      "in": {
+        "items": [
+          {
+            "slug": "barbell-full-squat",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "area": "Back",
+        "kit": [
+          "Full gym"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "front-squats-with-two-kettlebells",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-glute-bridge",
+            "sets": 3
+          },
+          {
+            "slug": "band-assisted-pull-up",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "barbell-full-squat",
+            "to": "front-squats-with-two-kettlebells",
+            "kind": "swap"
+          },
+          {
+            "from": "barbell-bench-press-medium-grip",
+            "to": "barbell-bench-press-medium-grip",
+            "kind": "kept"
+          },
+          {
+            "from": "barbell-deadlift",
+            "to": "barbell-glute-bridge",
+            "kind": "swap"
+          },
+          {
+            "from": "bent-over-barbell-row",
+            "to": "band-assisted-pull-up",
+            "kind": "swap"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Back_stronger_Noequipment",
+      "in": {
+        "items": [
+          {
+            "slug": "barbell-full-squat",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "area": "Back",
+        "kit": [
+          "No equipment"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "bodyweight-squat",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "butt-lift-bridge",
+            "sets": 3
+          },
+          {
+            "slug": "body-tricep-press",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "barbell-full-squat",
+            "to": "bodyweight-squat",
+            "kind": "swap"
+          },
+          {
+            "from": "barbell-bench-press-medium-grip",
+            "to": "barbell-bench-press-medium-grip",
+            "kind": "kept"
+          },
+          {
+            "from": "barbell-deadlift",
+            "to": "butt-lift-bridge",
+            "kind": "swap"
+          },
+          {
+            "from": "bent-over-barbell-row",
+            "to": "body-tricep-press",
+            "kind": "swap"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Back_back_Fullgym",
+      "in": {
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ],
+        "area": "Back",
+        "kit": [
+          "Full gym"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "butt-lift-bridge",
+            "sets": 3
+          },
+          {
+            "slug": "single-leg-glute-bridge",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "incline-push-up",
+            "to": "incline-push-up",
+            "kind": "kept"
+          },
+          {
+            "from": "crunches",
+            "to": "butt-lift-bridge",
+            "kind": "swap"
+          },
+          {
+            "from": "stiff-legged-dumbbell-deadlift",
+            "to": "single-leg-glute-bridge",
+            "kind": "swap"
+          },
+          {
+            "from": "seated-dumbbell-press",
+            "to": "seated-dumbbell-press",
+            "kind": "kept"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Back_back_Noequipment",
+      "in": {
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ],
+        "area": "Back",
+        "kit": [
+          "No equipment"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "butt-lift-bridge",
+            "sets": 3
+          },
+          {
+            "slug": "single-leg-glute-bridge",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "incline-push-up",
+            "to": "incline-push-up",
+            "kind": "kept"
+          },
+          {
+            "from": "crunches",
+            "to": "butt-lift-bridge",
+            "kind": "swap"
+          },
+          {
+            "from": "stiff-legged-dumbbell-deadlift",
+            "to": "single-leg-glute-bridge",
+            "kind": "swap"
+          },
+          {
+            "from": "seated-dumbbell-press",
+            "to": "seated-dumbbell-press",
+            "kind": "kept"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Shoulder_stronger_Fullgym",
+      "in": {
+        "items": [
+          {
+            "slug": "barbell-full-squat",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "area": "Shoulder",
+        "kit": [
+          "Full gym"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "barbell-full-squat",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-curl",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "barbell-full-squat",
+            "to": "barbell-full-squat",
+            "kind": "kept"
+          },
+          {
+            "from": "barbell-bench-press-medium-grip",
+            "to": "barbell-curl",
+            "kind": "swap"
+          },
+          {
+            "from": "barbell-deadlift",
+            "to": "barbell-deadlift",
+            "kind": "kept"
+          },
+          {
+            "from": "bent-over-barbell-row",
+            "to": "bent-over-barbell-row",
+            "kind": "kept"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Shoulder_stronger_Noequipment",
+      "in": {
+        "items": [
+          {
+            "slug": "barbell-full-squat",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "area": "Shoulder",
+        "kit": [
+          "No equipment"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "barbell-full-squat",
+            "sets": 3
+          },
+          {
+            "slug": "body-tricep-press",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "barbell-full-squat",
+            "to": "barbell-full-squat",
+            "kind": "kept"
+          },
+          {
+            "from": "barbell-bench-press-medium-grip",
+            "to": "body-tricep-press",
+            "kind": "swap"
+          },
+          {
+            "from": "barbell-deadlift",
+            "to": "barbell-deadlift",
+            "kind": "kept"
+          },
+          {
+            "from": "bent-over-barbell-row",
+            "to": "bent-over-barbell-row",
+            "kind": "kept"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Shoulder_back_Fullgym",
+      "in": {
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ],
+        "area": "Shoulder",
+        "kit": [
+          "Full gym"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "barbell-curl",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "kettlebell-turkish-get-up-lunge-style",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "incline-push-up",
+            "to": "barbell-curl",
+            "kind": "swap"
+          },
+          {
+            "from": "crunches",
+            "to": "crunches",
+            "kind": "kept"
+          },
+          {
+            "from": "stiff-legged-dumbbell-deadlift",
+            "to": "stiff-legged-dumbbell-deadlift",
+            "kind": "kept"
+          },
+          {
+            "from": "seated-dumbbell-press",
+            "to": "kettlebell-turkish-get-up-lunge-style",
+            "kind": "swap"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Shoulder_back_Noequipment",
+      "in": {
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ],
+        "area": "Shoulder",
+        "kit": [
+          "No equipment"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "body-tricep-press",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "incline-push-up",
+            "to": "body-tricep-press",
+            "kind": "swap"
+          },
+          {
+            "from": "crunches",
+            "to": "crunches",
+            "kind": "kept"
+          },
+          {
+            "from": "stiff-legged-dumbbell-deadlift",
+            "to": "stiff-legged-dumbbell-deadlift",
+            "kind": "kept"
+          },
+          {
+            "from": "seated-dumbbell-press",
+            "to": null,
+            "kind": "removed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Elbow_stronger_Fullgym",
+      "in": {
+        "items": [
+          {
+            "slug": "barbell-full-squat",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "area": "Elbow",
+        "kit": [
+          "Full gym"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "barbell-full-squat",
+            "sets": 3
+          },
+          {
+            "slug": "band-pull-apart",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-shrug",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "barbell-full-squat",
+            "to": "barbell-full-squat",
+            "kind": "kept"
+          },
+          {
+            "from": "barbell-bench-press-medium-grip",
+            "to": "band-pull-apart",
+            "kind": "swap"
+          },
+          {
+            "from": "barbell-deadlift",
+            "to": "barbell-deadlift",
+            "kind": "kept"
+          },
+          {
+            "from": "bent-over-barbell-row",
+            "to": "barbell-shrug",
+            "kind": "swap"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Elbow_stronger_Noequipment",
+      "in": {
+        "items": [
+          {
+            "slug": "barbell-full-squat",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "area": "Elbow",
+        "kit": [
+          "No equipment"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "barbell-full-squat",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "barbell-full-squat",
+            "to": "barbell-full-squat",
+            "kind": "kept"
+          },
+          {
+            "from": "barbell-bench-press-medium-grip",
+            "to": null,
+            "kind": "removed"
+          },
+          {
+            "from": "barbell-deadlift",
+            "to": "barbell-deadlift",
+            "kind": "kept"
+          },
+          {
+            "from": "bent-over-barbell-row",
+            "to": null,
+            "kind": "removed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Elbow_back_Fullgym",
+      "in": {
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ],
+        "area": "Elbow",
+        "kit": [
+          "Full gym"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "band-pull-apart",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "side-lateral-raise",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "incline-push-up",
+            "to": "band-pull-apart",
+            "kind": "swap"
+          },
+          {
+            "from": "crunches",
+            "to": "crunches",
+            "kind": "kept"
+          },
+          {
+            "from": "stiff-legged-dumbbell-deadlift",
+            "to": "stiff-legged-dumbbell-deadlift",
+            "kind": "kept"
+          },
+          {
+            "from": "seated-dumbbell-press",
+            "to": "side-lateral-raise",
+            "kind": "swap"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Elbow_back_Noequipment",
+      "in": {
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ],
+        "area": "Elbow",
+        "kit": [
+          "No equipment"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "incline-push-up",
+            "to": null,
+            "kind": "removed"
+          },
+          {
+            "from": "crunches",
+            "to": "crunches",
+            "kind": "kept"
+          },
+          {
+            "from": "stiff-legged-dumbbell-deadlift",
+            "to": "stiff-legged-dumbbell-deadlift",
+            "kind": "kept"
+          },
+          {
+            "from": "seated-dumbbell-press",
+            "to": null,
+            "kind": "removed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Wrist_stronger_Fullgym",
+      "in": {
+        "items": [
+          {
+            "slug": "barbell-full-squat",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "area": "Wrist",
+        "kit": [
+          "Full gym"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "barbell-full-squat",
+            "sets": 3
+          },
+          {
+            "slug": "butterfly",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "barbell-full-squat",
+            "to": "barbell-full-squat",
+            "kind": "kept"
+          },
+          {
+            "from": "barbell-bench-press-medium-grip",
+            "to": "butterfly",
+            "kind": "swap"
+          },
+          {
+            "from": "barbell-deadlift",
+            "to": "barbell-deadlift",
+            "kind": "kept"
+          },
+          {
+            "from": "bent-over-barbell-row",
+            "to": "bent-over-barbell-row",
+            "kind": "kept"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Wrist_stronger_Noequipment",
+      "in": {
+        "items": [
+          {
+            "slug": "barbell-full-squat",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "area": "Wrist",
+        "kit": [
+          "No equipment"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "barbell-full-squat",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "barbell-full-squat",
+            "to": "barbell-full-squat",
+            "kind": "kept"
+          },
+          {
+            "from": "barbell-bench-press-medium-grip",
+            "to": null,
+            "kind": "removed"
+          },
+          {
+            "from": "barbell-deadlift",
+            "to": "barbell-deadlift",
+            "kind": "kept"
+          },
+          {
+            "from": "bent-over-barbell-row",
+            "to": "bent-over-barbell-row",
+            "kind": "kept"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Wrist_back_Fullgym",
+      "in": {
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ],
+        "area": "Wrist",
+        "kit": [
+          "Full gym"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "butterfly",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "side-lateral-raise",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "incline-push-up",
+            "to": "butterfly",
+            "kind": "swap"
+          },
+          {
+            "from": "crunches",
+            "to": "crunches",
+            "kind": "kept"
+          },
+          {
+            "from": "stiff-legged-dumbbell-deadlift",
+            "to": "stiff-legged-dumbbell-deadlift",
+            "kind": "kept"
+          },
+          {
+            "from": "seated-dumbbell-press",
+            "to": "side-lateral-raise",
+            "kind": "swap"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Wrist_back_Noequipment",
+      "in": {
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ],
+        "area": "Wrist",
+        "kit": [
+          "No equipment"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "incline-push-up",
+            "to": null,
+            "kind": "removed"
+          },
+          {
+            "from": "crunches",
+            "to": "crunches",
+            "kind": "kept"
+          },
+          {
+            "from": "stiff-legged-dumbbell-deadlift",
+            "to": "stiff-legged-dumbbell-deadlift",
+            "kind": "kept"
+          },
+          {
+            "from": "seated-dumbbell-press",
+            "to": null,
+            "kind": "removed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Hip_stronger_Fullgym",
+      "in": {
+        "items": [
+          {
+            "slug": "barbell-full-squat",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "area": "Hip",
+        "kit": [
+          "Full gym"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "calf-raises-with-bands",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "alternating-kettlebell-row",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "barbell-full-squat",
+            "to": "calf-raises-with-bands",
+            "kind": "swap"
+          },
+          {
+            "from": "barbell-bench-press-medium-grip",
+            "to": "barbell-bench-press-medium-grip",
+            "kind": "kept"
+          },
+          {
+            "from": "barbell-deadlift",
+            "to": "alternating-kettlebell-row",
+            "kind": "swap"
+          },
+          {
+            "from": "bent-over-barbell-row",
+            "to": "bent-over-barbell-row",
+            "kind": "kept"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Hip_stronger_Noequipment",
+      "in": {
+        "items": [
+          {
+            "slug": "barbell-full-squat",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "area": "Hip",
+        "kit": [
+          "No equipment"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "floor-glute-ham-raise",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "body-up",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "barbell-full-squat",
+            "to": "floor-glute-ham-raise",
+            "kind": "swap"
+          },
+          {
+            "from": "barbell-bench-press-medium-grip",
+            "to": "barbell-bench-press-medium-grip",
+            "kind": "kept"
+          },
+          {
+            "from": "barbell-deadlift",
+            "to": "body-up",
+            "kind": "swap"
+          },
+          {
+            "from": "bent-over-barbell-row",
+            "to": "bent-over-barbell-row",
+            "kind": "kept"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Hip_back_Fullgym",
+      "in": {
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ],
+        "area": "Hip",
+        "kit": [
+          "Full gym"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "calf-raises-with-bands",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "incline-push-up",
+            "to": "incline-push-up",
+            "kind": "kept"
+          },
+          {
+            "from": "crunches",
+            "to": "crunches",
+            "kind": "kept"
+          },
+          {
+            "from": "stiff-legged-dumbbell-deadlift",
+            "to": "calf-raises-with-bands",
+            "kind": "swap"
+          },
+          {
+            "from": "seated-dumbbell-press",
+            "to": "seated-dumbbell-press",
+            "kind": "kept"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Hip_back_Noequipment",
+      "in": {
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ],
+        "area": "Hip",
+        "kit": [
+          "No equipment"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "floor-glute-ham-raise",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "incline-push-up",
+            "to": "incline-push-up",
+            "kind": "kept"
+          },
+          {
+            "from": "crunches",
+            "to": "crunches",
+            "kind": "kept"
+          },
+          {
+            "from": "stiff-legged-dumbbell-deadlift",
+            "to": "floor-glute-ham-raise",
+            "kind": "swap"
+          },
+          {
+            "from": "seated-dumbbell-press",
+            "to": "seated-dumbbell-press",
+            "kind": "kept"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Ankle_stronger_Fullgym",
+      "in": {
+        "items": [
+          {
+            "slug": "barbell-full-squat",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "area": "Ankle",
+        "kit": [
+          "Full gym"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "good-morning",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "barbell-full-squat",
+            "to": "good-morning",
+            "kind": "swap"
+          },
+          {
+            "from": "barbell-bench-press-medium-grip",
+            "to": "barbell-bench-press-medium-grip",
+            "kind": "kept"
+          },
+          {
+            "from": "barbell-deadlift",
+            "to": "barbell-deadlift",
+            "kind": "kept"
+          },
+          {
+            "from": "bent-over-barbell-row",
+            "to": "bent-over-barbell-row",
+            "kind": "kept"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Ankle_stronger_Noequipment",
+      "in": {
+        "items": [
+          {
+            "slug": "barbell-full-squat",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "area": "Ankle",
+        "kit": [
+          "No equipment"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "floor-glute-ham-raise",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "barbell-full-squat",
+            "to": "floor-glute-ham-raise",
+            "kind": "swap"
+          },
+          {
+            "from": "barbell-bench-press-medium-grip",
+            "to": "barbell-bench-press-medium-grip",
+            "kind": "kept"
+          },
+          {
+            "from": "barbell-deadlift",
+            "to": "barbell-deadlift",
+            "kind": "kept"
+          },
+          {
+            "from": "bent-over-barbell-row",
+            "to": "bent-over-barbell-row",
+            "kind": "kept"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Ankle_back_Fullgym",
+      "in": {
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ],
+        "area": "Ankle",
+        "kit": [
+          "Full gym"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "incline-push-up",
+            "to": "incline-push-up",
+            "kind": "kept"
+          },
+          {
+            "from": "crunches",
+            "to": "crunches",
+            "kind": "kept"
+          },
+          {
+            "from": "stiff-legged-dumbbell-deadlift",
+            "to": "stiff-legged-dumbbell-deadlift",
+            "kind": "kept"
+          },
+          {
+            "from": "seated-dumbbell-press",
+            "to": "seated-dumbbell-press",
+            "kind": "kept"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Ankle_back_Noequipment",
+      "in": {
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ],
+        "area": "Ankle",
+        "kit": [
+          "No equipment"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "incline-push-up",
+            "to": "incline-push-up",
+            "kind": "kept"
+          },
+          {
+            "from": "crunches",
+            "to": "crunches",
+            "kind": "kept"
+          },
+          {
+            "from": "stiff-legged-dumbbell-deadlift",
+            "to": "stiff-legged-dumbbell-deadlift",
+            "kind": "kept"
+          },
+          {
+            "from": "seated-dumbbell-press",
+            "to": "seated-dumbbell-press",
+            "kind": "kept"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Neck_stronger_Fullgym",
+      "in": {
+        "items": [
+          {
+            "slug": "barbell-full-squat",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "area": "Neck",
+        "kit": [
+          "Full gym"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "barbell-full-squat",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "barbell-full-squat",
+            "to": "barbell-full-squat",
+            "kind": "kept"
+          },
+          {
+            "from": "barbell-bench-press-medium-grip",
+            "to": "barbell-bench-press-medium-grip",
+            "kind": "kept"
+          },
+          {
+            "from": "barbell-deadlift",
+            "to": "barbell-deadlift",
+            "kind": "kept"
+          },
+          {
+            "from": "bent-over-barbell-row",
+            "to": "bent-over-barbell-row",
+            "kind": "kept"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Neck_stronger_Noequipment",
+      "in": {
+        "items": [
+          {
+            "slug": "barbell-full-squat",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "area": "Neck",
+        "kit": [
+          "No equipment"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "barbell-full-squat",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "barbell-full-squat",
+            "to": "barbell-full-squat",
+            "kind": "kept"
+          },
+          {
+            "from": "barbell-bench-press-medium-grip",
+            "to": "barbell-bench-press-medium-grip",
+            "kind": "kept"
+          },
+          {
+            "from": "barbell-deadlift",
+            "to": "barbell-deadlift",
+            "kind": "kept"
+          },
+          {
+            "from": "bent-over-barbell-row",
+            "to": "bent-over-barbell-row",
+            "kind": "kept"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Neck_back_Fullgym",
+      "in": {
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ],
+        "area": "Neck",
+        "kit": [
+          "Full gym"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "dumbbell-bench-press",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "incline-push-up",
+            "to": "incline-push-up",
+            "kind": "kept"
+          },
+          {
+            "from": "crunches",
+            "to": "crunches",
+            "kind": "kept"
+          },
+          {
+            "from": "stiff-legged-dumbbell-deadlift",
+            "to": "stiff-legged-dumbbell-deadlift",
+            "kind": "kept"
+          },
+          {
+            "from": "seated-dumbbell-press",
+            "to": "dumbbell-bench-press",
+            "kind": "swap"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_Neck_back_Noequipment",
+      "in": {
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ],
+        "area": "Neck",
+        "kit": [
+          "No equipment"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "pushups",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "incline-push-up",
+            "to": "incline-push-up",
+            "kind": "kept"
+          },
+          {
+            "from": "crunches",
+            "to": "crunches",
+            "kind": "kept"
+          },
+          {
+            "from": "stiff-legged-dumbbell-deadlift",
+            "to": "stiff-legged-dumbbell-deadlift",
+            "kind": "kept"
+          },
+          {
+            "from": "seated-dumbbell-press",
+            "to": "pushups",
+            "kind": "swap"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hurt_knee_all_load_fallback",
+      "in": {
+        "items": [
+          {
+            "slug": "barbell-full-squat",
+            "sets": 3
+          }
+        ],
+        "area": "Knee",
+        "kit": [
+          "Full gym"
+        ]
+      },
+      "out": {
+        "items": [
+          {
+            "slug": "calf-raises-with-bands",
+            "sets": 3
+          }
+        ],
+        "changes": [
+          {
+            "from": "barbell-full-squat",
+            "to": "calf-raises-with-bands",
+            "kind": "swap"
+          }
+        ]
+      }
+    }
+  ]
+}

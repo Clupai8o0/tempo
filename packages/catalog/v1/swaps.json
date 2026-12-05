@@ -1,0 +1,3225 @@
+{
+  "fn": "swaps",
+  "version": 1,
+  "source": "catalog-v1",
+  "cases": [
+    {
+      "name": "swap_squat_Fullgym",
+      "in": {
+        "slug": "barbell-full-squat",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "front-squats-with-two-kettlebells",
+        "front-barbell-squat",
+        "bodyweight-squat",
+        "dumbbell-squat",
+        "goblet-squat",
+        "hack-squat",
+        "leg-press",
+        "smith-machine-squat"
+      ]
+    },
+    {
+      "name": "swap_squat_Homedumbbells",
+      "in": {
+        "slug": "barbell-full-squat",
+        "kit": [
+          "Home dumbbells"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "bodyweight-squat",
+        "dumbbell-squat",
+        "dumbbell-squat-to-a-bench",
+        "freehand-jump-squat",
+        "plie-dumbbell-squat",
+        "flutter-kicks",
+        "glute-kickback",
+        "dumbbell-step-ups"
+      ]
+    },
+    {
+      "name": "swap_squat_Noequipment",
+      "in": {
+        "slug": "barbell-full-squat",
+        "kit": [
+          "No equipment"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "bodyweight-squat",
+        "freehand-jump-squat",
+        "flutter-kicks",
+        "glute-kickback",
+        "bodyweight-walking-lunge",
+        "floor-glute-ham-raise",
+        "butt-lift-bridge",
+        "single-leg-glute-bridge"
+      ]
+    },
+    {
+      "name": "swap_squat_Seatedsetup",
+      "in": {
+        "slug": "barbell-full-squat",
+        "kit": [
+          "Seated setup"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "seated-calf-raise",
+        "seated-leg-curl",
+        "barbell-seated-calf-raise",
+        "dumbbell-seated-one-leg-calf-raise",
+        "seated-band-hamstring-curl"
+      ]
+    },
+    {
+      "name": "swap_squat_area_Knee",
+      "in": {
+        "slug": "barbell-full-squat",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Knee",
+        "limit": 8
+      },
+      "out": [
+        "calf-raises-with-bands",
+        "seated-calf-raise",
+        "standing-calf-raises",
+        "calf-raise-on-a-dumbbell",
+        "donkey-calf-raises",
+        "standing-dumbbell-calf-raise",
+        "barbell-seated-calf-raise",
+        "rocking-standing-calf-raise"
+      ]
+    },
+    {
+      "name": "swap_squat_area_Back",
+      "in": {
+        "slug": "barbell-full-squat",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Back",
+        "limit": 8
+      },
+      "out": [
+        "front-squats-with-two-kettlebells",
+        "bodyweight-squat",
+        "dumbbell-squat",
+        "goblet-squat",
+        "hack-squat",
+        "leg-press",
+        "smith-machine-squat",
+        "conan-s-wheel"
+      ]
+    },
+    {
+      "name": "swap_squat_area_Shoulder",
+      "in": {
+        "slug": "barbell-full-squat",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Shoulder",
+        "limit": 8
+      },
+      "out": [
+        "front-squats-with-two-kettlebells",
+        "front-barbell-squat",
+        "bodyweight-squat",
+        "dumbbell-squat",
+        "goblet-squat",
+        "hack-squat",
+        "leg-press",
+        "smith-machine-squat"
+      ]
+    },
+    {
+      "name": "swap_squat_area_Elbow",
+      "in": {
+        "slug": "barbell-full-squat",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Elbow",
+        "limit": 8
+      },
+      "out": [
+        "front-squats-with-two-kettlebells",
+        "front-barbell-squat",
+        "bodyweight-squat",
+        "dumbbell-squat",
+        "goblet-squat",
+        "hack-squat",
+        "leg-press",
+        "smith-machine-squat"
+      ]
+    },
+    {
+      "name": "swap_squat_area_Wrist",
+      "in": {
+        "slug": "barbell-full-squat",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Wrist",
+        "limit": 8
+      },
+      "out": [
+        "front-squats-with-two-kettlebells",
+        "front-barbell-squat",
+        "bodyweight-squat",
+        "dumbbell-squat",
+        "goblet-squat",
+        "hack-squat",
+        "leg-press",
+        "smith-machine-squat"
+      ]
+    },
+    {
+      "name": "swap_squat_area_Hip",
+      "in": {
+        "slug": "barbell-full-squat",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Hip",
+        "limit": 8
+      },
+      "out": [
+        "calf-raises-with-bands",
+        "leg-extensions",
+        "lying-leg-curls",
+        "seated-calf-raise",
+        "seated-leg-curl",
+        "standing-calf-raises",
+        "calf-raise-on-a-dumbbell",
+        "donkey-calf-raises"
+      ]
+    },
+    {
+      "name": "swap_squat_area_Ankle",
+      "in": {
+        "slug": "barbell-full-squat",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Ankle",
+        "limit": 8
+      },
+      "out": [
+        "good-morning",
+        "romanian-deadlift",
+        "band-good-morning",
+        "leg-extensions",
+        "lying-leg-curls",
+        "seated-leg-curl",
+        "stiff-legged-dumbbell-deadlift",
+        "good-morning-off-pins"
+      ]
+    },
+    {
+      "name": "swap_squat_area_Neck",
+      "in": {
+        "slug": "barbell-full-squat",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Neck",
+        "limit": 8
+      },
+      "out": [
+        "front-squats-with-two-kettlebells",
+        "front-barbell-squat",
+        "bodyweight-squat",
+        "dumbbell-squat",
+        "goblet-squat",
+        "hack-squat",
+        "leg-press",
+        "smith-machine-squat"
+      ]
+    },
+    {
+      "name": "swap_deadlift_Fullgym",
+      "in": {
+        "slug": "barbell-deadlift",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "hyperextensions-back-extensions",
+        "deficit-deadlift",
+        "rack-pull-with-bands",
+        "rack-pulls",
+        "seated-good-mornings",
+        "atlas-stone-trainer",
+        "axle-deadlift",
+        "hyperextensions-with-no-hyperextension-bench"
+      ]
+    },
+    {
+      "name": "swap_deadlift_Homedumbbells",
+      "in": {
+        "slug": "barbell-deadlift",
+        "kit": [
+          "Home dumbbells"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "stiff-legged-dumbbell-deadlift",
+        "butt-lift-bridge",
+        "single-leg-glute-bridge",
+        "bent-over-two-dumbbell-row",
+        "one-arm-dumbbell-row",
+        "middle-back-shrug",
+        "bent-over-two-dumbbell-row-with-palms-in",
+        "dumbbell-incline-row"
+      ]
+    },
+    {
+      "name": "swap_deadlift_Noequipment",
+      "in": {
+        "slug": "barbell-deadlift",
+        "kit": [
+          "No equipment"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "butt-lift-bridge",
+        "single-leg-glute-bridge",
+        "body-up",
+        "close-grip-push-up-off-of-a-dumbbell",
+        "push-ups-close-triceps-position",
+        "body-tricep-press",
+        "incline-push-up-close-grip",
+        "standing-towel-triceps-extension"
+      ]
+    },
+    {
+      "name": "swap_deadlift_Seatedsetup",
+      "in": {
+        "slug": "barbell-deadlift",
+        "kit": [
+          "Seated setup"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "seated-good-mornings",
+        "seated-cable-rows",
+        "middle-back-shrug",
+        "seated-one-arm-cable-pulley-rows",
+        "upright-cable-row",
+        "cable-shrugs",
+        "dumbbell-shrug",
+        "upright-row-with-bands"
+      ]
+    },
+    {
+      "name": "swap_deadlift_area_Knee",
+      "in": {
+        "slug": "barbell-deadlift",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Knee",
+        "limit": 8
+      },
+      "out": [
+        "alternating-kettlebell-row",
+        "barbell-shrug",
+        "bent-over-barbell-row",
+        "band-assisted-pull-up",
+        "bent-over-two-dumbbell-row",
+        "chin-up",
+        "close-grip-front-lat-pulldown",
+        "inverted-row"
+      ]
+    },
+    {
+      "name": "swap_deadlift_area_Back",
+      "in": {
+        "slug": "barbell-deadlift",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Back",
+        "limit": 8
+      },
+      "out": [
+        "barbell-glute-bridge",
+        "barbell-hip-thrust",
+        "butt-lift-bridge",
+        "single-leg-glute-bridge",
+        "physioball-hip-bridge",
+        "barbell-shrug",
+        "band-assisted-pull-up",
+        "chin-up"
+      ]
+    },
+    {
+      "name": "swap_deadlift_area_Shoulder",
+      "in": {
+        "slug": "barbell-deadlift",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Shoulder",
+        "limit": 8
+      },
+      "out": [
+        "hyperextensions-back-extensions",
+        "deficit-deadlift",
+        "rack-pull-with-bands",
+        "rack-pulls",
+        "seated-good-mornings",
+        "atlas-stone-trainer",
+        "axle-deadlift",
+        "hyperextensions-with-no-hyperextension-bench"
+      ]
+    },
+    {
+      "name": "swap_deadlift_area_Elbow",
+      "in": {
+        "slug": "barbell-deadlift",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Elbow",
+        "limit": 8
+      },
+      "out": [
+        "hyperextensions-back-extensions",
+        "deficit-deadlift",
+        "rack-pull-with-bands",
+        "rack-pulls",
+        "seated-good-mornings",
+        "atlas-stone-trainer",
+        "axle-deadlift",
+        "hyperextensions-with-no-hyperextension-bench"
+      ]
+    },
+    {
+      "name": "swap_deadlift_area_Wrist",
+      "in": {
+        "slug": "barbell-deadlift",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Wrist",
+        "limit": 8
+      },
+      "out": [
+        "hyperextensions-back-extensions",
+        "deficit-deadlift",
+        "rack-pull-with-bands",
+        "rack-pulls",
+        "seated-good-mornings",
+        "atlas-stone-trainer",
+        "axle-deadlift",
+        "hyperextensions-with-no-hyperextension-bench"
+      ]
+    },
+    {
+      "name": "swap_deadlift_area_Hip",
+      "in": {
+        "slug": "barbell-deadlift",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Hip",
+        "limit": 8
+      },
+      "out": [
+        "alternating-kettlebell-row",
+        "barbell-shrug",
+        "bent-over-barbell-row",
+        "band-assisted-pull-up",
+        "bent-over-two-dumbbell-row",
+        "chin-up",
+        "close-grip-front-lat-pulldown",
+        "inverted-row"
+      ]
+    },
+    {
+      "name": "swap_deadlift_area_Ankle",
+      "in": {
+        "slug": "barbell-deadlift",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Ankle",
+        "limit": 8
+      },
+      "out": [
+        "hyperextensions-back-extensions",
+        "deficit-deadlift",
+        "rack-pull-with-bands",
+        "rack-pulls",
+        "seated-good-mornings",
+        "atlas-stone-trainer",
+        "axle-deadlift",
+        "hyperextensions-with-no-hyperextension-bench"
+      ]
+    },
+    {
+      "name": "swap_deadlift_area_Neck",
+      "in": {
+        "slug": "barbell-deadlift",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Neck",
+        "limit": 8
+      },
+      "out": [
+        "hyperextensions-back-extensions",
+        "deficit-deadlift",
+        "rack-pull-with-bands",
+        "rack-pulls",
+        "seated-good-mornings",
+        "atlas-stone-trainer",
+        "axle-deadlift",
+        "hyperextensions-with-no-hyperextension-bench"
+      ]
+    },
+    {
+      "name": "swap_pushup_Fullgym",
+      "in": {
+        "slug": "pushups",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "incline-push-up",
+        "barbell-bench-press-medium-grip",
+        "dumbbell-bench-press",
+        "incline-dumbbell-press",
+        "machine-bench-press",
+        "dips-chest-version",
+        "decline-push-up",
+        "incline-push-up-medium"
+      ]
+    },
+    {
+      "name": "swap_pushup_Homedumbbells",
+      "in": {
+        "slug": "pushups",
+        "kit": [
+          "Home dumbbells"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "incline-push-up",
+        "dumbbell-bench-press",
+        "incline-dumbbell-press",
+        "decline-push-up",
+        "incline-push-up-medium",
+        "incline-push-up-reverse-grip",
+        "incline-push-up-wide",
+        "isometric-wipers"
+      ]
+    },
+    {
+      "name": "swap_pushup_Noequipment",
+      "in": {
+        "slug": "pushups",
+        "kit": [
+          "No equipment"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "incline-push-up",
+        "decline-push-up",
+        "incline-push-up-medium",
+        "incline-push-up-reverse-grip",
+        "incline-push-up-wide",
+        "isometric-wipers",
+        "push-up-to-side-plank",
+        "push-up-wide"
+      ]
+    },
+    {
+      "name": "swap_pushup_Seatedsetup",
+      "in": {
+        "slug": "pushups",
+        "kit": [
+          "Seated setup"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "seated-dumbbell-press",
+        "arnold-dumbbell-press",
+        "alternating-cable-shoulder-press",
+        "cable-shoulder-press",
+        "seated-cable-shoulder-press",
+        "shoulder-press-with-bands",
+        "cuban-press",
+        "dumbbell-one-arm-shoulder-press"
+      ]
+    },
+    {
+      "name": "swap_pushup_area_Knee",
+      "in": {
+        "slug": "pushups",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Knee",
+        "limit": 8
+      },
+      "out": [
+        "incline-push-up",
+        "barbell-bench-press-medium-grip",
+        "dumbbell-bench-press",
+        "incline-dumbbell-press",
+        "machine-bench-press",
+        "dips-chest-version",
+        "decline-push-up",
+        "incline-push-up-medium"
+      ]
+    },
+    {
+      "name": "swap_pushup_area_Back",
+      "in": {
+        "slug": "pushups",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Back",
+        "limit": 8
+      },
+      "out": [
+        "incline-push-up",
+        "barbell-bench-press-medium-grip",
+        "dumbbell-bench-press",
+        "incline-dumbbell-press",
+        "machine-bench-press",
+        "dips-chest-version",
+        "decline-push-up",
+        "incline-push-up-medium"
+      ]
+    },
+    {
+      "name": "swap_pushup_area_Shoulder",
+      "in": {
+        "slug": "pushups",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Shoulder",
+        "limit": 8
+      },
+      "out": [
+        "barbell-curl",
+        "dumbbell-bicep-curl",
+        "ez-bar-curl",
+        "ez-bar-skullcrusher",
+        "hammer-curls",
+        "triceps-pushdown",
+        "body-tricep-press",
+        "standing-towel-triceps-extension"
+      ]
+    },
+    {
+      "name": "swap_pushup_area_Elbow",
+      "in": {
+        "slug": "pushups",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Elbow",
+        "limit": 8
+      },
+      "out": [
+        "band-pull-apart",
+        "side-lateral-raise",
+        "face-pull",
+        "alternating-deltoid-raise",
+        "back-flyes-with-bands",
+        "barbell-incline-shoulder-raise",
+        "barbell-rear-delt-row",
+        "battling-ropes"
+      ]
+    },
+    {
+      "name": "swap_pushup_area_Wrist",
+      "in": {
+        "slug": "pushups",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Wrist",
+        "limit": 8
+      },
+      "out": [
+        "butterfly",
+        "cable-crossover",
+        "dumbbell-flyes",
+        "cross-over-with-bands",
+        "decline-dumbbell-flyes",
+        "incline-dumbbell-flyes",
+        "incline-dumbbell-flyes-with-a-twist",
+        "low-cable-crossover"
+      ]
+    },
+    {
+      "name": "swap_pushup_area_Hip",
+      "in": {
+        "slug": "pushups",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Hip",
+        "limit": 8
+      },
+      "out": [
+        "incline-push-up",
+        "barbell-bench-press-medium-grip",
+        "dumbbell-bench-press",
+        "incline-dumbbell-press",
+        "machine-bench-press",
+        "dips-chest-version",
+        "decline-push-up",
+        "incline-push-up-medium"
+      ]
+    },
+    {
+      "name": "swap_pushup_area_Ankle",
+      "in": {
+        "slug": "pushups",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Ankle",
+        "limit": 8
+      },
+      "out": [
+        "incline-push-up",
+        "barbell-bench-press-medium-grip",
+        "dumbbell-bench-press",
+        "incline-dumbbell-press",
+        "machine-bench-press",
+        "dips-chest-version",
+        "decline-push-up",
+        "incline-push-up-medium"
+      ]
+    },
+    {
+      "name": "swap_pushup_area_Neck",
+      "in": {
+        "slug": "pushups",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Neck",
+        "limit": 8
+      },
+      "out": [
+        "incline-push-up",
+        "barbell-bench-press-medium-grip",
+        "dumbbell-bench-press",
+        "incline-dumbbell-press",
+        "machine-bench-press",
+        "dips-chest-version",
+        "decline-push-up",
+        "incline-push-up-medium"
+      ]
+    },
+    {
+      "name": "swap_swing_Fullgym",
+      "in": {
+        "slug": "one-arm-kettlebell-swings",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "pull-through",
+        "barbell-deadlift",
+        "good-morning",
+        "romanian-deadlift",
+        "band-good-morning",
+        "hyperextensions-back-extensions",
+        "stiff-legged-dumbbell-deadlift",
+        "kettlebell-one-legged-deadlift"
+      ]
+    },
+    {
+      "name": "swap_swing_Homedumbbells",
+      "in": {
+        "slug": "one-arm-kettlebell-swings",
+        "kit": [
+          "Home dumbbells"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "stiff-legged-dumbbell-deadlift",
+        "butt-lift-bridge",
+        "single-leg-glute-bridge",
+        "flutter-kicks",
+        "glute-kickback",
+        "leg-lift",
+        "dumbbell-step-ups",
+        "bodyweight-squat"
+      ]
+    },
+    {
+      "name": "swap_swing_Noequipment",
+      "in": {
+        "slug": "one-arm-kettlebell-swings",
+        "kit": [
+          "No equipment"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "butt-lift-bridge",
+        "single-leg-glute-bridge",
+        "flutter-kicks",
+        "glute-kickback",
+        "leg-lift",
+        "bodyweight-squat",
+        "bodyweight-walking-lunge",
+        "floor-glute-ham-raise"
+      ]
+    },
+    {
+      "name": "swap_swing_Seatedsetup",
+      "in": {
+        "slug": "one-arm-kettlebell-swings",
+        "kit": [
+          "Seated setup"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "seated-good-mornings",
+        "seated-calf-raise",
+        "seated-leg-curl",
+        "barbell-seated-calf-raise",
+        "dumbbell-seated-one-leg-calf-raise",
+        "seated-band-hamstring-curl"
+      ]
+    },
+    {
+      "name": "swap_swing_area_Knee",
+      "in": {
+        "slug": "one-arm-kettlebell-swings",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Knee",
+        "limit": 8
+      },
+      "out": [
+        "thigh-abductor",
+        "calf-raises-with-bands",
+        "seated-calf-raise",
+        "standing-calf-raises",
+        "calf-raise-on-a-dumbbell",
+        "donkey-calf-raises",
+        "standing-dumbbell-calf-raise",
+        "balance-board"
+      ]
+    },
+    {
+      "name": "swap_swing_area_Back",
+      "in": {
+        "slug": "one-arm-kettlebell-swings",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Back",
+        "limit": 8
+      },
+      "out": [
+        "barbell-glute-bridge",
+        "barbell-hip-thrust",
+        "butt-lift-bridge",
+        "single-leg-glute-bridge",
+        "physioball-hip-bridge",
+        "one-legged-cable-kickback",
+        "flutter-kicks",
+        "glute-kickback"
+      ]
+    },
+    {
+      "name": "swap_swing_area_Shoulder",
+      "in": {
+        "slug": "one-arm-kettlebell-swings",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Shoulder",
+        "limit": 8
+      },
+      "out": [
+        "pull-through",
+        "barbell-deadlift",
+        "good-morning",
+        "romanian-deadlift",
+        "band-good-morning",
+        "hyperextensions-back-extensions",
+        "stiff-legged-dumbbell-deadlift",
+        "kettlebell-one-legged-deadlift"
+      ]
+    },
+    {
+      "name": "swap_swing_area_Elbow",
+      "in": {
+        "slug": "one-arm-kettlebell-swings",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Elbow",
+        "limit": 8
+      },
+      "out": [
+        "pull-through",
+        "barbell-deadlift",
+        "good-morning",
+        "romanian-deadlift",
+        "band-good-morning",
+        "hyperextensions-back-extensions",
+        "stiff-legged-dumbbell-deadlift",
+        "kettlebell-one-legged-deadlift"
+      ]
+    },
+    {
+      "name": "swap_swing_area_Wrist",
+      "in": {
+        "slug": "one-arm-kettlebell-swings",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Wrist",
+        "limit": 8
+      },
+      "out": [
+        "pull-through",
+        "barbell-deadlift",
+        "good-morning",
+        "romanian-deadlift",
+        "band-good-morning",
+        "hyperextensions-back-extensions",
+        "stiff-legged-dumbbell-deadlift",
+        "kettlebell-one-legged-deadlift"
+      ]
+    },
+    {
+      "name": "swap_swing_area_Hip",
+      "in": {
+        "slug": "one-arm-kettlebell-swings",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Hip",
+        "limit": 8
+      },
+      "out": [
+        "one-legged-cable-kickback",
+        "leg-lift",
+        "calf-raises-with-bands",
+        "leg-extensions",
+        "lying-leg-curls",
+        "seated-calf-raise",
+        "seated-leg-curl",
+        "standing-calf-raises"
+      ]
+    },
+    {
+      "name": "swap_swing_area_Ankle",
+      "in": {
+        "slug": "one-arm-kettlebell-swings",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Ankle",
+        "limit": 8
+      },
+      "out": [
+        "pull-through",
+        "barbell-deadlift",
+        "good-morning",
+        "romanian-deadlift",
+        "band-good-morning",
+        "hyperextensions-back-extensions",
+        "stiff-legged-dumbbell-deadlift",
+        "kettlebell-one-legged-deadlift"
+      ]
+    },
+    {
+      "name": "swap_swing_area_Neck",
+      "in": {
+        "slug": "one-arm-kettlebell-swings",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Neck",
+        "limit": 8
+      },
+      "out": [
+        "pull-through",
+        "barbell-deadlift",
+        "good-morning",
+        "romanian-deadlift",
+        "band-good-morning",
+        "hyperextensions-back-extensions",
+        "stiff-legged-dumbbell-deadlift",
+        "kettlebell-one-legged-deadlift"
+      ]
+    },
+    {
+      "name": "swap_press_Fullgym",
+      "in": {
+        "slug": "seated-dumbbell-press",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "machine-shoulder-military-press",
+        "standing-military-press",
+        "arnold-dumbbell-press",
+        "kettlebell-arnold-press",
+        "standing-alternating-dumbbell-press",
+        "standing-dumbbell-press",
+        "standing-palm-in-one-arm-dumbbell-press",
+        "alternating-cable-shoulder-press"
+      ]
+    },
+    {
+      "name": "swap_press_Homedumbbells",
+      "in": {
+        "slug": "seated-dumbbell-press",
+        "kit": [
+          "Home dumbbells"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "arnold-dumbbell-press",
+        "standing-alternating-dumbbell-press",
+        "standing-dumbbell-press",
+        "standing-palm-in-one-arm-dumbbell-press",
+        "cuban-press",
+        "dumbbell-one-arm-shoulder-press",
+        "dumbbell-shoulder-press",
+        "see-saw-press-alternating-side-press"
+      ]
+    },
+    {
+      "name": "swap_press_Noequipment",
+      "in": {
+        "slug": "seated-dumbbell-press",
+        "kit": [
+          "No equipment"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "handstand-push-ups",
+        "incline-push-up",
+        "pushups",
+        "decline-push-up",
+        "incline-push-up-close-grip",
+        "incline-push-up-medium",
+        "incline-push-up-reverse-grip",
+        "incline-push-up-wide"
+      ]
+    },
+    {
+      "name": "swap_press_Seatedsetup",
+      "in": {
+        "slug": "seated-dumbbell-press",
+        "kit": [
+          "Seated setup"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "arnold-dumbbell-press",
+        "alternating-cable-shoulder-press",
+        "cable-shoulder-press",
+        "seated-cable-shoulder-press",
+        "shoulder-press-with-bands",
+        "cuban-press",
+        "dumbbell-one-arm-shoulder-press",
+        "dumbbell-shoulder-press"
+      ]
+    },
+    {
+      "name": "swap_press_area_Knee",
+      "in": {
+        "slug": "seated-dumbbell-press",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Knee",
+        "limit": 8
+      },
+      "out": [
+        "machine-shoulder-military-press",
+        "standing-military-press",
+        "arnold-dumbbell-press",
+        "kettlebell-arnold-press",
+        "standing-alternating-dumbbell-press",
+        "standing-dumbbell-press",
+        "standing-palm-in-one-arm-dumbbell-press",
+        "alternating-cable-shoulder-press"
+      ]
+    },
+    {
+      "name": "swap_press_area_Back",
+      "in": {
+        "slug": "seated-dumbbell-press",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Back",
+        "limit": 8
+      },
+      "out": [
+        "machine-shoulder-military-press",
+        "standing-military-press",
+        "arnold-dumbbell-press",
+        "kettlebell-arnold-press",
+        "standing-alternating-dumbbell-press",
+        "standing-dumbbell-press",
+        "standing-palm-in-one-arm-dumbbell-press",
+        "alternating-cable-shoulder-press"
+      ]
+    },
+    {
+      "name": "swap_press_area_Shoulder",
+      "in": {
+        "slug": "seated-dumbbell-press",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Shoulder",
+        "limit": 8
+      },
+      "out": [
+        "kettlebell-turkish-get-up-lunge-style",
+        "kettlebell-turkish-get-up-squat-style"
+      ]
+    },
+    {
+      "name": "swap_press_area_Elbow",
+      "in": {
+        "slug": "seated-dumbbell-press",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Elbow",
+        "limit": 8
+      },
+      "out": [
+        "side-lateral-raise",
+        "band-pull-apart",
+        "face-pull",
+        "alternating-deltoid-raise",
+        "bent-over-dumbbell-rear-delt-raise-with-head-on-bench",
+        "dumbbell-incline-shoulder-raise",
+        "dumbbell-raise",
+        "dumbbell-scaption"
+      ]
+    },
+    {
+      "name": "swap_press_area_Wrist",
+      "in": {
+        "slug": "seated-dumbbell-press",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Wrist",
+        "limit": 8
+      },
+      "out": [
+        "side-lateral-raise",
+        "band-pull-apart",
+        "face-pull",
+        "alternating-deltoid-raise",
+        "bent-over-dumbbell-rear-delt-raise-with-head-on-bench",
+        "dumbbell-incline-shoulder-raise",
+        "dumbbell-raise",
+        "dumbbell-scaption"
+      ]
+    },
+    {
+      "name": "swap_press_area_Hip",
+      "in": {
+        "slug": "seated-dumbbell-press",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Hip",
+        "limit": 8
+      },
+      "out": [
+        "machine-shoulder-military-press",
+        "standing-military-press",
+        "arnold-dumbbell-press",
+        "kettlebell-arnold-press",
+        "standing-alternating-dumbbell-press",
+        "standing-dumbbell-press",
+        "standing-palm-in-one-arm-dumbbell-press",
+        "alternating-cable-shoulder-press"
+      ]
+    },
+    {
+      "name": "swap_press_area_Ankle",
+      "in": {
+        "slug": "seated-dumbbell-press",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Ankle",
+        "limit": 8
+      },
+      "out": [
+        "machine-shoulder-military-press",
+        "standing-military-press",
+        "arnold-dumbbell-press",
+        "kettlebell-arnold-press",
+        "standing-alternating-dumbbell-press",
+        "standing-dumbbell-press",
+        "standing-palm-in-one-arm-dumbbell-press",
+        "alternating-cable-shoulder-press"
+      ]
+    },
+    {
+      "name": "swap_press_area_Neck",
+      "in": {
+        "slug": "seated-dumbbell-press",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Neck",
+        "limit": 8
+      },
+      "out": [
+        "dumbbell-bench-press",
+        "incline-dumbbell-press",
+        "barbell-bench-press-medium-grip",
+        "bench-dips",
+        "incline-push-up",
+        "machine-bench-press",
+        "pushups",
+        "dips-chest-version"
+      ]
+    },
+    {
+      "name": "swap_pullup_Fullgym",
+      "in": {
+        "slug": "pullups",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "chin-up",
+        "band-assisted-pull-up",
+        "close-grip-front-lat-pulldown",
+        "wide-grip-lat-pulldown",
+        "v-bar-pullup",
+        "cable-incline-pushdown",
+        "one-arm-lat-pulldown",
+        "rope-straight-arm-pulldown"
+      ]
+    },
+    {
+      "name": "swap_pullup_Homedumbbells",
+      "in": {
+        "slug": "pullups",
+        "kit": [
+          "Home dumbbells"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "bent-over-two-dumbbell-row",
+        "one-arm-dumbbell-row",
+        "bent-over-two-dumbbell-row-with-palms-in",
+        "dumbbell-incline-row",
+        "dumbbell-shrug",
+        "standing-dumbbell-upright-row",
+        "middle-back-shrug",
+        "dumbbell-bicep-curl"
+      ]
+    },
+    {
+      "name": "swap_pullup_Noequipment",
+      "in": {
+        "slug": "pullups",
+        "kit": [
+          "No equipment"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "body-tricep-press",
+        "incline-push-up-close-grip",
+        "standing-towel-triceps-extension",
+        "body-up",
+        "close-grip-push-up-off-of-a-dumbbell",
+        "push-ups-close-triceps-position"
+      ]
+    },
+    {
+      "name": "swap_pullup_Seatedsetup",
+      "in": {
+        "slug": "pullups",
+        "kit": [
+          "Seated setup"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "seated-cable-rows",
+        "seated-one-arm-cable-pulley-rows",
+        "cable-shrugs",
+        "dumbbell-shrug",
+        "upright-row-with-bands",
+        "middle-back-shrug",
+        "seated-good-mornings",
+        "upright-cable-row"
+      ]
+    },
+    {
+      "name": "swap_pullup_area_Knee",
+      "in": {
+        "slug": "pullups",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Knee",
+        "limit": 8
+      },
+      "out": [
+        "chin-up",
+        "band-assisted-pull-up",
+        "close-grip-front-lat-pulldown",
+        "wide-grip-lat-pulldown",
+        "v-bar-pullup",
+        "cable-incline-pushdown",
+        "one-arm-lat-pulldown",
+        "rope-straight-arm-pulldown"
+      ]
+    },
+    {
+      "name": "swap_pullup_area_Back",
+      "in": {
+        "slug": "pullups",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Back",
+        "limit": 8
+      },
+      "out": [
+        "chin-up",
+        "band-assisted-pull-up",
+        "close-grip-front-lat-pulldown",
+        "wide-grip-lat-pulldown",
+        "v-bar-pullup",
+        "cable-incline-pushdown",
+        "one-arm-lat-pulldown",
+        "rope-straight-arm-pulldown"
+      ]
+    },
+    {
+      "name": "swap_pullup_area_Shoulder",
+      "in": {
+        "slug": "pullups",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Shoulder",
+        "limit": 8
+      },
+      "out": [
+        "inverted-row",
+        "bent-over-barbell-row",
+        "bent-over-two-dumbbell-row",
+        "one-arm-dumbbell-row",
+        "seated-cable-rows",
+        "alternating-kettlebell-row",
+        "scapular-pull-up",
+        "bent-over-one-arm-long-bar-row"
+      ]
+    },
+    {
+      "name": "swap_pullup_area_Elbow",
+      "in": {
+        "slug": "pullups",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Elbow",
+        "limit": 8
+      },
+      "out": [
+        "barbell-shrug",
+        "hyperextensions-back-extensions",
+        "barbell-deadlift",
+        "barbell-shrug-behind-the-back",
+        "cable-shrugs",
+        "calf-machine-shoulder-shrug",
+        "clean-shrug",
+        "dumbbell-shrug"
+      ]
+    },
+    {
+      "name": "swap_pullup_area_Wrist",
+      "in": {
+        "slug": "pullups",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Wrist",
+        "limit": 8
+      },
+      "out": [
+        "chin-up",
+        "band-assisted-pull-up",
+        "close-grip-front-lat-pulldown",
+        "wide-grip-lat-pulldown",
+        "v-bar-pullup",
+        "cable-incline-pushdown",
+        "one-arm-lat-pulldown",
+        "rope-straight-arm-pulldown"
+      ]
+    },
+    {
+      "name": "swap_pullup_area_Hip",
+      "in": {
+        "slug": "pullups",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Hip",
+        "limit": 8
+      },
+      "out": [
+        "chin-up",
+        "band-assisted-pull-up",
+        "close-grip-front-lat-pulldown",
+        "wide-grip-lat-pulldown",
+        "v-bar-pullup",
+        "cable-incline-pushdown",
+        "one-arm-lat-pulldown",
+        "rope-straight-arm-pulldown"
+      ]
+    },
+    {
+      "name": "swap_pullup_area_Ankle",
+      "in": {
+        "slug": "pullups",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Ankle",
+        "limit": 8
+      },
+      "out": [
+        "chin-up",
+        "band-assisted-pull-up",
+        "close-grip-front-lat-pulldown",
+        "wide-grip-lat-pulldown",
+        "v-bar-pullup",
+        "cable-incline-pushdown",
+        "one-arm-lat-pulldown",
+        "rope-straight-arm-pulldown"
+      ]
+    },
+    {
+      "name": "swap_pullup_area_Neck",
+      "in": {
+        "slug": "pullups",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Neck",
+        "limit": 8
+      },
+      "out": [
+        "chin-up",
+        "band-assisted-pull-up",
+        "close-grip-front-lat-pulldown",
+        "wide-grip-lat-pulldown",
+        "v-bar-pullup",
+        "cable-incline-pushdown",
+        "one-arm-lat-pulldown",
+        "rope-straight-arm-pulldown"
+      ]
+    },
+    {
+      "name": "swap_bench_Fullgym",
+      "in": {
+        "slug": "barbell-bench-press-medium-grip",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "dumbbell-bench-press",
+        "incline-dumbbell-press",
+        "incline-push-up",
+        "machine-bench-press",
+        "pushups",
+        "dips-chest-version",
+        "barbell-incline-bench-press-medium-grip",
+        "decline-barbell-bench-press"
+      ]
+    },
+    {
+      "name": "swap_bench_Homedumbbells",
+      "in": {
+        "slug": "barbell-bench-press-medium-grip",
+        "kit": [
+          "Home dumbbells"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "dumbbell-bench-press",
+        "incline-dumbbell-press",
+        "incline-push-up",
+        "pushups",
+        "decline-dumbbell-bench-press",
+        "decline-push-up",
+        "dumbbell-bench-press-with-neutral-grip",
+        "hammer-grip-incline-db-bench-press"
+      ]
+    },
+    {
+      "name": "swap_bench_Noequipment",
+      "in": {
+        "slug": "barbell-bench-press-medium-grip",
+        "kit": [
+          "No equipment"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "incline-push-up",
+        "pushups",
+        "decline-push-up",
+        "incline-push-up-medium",
+        "incline-push-up-reverse-grip",
+        "incline-push-up-wide",
+        "isometric-wipers",
+        "push-up-to-side-plank"
+      ]
+    },
+    {
+      "name": "swap_bench_Seatedsetup",
+      "in": {
+        "slug": "barbell-bench-press-medium-grip",
+        "kit": [
+          "Seated setup"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "seated-dumbbell-press",
+        "arnold-dumbbell-press",
+        "alternating-cable-shoulder-press",
+        "cable-shoulder-press",
+        "seated-cable-shoulder-press",
+        "shoulder-press-with-bands",
+        "seated-barbell-military-press",
+        "cuban-press"
+      ]
+    },
+    {
+      "name": "swap_bench_area_Knee",
+      "in": {
+        "slug": "barbell-bench-press-medium-grip",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Knee",
+        "limit": 8
+      },
+      "out": [
+        "dumbbell-bench-press",
+        "incline-dumbbell-press",
+        "incline-push-up",
+        "machine-bench-press",
+        "pushups",
+        "dips-chest-version",
+        "barbell-incline-bench-press-medium-grip",
+        "decline-barbell-bench-press"
+      ]
+    },
+    {
+      "name": "swap_bench_area_Back",
+      "in": {
+        "slug": "barbell-bench-press-medium-grip",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Back",
+        "limit": 8
+      },
+      "out": [
+        "dumbbell-bench-press",
+        "incline-dumbbell-press",
+        "incline-push-up",
+        "machine-bench-press",
+        "pushups",
+        "dips-chest-version",
+        "barbell-incline-bench-press-medium-grip",
+        "decline-barbell-bench-press"
+      ]
+    },
+    {
+      "name": "swap_bench_area_Shoulder",
+      "in": {
+        "slug": "barbell-bench-press-medium-grip",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Shoulder",
+        "limit": 8
+      },
+      "out": [
+        "barbell-curl",
+        "ez-bar-curl",
+        "ez-bar-skullcrusher",
+        "dumbbell-bicep-curl",
+        "hammer-curls",
+        "triceps-pushdown",
+        "barbell-curls-lying-against-an-incline",
+        "close-grip-ez-bar-curl"
+      ]
+    },
+    {
+      "name": "swap_bench_area_Elbow",
+      "in": {
+        "slug": "barbell-bench-press-medium-grip",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Elbow",
+        "limit": 8
+      },
+      "out": [
+        "band-pull-apart",
+        "side-lateral-raise",
+        "face-pull",
+        "barbell-incline-shoulder-raise",
+        "barbell-rear-delt-row",
+        "car-drivers",
+        "smith-incline-shoulder-raise",
+        "straight-raises-on-incline-bench"
+      ]
+    },
+    {
+      "name": "swap_bench_area_Wrist",
+      "in": {
+        "slug": "barbell-bench-press-medium-grip",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Wrist",
+        "limit": 8
+      },
+      "out": [
+        "butterfly",
+        "cable-crossover",
+        "dumbbell-flyes",
+        "cross-over-with-bands",
+        "decline-dumbbell-flyes",
+        "incline-dumbbell-flyes",
+        "incline-dumbbell-flyes-with-a-twist",
+        "low-cable-crossover"
+      ]
+    },
+    {
+      "name": "swap_bench_area_Hip",
+      "in": {
+        "slug": "barbell-bench-press-medium-grip",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Hip",
+        "limit": 8
+      },
+      "out": [
+        "dumbbell-bench-press",
+        "incline-dumbbell-press",
+        "incline-push-up",
+        "machine-bench-press",
+        "pushups",
+        "dips-chest-version",
+        "barbell-incline-bench-press-medium-grip",
+        "decline-barbell-bench-press"
+      ]
+    },
+    {
+      "name": "swap_bench_area_Ankle",
+      "in": {
+        "slug": "barbell-bench-press-medium-grip",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Ankle",
+        "limit": 8
+      },
+      "out": [
+        "dumbbell-bench-press",
+        "incline-dumbbell-press",
+        "incline-push-up",
+        "machine-bench-press",
+        "pushups",
+        "dips-chest-version",
+        "barbell-incline-bench-press-medium-grip",
+        "decline-barbell-bench-press"
+      ]
+    },
+    {
+      "name": "swap_bench_area_Neck",
+      "in": {
+        "slug": "barbell-bench-press-medium-grip",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Neck",
+        "limit": 8
+      },
+      "out": [
+        "dumbbell-bench-press",
+        "incline-dumbbell-press",
+        "incline-push-up",
+        "machine-bench-press",
+        "pushups",
+        "dips-chest-version",
+        "barbell-incline-bench-press-medium-grip",
+        "decline-barbell-bench-press"
+      ]
+    },
+    {
+      "name": "swap_rdl_Fullgym",
+      "in": {
+        "slug": "romanian-deadlift",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "good-morning",
+        "band-good-morning",
+        "stiff-legged-dumbbell-deadlift",
+        "good-morning-off-pins",
+        "hanging-bar-good-morning",
+        "stiff-legged-barbell-deadlift",
+        "sumo-deadlift",
+        "sumo-deadlift-with-bands"
+      ]
+    },
+    {
+      "name": "swap_rdl_Homedumbbells",
+      "in": {
+        "slug": "romanian-deadlift",
+        "kit": [
+          "Home dumbbells"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "stiff-legged-dumbbell-deadlift",
+        "butt-lift-bridge",
+        "single-leg-glute-bridge",
+        "dumbbell-step-ups",
+        "bodyweight-squat",
+        "bodyweight-walking-lunge",
+        "dumbbell-lunges",
+        "dumbbell-squat"
+      ]
+    },
+    {
+      "name": "swap_rdl_Noequipment",
+      "in": {
+        "slug": "romanian-deadlift",
+        "kit": [
+          "No equipment"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "butt-lift-bridge",
+        "single-leg-glute-bridge",
+        "bodyweight-squat",
+        "bodyweight-walking-lunge",
+        "floor-glute-ham-raise",
+        "freehand-jump-squat",
+        "flutter-kicks",
+        "glute-kickback"
+      ]
+    },
+    {
+      "name": "swap_rdl_Seatedsetup",
+      "in": {
+        "slug": "romanian-deadlift",
+        "kit": [
+          "Seated setup"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "seated-good-mornings",
+        "seated-calf-raise",
+        "seated-leg-curl",
+        "barbell-seated-calf-raise",
+        "dumbbell-seated-one-leg-calf-raise",
+        "seated-band-hamstring-curl"
+      ]
+    },
+    {
+      "name": "swap_rdl_area_Knee",
+      "in": {
+        "slug": "romanian-deadlift",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Knee",
+        "limit": 8
+      },
+      "out": [
+        "calf-raises-with-bands",
+        "seated-calf-raise",
+        "standing-calf-raises",
+        "calf-raise-on-a-dumbbell",
+        "donkey-calf-raises",
+        "standing-dumbbell-calf-raise",
+        "barbell-seated-calf-raise",
+        "rocking-standing-calf-raise"
+      ]
+    },
+    {
+      "name": "swap_rdl_area_Back",
+      "in": {
+        "slug": "romanian-deadlift",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Back",
+        "limit": 8
+      },
+      "out": [
+        "barbell-glute-bridge",
+        "barbell-hip-thrust",
+        "butt-lift-bridge",
+        "single-leg-glute-bridge",
+        "physioball-hip-bridge",
+        "barbell-lunge",
+        "dumbbell-step-ups",
+        "front-squats-with-two-kettlebells"
+      ]
+    },
+    {
+      "name": "swap_rdl_area_Shoulder",
+      "in": {
+        "slug": "romanian-deadlift",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Shoulder",
+        "limit": 8
+      },
+      "out": [
+        "good-morning",
+        "band-good-morning",
+        "stiff-legged-dumbbell-deadlift",
+        "good-morning-off-pins",
+        "hanging-bar-good-morning",
+        "stiff-legged-barbell-deadlift",
+        "sumo-deadlift",
+        "sumo-deadlift-with-bands"
+      ]
+    },
+    {
+      "name": "swap_rdl_area_Elbow",
+      "in": {
+        "slug": "romanian-deadlift",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Elbow",
+        "limit": 8
+      },
+      "out": [
+        "good-morning",
+        "band-good-morning",
+        "stiff-legged-dumbbell-deadlift",
+        "good-morning-off-pins",
+        "hanging-bar-good-morning",
+        "stiff-legged-barbell-deadlift",
+        "sumo-deadlift",
+        "sumo-deadlift-with-bands"
+      ]
+    },
+    {
+      "name": "swap_rdl_area_Wrist",
+      "in": {
+        "slug": "romanian-deadlift",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Wrist",
+        "limit": 8
+      },
+      "out": [
+        "good-morning",
+        "band-good-morning",
+        "stiff-legged-dumbbell-deadlift",
+        "good-morning-off-pins",
+        "hanging-bar-good-morning",
+        "stiff-legged-barbell-deadlift",
+        "sumo-deadlift",
+        "sumo-deadlift-with-bands"
+      ]
+    },
+    {
+      "name": "swap_rdl_area_Hip",
+      "in": {
+        "slug": "romanian-deadlift",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Hip",
+        "limit": 8
+      },
+      "out": [
+        "calf-raises-with-bands",
+        "leg-extensions",
+        "lying-leg-curls",
+        "seated-calf-raise",
+        "seated-leg-curl",
+        "standing-calf-raises",
+        "calf-raise-on-a-dumbbell",
+        "donkey-calf-raises"
+      ]
+    },
+    {
+      "name": "swap_rdl_area_Ankle",
+      "in": {
+        "slug": "romanian-deadlift",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Ankle",
+        "limit": 8
+      },
+      "out": [
+        "good-morning",
+        "band-good-morning",
+        "stiff-legged-dumbbell-deadlift",
+        "good-morning-off-pins",
+        "hanging-bar-good-morning",
+        "stiff-legged-barbell-deadlift",
+        "sumo-deadlift",
+        "sumo-deadlift-with-bands"
+      ]
+    },
+    {
+      "name": "swap_rdl_area_Neck",
+      "in": {
+        "slug": "romanian-deadlift",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Neck",
+        "limit": 8
+      },
+      "out": [
+        "good-morning",
+        "band-good-morning",
+        "stiff-legged-dumbbell-deadlift",
+        "good-morning-off-pins",
+        "hanging-bar-good-morning",
+        "stiff-legged-barbell-deadlift",
+        "sumo-deadlift",
+        "sumo-deadlift-with-bands"
+      ]
+    },
+    {
+      "name": "swap_row_Fullgym",
+      "in": {
+        "slug": "seated-cable-rows",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "bent-over-barbell-row",
+        "bent-over-two-dumbbell-row",
+        "inverted-row",
+        "one-arm-dumbbell-row",
+        "alternating-kettlebell-row",
+        "kneeling-high-pulley-row",
+        "kneeling-single-arm-high-pulley-row",
+        "shotgun-row"
+      ]
+    },
+    {
+      "name": "swap_row_Homedumbbells",
+      "in": {
+        "slug": "seated-cable-rows",
+        "kit": [
+          "Home dumbbells"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "bent-over-two-dumbbell-row",
+        "one-arm-dumbbell-row",
+        "bent-over-two-dumbbell-row-with-palms-in",
+        "dumbbell-incline-row",
+        "dumbbell-shrug",
+        "standing-dumbbell-upright-row",
+        "middle-back-shrug",
+        "dumbbell-bicep-curl"
+      ]
+    },
+    {
+      "name": "swap_row_Noequipment",
+      "in": {
+        "slug": "seated-cable-rows",
+        "kit": [
+          "No equipment"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "body-tricep-press",
+        "incline-push-up-close-grip",
+        "standing-towel-triceps-extension",
+        "body-up",
+        "close-grip-push-up-off-of-a-dumbbell",
+        "push-ups-close-triceps-position"
+      ]
+    },
+    {
+      "name": "swap_row_Seatedsetup",
+      "in": {
+        "slug": "seated-cable-rows",
+        "kit": [
+          "Seated setup"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "seated-one-arm-cable-pulley-rows",
+        "cable-shrugs",
+        "dumbbell-shrug",
+        "upright-row-with-bands",
+        "upright-cable-row",
+        "middle-back-shrug",
+        "seated-good-mornings",
+        "triceps-pushdown"
+      ]
+    },
+    {
+      "name": "swap_row_area_Knee",
+      "in": {
+        "slug": "seated-cable-rows",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Knee",
+        "limit": 8
+      },
+      "out": [
+        "bent-over-barbell-row",
+        "bent-over-two-dumbbell-row",
+        "inverted-row",
+        "one-arm-dumbbell-row",
+        "alternating-kettlebell-row",
+        "kneeling-high-pulley-row",
+        "kneeling-single-arm-high-pulley-row",
+        "shotgun-row"
+      ]
+    },
+    {
+      "name": "swap_row_area_Back",
+      "in": {
+        "slug": "seated-cable-rows",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Back",
+        "limit": 8
+      },
+      "out": [
+        "close-grip-front-lat-pulldown",
+        "wide-grip-lat-pulldown",
+        "band-assisted-pull-up",
+        "chin-up",
+        "pullups",
+        "cable-incline-pushdown",
+        "one-arm-lat-pulldown",
+        "rope-straight-arm-pulldown"
+      ]
+    },
+    {
+      "name": "swap_row_area_Shoulder",
+      "in": {
+        "slug": "seated-cable-rows",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Shoulder",
+        "limit": 8
+      },
+      "out": [
+        "bent-over-barbell-row",
+        "bent-over-two-dumbbell-row",
+        "inverted-row",
+        "one-arm-dumbbell-row",
+        "alternating-kettlebell-row",
+        "kneeling-high-pulley-row",
+        "kneeling-single-arm-high-pulley-row",
+        "shotgun-row"
+      ]
+    },
+    {
+      "name": "swap_row_area_Elbow",
+      "in": {
+        "slug": "seated-cable-rows",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Elbow",
+        "limit": 8
+      },
+      "out": [
+        "barbell-shrug",
+        "hyperextensions-back-extensions",
+        "barbell-deadlift",
+        "cable-shrugs",
+        "barbell-shrug-behind-the-back",
+        "calf-machine-shoulder-shrug",
+        "clean-shrug",
+        "dumbbell-shrug"
+      ]
+    },
+    {
+      "name": "swap_row_area_Wrist",
+      "in": {
+        "slug": "seated-cable-rows",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Wrist",
+        "limit": 8
+      },
+      "out": [
+        "bent-over-barbell-row",
+        "bent-over-two-dumbbell-row",
+        "inverted-row",
+        "one-arm-dumbbell-row",
+        "alternating-kettlebell-row",
+        "kneeling-high-pulley-row",
+        "kneeling-single-arm-high-pulley-row",
+        "shotgun-row"
+      ]
+    },
+    {
+      "name": "swap_row_area_Hip",
+      "in": {
+        "slug": "seated-cable-rows",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Hip",
+        "limit": 8
+      },
+      "out": [
+        "bent-over-barbell-row",
+        "bent-over-two-dumbbell-row",
+        "inverted-row",
+        "one-arm-dumbbell-row",
+        "alternating-kettlebell-row",
+        "kneeling-high-pulley-row",
+        "kneeling-single-arm-high-pulley-row",
+        "shotgun-row"
+      ]
+    },
+    {
+      "name": "swap_row_area_Ankle",
+      "in": {
+        "slug": "seated-cable-rows",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Ankle",
+        "limit": 8
+      },
+      "out": [
+        "bent-over-barbell-row",
+        "bent-over-two-dumbbell-row",
+        "inverted-row",
+        "one-arm-dumbbell-row",
+        "alternating-kettlebell-row",
+        "kneeling-high-pulley-row",
+        "kneeling-single-arm-high-pulley-row",
+        "shotgun-row"
+      ]
+    },
+    {
+      "name": "swap_row_area_Neck",
+      "in": {
+        "slug": "seated-cable-rows",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Neck",
+        "limit": 8
+      },
+      "out": [
+        "bent-over-barbell-row",
+        "bent-over-two-dumbbell-row",
+        "inverted-row",
+        "one-arm-dumbbell-row",
+        "alternating-kettlebell-row",
+        "kneeling-high-pulley-row",
+        "kneeling-single-arm-high-pulley-row",
+        "shotgun-row"
+      ]
+    },
+    {
+      "name": "swap_plank_Fullgym",
+      "in": {
+        "slug": "plank",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "crunches",
+        "dead-bug",
+        "side-bridge",
+        "cable-crunch",
+        "russian-twist",
+        "ab-roller",
+        "hanging-leg-raise",
+        "3-4-sit-up"
+      ]
+    },
+    {
+      "name": "swap_plank_Homedumbbells",
+      "in": {
+        "slug": "plank",
+        "kit": [
+          "Home dumbbells"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "crunches",
+        "dead-bug",
+        "side-bridge",
+        "russian-twist",
+        "3-4-sit-up",
+        "air-bike",
+        "alternate-heel-touchers",
+        "bent-knee-hip-raise"
+      ]
+    },
+    {
+      "name": "swap_plank_Noequipment",
+      "in": {
+        "slug": "plank",
+        "kit": [
+          "No equipment"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "crunches",
+        "dead-bug",
+        "side-bridge",
+        "russian-twist",
+        "3-4-sit-up",
+        "air-bike",
+        "alternate-heel-touchers",
+        "bent-knee-hip-raise"
+      ]
+    },
+    {
+      "name": "swap_plank_Seatedsetup",
+      "in": {
+        "slug": "plank",
+        "kit": [
+          "Seated setup"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "seated-flat-bench-leg-pull-in",
+        "seated-leg-tucks",
+        "cable-seated-crunch",
+        "seated-barbell-twist"
+      ]
+    },
+    {
+      "name": "swap_plank_area_Knee",
+      "in": {
+        "slug": "plank",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Knee",
+        "limit": 8
+      },
+      "out": [
+        "crunches",
+        "dead-bug",
+        "side-bridge",
+        "cable-crunch",
+        "russian-twist",
+        "ab-roller",
+        "hanging-leg-raise",
+        "3-4-sit-up"
+      ]
+    },
+    {
+      "name": "swap_plank_area_Back",
+      "in": {
+        "slug": "plank",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Back",
+        "limit": 8
+      },
+      "out": [
+        "butt-lift-bridge",
+        "single-leg-glute-bridge",
+        "barbell-glute-bridge",
+        "barbell-hip-thrust",
+        "flutter-kicks",
+        "glute-kickback",
+        "leg-lift",
+        "step-up-with-knee-raise"
+      ]
+    },
+    {
+      "name": "swap_plank_area_Shoulder",
+      "in": {
+        "slug": "plank",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Shoulder",
+        "limit": 8
+      },
+      "out": [
+        "crunches",
+        "dead-bug",
+        "side-bridge",
+        "cable-crunch",
+        "russian-twist",
+        "ab-roller",
+        "hanging-leg-raise",
+        "3-4-sit-up"
+      ]
+    },
+    {
+      "name": "swap_plank_area_Elbow",
+      "in": {
+        "slug": "plank",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Elbow",
+        "limit": 8
+      },
+      "out": [
+        "crunches",
+        "dead-bug",
+        "side-bridge",
+        "cable-crunch",
+        "russian-twist",
+        "ab-roller",
+        "hanging-leg-raise",
+        "3-4-sit-up"
+      ]
+    },
+    {
+      "name": "swap_plank_area_Wrist",
+      "in": {
+        "slug": "plank",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Wrist",
+        "limit": 8
+      },
+      "out": [
+        "crunches",
+        "dead-bug",
+        "side-bridge",
+        "cable-crunch",
+        "russian-twist",
+        "ab-roller",
+        "hanging-leg-raise",
+        "3-4-sit-up"
+      ]
+    },
+    {
+      "name": "swap_plank_area_Hip",
+      "in": {
+        "slug": "plank",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Hip",
+        "limit": 8
+      },
+      "out": [
+        "crunches",
+        "dead-bug",
+        "side-bridge",
+        "cable-crunch",
+        "russian-twist",
+        "ab-roller",
+        "hanging-leg-raise",
+        "3-4-sit-up"
+      ]
+    },
+    {
+      "name": "swap_plank_area_Ankle",
+      "in": {
+        "slug": "plank",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Ankle",
+        "limit": 8
+      },
+      "out": [
+        "crunches",
+        "dead-bug",
+        "side-bridge",
+        "cable-crunch",
+        "russian-twist",
+        "ab-roller",
+        "hanging-leg-raise",
+        "3-4-sit-up"
+      ]
+    },
+    {
+      "name": "swap_plank_area_Neck",
+      "in": {
+        "slug": "plank",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Neck",
+        "limit": 8
+      },
+      "out": [
+        "crunches",
+        "dead-bug",
+        "side-bridge",
+        "cable-crunch",
+        "russian-twist",
+        "ab-roller",
+        "hanging-leg-raise",
+        "3-4-sit-up"
+      ]
+    },
+    {
+      "name": "swap_curl_Fullgym",
+      "in": {
+        "slug": "dumbbell-bicep-curl",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "hammer-curls",
+        "barbell-curl",
+        "ez-bar-curl",
+        "alternate-hammer-curl",
+        "alternate-incline-dumbbell-curl",
+        "concentration-curls",
+        "cross-body-hammer-curl",
+        "dumbbell-alternate-bicep-curl"
+      ]
+    },
+    {
+      "name": "swap_curl_Homedumbbells",
+      "in": {
+        "slug": "dumbbell-bicep-curl",
+        "kit": [
+          "Home dumbbells"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "hammer-curls",
+        "alternate-hammer-curl",
+        "alternate-incline-dumbbell-curl",
+        "concentration-curls",
+        "cross-body-hammer-curl",
+        "dumbbell-alternate-bicep-curl",
+        "flexor-incline-dumbbell-curls",
+        "incline-dumbbell-curl"
+      ]
+    },
+    {
+      "name": "swap_curl_Noequipment",
+      "in": {
+        "slug": "dumbbell-bicep-curl",
+        "kit": [
+          "No equipment"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "body-tricep-press",
+        "standing-towel-triceps-extension",
+        "body-up",
+        "incline-push-up-close-grip",
+        "close-grip-push-up-off-of-a-dumbbell",
+        "push-ups-close-triceps-position",
+        "incline-push-up",
+        "pushups"
+      ]
+    },
+    {
+      "name": "swap_curl_Seatedsetup",
+      "in": {
+        "slug": "dumbbell-bicep-curl",
+        "kit": [
+          "Seated setup"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "hammer-curls",
+        "alternate-hammer-curl",
+        "concentration-curls",
+        "cross-body-hammer-curl",
+        "dumbbell-alternate-bicep-curl",
+        "one-arm-dumbbell-preacher-curl",
+        "palms-down-dumbbell-wrist-curl-over-a-bench",
+        "palms-up-dumbbell-wrist-curl-over-a-bench"
+      ]
+    },
+    {
+      "name": "swap_curl_area_Knee",
+      "in": {
+        "slug": "dumbbell-bicep-curl",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Knee",
+        "limit": 8
+      },
+      "out": [
+        "hammer-curls",
+        "barbell-curl",
+        "ez-bar-curl",
+        "alternate-hammer-curl",
+        "alternate-incline-dumbbell-curl",
+        "concentration-curls",
+        "cross-body-hammer-curl",
+        "dumbbell-alternate-bicep-curl"
+      ]
+    },
+    {
+      "name": "swap_curl_area_Back",
+      "in": {
+        "slug": "dumbbell-bicep-curl",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Back",
+        "limit": 8
+      },
+      "out": [
+        "hammer-curls",
+        "barbell-curl",
+        "ez-bar-curl",
+        "alternate-hammer-curl",
+        "alternate-incline-dumbbell-curl",
+        "concentration-curls",
+        "cross-body-hammer-curl",
+        "dumbbell-alternate-bicep-curl"
+      ]
+    },
+    {
+      "name": "swap_curl_area_Shoulder",
+      "in": {
+        "slug": "dumbbell-bicep-curl",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Shoulder",
+        "limit": 8
+      },
+      "out": [
+        "hammer-curls",
+        "barbell-curl",
+        "ez-bar-curl",
+        "alternate-hammer-curl",
+        "alternate-incline-dumbbell-curl",
+        "concentration-curls",
+        "cross-body-hammer-curl",
+        "dumbbell-alternate-bicep-curl"
+      ]
+    },
+    {
+      "name": "swap_curl_area_Elbow",
+      "in": {
+        "slug": "dumbbell-bicep-curl",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Elbow",
+        "limit": 8
+      },
+      "out": [
+        "bottoms-up-clean-from-the-hang-position",
+        "barbell-shrug",
+        "hyperextensions-back-extensions",
+        "barbell-deadlift",
+        "dumbbell-shrug",
+        "standing-dumbbell-upright-row",
+        "barbell-shrug-behind-the-back",
+        "cable-shrugs"
+      ]
+    },
+    {
+      "name": "swap_curl_area_Wrist",
+      "in": {
+        "slug": "dumbbell-bicep-curl",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Wrist",
+        "limit": 8
+      },
+      "out": [
+        "bent-over-two-dumbbell-row",
+        "dumbbell-flyes",
+        "one-arm-dumbbell-row",
+        "band-assisted-pull-up",
+        "barbell-shrug",
+        "bent-over-barbell-row",
+        "butterfly",
+        "cable-crossover"
+      ]
+    },
+    {
+      "name": "swap_curl_area_Hip",
+      "in": {
+        "slug": "dumbbell-bicep-curl",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Hip",
+        "limit": 8
+      },
+      "out": [
+        "hammer-curls",
+        "barbell-curl",
+        "ez-bar-curl",
+        "alternate-hammer-curl",
+        "alternate-incline-dumbbell-curl",
+        "concentration-curls",
+        "cross-body-hammer-curl",
+        "dumbbell-alternate-bicep-curl"
+      ]
+    },
+    {
+      "name": "swap_curl_area_Ankle",
+      "in": {
+        "slug": "dumbbell-bicep-curl",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Ankle",
+        "limit": 8
+      },
+      "out": [
+        "hammer-curls",
+        "barbell-curl",
+        "ez-bar-curl",
+        "alternate-hammer-curl",
+        "alternate-incline-dumbbell-curl",
+        "concentration-curls",
+        "cross-body-hammer-curl",
+        "dumbbell-alternate-bicep-curl"
+      ]
+    },
+    {
+      "name": "swap_curl_area_Neck",
+      "in": {
+        "slug": "dumbbell-bicep-curl",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Neck",
+        "limit": 8
+      },
+      "out": [
+        "hammer-curls",
+        "barbell-curl",
+        "ez-bar-curl",
+        "alternate-hammer-curl",
+        "alternate-incline-dumbbell-curl",
+        "concentration-curls",
+        "cross-body-hammer-curl",
+        "dumbbell-alternate-bicep-curl"
+      ]
+    },
+    {
+      "name": "swap_hipthrust_Fullgym",
+      "in": {
+        "slug": "barbell-hip-thrust",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "barbell-glute-bridge",
+        "butt-lift-bridge",
+        "single-leg-glute-bridge",
+        "physioball-hip-bridge",
+        "barbell-deadlift",
+        "good-morning",
+        "romanian-deadlift",
+        "one-arm-kettlebell-swings"
+      ]
+    },
+    {
+      "name": "swap_hipthrust_Homedumbbells",
+      "in": {
+        "slug": "barbell-hip-thrust",
+        "kit": [
+          "Home dumbbells"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "butt-lift-bridge",
+        "single-leg-glute-bridge",
+        "stiff-legged-dumbbell-deadlift",
+        "flutter-kicks",
+        "glute-kickback",
+        "leg-lift",
+        "dumbbell-step-ups",
+        "bodyweight-squat"
+      ]
+    },
+    {
+      "name": "swap_hipthrust_Noequipment",
+      "in": {
+        "slug": "barbell-hip-thrust",
+        "kit": [
+          "No equipment"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "butt-lift-bridge",
+        "single-leg-glute-bridge",
+        "flutter-kicks",
+        "glute-kickback",
+        "leg-lift",
+        "bodyweight-squat",
+        "bodyweight-walking-lunge",
+        "floor-glute-ham-raise"
+      ]
+    },
+    {
+      "name": "swap_hipthrust_Seatedsetup",
+      "in": {
+        "slug": "barbell-hip-thrust",
+        "kit": [
+          "Seated setup"
+        ],
+        "exclude": [],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "seated-good-mornings",
+        "seated-calf-raise",
+        "seated-leg-curl",
+        "barbell-seated-calf-raise",
+        "dumbbell-seated-one-leg-calf-raise",
+        "seated-band-hamstring-curl"
+      ]
+    },
+    {
+      "name": "swap_hipthrust_area_Knee",
+      "in": {
+        "slug": "barbell-hip-thrust",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Knee",
+        "limit": 8
+      },
+      "out": [
+        "thigh-abductor",
+        "calf-raises-with-bands",
+        "seated-calf-raise",
+        "standing-calf-raises",
+        "calf-raise-on-a-dumbbell",
+        "donkey-calf-raises",
+        "standing-dumbbell-calf-raise",
+        "barbell-seated-calf-raise"
+      ]
+    },
+    {
+      "name": "swap_hipthrust_area_Back",
+      "in": {
+        "slug": "barbell-hip-thrust",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Back",
+        "limit": 8
+      },
+      "out": [
+        "barbell-glute-bridge",
+        "butt-lift-bridge",
+        "single-leg-glute-bridge",
+        "physioball-hip-bridge",
+        "one-legged-cable-kickback",
+        "flutter-kicks",
+        "glute-kickback",
+        "hip-extension-with-bands"
+      ]
+    },
+    {
+      "name": "swap_hipthrust_area_Shoulder",
+      "in": {
+        "slug": "barbell-hip-thrust",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Shoulder",
+        "limit": 8
+      },
+      "out": [
+        "barbell-glute-bridge",
+        "butt-lift-bridge",
+        "single-leg-glute-bridge",
+        "physioball-hip-bridge",
+        "barbell-deadlift",
+        "good-morning",
+        "romanian-deadlift",
+        "one-arm-kettlebell-swings"
+      ]
+    },
+    {
+      "name": "swap_hipthrust_area_Elbow",
+      "in": {
+        "slug": "barbell-hip-thrust",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Elbow",
+        "limit": 8
+      },
+      "out": [
+        "barbell-glute-bridge",
+        "butt-lift-bridge",
+        "single-leg-glute-bridge",
+        "physioball-hip-bridge",
+        "barbell-deadlift",
+        "good-morning",
+        "romanian-deadlift",
+        "one-arm-kettlebell-swings"
+      ]
+    },
+    {
+      "name": "swap_hipthrust_area_Wrist",
+      "in": {
+        "slug": "barbell-hip-thrust",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Wrist",
+        "limit": 8
+      },
+      "out": [
+        "barbell-glute-bridge",
+        "butt-lift-bridge",
+        "single-leg-glute-bridge",
+        "physioball-hip-bridge",
+        "barbell-deadlift",
+        "good-morning",
+        "romanian-deadlift",
+        "one-arm-kettlebell-swings"
+      ]
+    },
+    {
+      "name": "swap_hipthrust_area_Hip",
+      "in": {
+        "slug": "barbell-hip-thrust",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Hip",
+        "limit": 8
+      },
+      "out": [
+        "one-legged-cable-kickback",
+        "leg-lift",
+        "calf-raises-with-bands",
+        "leg-extensions",
+        "lying-leg-curls",
+        "seated-calf-raise",
+        "seated-leg-curl",
+        "standing-calf-raises"
+      ]
+    },
+    {
+      "name": "swap_hipthrust_area_Ankle",
+      "in": {
+        "slug": "barbell-hip-thrust",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Ankle",
+        "limit": 8
+      },
+      "out": [
+        "barbell-glute-bridge",
+        "butt-lift-bridge",
+        "single-leg-glute-bridge",
+        "physioball-hip-bridge",
+        "barbell-deadlift",
+        "good-morning",
+        "romanian-deadlift",
+        "one-arm-kettlebell-swings"
+      ]
+    },
+    {
+      "name": "swap_hipthrust_area_Neck",
+      "in": {
+        "slug": "barbell-hip-thrust",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [],
+        "area": "Neck",
+        "limit": 8
+      },
+      "out": [
+        "barbell-glute-bridge",
+        "butt-lift-bridge",
+        "single-leg-glute-bridge",
+        "physioball-hip-bridge",
+        "barbell-deadlift",
+        "good-morning",
+        "romanian-deadlift",
+        "one-arm-kettlebell-swings"
+      ]
+    },
+    {
+      "name": "swap_exclude_squat",
+      "in": {
+        "slug": "barbell-full-squat",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [
+          "barbell-front-squat"
+        ],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "front-squats-with-two-kettlebells",
+        "front-barbell-squat",
+        "bodyweight-squat",
+        "dumbbell-squat",
+        "goblet-squat",
+        "hack-squat",
+        "leg-press",
+        "smith-machine-squat"
+      ]
+    },
+    {
+      "name": "swap_exclude_bench",
+      "in": {
+        "slug": "barbell-bench-press-medium-grip",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [
+          "dumbbell-bench-press"
+        ],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "incline-dumbbell-press",
+        "incline-push-up",
+        "machine-bench-press",
+        "pushups",
+        "dips-chest-version",
+        "barbell-incline-bench-press-medium-grip",
+        "decline-barbell-bench-press",
+        "front-raise-and-pullover"
+      ]
+    },
+    {
+      "name": "swap_exclude_pullup",
+      "in": {
+        "slug": "pullups",
+        "kit": [
+          "Full gym"
+        ],
+        "exclude": [
+          "chin-up",
+          "wide-grip-lat-pulldown"
+        ],
+        "area": null,
+        "limit": 8
+      },
+      "out": [
+        "band-assisted-pull-up",
+        "close-grip-front-lat-pulldown",
+        "v-bar-pullup",
+        "cable-incline-pushdown",
+        "one-arm-lat-pulldown",
+        "rope-straight-arm-pulldown",
+        "straight-arm-pulldown",
+        "underhand-cable-pulldowns"
+      ]
+    }
+  ]
+}

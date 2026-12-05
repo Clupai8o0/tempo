@@ -1,0 +1,177 @@
+# Tempo catalogue v1 (step C, docs/21)
+
+**Answer:** all 873 free-exercise-db moves, each with every Tempo field, plus three selection rules
+(starter plan, swaps, hurt) that pick moves by their attributes, never by fixed id lists.
+The iPhone app bundles `v1/moves.json`; `TempoCore` ports the rules and must pass the `v1/*.json`
+selection fixtures (step E).
+
+## Files
+| File | What |
+|---|---|
+| `v1/moves.json` | `{version, source, count, moves}`; moves sorted by slug |
+| `v1/android_ids.json` | Android's 12 short ids to catalogue slugs (docs/22 import) |
+| `v1/starter_plan.json`, `v1/swaps.json`, `v1/hurt.json` | Selection fixtures, same shape as `packages/fixtures/v1` (`fn`, `version`, `source`, `cases[{name,in,out}]`) |
+| `v1/manifest.json` | Each data file and its count |
+| `tools/rules.py` | Raw record to move (pure) |
+| `tools/selection.py` | Reference selection rules (pure) |
+| `tools/build.py` | CLI that writes `v1/` |
+| `tools/test_catalog.py` | Checks every move and every rule |
+
+Rebuild (offline, deterministic; the same input gives byte-identical files):
+```
+uv run --project scripts python packages/catalog/tools/build.py            # fetch the pinned dataset
+uv run --project scripts python packages/catalog/tools/build.py --source exercises.json
+uv run --project scripts --with pytest pytest packages/catalog/tools -q
+```
+Slugs come from `apps/api/app/catalog/dataset.py` `parse_dataset`, so they equal the server's slugs.
+
+## Move fields
+| Field | Values | Rule |
+|---|---|---|
+| `slug`, `name`, `source_id` | strings | From `parse_dataset` |
+| `muscle` | Legs, Back, Chest, Shoulders, Glutes, Core, Arms | From the first primary muscle (table below) |
+| `primary`, `secondary` | dataset muscle names | Copied |
+| `equipment` | Barbell, Dumbbell, Kettlebell, Cable, Machine, Bands, Bodyweight, Other | Table below |
+| `kind` | strength, stretch, plyo, cardio | stretching to stretch, plyometrics to plyo, cardio to cardio, everything else strength |
+| `pattern` | see "Patterns" | First matching rule |
+| `level` | beginner, intermediate, expert | Copied (null becomes beginner) |
+| `mechanic`, `force` | as dataset, or null | Copied |
+| `hold` | bool | Timed move: kind stretch or cardio, pattern carry, force static, or name has plank, wall sit, isometric, l-sit, hollow hold, dead hang |
+| `reps` | int | Default reps, or seconds when `hold` (1 to 100 reps, 1 to 300 s) |
+| `base_kg` | number | Start weight. 0 means a bodyweight-style move (contract record rules) |
+| `assisted` | bool | Machine and name has "assisted". None in v1; the field exists for custom moves |
+| `cues` | 2 to 4 strings, each at most 120 chars | See "Cues" |
+| `loads` | subset of Knee, Back, Shoulder, Elbow, Wrist, Hip, Ankle, Neck | Joints the move loads, for "Something hurts" |
+| `seated` | bool | Can be done from a seat |
+| `kit` | subset of Full gym, Home dumbbells, Bands, No equipment, Seated setup | Onboarding kits it fits |
+| `staple` | bool | A well-known move that plans prefer |
+
+**Muscle:** quadriceps, hamstrings, calves, adductors to Legs; glutes, abductors to Glutes; lats,
+middle back, lower back, traps, neck to Back; chest to Chest; shoulders to Shoulders; abdominals to
+Core; biceps, triceps, forearms to Arms.
+
+**Equipment:** barbell, e-z curl bar to Barbell; dumbbell to Dumbbell; kettlebells to Kettlebell;
+cable; machine; bands; body only and missing to Bodyweight; medicine ball, exercise ball, foam roll,
+other to Other.
+
+### Patterns (first match wins; `n` = lowercase name)
+"`n` has X" means X starts a word in `n` ("row" matches "rows", not "prowler"; "ring" does not match "hamstring"). This holds for every name rule below.
+
+1. kind stretch: `stretch`. kind cardio: `cardio`.
+2. category olympic weightlifting, or `n` has clean, snatch, jerk: `power`. kind plyo: `push_h` if `n` has push-up or pushup, else `power`.
+3. `n` has farmer, carry, yoke: `carry`.
+4. primary calves: `calf`.
+5. primary abdominals: `core`.
+6. `n` has hip thrust, glute bridge, butt lift, or (bridge and primary glutes or hamstrings): `bridge`.
+7. `n` has lunge, split squat, step-up, step up: `lunge`.
+8. `n` has squat, leg press, hack: `squat`.
+9. `n` has deadlift, good morning, swing, hyperextension, back extension, pull through, glute ham, rdl: `hinge`.
+10. `n` has leg extension, leg curl, adduct, abduct; or primary quadriceps, hamstrings, adductors, abductors, glutes with mechanic isolation: `leg_iso`. Other leg primaries: `squat`.
+11. primary biceps or forearms: `curl`. primary triceps: `push_h` if mechanic compound and `n` has press, dip, push; else `extend`.
+12. primary chest: `fly` if `n` has fly, flye, crossover, cross over, pec deck, butterfly, squeeze; else `push_h`.
+13. primary shoulders: `push_v` if `n` has press, handstand, push; `raise` otherwise.
+14. primary lats: `pull_h` if `n` has row; else `pull_v`.
+15. primary middle back or traps: `raise` if `n` has shrug or upright; else `pull_h`. primary lower back: `hinge`.
+16. otherwise `other`.
+
+### Start weight and reps (unless overridden)
+| Case | `base_kg` | `reps` |
+|---|---|---|
+| hold, not carry | 0 | stretch 30, cardio 300, core 45, else 30 |
+| carry | Dumbbell, Kettlebell 16; Barbell, Other 40; else 0 | 40 |
+| Bodyweight, Bands | 0 | pull_v 6, core 15, calf 15, plyo 8, else 10 |
+| Barbell | squat 40, hinge 50, bridge 50, push_h 40, push_v 30, pull_h 40, lunge 30, power 30, calf 40, else 20 | power 3; squat, hinge, push_h, push_v, pull_h 5; isolation patterns 12; else 8 |
+| Dumbbell (per hand) | squat, lunge, hinge, bridge, push_h, push_v, pull_h, pull_v, power 10; else 6 | compound patterns 8; isolation patterns 12; calf 15 |
+| Kettlebell | hinge 16; else 12 | hinge 15; power 5; else 8 |
+| Cable | compound patterns 25; else 10 | compound 10; else 12 |
+| Machine | squat 60; other compound patterns 40; else 20 | compound 10; else 12 |
+| Other | `n` has medicine ball or equipment medicine ball 4; plate 10; sled, prowler, sandbag 20; stone, log, tire, keg, axle 40; else 0 | 8, or 10 when 0 |
+
+Compound patterns: squat, lunge, hinge, bridge, push_h, push_v, pull_h, pull_v, power, carry.
+Isolation patterns: curl, extend, raise, fly, leg_iso, calf, core, other. kind plyo always gets
+`base_kg` 0 and 8 reps unless loaded by Barbell, Dumbbell or Kettlebell.
+
+**Overrides:** the 12 moves in `v1/android_ids.json` keep Android's `muscle`, `base_kg`, `reps`,
+`hold` and `cues`, and are staples.
+
+### Cues
+1. Overrides first (above).
+2. Otherwise from the dataset instructions, in order: take each step's first sentence, trim, drop
+   the trailing period, skip it if under 12 chars or if it mentions "starting position", "repeat",
+   "recommended", "desired amount" or "number of repetitions". Over 120 chars: cut at the last comma
+   or semicolon before 120 if that keeps at least 30 chars, else at the last space before 117 and add
+   "...". Drop duplicates. Keep the first 4.
+3. Fewer than 2: add the pattern's fallback cues (in `tools/rules.py`) until there are 2.
+
+### Loads
+| Pattern | Loads |
+|---|---|
+| squat | Knee, Hip, Ankle (+Back with Barbell) |
+| lunge | Knee, Hip, Ankle |
+| hinge | Back, Hip, Knee |
+| bridge | Hip, Knee |
+| push_h | Shoulder, Elbow, Wrist |
+| push_v | Shoulder, Elbow, Wrist, Neck |
+| pull_h | Back, Elbow |
+| pull_v | Shoulder, Elbow |
+| carry | Back, Wrist, Hip |
+| core | Back |
+| curl, extend | Elbow, Wrist |
+| raise | Shoulder (+Neck if `n` has shrug) |
+| fly | Shoulder, Elbow |
+| leg_iso | Knee (Hip instead if `n` has adduct or abduct) |
+| calf | Ankle |
+| power | Knee, Hip, Ankle (+Back, Shoulder, Wrist unless kind plyo) |
+| cardio | Knee, Ankle (Back, Knee if `n` has row) |
+| stretch, other | none |
+Primary neck adds Neck. Order follows the list Knee, Back, Shoulder, Elbow, Wrist, Hip, Ankle, Neck.
+
+### Seated and kit
+- `seated`: kind strength, not hold, and either `n` has seated, sitting, preacher; or pattern is
+  curl, extend, raise, fly or push_v with Dumbbell, Cable or Bands and `n` has none of standing,
+  lying, bent, prone, supine, kneeling, incline, decline, ball, squat, lunge, floor. Override moves
+  `press`, `row`, `curl` are seated.
+- `No equipment`: Bodyweight and `n` has none of pull-up, pullup, chin-up, chin up, chinup, dip,
+  bar, bench, box, ring, hanging, step, inverted, rack, rope, suspension, glute ham, sled.
+- `Home dumbbells`: No equipment or Dumbbell. `Bands`: No equipment or Bands.
+  `Seated setup`: `seated`. `Full gym`: every move.
+- A person fits a move as in Android `kitAllows`: with Seated setup, only seated moves; else with
+  Full gym, every move; else any of their kits.
+
+## Selection rules (`tools/selection.py`)
+Ranks sort ascending on a tuple; slug is always the last key, so answers are deterministic.
+Level rank: beginner 0, intermediate 1, expert 2.
+
+**Starter plan** `starter_plan(goal, kit)`, goal one of stronger, well, skill, back (else back):
+- Slots: stronger squat, push_h, hinge, pull_h. well core, hinge, push_h, pull_h.
+  skill pull_v, hinge, push_v, push_h. back push_h, core, hinge, push_v. Seated setup in kit:
+  push_v, pull_h, curl, push_h.
+- Each slot: moves that fit the kit, kind strength, not expert, not already picked, pattern equal to
+  the slot (core slot: holds allowed; other slots: holds excluded). Rank (not staple, muscle differs
+  from the slot's muscle, equipment preference index, level rank, slug). Slot muscle: squat and lunge
+  Legs, bridge Glutes, push_h Chest, push_v Shoulders, pull_h and pull_v Back, core Core, curl and
+  extend Arms, hinge any. Equipment preference: stronger Barbell, Dumbbell, Machine, Cable,
+  Kettlebell, Bodyweight, Bands, Other; well Kettlebell, Bodyweight, Dumbbell, Cable, Bands,
+  Machine, Barbell, Other; skill Bodyweight, Kettlebell, Dumbbell, Barbell, Bands, Cable, Machine,
+  Other; back Bodyweight, Dumbbell, Kettlebell, Bands, Cable, Machine, Barbell, Other.
+- No match: try the sibling pattern (squat and lunge, hinge and bridge, push_h and push_v,
+  pull_h and pull_v, curl and extend); still none, skip the slot.
+- Fewer than 4: fill from all fitting kind-strength, non-expert moves by the same rank (no slot muscle).
+- Name "Full body, easy" for back, else "Full body". Each item `{slug, sets: 3}`.
+
+**Swaps** `swaps(slug, kit, exclude=[], area=None, limit=8)`:
+- Pool: fits the kit, same kind as the move, not the move, not in `exclude`, and `area` not in
+  `loads` when an area is given.
+- Bucket: 0 same pattern and muscle; 1 same pattern; then, only for a candidate whose pattern is not
+  other or stretch, and which is not a hold unless the move is: 2 sibling pattern (as in starter plan);
+  3 same muscle; 4 muscle near (Legs: Glutes; Glutes: Legs; Back: Arms; Chest: Shoulders, Arms;
+  Shoulders: Chest; Arms: Back, Chest; Core: Glutes). Anything else is not a swap.
+- Rank (bucket, not staple, abs level difference, equipment differs, slug). First `limit` slugs.
+
+**Hurt** `hurt_apply(items, area, kit)`, items `[{slug, sets}]`:
+- Item whose `loads` lacks `area`: kept (change `kept`, to = from). Else the first
+  `swaps(slug, kit, used, area)` replaces it with the same sets (change `swap`); none: change
+  `removed`. `used` starts as every slug in `items` and collects every swap, so no move appears twice.
+  An unknown slug is `removed`.
+- Nothing left: add the first fitting staple core hold (by slug) without `area` in `loads`, 3 sets.
+- Returns `{items, changes:[{from, to, kind}]}` like Android `hurtApplyItems`.

@@ -1,0 +1,1122 @@
+{
+  "fn": "starter_plan",
+  "version": 1,
+  "source": "catalog-v1",
+  "cases": [
+    {
+      "name": "starter_stronger_Fullgym",
+      "in": {
+        "goal": "stronger",
+        "kit": [
+          "Full gym"
+        ]
+      },
+      "out": {
+        "name": "Full body",
+        "items": [
+          {
+            "slug": "barbell-full-squat",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-bench-press-medium-grip",
+            "sets": 3
+          },
+          {
+            "slug": "barbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-barbell-row",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_stronger_Homedumbbells",
+      "in": {
+        "goal": "stronger",
+        "kit": [
+          "Home dumbbells"
+        ]
+      },
+      "out": {
+        "name": "Full body",
+        "items": [
+          {
+            "slug": "dumbbell-squat",
+            "sets": 3
+          },
+          {
+            "slug": "dumbbell-bench-press",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-two-dumbbell-row",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_stronger_Bands",
+      "in": {
+        "goal": "stronger",
+        "kit": [
+          "Bands"
+        ]
+      },
+      "out": {
+        "name": "Full body",
+        "items": [
+          {
+            "slug": "bodyweight-squat",
+            "sets": 3
+          },
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "band-good-morning",
+            "sets": 3
+          },
+          {
+            "slug": "bodyweight-walking-lunge",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_stronger_Noequipment",
+      "in": {
+        "goal": "stronger",
+        "kit": [
+          "No equipment"
+        ]
+      },
+      "out": {
+        "name": "Full body",
+        "items": [
+          {
+            "slug": "bodyweight-squat",
+            "sets": 3
+          },
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "butt-lift-bridge",
+            "sets": 3
+          },
+          {
+            "slug": "bodyweight-walking-lunge",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_stronger_Seatedsetup",
+      "in": {
+        "goal": "stronger",
+        "kit": [
+          "Seated setup"
+        ]
+      },
+      "out": {
+        "name": "Full body",
+        "items": [
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          },
+          {
+            "slug": "seated-cable-rows",
+            "sets": 3
+          },
+          {
+            "slug": "dumbbell-bicep-curl",
+            "sets": 3
+          },
+          {
+            "slug": "arnold-dumbbell-press",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_stronger_Homedumbbells_Bands",
+      "in": {
+        "goal": "stronger",
+        "kit": [
+          "Home dumbbells",
+          "Bands"
+        ]
+      },
+      "out": {
+        "name": "Full body",
+        "items": [
+          {
+            "slug": "dumbbell-squat",
+            "sets": 3
+          },
+          {
+            "slug": "dumbbell-bench-press",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-two-dumbbell-row",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_stronger_Fullgym_Seatedsetup",
+      "in": {
+        "goal": "stronger",
+        "kit": [
+          "Full gym",
+          "Seated setup"
+        ]
+      },
+      "out": {
+        "name": "Full body",
+        "items": [
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          },
+          {
+            "slug": "seated-cable-rows",
+            "sets": 3
+          },
+          {
+            "slug": "dumbbell-bicep-curl",
+            "sets": 3
+          },
+          {
+            "slug": "arnold-dumbbell-press",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_stronger_empty",
+      "in": {
+        "goal": "stronger",
+        "kit": []
+      },
+      "out": {
+        "name": "Full body",
+        "items": []
+      }
+    },
+    {
+      "name": "starter_well_Fullgym",
+      "in": {
+        "goal": "well",
+        "kit": [
+          "Full gym"
+        ]
+      },
+      "out": {
+        "name": "Full body",
+        "items": [
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "one-arm-kettlebell-swings",
+            "sets": 3
+          },
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "alternating-kettlebell-row",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_well_Homedumbbells",
+      "in": {
+        "goal": "well",
+        "kit": [
+          "Home dumbbells"
+        ]
+      },
+      "out": {
+        "name": "Full body",
+        "items": [
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-two-dumbbell-row",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_well_Bands",
+      "in": {
+        "goal": "well",
+        "kit": [
+          "Bands"
+        ]
+      },
+      "out": {
+        "name": "Full body",
+        "items": [
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "band-good-morning",
+            "sets": 3
+          },
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "bodyweight-squat",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_well_Noequipment",
+      "in": {
+        "goal": "well",
+        "kit": [
+          "No equipment"
+        ]
+      },
+      "out": {
+        "name": "Full body",
+        "items": [
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "butt-lift-bridge",
+            "sets": 3
+          },
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "bodyweight-squat",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_well_Seatedsetup",
+      "in": {
+        "goal": "well",
+        "kit": [
+          "Seated setup"
+        ]
+      },
+      "out": {
+        "name": "Full body",
+        "items": [
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          },
+          {
+            "slug": "seated-cable-rows",
+            "sets": 3
+          },
+          {
+            "slug": "dumbbell-bicep-curl",
+            "sets": 3
+          },
+          {
+            "slug": "arnold-dumbbell-press",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_well_Homedumbbells_Bands",
+      "in": {
+        "goal": "well",
+        "kit": [
+          "Home dumbbells",
+          "Bands"
+        ]
+      },
+      "out": {
+        "name": "Full body",
+        "items": [
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "bent-over-two-dumbbell-row",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_well_Fullgym_Seatedsetup",
+      "in": {
+        "goal": "well",
+        "kit": [
+          "Full gym",
+          "Seated setup"
+        ]
+      },
+      "out": {
+        "name": "Full body",
+        "items": [
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          },
+          {
+            "slug": "seated-cable-rows",
+            "sets": 3
+          },
+          {
+            "slug": "dumbbell-bicep-curl",
+            "sets": 3
+          },
+          {
+            "slug": "arnold-dumbbell-press",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_well_empty",
+      "in": {
+        "goal": "well",
+        "kit": []
+      },
+      "out": {
+        "name": "Full body",
+        "items": []
+      }
+    },
+    {
+      "name": "starter_skill_Fullgym",
+      "in": {
+        "goal": "skill",
+        "kit": [
+          "Full gym"
+        ]
+      },
+      "out": {
+        "name": "Full body",
+        "items": [
+          {
+            "slug": "chin-up",
+            "sets": 3
+          },
+          {
+            "slug": "one-arm-kettlebell-swings",
+            "sets": 3
+          },
+          {
+            "slug": "kettlebell-arnold-press",
+            "sets": 3
+          },
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_skill_Homedumbbells",
+      "in": {
+        "goal": "skill",
+        "kit": [
+          "Home dumbbells"
+        ]
+      },
+      "out": {
+        "name": "Full body",
+        "items": [
+          {
+            "slug": "bent-over-two-dumbbell-row",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          },
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_skill_Bands",
+      "in": {
+        "goal": "skill",
+        "kit": [
+          "Bands"
+        ]
+      },
+      "out": {
+        "name": "Full body",
+        "items": [
+          {
+            "slug": "band-good-morning",
+            "sets": 3
+          },
+          {
+            "slug": "shoulder-press-with-bands",
+            "sets": 3
+          },
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "bodyweight-squat",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_skill_Noequipment",
+      "in": {
+        "goal": "skill",
+        "kit": [
+          "No equipment"
+        ]
+      },
+      "out": {
+        "name": "Full body",
+        "items": [
+          {
+            "slug": "butt-lift-bridge",
+            "sets": 3
+          },
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "pushups",
+            "sets": 3
+          },
+          {
+            "slug": "bodyweight-squat",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_skill_Seatedsetup",
+      "in": {
+        "goal": "skill",
+        "kit": [
+          "Seated setup"
+        ]
+      },
+      "out": {
+        "name": "Full body",
+        "items": [
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          },
+          {
+            "slug": "seated-cable-rows",
+            "sets": 3
+          },
+          {
+            "slug": "dumbbell-bicep-curl",
+            "sets": 3
+          },
+          {
+            "slug": "arnold-dumbbell-press",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_skill_Homedumbbells_Bands",
+      "in": {
+        "goal": "skill",
+        "kit": [
+          "Home dumbbells",
+          "Bands"
+        ]
+      },
+      "out": {
+        "name": "Full body",
+        "items": [
+          {
+            "slug": "bent-over-two-dumbbell-row",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          },
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_skill_Fullgym_Seatedsetup",
+      "in": {
+        "goal": "skill",
+        "kit": [
+          "Full gym",
+          "Seated setup"
+        ]
+      },
+      "out": {
+        "name": "Full body",
+        "items": [
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          },
+          {
+            "slug": "seated-cable-rows",
+            "sets": 3
+          },
+          {
+            "slug": "dumbbell-bicep-curl",
+            "sets": 3
+          },
+          {
+            "slug": "arnold-dumbbell-press",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_skill_empty",
+      "in": {
+        "goal": "skill",
+        "kit": []
+      },
+      "out": {
+        "name": "Full body",
+        "items": []
+      }
+    },
+    {
+      "name": "starter_back_Fullgym",
+      "in": {
+        "goal": "back",
+        "kit": [
+          "Full gym"
+        ]
+      },
+      "out": {
+        "name": "Full body, easy",
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_back_Homedumbbells",
+      "in": {
+        "goal": "back",
+        "kit": [
+          "Home dumbbells"
+        ]
+      },
+      "out": {
+        "name": "Full body, easy",
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_back_Bands",
+      "in": {
+        "goal": "back",
+        "kit": [
+          "Bands"
+        ]
+      },
+      "out": {
+        "name": "Full body, easy",
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "band-good-morning",
+            "sets": 3
+          },
+          {
+            "slug": "shoulder-press-with-bands",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_back_Noequipment",
+      "in": {
+        "goal": "back",
+        "kit": [
+          "No equipment"
+        ]
+      },
+      "out": {
+        "name": "Full body, easy",
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "butt-lift-bridge",
+            "sets": 3
+          },
+          {
+            "slug": "pushups",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_back_Seatedsetup",
+      "in": {
+        "goal": "back",
+        "kit": [
+          "Seated setup"
+        ]
+      },
+      "out": {
+        "name": "Full body, easy",
+        "items": [
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          },
+          {
+            "slug": "seated-cable-rows",
+            "sets": 3
+          },
+          {
+            "slug": "dumbbell-bicep-curl",
+            "sets": 3
+          },
+          {
+            "slug": "arnold-dumbbell-press",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_back_Homedumbbells_Bands",
+      "in": {
+        "goal": "back",
+        "kit": [
+          "Home dumbbells",
+          "Bands"
+        ]
+      },
+      "out": {
+        "name": "Full body, easy",
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_back_Fullgym_Seatedsetup",
+      "in": {
+        "goal": "back",
+        "kit": [
+          "Full gym",
+          "Seated setup"
+        ]
+      },
+      "out": {
+        "name": "Full body, easy",
+        "items": [
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          },
+          {
+            "slug": "seated-cable-rows",
+            "sets": 3
+          },
+          {
+            "slug": "dumbbell-bicep-curl",
+            "sets": 3
+          },
+          {
+            "slug": "arnold-dumbbell-press",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_back_empty",
+      "in": {
+        "goal": "back",
+        "kit": []
+      },
+      "out": {
+        "name": "Full body, easy",
+        "items": []
+      }
+    },
+    {
+      "name": "starter_x_Fullgym",
+      "in": {
+        "goal": "x",
+        "kit": [
+          "Full gym"
+        ]
+      },
+      "out": {
+        "name": "Full body, easy",
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_x_Homedumbbells",
+      "in": {
+        "goal": "x",
+        "kit": [
+          "Home dumbbells"
+        ]
+      },
+      "out": {
+        "name": "Full body, easy",
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_x_Bands",
+      "in": {
+        "goal": "x",
+        "kit": [
+          "Bands"
+        ]
+      },
+      "out": {
+        "name": "Full body, easy",
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "band-good-morning",
+            "sets": 3
+          },
+          {
+            "slug": "shoulder-press-with-bands",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_x_Noequipment",
+      "in": {
+        "goal": "x",
+        "kit": [
+          "No equipment"
+        ]
+      },
+      "out": {
+        "name": "Full body, easy",
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "butt-lift-bridge",
+            "sets": 3
+          },
+          {
+            "slug": "pushups",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_x_Seatedsetup",
+      "in": {
+        "goal": "x",
+        "kit": [
+          "Seated setup"
+        ]
+      },
+      "out": {
+        "name": "Full body, easy",
+        "items": [
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          },
+          {
+            "slug": "seated-cable-rows",
+            "sets": 3
+          },
+          {
+            "slug": "dumbbell-bicep-curl",
+            "sets": 3
+          },
+          {
+            "slug": "arnold-dumbbell-press",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_x_Homedumbbells_Bands",
+      "in": {
+        "goal": "x",
+        "kit": [
+          "Home dumbbells",
+          "Bands"
+        ]
+      },
+      "out": {
+        "name": "Full body, easy",
+        "items": [
+          {
+            "slug": "incline-push-up",
+            "sets": 3
+          },
+          {
+            "slug": "crunches",
+            "sets": 3
+          },
+          {
+            "slug": "stiff-legged-dumbbell-deadlift",
+            "sets": 3
+          },
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_x_Fullgym_Seatedsetup",
+      "in": {
+        "goal": "x",
+        "kit": [
+          "Full gym",
+          "Seated setup"
+        ]
+      },
+      "out": {
+        "name": "Full body, easy",
+        "items": [
+          {
+            "slug": "seated-dumbbell-press",
+            "sets": 3
+          },
+          {
+            "slug": "seated-cable-rows",
+            "sets": 3
+          },
+          {
+            "slug": "dumbbell-bicep-curl",
+            "sets": 3
+          },
+          {
+            "slug": "arnold-dumbbell-press",
+            "sets": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "starter_x_empty",
+      "in": {
+        "goal": "x",
+        "kit": []
+      },
+      "out": {
+        "name": "Full body, easy",
+        "items": []
+      }
+    }
+  ]
+}
