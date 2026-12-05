@@ -28,6 +28,7 @@ import hashlib
 import io
 import json
 import os
+import shutil
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -217,10 +218,10 @@ def make_thumb(move: dict, source: str, out: Path) -> int:
     return len(data)
 
 
-def write_manifest(moves: list[dict], source: str) -> dict:
+def write_manifest(folder: Path, moves: list[dict], source: str) -> dict:
     files = {}
     for m in moves:
-        p = THUMBS / f"{m['slug']}.png"
+        p = folder / f"{m['slug']}.png"
         if p.exists():
             digest = hashlib.sha256(p.read_bytes()).hexdigest()
             files[m["slug"]] = {"bytes": p.stat().st_size, "sha256": digest}
@@ -235,7 +236,7 @@ def write_manifest(moves: list[dict], source: str) -> dict:
         "budget_bytes": BUDGET_BYTES,
         "files": dict(sorted(files.items())),
     }
-    (THUMBS / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
+    (folder / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
     return manifest
 
 
@@ -279,28 +280,39 @@ def main(argv: list[str] | None = None) -> int:
         with ThreadPoolExecutor(max_workers=args.concurrency) as pool:
             list(pool.map(one, todo))
 
-    # Only a full run writes the bundled set, so it never mixes sources or holds a partial set.
-    # Subset runs (samples, --only, --limit) go to a git-ignored folder for review.
+    # Only a full run replaces the bundled set, and only once the whole set is built and inside the
+    # budget, so v1/thumbs never mixes sources or holds a partial set. It is built in a git-ignored
+    # staging folder first. Subset runs (samples, --only, --limit) go to art/samples for review.
     full = not (args.samples or args.only or args.limit)
-    out = THUMBS if full else CATALOG / "art" / "samples" / args.source
+    out = CATALOG / "art" / ("staging" if full else f"samples/{args.source}")
     if full:
-        for stale in THUMBS.glob("*.png"):
-            stale.unlink()
-    made = 0
+        shutil.rmtree(out, ignore_errors=True)
+    missing = []
     for m in moves:
         if (MASTERS / args.source / f"{m['slug']}.png").exists():
             make_thumb(m, args.source, out)
-            made += 1
+        else:
+            missing.append(m["slug"])
+    if missing:
+        print(f"no master for {len(missing)}: {', '.join(missing[:10])}", file=sys.stderr)
     if not full:
-        print(f"{made} sample thumbs in {out}; {len(failures)} failures")
-        return 1 if failures else 0
-    manifest = write_manifest(moves, args.source)
-    missing = len(moves) - manifest["count"]
+        print(f"{len(moves) - len(missing)} sample thumbs in {out}; {len(failures)} failures")
+        return 1 if failures or missing else 0
+    out.mkdir(parents=True, exist_ok=True)
+    manifest = write_manifest(out, moves, args.source)
+    over = manifest["total_bytes"] > BUDGET_BYTES
     print(
-        f"thumbs {manifest['count']} ({missing} missing), {manifest['total_bytes'] / 1024:.0f} KB "
-        f"of {BUDGET_BYTES / 1024:.0f} KB budget; {len(failures)} failures"
+        f"thumbs {manifest['count']} ({len(missing)} missing), "
+        f"{manifest['total_bytes'] / 1024:.0f} KB of {BUDGET_BYTES / 1024:.0f} KB budget; "
+        f"{len(failures)} failures"
     )
-    return 1 if failures or missing or manifest["total_bytes"] > BUDGET_BYTES else 0
+    if failures or missing or over:
+        print(f"v1/thumbs left as it was; the rejected set is in {out}", file=sys.stderr)
+        return 1
+    shutil.rmtree(THUMBS, ignore_errors=True)
+    THUMBS.parent.mkdir(parents=True, exist_ok=True)
+    out.rename(THUMBS)
+    return 0
 
 
 if __name__ == "__main__":

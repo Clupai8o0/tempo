@@ -143,9 +143,17 @@ def test_main_thumbs_only(tree):
 
 def test_main_missing_master(tree):
     (tree / "art" / "masters" / "server" / "plank.png").unlink()
+    thumbs = tree / "v1" / "thumbs"
+    (thumbs / "kept.png").write_bytes(b"old set")
     assert t.main(["--source", "server", "--thumbs-only"]) == 1
-    manifest = json.loads((tree / "v1" / "thumbs" / "manifest.json").read_text())
+    assert [p.name for p in thumbs.iterdir()] == ["kept.png"]  # bundled set untouched
+    manifest = json.loads((tree / "art" / "staging" / "manifest.json").read_text())
     assert manifest["count"] == 2
+
+
+def test_main_only_missing_master_fails(tree):
+    (tree / "art" / "masters" / "server" / "plank.png").unlink()
+    assert t.main(["--source", "server", "--thumbs-only", "--only", "plank"]) == 1
 
 
 def test_main_only_goes_to_samples(tree):
@@ -158,3 +166,4 @@ def test_main_only_goes_to_samples(tree):
 def test_main_over_budget(tree, monkeypatch):
     monkeypatch.setattr(t, "BUDGET_BYTES", 1)
     assert t.main(["--source", "server", "--thumbs-only"]) == 1
+    assert not (tree / "v1" / "thumbs" / "manifest.json").exists()
