@@ -432,14 +432,14 @@ def map_equipment(equipment: str | None) -> str:
     return EQUIPMENT_MAP.get(key, EQUIPMENT_MAP.get(equipment, "Other"))
 
 
-def map_kind(category: str | None) -> str:
+def map_kind(category: str | None, force: str | None = None) -> str:
     if not category:
         return "strength"
     cat = category.lower()
     if cat == "stretching":
         return "stretch"
     if cat == "plyometrics":
-        return "plyo"
+        return "strength" if force == "static" else "plyo"
     if cat == "cardio":
         return "cardio"
     return "strength"
@@ -553,6 +553,8 @@ def compute_hold(*, kind: str, pattern: str, force: str | None, name: str) -> bo
         return True
     if force == "static":
         return True
+    if _has(n, ("push-up", "push up", "pushup")):
+        return False
     hold_terms = ("plank", "wall sit", "isometric", "l-sit", "hollow hold", "dead hang")
     return _has(n, hold_terms)
 
@@ -591,10 +593,10 @@ def _dumbbell_base(pattern: str) -> float:
 def _dumbbell_reps(pattern: str) -> int:
     if pattern in COMPOUND_PATTERNS:
         return 8
-    if pattern in ISOLATION_PATTERNS:
-        return 12
     if pattern == "calf":
         return 15
+    if pattern in ISOLATION_PATTERNS:
+        return 12
     return 8
 
 
@@ -635,11 +637,11 @@ def _other_base(name: str, equipment: str | None) -> float:
     eq = (equipment or "").lower()
     if _has(n, ("medicine ball",)) or eq == "medicine ball":
         return 4.0
-    if _has(n, ("plate",)):
+    if _has(n, ("plate", "svend")):
         return 10.0
-    if _has(n, ("sled", "prowler", "sandbag")):
+    if _has(n, ("sled", "prowler", "sandbag", "circus bell")):
         return 20.0
-    if _has(n, ("stone", "log", "tire", "keg", "axle")):
+    if _has(n, ("stone", "log", "tire", "keg", "axle", "trap bar", "rickshaw", "car deadlift")):
         return 40.0
     return 0.0
 
@@ -648,6 +650,7 @@ def compute_base_reps(
     *,
     name: str,
     equipment: str,
+    raw_equipment: str | None = None,
     kind: str,
     pattern: str,
     hold: bool,
@@ -660,9 +663,8 @@ def compute_base_reps(
             return 0.0, 30
         if kind == "cardio":
             return 0.0, 300
-        if pattern == "core":
-            return 0.0, 45
-        return 0.0, 30
+        held = _other_base(name, raw_equipment) if equipment == "Other" else 0.0
+        return held, 45 if pattern == "core" else 30
 
     if pattern == "carry":
         if equipment in ("Dumbbell", "Kettlebell"):
@@ -696,7 +698,7 @@ def compute_base_reps(
     if equipment == "Machine":
         return _machine_base(pattern), _machine_reps(pattern)
 
-    base = _other_base(name, None)
+    base = _other_base(name, raw_equipment)
     reps = 10 if base == 0 else 8
     return base, reps
 
@@ -792,13 +794,15 @@ def compute_loads(
     elif pattern == "push_v":
         loads = ["Shoulder", "Elbow", "Wrist", "Neck"]
     elif pattern == "pull_h":
-        loads = ["Back", "Elbow"]
+        loads = ["Back", "Shoulder", "Elbow"]
     elif pattern == "pull_v":
         loads = ["Shoulder", "Elbow"]
     elif pattern == "carry":
         loads = ["Back", "Wrist", "Hip"]
     elif pattern == "core":
         loads = ["Back"]
+        if _has(n, ("plank", "side bridge", "mountain climber", "ab roller", "push", "bear crawl")):
+            loads.extend(["Shoulder", "Wrist"])
     elif pattern in ("curl", "extend"):
         loads = ["Elbow", "Wrist"]
     elif pattern == "raise":
@@ -824,6 +828,8 @@ def compute_loads(
 
     if primary and primary[0] == "neck" and "Neck" not in loads:
         loads.append("Neck")
+    if _has(n, ("overhead", "get-up", "windmill", "snatch", "jerk")):
+        loads.extend(x for x in ("Shoulder", "Wrist") if x not in loads)
 
     ordered = [x for x in LOAD_ORDER if x in loads]
     return ordered
@@ -849,6 +855,8 @@ def compute_seated(
     n = _name_lower(name)
     if _has(n, ("seated", "sitting", "preacher")):
         return True
+    if equipment == "Machine" and _has(n, ("chest press", "shoulder press")):
+        return True
     if pattern not in ("curl", "extend", "raise", "fly", "push_v"):
         return False
     if equipment not in ("Dumbbell", "Cable", "Bands"):
@@ -866,6 +874,14 @@ def compute_seated(
         "squat",
         "lunge",
         "floor",
+        "flat",
+        "bench",
+        "skull",
+        "kickback",
+        "tate",
+        "fly",
+        "flye",
+        "flyes",
     )
     return not _has(n, bad)
 
@@ -892,7 +908,17 @@ def _no_equipment_ok(name: str, equipment: str) -> bool:
         "rope",
         "suspension",
         "glute ham",
+        "glute-ham",
         "sled",
+        "dumbbell",
+        "ball",
+        "decline crunch",
+        "decline oblique",
+        "decline reverse",
+        "gorilla",
+        "wind sprint",
+        "body tricep press",
+        "manual",
     )
     return not _has(n, blocked)
 
@@ -920,7 +946,7 @@ def to_move(rec: Any, overrides: dict[str, dict[str, Any]] | None = None) -> dic
     secondary = fields["secondary"]
     level = fields["level"] or "beginner"
     equipment = map_equipment(fields["equipment"])
-    kind = map_kind(fields["category"])
+    kind = map_kind(fields["category"], fields["force"])
     muscle = map_muscle(primary)
     pattern = map_pattern(
         name=name,
@@ -931,7 +957,12 @@ def to_move(rec: Any, overrides: dict[str, dict[str, Any]] | None = None) -> dic
     )
     hold = compute_hold(kind=kind, pattern=pattern, force=fields["force"], name=name)
     base_kg, reps = compute_base_reps(
-        name=name, equipment=equipment, kind=kind, pattern=pattern, hold=hold
+        name=name,
+        equipment=equipment,
+        raw_equipment=fields["equipment"],
+        kind=kind,
+        pattern=pattern,
+        hold=hold,
     )
     assisted = equipment == "Machine" and "assisted" in _name_lower(name)
     ov = (overrides or {}).get(slug) or ANDROID_OVERRIDES.get(slug)
@@ -994,7 +1025,7 @@ def build_moves(
         pattern = map_pattern(
             name=fields["name"],
             category=fields["category"],
-            kind=map_kind(fields["category"]),
+            kind=map_kind(fields["category"], fields["force"]),
             primary=fields["primary"],
             mechanic=fields["mechanic"],
         )

@@ -40,10 +40,6 @@
             "sets": 3
           },
           {
-            "slug": "alternating-kettlebell-row",
-            "sets": 3
-          },
-          {
             "slug": "bent-over-barbell-row",
             "sets": 3
           }
@@ -61,8 +57,8 @@
           },
           {
             "from": "barbell-deadlift",
-            "to": "alternating-kettlebell-row",
-            "kind": "swap"
+            "to": null,
+            "kind": "removed"
           },
           {
             "from": "bent-over-barbell-row",
@@ -105,10 +101,6 @@
             "sets": 3
           },
           {
-            "slug": "body-up",
-            "sets": 3
-          },
-          {
             "slug": "bent-over-barbell-row",
             "sets": 3
           }
@@ -126,8 +118,8 @@
           },
           {
             "from": "barbell-deadlift",
-            "to": "body-up",
-            "kind": "swap"
+            "to": null,
+            "kind": "removed"
           },
           {
             "from": "bent-over-barbell-row",
@@ -174,10 +166,6 @@
             "sets": 3
           },
           {
-            "slug": "calf-raises-with-bands",
-            "sets": 3
-          },
-          {
             "slug": "seated-dumbbell-press",
             "sets": 3
           }
@@ -195,8 +183,8 @@
           },
           {
             "from": "stiff-legged-dumbbell-deadlift",
-            "to": "calf-raises-with-bands",
-            "kind": "swap"
+            "to": null,
+            "kind": "removed"
           },
           {
             "from": "seated-dumbbell-press",
@@ -379,10 +367,6 @@
           {
             "slug": "butt-lift-bridge",
             "sets": 3
-          },
-          {
-            "slug": "body-tricep-press",
-            "sets": 3
           }
         ],
         "changes": [
@@ -403,8 +387,8 @@
           },
           {
             "from": "bent-over-barbell-row",
-            "to": "body-tricep-press",
-            "kind": "swap"
+            "to": null,
+            "kind": "removed"
           }
         ]
       }
@@ -446,10 +430,6 @@
             "sets": 3
           },
           {
-            "slug": "single-leg-glute-bridge",
-            "sets": 3
-          },
-          {
             "slug": "seated-dumbbell-press",
             "sets": 3
           }
@@ -462,12 +442,12 @@
           },
           {
             "from": "crunches",
-            "to": "butt-lift-bridge",
-            "kind": "swap"
+            "to": null,
+            "kind": "removed"
           },
           {
             "from": "stiff-legged-dumbbell-deadlift",
-            "to": "single-leg-glute-bridge",
+            "to": "butt-lift-bridge",
             "kind": "swap"
           },
           {
@@ -515,10 +495,6 @@
             "sets": 3
           },
           {
-            "slug": "single-leg-glute-bridge",
-            "sets": 3
-          },
-          {
             "slug": "seated-dumbbell-press",
             "sets": 3
           }
@@ -531,12 +507,12 @@
           },
           {
             "from": "crunches",
-            "to": "butt-lift-bridge",
-            "kind": "swap"
+            "to": null,
+            "kind": "removed"
           },
           {
             "from": "stiff-legged-dumbbell-deadlift",
-            "to": "single-leg-glute-bridge",
+            "to": "butt-lift-bridge",
             "kind": "swap"
           },
           {
@@ -580,15 +556,7 @@
             "sets": 3
           },
           {
-            "slug": "barbell-curl",
-            "sets": 3
-          },
-          {
             "slug": "barbell-deadlift",
-            "sets": 3
-          },
-          {
-            "slug": "bent-over-barbell-row",
             "sets": 3
           }
         ],
@@ -600,8 +568,8 @@
           },
           {
             "from": "barbell-bench-press-medium-grip",
-            "to": "barbell-curl",
-            "kind": "swap"
+            "to": null,
+            "kind": "removed"
           },
           {
             "from": "barbell-deadlift",
@@ -610,8 +578,8 @@
           },
           {
             "from": "bent-over-barbell-row",
-            "to": "bent-over-barbell-row",
-            "kind": "kept"
+            "to": null,
+            "kind": "removed"
           }
         ]
       }
@@ -649,15 +617,7 @@
             "sets": 3
           },
           {
-            "slug": "body-tricep-press",
-            "sets": 3
-          },
-          {
             "slug": "barbell-deadlift",
-            "sets": 3
-          },
-          {
-            "slug": "bent-over-barbell-row",
             "sets": 3
           }
         ],
@@ -669,8 +629,8 @@
           },
           {
             "from": "barbell-bench-press-medium-grip",
-            "to": "body-tricep-press",
-            "kind": "swap"
+            "to": null,
+            "kind": "removed"
           },
           {
             "from": "barbell-deadlift",
@@ -679,8 +639,8 @@
           },
           {
             "from": "bent-over-barbell-row",
-            "to": "bent-over-barbell-row",
-            "kind": "kept"
+            "to": null,
+            "kind": "removed"
           }
         ]
       }
@@ -714,27 +674,19 @@
       "out": {
         "items": [
           {
-            "slug": "barbell-curl",
-            "sets": 3
-          },
-          {
             "slug": "crunches",
             "sets": 3
           },
           {
             "slug": "stiff-legged-dumbbell-deadlift",
             "sets": 3
-          },
-          {
-            "slug": "kettlebell-turkish-get-up-lunge-style",
-            "sets": 3
           }
         ],
         "changes": [
           {
             "from": "incline-push-up",
-            "to": "barbell-curl",
-            "kind": "swap"
+            "to": null,
+            "kind": "removed"
           },
           {
             "from": "crunches",
@@ -748,8 +700,8 @@
           },
           {
             "from": "seated-dumbbell-press",
-            "to": "kettlebell-turkish-get-up-lunge-style",
-            "kind": "swap"
+            "to": null,
+            "kind": "removed"
           }
         ]
       }
@@ -783,10 +735,6 @@
       "out": {
         "items": [
           {
-            "slug": "body-tricep-press",
-            "sets": 3
-          },
-          {
             "slug": "crunches",
             "sets": 3
           },
@@ -798,8 +746,8 @@
         "changes": [
           {
             "from": "incline-push-up",
-            "to": "body-tricep-press",
-            "kind": "swap"
+            "to": null,
+            "kind": "removed"
           },
           {
             "from": "crunches",
@@ -852,10 +800,6 @@
             "sets": 3
           },
           {
-            "slug": "band-pull-apart",
-            "sets": 3
-          },
-          {
             "slug": "barbell-deadlift",
             "sets": 3
           },
@@ -872,8 +816,8 @@
           },
           {
             "from": "barbell-bench-press-medium-grip",
-            "to": "band-pull-apart",
-            "kind": "swap"
+            "to": null,
+            "kind": "removed"
           },
           {
             "from": "barbell-deadlift",
@@ -978,10 +922,6 @@
       "out": {
         "items": [
           {
-            "slug": "band-pull-apart",
-            "sets": 3
-          },
-          {
             "slug": "crunches",
             "sets": 3
           },
@@ -997,8 +937,8 @@
         "changes": [
           {
             "from": "incline-push-up",
-            "to": "band-pull-apart",
-            "kind": "swap"
+            "to": null,
+            "kind": "removed"
           },
           {
             "from": "crunches",
@@ -1380,10 +1320,6 @@
             "sets": 3
           },
           {
-            "slug": "alternating-kettlebell-row",
-            "sets": 3
-          },
-          {
             "slug": "bent-over-barbell-row",
             "sets": 3
           }
@@ -1401,8 +1337,8 @@
           },
           {
             "from": "barbell-deadlift",
-            "to": "alternating-kettlebell-row",
-            "kind": "swap"
+            "to": null,
+            "kind": "removed"
           },
           {
             "from": "bent-over-barbell-row",
@@ -1441,15 +1377,7 @@
       "out": {
         "items": [
           {
-            "slug": "floor-glute-ham-raise",
-            "sets": 3
-          },
-          {
             "slug": "barbell-bench-press-medium-grip",
-            "sets": 3
-          },
-          {
-            "slug": "body-up",
             "sets": 3
           },
           {
@@ -1460,8 +1388,8 @@
         "changes": [
           {
             "from": "barbell-full-squat",
-            "to": "floor-glute-ham-raise",
-            "kind": "swap"
+            "to": null,
+            "kind": "removed"
           },
           {
             "from": "barbell-bench-press-medium-grip",
@@ -1470,8 +1398,8 @@
           },
           {
             "from": "barbell-deadlift",
-            "to": "body-up",
-            "kind": "swap"
+            "to": null,
+            "kind": "removed"
           },
           {
             "from": "bent-over-barbell-row",
@@ -1518,10 +1446,6 @@
             "sets": 3
           },
           {
-            "slug": "calf-raises-with-bands",
-            "sets": 3
-          },
-          {
             "slug": "seated-dumbbell-press",
             "sets": 3
           }
@@ -1539,8 +1463,8 @@
           },
           {
             "from": "stiff-legged-dumbbell-deadlift",
-            "to": "calf-raises-with-bands",
-            "kind": "swap"
+            "to": null,
+            "kind": "removed"
           },
           {
             "from": "seated-dumbbell-press",
@@ -1587,10 +1511,6 @@
             "sets": 3
           },
           {
-            "slug": "floor-glute-ham-raise",
-            "sets": 3
-          },
-          {
             "slug": "seated-dumbbell-press",
             "sets": 3
           }
@@ -1608,8 +1528,8 @@
           },
           {
             "from": "stiff-legged-dumbbell-deadlift",
-            "to": "floor-glute-ham-raise",
-            "kind": "swap"
+            "to": null,
+            "kind": "removed"
           },
           {
             "from": "seated-dumbbell-press",
@@ -1648,7 +1568,7 @@
       "out": {
         "items": [
           {
-            "slug": "good-morning",
+            "slug": "leg-extensions",
             "sets": 3
           },
           {
@@ -1667,7 +1587,7 @@
         "changes": [
           {
             "from": "barbell-full-squat",
-            "to": "good-morning",
+            "to": "leg-extensions",
             "kind": "swap"
           },
           {
@@ -1717,10 +1637,6 @@
       "out": {
         "items": [
           {
-            "slug": "floor-glute-ham-raise",
-            "sets": 3
-          },
-          {
             "slug": "barbell-bench-press-medium-grip",
             "sets": 3
           },
@@ -1736,8 +1652,8 @@
         "changes": [
           {
             "from": "barbell-full-squat",
-            "to": "floor-glute-ham-raise",
-            "kind": "swap"
+            "to": null,
+            "kind": "removed"
           },
           {
             "from": "barbell-bench-press-medium-grip",

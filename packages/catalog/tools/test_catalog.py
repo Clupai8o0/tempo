@@ -255,3 +255,22 @@ def test_hurt_never_duplicates_a_move(moves: dict[str, dict]) -> None:
         slugs = [i["slug"] for i in out["items"]]
         assert len(slugs) == len(set(slugs))
         assert len(out["changes"]) == len(plan["items"])
+
+
+def test_no_equipment_needs_no_gear(moves: dict[str, dict]) -> None:
+    for slug in (
+        "crunch-legs-on-exercise-ball",
+        "gorilla-chin-crunch",
+        "wind-sprints",
+        "decline-crunch",
+    ):
+        assert "No equipment" not in moves[slug]["kit"], slug
+    assert moves["trap-bar-deadlift"]["base_kg"] > 0
+
+
+def test_hurt_always_leaves_a_move(moves: dict[str, dict]) -> None:
+    for slug in ("pullups", "barbell-full-squat", "barbell-bench-press-medium-grip"):
+        for area in sorted(LOADS):
+            out = selection.hurt_apply(moves, [{"slug": slug, "sets": 3}], area, ["Full gym"])
+            assert out["items"], (slug, area)
+            assert all(area not in moves[i["slug"]]["loads"] for i in out["items"])

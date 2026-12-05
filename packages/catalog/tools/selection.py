@@ -213,10 +213,20 @@ def _muscle_near(a: str, b: str) -> bool:
     return b in NEAR_MUSCLE.get(a, set())
 
 
+# Hinges and bridges train the back of the body as one: a deadlift (Back) and an RDL (Legs) match.
+POSTERIOR = frozenset({"Legs", "Back", "Glutes"})
+
+
+def _muscle_group(move: dict[str, Any]) -> str:
+    if move["pattern"] in ("hinge", "bridge") and move["muscle"] in POSTERIOR:
+        return "Posterior"
+    return move["muscle"]
+
+
 def _swap_bucket(target: dict[str, Any], candidate: dict[str, Any]) -> int | None:
     """0 same pattern and muscle, 1 same pattern, 2 sibling pattern, 3 same muscle, 4 near."""
     same_pattern = candidate["pattern"] == target["pattern"]
-    same_muscle = candidate["muscle"] == target["muscle"]
+    same_muscle = _muscle_group(target) == _muscle_group(candidate)
     if same_pattern and same_muscle:
         return 0
     if same_pattern:
@@ -259,7 +269,7 @@ def swaps(
         if area and area in (move.get("loads") or []):
             continue
         bucket = _swap_bucket(target, move)
-        if bucket is None:
+        if bucket is None or (area and bucket > 3):
             continue
         level_diff = abs(LEVEL_RANK.get(move.get("level", "beginner"), 0) - target_level)
         equip_diff = move.get("equipment") != target.get("equipment")
@@ -323,10 +333,9 @@ def _hurt_fallback(moves: dict[str, dict[str, Any]], area: str, kit: list[str]) 
         for m in moves.values()
         if m.get("staple")
         and m.get("pattern") == "core"
-        and m.get("hold")
         and area not in (m.get("loads") or [])
         and fits(m, kit)
     ]
     if not candidates:
         return None
-    return min(candidates, key=lambda m: m["slug"])["slug"]
+    return min(candidates, key=lambda m: (not m.get("hold"), m["slug"]))["slug"]

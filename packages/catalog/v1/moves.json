@@ -135,7 +135,9 @@
         "Slowly roll the ab roller straight forward, stretching your body into a straight position"
       ],
       "loads": [
-        "Back"
+        "Back",
+        "Shoulder",
+        "Wrist"
       ],
       "seated": false,
       "kit": [
@@ -238,7 +240,9 @@
         "Lower yourself as far as possible"
       ],
       "loads": [
-        "Back"
+        "Back",
+        "Shoulder",
+        "Wrist"
       ],
       "seated": false,
       "kit": [
@@ -698,6 +702,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -738,6 +743,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -1160,11 +1166,10 @@
       "loads": [
         "Shoulder"
       ],
-      "seated": true,
+      "seated": false,
       "kit": [
         "Full gym",
-        "Bands",
-        "Seated setup"
+        "Bands"
       ],
       "staple": false
     },
@@ -1532,11 +1537,10 @@
         "Elbow",
         "Wrist"
       ],
-      "seated": true,
+      "seated": false,
       "kit": [
         "Full gym",
-        "Bands",
-        "Seated setup"
+        "Bands"
       ],
       "staple": false
     },
@@ -3013,6 +3017,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -3124,6 +3129,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -3162,6 +3168,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -3199,6 +3206,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -3236,6 +3244,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -3431,10 +3440,7 @@
       ],
       "seated": false,
       "kit": [
-        "Full gym",
-        "Home dumbbells",
-        "Bands",
-        "No equipment"
+        "Full gym"
       ],
       "staple": false
     },
@@ -3545,6 +3551,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -4658,10 +4665,9 @@
       "loads": [
         "Shoulder"
       ],
-      "seated": true,
+      "seated": false,
       "kit": [
-        "Full gym",
-        "Seated setup"
+        "Full gym"
       ],
       "staple": false
     },
@@ -4724,6 +4730,7 @@
         "Slowly lower the rope behind your head as you hold the upper arms stationary"
       ],
       "loads": [
+        "Shoulder",
         "Elbow",
         "Wrist"
       ],
@@ -5105,7 +5112,7 @@
       "mechanic": "isolation",
       "force": "push",
       "hold": false,
-      "reps": 12,
+      "reps": 15,
       "base_kg": 6.0,
       "assisted": false,
       "cues": [
@@ -5278,8 +5285,8 @@
       "mechanic": "compound",
       "force": "pull",
       "hold": false,
-      "reps": 10,
-      "base_kg": 0.0,
+      "reps": 8,
+      "base_kg": 40.0,
       "assisted": false,
       "cues": [
         "This event apparatus typically has neutral grip handles",
@@ -5442,6 +5449,8 @@
       ],
       "loads": [
         "Knee",
+        "Shoulder",
+        "Wrist",
         "Hip",
         "Ankle"
       ],
@@ -6019,8 +6028,8 @@
       "mechanic": "compound",
       "force": "push",
       "hold": false,
-      "reps": 10,
-      "base_kg": 0.0,
+      "reps": 8,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "The circus bell is an oversized dumbbell with a thick handle",
@@ -6658,10 +6667,7 @@
       ],
       "seated": false,
       "kit": [
-        "Full gym",
-        "Home dumbbells",
-        "Bands",
-        "No equipment"
+        "Full gym"
       ],
       "staple": false
     },
@@ -7028,7 +7034,9 @@
         "Curl your upper body forward and bring your shoulder blades just off the floor"
       ],
       "loads": [
-        "Back"
+        "Back",
+        "Shoulder",
+        "Wrist"
       ],
       "seated": false,
       "kit": [
@@ -7069,10 +7077,7 @@
       ],
       "seated": false,
       "kit": [
-        "Full gym",
-        "Home dumbbells",
-        "Bands",
-        "No equipment"
+        "Full gym"
       ],
       "staple": false
     },
@@ -7420,10 +7425,7 @@
       ],
       "seated": false,
       "kit": [
-        "Full gym",
-        "Home dumbbells",
-        "Bands",
-        "No equipment"
+        "Full gym"
       ],
       "staple": false
     },
@@ -7600,10 +7602,7 @@
       ],
       "seated": false,
       "kit": [
-        "Full gym",
-        "Home dumbbells",
-        "Bands",
-        "No equipment"
+        "Full gym"
       ],
       "staple": false
     },
@@ -7677,10 +7676,7 @@
       ],
       "seated": false,
       "kit": [
-        "Full gym",
-        "Home dumbbells",
-        "Bands",
-        "No equipment"
+        "Full gym"
       ],
       "staple": false
     },
@@ -8151,7 +8147,9 @@
         "Bending at the hip to one side, sticking your butt out, slowly lean until you can retrieve the kettlebell from the floor"
       ],
       "loads": [
-        "Back"
+        "Back",
+        "Shoulder",
+        "Wrist"
       ],
       "seated": false,
       "kit": [
@@ -8582,11 +8580,10 @@
         "Shoulder",
         "Elbow"
       ],
-      "seated": true,
+      "seated": false,
       "kit": [
         "Full gym",
-        "Home dumbbells",
-        "Seated setup"
+        "Home dumbbells"
       ],
       "staple": true
     },
@@ -8621,6 +8618,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -9166,7 +9164,7 @@
       "mechanic": "isolation",
       "force": "push",
       "hold": false,
-      "reps": 12,
+      "reps": 15,
       "base_kg": 6.0,
       "assisted": false,
       "cues": [
@@ -9697,6 +9695,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -10206,10 +10205,9 @@
         "Shoulder",
         "Elbow"
       ],
-      "seated": true,
+      "seated": false,
       "kit": [
-        "Full gym",
-        "Seated setup"
+        "Full gym"
       ],
       "staple": false
     },
@@ -10348,10 +10346,7 @@
       ],
       "seated": false,
       "kit": [
-        "Full gym",
-        "Home dumbbells",
-        "Bands",
-        "No equipment"
+        "Full gym"
       ],
       "staple": false
     },
@@ -11490,10 +11485,7 @@
       ],
       "seated": false,
       "kit": [
-        "Full gym",
-        "Home dumbbells",
-        "Bands",
-        "No equipment"
+        "Full gym"
       ],
       "staple": false
     },
@@ -12669,6 +12661,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -13385,6 +13378,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -13422,6 +13416,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -13517,13 +13512,13 @@
         "triceps"
       ],
       "equipment": "Bodyweight",
-      "kind": "plyo",
-      "pattern": "power",
+      "kind": "strength",
+      "pattern": "fly",
       "level": "beginner",
       "mechanic": "compound",
       "force": "static",
       "hold": true,
-      "reps": 8,
+      "reps": 30,
       "base_kg": 0.0,
       "assisted": false,
       "cues": [
@@ -13532,9 +13527,8 @@
         "Now release the tension slowly"
       ],
       "loads": [
-        "Knee",
-        "Hip",
-        "Ankle"
+        "Shoulder",
+        "Elbow"
       ],
       "seated": false,
       "kit": [
@@ -14422,6 +14416,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -14498,6 +14493,8 @@
       ],
       "loads": [
         "Knee",
+        "Shoulder",
+        "Wrist",
         "Hip",
         "Ankle"
       ],
@@ -14539,6 +14536,8 @@
       ],
       "loads": [
         "Knee",
+        "Shoulder",
+        "Wrist",
         "Hip",
         "Ankle"
       ],
@@ -14577,7 +14576,9 @@
         "Keeping the kettlebell locked out at all times, push your butt out in the direction of the locked out kettlebell"
       ],
       "loads": [
-        "Back"
+        "Back",
+        "Shoulder",
+        "Wrist"
       ],
       "seated": false,
       "kit": [
@@ -14947,6 +14948,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -15062,6 +15064,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -15632,9 +15635,10 @@
         "Elbow",
         "Wrist"
       ],
-      "seated": false,
+      "seated": true,
       "kit": [
-        "Full gym"
+        "Full gym",
+        "Seated setup"
       ],
       "staple": false
     },
@@ -15707,9 +15711,10 @@
         "Elbow",
         "Wrist"
       ],
-      "seated": false,
+      "seated": true,
       "kit": [
-        "Full gym"
+        "Full gym",
+        "Seated setup"
       ],
       "staple": false
     },
@@ -15741,6 +15746,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -15781,9 +15787,10 @@
         "Elbow",
         "Wrist"
       ],
-      "seated": false,
+      "seated": true,
       "kit": [
-        "Full gym"
+        "Full gym",
+        "Seated setup"
       ],
       "staple": false
     },
@@ -15815,6 +15822,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -15855,9 +15863,10 @@
         "Wrist",
         "Neck"
       ],
-      "seated": false,
+      "seated": true,
       "kit": [
-        "Full gym"
+        "Full gym",
+        "Seated setup"
       ],
       "staple": false
     },
@@ -16482,6 +16491,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -17075,6 +17085,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -17514,6 +17525,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -18201,6 +18213,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -18316,6 +18329,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -18353,11 +18367,10 @@
         "Shoulder",
         "Elbow"
       ],
-      "seated": true,
+      "seated": false,
       "kit": [
         "Full gym",
-        "Home dumbbells",
-        "Seated setup"
+        "Home dumbbells"
       ],
       "staple": false
     },
@@ -18770,6 +18783,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -19017,6 +19031,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -19136,6 +19151,8 @@
       ],
       "loads": [
         "Knee",
+        "Shoulder",
+        "Wrist",
         "Hip",
         "Ankle"
       ],
@@ -19589,6 +19606,7 @@
         "While exhaling, slowly squeeze the biceps on each side until your forearms and biceps touch"
       ],
       "loads": [
+        "Shoulder",
         "Elbow",
         "Wrist"
       ],
@@ -19625,7 +19643,10 @@
         "Attempt to pull your upper arm to your side as your partner prevents you from doing actually doing so",
         "After 10-20 seconds, relax the arm and allow your partner to further stretch the lat by applying gentle pressure to..."
       ],
-      "loads": [],
+      "loads": [
+        "Shoulder",
+        "Wrist"
+      ],
       "seated": false,
       "kit": [
         "Full gym"
@@ -19658,6 +19679,8 @@
       ],
       "loads": [
         "Knee",
+        "Shoulder",
+        "Wrist",
         "Hip",
         "Ankle"
       ],
@@ -19742,7 +19765,10 @@
         "Standing straight up, lace your fingers together and open your palms to the ceiling",
         "To create a full torso stretch, pull your tailbone down and stabilize your torso as you do this"
       ],
-      "loads": [],
+      "loads": [
+        "Shoulder",
+        "Wrist"
+      ],
       "seated": false,
       "kit": [
         "Full gym",
@@ -19778,7 +19804,10 @@
         "Attempt to extend the arm straight into the air as your partner prevents you from doing actually doing so",
         "After 10-20 seconds, relax the arm and allow your partner to further stretch the tricep by applying gentle pressure..."
       ],
-      "loads": [],
+      "loads": [
+        "Shoulder",
+        "Wrist"
+      ],
       "seated": false,
       "kit": [
         "Full gym",
@@ -19893,11 +19922,10 @@
         "Elbow",
         "Wrist"
       ],
-      "seated": true,
+      "seated": false,
       "kit": [
         "Full gym",
-        "Home dumbbells",
-        "Seated setup"
+        "Home dumbbells"
       ],
       "staple": false
     },
@@ -20000,11 +20028,10 @@
         "Elbow",
         "Wrist"
       ],
-      "seated": true,
+      "seated": false,
       "kit": [
         "Full gym",
-        "Home dumbbells",
-        "Seated setup"
+        "Home dumbbells"
       ],
       "staple": false
     },
@@ -20272,7 +20299,9 @@
         "Hold the line"
       ],
       "loads": [
-        "Back"
+        "Back",
+        "Shoulder",
+        "Wrist"
       ],
       "seated": false,
       "kit": [
@@ -20300,7 +20329,7 @@
       "force": "static",
       "hold": true,
       "reps": 30,
-      "base_kg": 0.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "Grab two wide-rimmed plates and put them together with the smooth sides facing outward",
@@ -20983,10 +21012,7 @@
       ],
       "seated": false,
       "kit": [
-        "Full gym",
-        "Home dumbbells",
-        "Bands",
-        "No equipment"
+        "Full gym"
       ],
       "staple": false
     },
@@ -21205,8 +21231,8 @@
       "level": "beginner",
       "mechanic": "compound",
       "force": "push",
-      "hold": true,
-      "reps": 30,
+      "hold": false,
+      "reps": 10,
       "base_kg": 0.0,
       "assisted": false,
       "cues": [
@@ -22224,11 +22250,10 @@
       "loads": [
         "Shoulder"
       ],
-      "seated": true,
+      "seated": false,
       "kit": [
         "Full gym",
-        "Home dumbbells",
-        "Seated setup"
+        "Home dumbbells"
       ],
       "staple": false
     },
@@ -22260,11 +22285,10 @@
       "loads": [
         "Shoulder"
       ],
-      "seated": true,
+      "seated": false,
       "kit": [
         "Full gym",
-        "Home dumbbells",
-        "Seated setup"
+        "Home dumbbells"
       ],
       "staple": false
     },
@@ -22298,6 +22322,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -22584,8 +22609,8 @@
       "mechanic": "compound",
       "force": "pull",
       "hold": false,
-      "reps": 10,
-      "base_kg": 0.0,
+      "reps": 8,
+      "base_kg": 40.0,
       "assisted": false,
       "cues": [
         "Load the frame with the desired weight",
@@ -23240,6 +23265,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -23610,6 +23636,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": true,
@@ -24337,6 +24364,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": true,
@@ -24445,7 +24473,10 @@
         "Place one hand on the floor beside you and your other hand behind your head",
         "Lift your elbow to the ceiling as you incline your torso to the other side"
       ],
-      "loads": [],
+      "loads": [
+        "Shoulder",
+        "Wrist"
+      ],
       "seated": false,
       "kit": [
         "Full gym",
@@ -24703,6 +24734,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -24880,7 +24912,9 @@
         "Breathe behind the brace"
       ],
       "loads": [
-        "Back"
+        "Back",
+        "Shoulder",
+        "Wrist"
       ],
       "seated": false,
       "kit": [
@@ -26010,7 +26044,8 @@
         "Walk backwards, keeping your arms raised above your head"
       ],
       "loads": [
-        "Shoulder"
+        "Shoulder",
+        "Wrist"
       ],
       "seated": false,
       "kit": [
@@ -26044,6 +26079,7 @@
         "Upon full extension, step forward to take the slack out of the line"
       ],
       "loads": [
+        "Shoulder",
         "Elbow",
         "Wrist"
       ],
@@ -26155,6 +26191,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -26345,6 +26382,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -26684,9 +26722,10 @@
         "Wrist",
         "Neck"
       ],
-      "seated": false,
+      "seated": true,
       "kit": [
-        "Full gym"
+        "Full gym",
+        "Seated setup"
       ],
       "staple": false
     },
@@ -27215,6 +27254,7 @@
         "To perform the movement, extend through the elbow to to straighten your arms"
       ],
       "loads": [
+        "Shoulder",
         "Elbow",
         "Wrist"
       ],
@@ -28453,7 +28493,7 @@
       "mechanic": "isolation",
       "force": "push",
       "hold": false,
-      "reps": 12,
+      "reps": 15,
       "base_kg": 6.0,
       "assisted": false,
       "cues": [
@@ -29126,7 +29166,7 @@
       "force": "static",
       "hold": true,
       "reps": 30,
-      "base_kg": 0.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "To begin, stand straight while holding a weight plate by the ridge at arm's length in each hand using a neutral grip...",
@@ -29277,6 +29317,7 @@
         "Keeping your upper arms close to your head and elbows in, perpendicular to the floor"
       ],
       "loads": [
+        "Shoulder",
         "Elbow",
         "Wrist"
       ],
@@ -29602,6 +29643,8 @@
       ],
       "loads": [
         "Knee",
+        "Shoulder",
+        "Wrist",
         "Hip",
         "Ankle"
       ],
@@ -29982,6 +30025,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -30303,6 +30347,8 @@
       ],
       "loads": [
         "Knee",
+        "Shoulder",
+        "Wrist",
         "Hip",
         "Ankle"
       ],
@@ -30343,6 +30389,8 @@
       ],
       "loads": [
         "Knee",
+        "Shoulder",
+        "Wrist",
         "Hip",
         "Ankle"
       ],
@@ -30489,6 +30537,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -30558,8 +30607,8 @@
       "mechanic": "compound",
       "force": "push",
       "hold": false,
-      "reps": 10,
-      "base_kg": 0.0,
+      "reps": 8,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "Begin in a standing position",
@@ -30607,6 +30656,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -30647,11 +30697,10 @@
         "Elbow",
         "Wrist"
       ],
-      "seated": true,
+      "seated": false,
       "kit": [
         "Full gym",
-        "Home dumbbells",
-        "Seated setup"
+        "Home dumbbells"
       ],
       "staple": false
     },
@@ -30929,8 +30978,8 @@
       "mechanic": "compound",
       "force": "pull",
       "hold": false,
-      "reps": 10,
-      "base_kg": 0.0,
+      "reps": 8,
+      "base_kg": 40.0,
       "assisted": false,
       "cues": [
         "For this exercise load a trap bar, also known as a hex bar, to an appropriate weight resting on the ground",
@@ -30976,11 +31025,10 @@
         "Elbow",
         "Wrist"
       ],
-      "seated": true,
+      "seated": false,
       "kit": [
         "Full gym",
-        "Home dumbbells",
-        "Seated setup"
+        "Home dumbbells"
       ],
       "staple": false
     },
@@ -31045,6 +31093,7 @@
         "Squeeze your triceps at the top of the movement, and slowly lower the weight back to the start position"
       ],
       "loads": [
+        "Shoulder",
         "Elbow",
         "Wrist"
       ],
@@ -31420,6 +31469,7 @@
       ],
       "loads": [
         "Back",
+        "Shoulder",
         "Elbow"
       ],
       "seated": false,
@@ -31960,8 +32010,8 @@
       "mechanic": "isolation",
       "force": "pull",
       "hold": false,
-      "reps": 10,
-      "base_kg": 0.0,
+      "reps": 8,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Lie flat on your back with your feet flat on the ground or resting on a bench with your knees bent at a 90 degree angle",
@@ -32543,10 +32593,7 @@
       ],
       "seated": false,
       "kit": [
-        "Full gym",
-        "Home dumbbells",
-        "Bands",
-        "No equipment"
+        "Full gym"
       ],
       "staple": false
     },
@@ -32577,7 +32624,10 @@
         "Lie on your back with your arms extended out to the sides and your legs straight",
         "Lift one leg and quickly cross it over your body, attempting to touch the ground near the opposite hand"
       ],
-      "loads": [],
+      "loads": [
+        "Shoulder",
+        "Wrist"
+      ],
       "seated": false,
       "kit": [
         "Full gym",

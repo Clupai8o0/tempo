@@ -64,9 +64,9 @@
         "flutter-kicks",
         "glute-kickback",
         "bodyweight-walking-lunge",
-        "floor-glute-ham-raise",
         "butt-lift-bridge",
-        "single-leg-glute-bridge"
+        "single-leg-glute-bridge",
+        "leg-lift"
       ]
     },
     {
@@ -232,14 +232,14 @@
         "limit": 8
       },
       "out": [
-        "good-morning",
-        "romanian-deadlift",
-        "band-good-morning",
         "leg-extensions",
         "lying-leg-curls",
         "seated-leg-curl",
-        "stiff-legged-dumbbell-deadlift",
-        "good-morning-off-pins"
+        "floor-glute-ham-raise",
+        "ball-leg-curl",
+        "band-hip-adductions",
+        "cable-hip-adduction",
+        "platform-hamstring-slides"
       ]
     },
     {
@@ -276,14 +276,14 @@
         "limit": 8
       },
       "out": [
+        "good-morning",
+        "romanian-deadlift",
+        "one-arm-kettlebell-swings",
+        "band-good-morning",
         "hyperextensions-back-extensions",
+        "stiff-legged-dumbbell-deadlift",
         "deficit-deadlift",
-        "rack-pull-with-bands",
-        "rack-pulls",
-        "seated-good-mornings",
-        "atlas-stone-trainer",
-        "axle-deadlift",
-        "hyperextensions-with-no-hyperextension-bench"
+        "good-morning-off-pins"
       ]
     },
     {
@@ -301,11 +301,11 @@
         "stiff-legged-dumbbell-deadlift",
         "butt-lift-bridge",
         "single-leg-glute-bridge",
-        "bent-over-two-dumbbell-row",
-        "one-arm-dumbbell-row",
-        "middle-back-shrug",
-        "bent-over-two-dumbbell-row-with-palms-in",
-        "dumbbell-incline-row"
+        "dumbbell-bicep-curl",
+        "hammer-curls",
+        "body-up",
+        "dumbbell-floor-press",
+        "dumbbell-lying-pronation"
       ]
     },
     {
@@ -323,9 +323,7 @@
         "butt-lift-bridge",
         "single-leg-glute-bridge",
         "body-up",
-        "close-grip-push-up-off-of-a-dumbbell",
         "push-ups-close-triceps-position",
-        "body-tricep-press",
         "incline-push-up-close-grip",
         "standing-towel-triceps-extension"
       ]
@@ -343,13 +341,13 @@
       },
       "out": [
         "seated-good-mornings",
-        "seated-cable-rows",
-        "middle-back-shrug",
-        "seated-one-arm-cable-pulley-rows",
-        "upright-cable-row",
-        "cable-shrugs",
-        "dumbbell-shrug",
-        "upright-row-with-bands"
+        "dumbbell-bicep-curl",
+        "hammer-curls",
+        "triceps-pushdown",
+        "reverse-barbell-preacher-curls",
+        "seated-close-grip-concentration-barbell-curl",
+        "dumbbell-one-arm-triceps-extension",
+        "high-cable-curls"
       ]
     },
     {
@@ -363,16 +361,7 @@
         "area": "Knee",
         "limit": 8
       },
-      "out": [
-        "alternating-kettlebell-row",
-        "barbell-shrug",
-        "bent-over-barbell-row",
-        "band-assisted-pull-up",
-        "bent-over-two-dumbbell-row",
-        "chin-up",
-        "close-grip-front-lat-pulldown",
-        "inverted-row"
-      ]
+      "out": []
     },
     {
       "name": "swap_deadlift_area_Back",
@@ -390,10 +379,7 @@
         "barbell-hip-thrust",
         "butt-lift-bridge",
         "single-leg-glute-bridge",
-        "physioball-hip-bridge",
-        "barbell-shrug",
-        "band-assisted-pull-up",
-        "chin-up"
+        "physioball-hip-bridge"
       ]
     },
     {
@@ -408,14 +394,14 @@
         "limit": 8
       },
       "out": [
+        "good-morning",
+        "romanian-deadlift",
+        "one-arm-kettlebell-swings",
+        "band-good-morning",
         "hyperextensions-back-extensions",
+        "stiff-legged-dumbbell-deadlift",
         "deficit-deadlift",
-        "rack-pull-with-bands",
-        "rack-pulls",
-        "seated-good-mornings",
-        "atlas-stone-trainer",
-        "axle-deadlift",
-        "hyperextensions-with-no-hyperextension-bench"
+        "good-morning-off-pins"
       ]
     },
     {
@@ -430,14 +416,14 @@
         "limit": 8
       },
       "out": [
+        "good-morning",
+        "romanian-deadlift",
+        "one-arm-kettlebell-swings",
+        "band-good-morning",
         "hyperextensions-back-extensions",
+        "stiff-legged-dumbbell-deadlift",
         "deficit-deadlift",
-        "rack-pull-with-bands",
-        "rack-pulls",
-        "seated-good-mornings",
-        "atlas-stone-trainer",
-        "axle-deadlift",
-        "hyperextensions-with-no-hyperextension-bench"
+        "good-morning-off-pins"
       ]
     },
     {
@@ -452,14 +438,14 @@
         "limit": 8
       },
       "out": [
+        "good-morning",
+        "romanian-deadlift",
+        "one-arm-kettlebell-swings",
+        "band-good-morning",
         "hyperextensions-back-extensions",
+        "stiff-legged-dumbbell-deadlift",
         "deficit-deadlift",
-        "rack-pull-with-bands",
-        "rack-pulls",
-        "seated-good-mornings",
-        "atlas-stone-trainer",
-        "axle-deadlift",
-        "hyperextensions-with-no-hyperextension-bench"
+        "good-morning-off-pins"
       ]
     },
     {
@@ -473,16 +459,7 @@
         "area": "Hip",
         "limit": 8
       },
-      "out": [
-        "alternating-kettlebell-row",
-        "barbell-shrug",
-        "bent-over-barbell-row",
-        "band-assisted-pull-up",
-        "bent-over-two-dumbbell-row",
-        "chin-up",
-        "close-grip-front-lat-pulldown",
-        "inverted-row"
-      ]
+      "out": []
     },
     {
       "name": "swap_deadlift_area_Ankle",
@@ -496,14 +473,14 @@
         "limit": 8
       },
       "out": [
+        "good-morning",
+        "romanian-deadlift",
+        "one-arm-kettlebell-swings",
+        "band-good-morning",
         "hyperextensions-back-extensions",
+        "stiff-legged-dumbbell-deadlift",
         "deficit-deadlift",
-        "rack-pull-with-bands",
-        "rack-pulls",
-        "seated-good-mornings",
-        "atlas-stone-trainer",
-        "axle-deadlift",
-        "hyperextensions-with-no-hyperextension-bench"
+        "good-morning-off-pins"
       ]
     },
     {
@@ -518,14 +495,14 @@
         "limit": 8
       },
       "out": [
+        "good-morning",
+        "romanian-deadlift",
+        "one-arm-kettlebell-swings",
+        "band-good-morning",
         "hyperextensions-back-extensions",
+        "stiff-legged-dumbbell-deadlift",
         "deficit-deadlift",
-        "rack-pull-with-bands",
-        "rack-pulls",
-        "seated-good-mornings",
-        "atlas-stone-trainer",
-        "axle-deadlift",
-        "hyperextensions-with-no-hyperextension-bench"
+        "good-morning-off-pins"
       ]
     },
     {
@@ -606,14 +583,14 @@
         "limit": 8
       },
       "out": [
+        "leverage-chest-press",
+        "leverage-decline-chest-press",
+        "leverage-incline-chest-press",
         "seated-dumbbell-press",
         "arnold-dumbbell-press",
         "alternating-cable-shoulder-press",
         "cable-shoulder-press",
-        "seated-cable-shoulder-press",
-        "shoulder-press-with-bands",
-        "cuban-press",
-        "dumbbell-one-arm-shoulder-press"
+        "leverage-shoulder-press"
       ]
     },
     {
@@ -671,16 +648,7 @@
         "area": "Shoulder",
         "limit": 8
       },
-      "out": [
-        "barbell-curl",
-        "dumbbell-bicep-curl",
-        "ez-bar-curl",
-        "ez-bar-skullcrusher",
-        "hammer-curls",
-        "triceps-pushdown",
-        "body-tricep-press",
-        "standing-towel-triceps-extension"
-      ]
+      "out": []
     },
     {
       "name": "swap_pushup_area_Elbow",
@@ -693,16 +661,7 @@
         "area": "Elbow",
         "limit": 8
       },
-      "out": [
-        "band-pull-apart",
-        "side-lateral-raise",
-        "face-pull",
-        "alternating-deltoid-raise",
-        "back-flyes-with-bands",
-        "barbell-incline-shoulder-raise",
-        "barbell-rear-delt-row",
-        "battling-ropes"
-      ]
+      "out": []
     },
     {
       "name": "swap_pushup_area_Wrist",
@@ -804,14 +763,14 @@
         "limit": 8
       },
       "out": [
-        "pull-through",
         "barbell-deadlift",
         "good-morning",
         "romanian-deadlift",
         "band-good-morning",
         "hyperextensions-back-extensions",
         "stiff-legged-dumbbell-deadlift",
-        "kettlebell-one-legged-deadlift"
+        "kettlebell-one-legged-deadlift",
+        "atlas-stone-trainer"
       ]
     },
     {
@@ -829,11 +788,11 @@
         "stiff-legged-dumbbell-deadlift",
         "butt-lift-bridge",
         "single-leg-glute-bridge",
-        "flutter-kicks",
-        "glute-kickback",
-        "leg-lift",
         "dumbbell-step-ups",
-        "bodyweight-squat"
+        "bodyweight-squat",
+        "bodyweight-walking-lunge",
+        "dumbbell-lunges",
+        "dumbbell-squat"
       ]
     },
     {
@@ -850,12 +809,9 @@
       "out": [
         "butt-lift-bridge",
         "single-leg-glute-bridge",
-        "flutter-kicks",
-        "glute-kickback",
-        "leg-lift",
         "bodyweight-squat",
         "bodyweight-walking-lunge",
-        "floor-glute-ham-raise"
+        "freehand-jump-squat"
       ]
     },
     {
@@ -889,16 +845,7 @@
         "area": "Knee",
         "limit": 8
       },
-      "out": [
-        "thigh-abductor",
-        "calf-raises-with-bands",
-        "seated-calf-raise",
-        "standing-calf-raises",
-        "calf-raise-on-a-dumbbell",
-        "donkey-calf-raises",
-        "standing-dumbbell-calf-raise",
-        "balance-board"
-      ]
+      "out": []
     },
     {
       "name": "swap_swing_area_Back",
@@ -916,10 +863,7 @@
         "barbell-hip-thrust",
         "butt-lift-bridge",
         "single-leg-glute-bridge",
-        "physioball-hip-bridge",
-        "one-legged-cable-kickback",
-        "flutter-kicks",
-        "glute-kickback"
+        "physioball-hip-bridge"
       ]
     },
     {
@@ -934,14 +878,14 @@
         "limit": 8
       },
       "out": [
-        "pull-through",
         "barbell-deadlift",
         "good-morning",
         "romanian-deadlift",
         "band-good-morning",
         "hyperextensions-back-extensions",
         "stiff-legged-dumbbell-deadlift",
-        "kettlebell-one-legged-deadlift"
+        "kettlebell-one-legged-deadlift",
+        "atlas-stone-trainer"
       ]
     },
     {
@@ -956,14 +900,14 @@
         "limit": 8
       },
       "out": [
-        "pull-through",
         "barbell-deadlift",
         "good-morning",
         "romanian-deadlift",
         "band-good-morning",
         "hyperextensions-back-extensions",
         "stiff-legged-dumbbell-deadlift",
-        "kettlebell-one-legged-deadlift"
+        "kettlebell-one-legged-deadlift",
+        "atlas-stone-trainer"
       ]
     },
     {
@@ -978,14 +922,14 @@
         "limit": 8
       },
       "out": [
-        "pull-through",
         "barbell-deadlift",
         "good-morning",
         "romanian-deadlift",
         "band-good-morning",
         "hyperextensions-back-extensions",
         "stiff-legged-dumbbell-deadlift",
-        "kettlebell-one-legged-deadlift"
+        "kettlebell-one-legged-deadlift",
+        "atlas-stone-trainer"
       ]
     },
     {
@@ -999,16 +943,7 @@
         "area": "Hip",
         "limit": 8
       },
-      "out": [
-        "one-legged-cable-kickback",
-        "leg-lift",
-        "calf-raises-with-bands",
-        "leg-extensions",
-        "lying-leg-curls",
-        "seated-calf-raise",
-        "seated-leg-curl",
-        "standing-calf-raises"
-      ]
+      "out": []
     },
     {
       "name": "swap_swing_area_Ankle",
@@ -1022,14 +957,14 @@
         "limit": 8
       },
       "out": [
-        "pull-through",
         "barbell-deadlift",
         "good-morning",
         "romanian-deadlift",
         "band-good-morning",
         "hyperextensions-back-extensions",
         "stiff-legged-dumbbell-deadlift",
-        "kettlebell-one-legged-deadlift"
+        "kettlebell-one-legged-deadlift",
+        "atlas-stone-trainer"
       ]
     },
     {
@@ -1044,14 +979,14 @@
         "limit": 8
       },
       "out": [
-        "pull-through",
         "barbell-deadlift",
         "good-morning",
         "romanian-deadlift",
         "band-good-morning",
         "hyperextensions-back-extensions",
         "stiff-legged-dumbbell-deadlift",
-        "kettlebell-one-legged-deadlift"
+        "kettlebell-one-legged-deadlift",
+        "atlas-stone-trainer"
       ]
     },
     {
@@ -1135,11 +1070,11 @@
         "arnold-dumbbell-press",
         "alternating-cable-shoulder-press",
         "cable-shoulder-press",
+        "leverage-shoulder-press",
         "seated-cable-shoulder-press",
         "shoulder-press-with-bands",
-        "cuban-press",
-        "dumbbell-one-arm-shoulder-press",
-        "dumbbell-shoulder-press"
+        "smith-machine-overhead-shoulder-press",
+        "cuban-press"
       ]
     },
     {
@@ -1197,10 +1132,7 @@
         "area": "Shoulder",
         "limit": 8
       },
-      "out": [
-        "kettlebell-turkish-get-up-lunge-style",
-        "kettlebell-turkish-get-up-squat-style"
-      ]
+      "out": []
     },
     {
       "name": "swap_press_area_Elbow",
@@ -1368,11 +1300,9 @@
         "limit": 8
       },
       "out": [
-        "body-tricep-press",
         "incline-push-up-close-grip",
         "standing-towel-triceps-extension",
         "body-up",
-        "close-grip-push-up-off-of-a-dumbbell",
         "push-ups-close-triceps-position"
       ]
     },
@@ -1394,8 +1324,8 @@
         "dumbbell-shrug",
         "upright-row-with-bands",
         "middle-back-shrug",
-        "seated-good-mornings",
-        "upright-cable-row"
+        "upright-cable-row",
+        "dumbbell-bicep-curl"
       ]
     },
     {
@@ -1453,16 +1383,7 @@
         "area": "Shoulder",
         "limit": 8
       },
-      "out": [
-        "inverted-row",
-        "bent-over-barbell-row",
-        "bent-over-two-dumbbell-row",
-        "one-arm-dumbbell-row",
-        "seated-cable-rows",
-        "alternating-kettlebell-row",
-        "scapular-pull-up",
-        "bent-over-one-arm-long-bar-row"
-      ]
+      "out": []
     },
     {
       "name": "swap_pullup_area_Elbow",
@@ -1477,13 +1398,13 @@
       },
       "out": [
         "barbell-shrug",
-        "hyperextensions-back-extensions",
-        "barbell-deadlift",
         "barbell-shrug-behind-the-back",
         "cable-shrugs",
         "calf-machine-shoulder-shrug",
         "clean-shrug",
-        "dumbbell-shrug"
+        "dumbbell-shrug",
+        "leverage-shrug",
+        "smith-machine-behind-the-back-shrug"
       ]
     },
     {
@@ -1652,14 +1573,14 @@
         "limit": 8
       },
       "out": [
+        "leverage-chest-press",
+        "leverage-decline-chest-press",
+        "leverage-incline-chest-press",
         "seated-dumbbell-press",
         "arnold-dumbbell-press",
         "alternating-cable-shoulder-press",
         "cable-shoulder-press",
-        "seated-cable-shoulder-press",
-        "shoulder-press-with-bands",
-        "seated-barbell-military-press",
-        "cuban-press"
+        "leverage-shoulder-press"
       ]
     },
     {
@@ -1717,16 +1638,7 @@
         "area": "Shoulder",
         "limit": 8
       },
-      "out": [
-        "barbell-curl",
-        "ez-bar-curl",
-        "ez-bar-skullcrusher",
-        "dumbbell-bicep-curl",
-        "hammer-curls",
-        "triceps-pushdown",
-        "barbell-curls-lying-against-an-incline",
-        "close-grip-ez-bar-curl"
-      ]
+      "out": []
     },
     {
       "name": "swap_bench_area_Elbow",
@@ -1739,16 +1651,7 @@
         "area": "Elbow",
         "limit": 8
       },
-      "out": [
-        "band-pull-apart",
-        "side-lateral-raise",
-        "face-pull",
-        "barbell-incline-shoulder-raise",
-        "barbell-rear-delt-row",
-        "car-drivers",
-        "smith-incline-shoulder-raise",
-        "straight-raises-on-incline-bench"
-      ]
+      "out": []
     },
     {
       "name": "swap_bench_area_Wrist",
@@ -1850,14 +1753,14 @@
         "limit": 8
       },
       "out": [
+        "barbell-deadlift",
         "good-morning",
+        "one-arm-kettlebell-swings",
         "band-good-morning",
+        "hyperextensions-back-extensions",
         "stiff-legged-dumbbell-deadlift",
-        "good-morning-off-pins",
-        "hanging-bar-good-morning",
-        "stiff-legged-barbell-deadlift",
-        "sumo-deadlift",
-        "sumo-deadlift-with-bands"
+        "deficit-deadlift",
+        "good-morning-off-pins"
       ]
     },
     {
@@ -1875,11 +1778,9 @@
         "stiff-legged-dumbbell-deadlift",
         "butt-lift-bridge",
         "single-leg-glute-bridge",
-        "dumbbell-step-ups",
-        "bodyweight-squat",
-        "bodyweight-walking-lunge",
-        "dumbbell-lunges",
-        "dumbbell-squat"
+        "flutter-kicks",
+        "glute-kickback",
+        "leg-lift"
       ]
     },
     {
@@ -1896,12 +1797,9 @@
       "out": [
         "butt-lift-bridge",
         "single-leg-glute-bridge",
-        "bodyweight-squat",
-        "bodyweight-walking-lunge",
-        "floor-glute-ham-raise",
-        "freehand-jump-squat",
         "flutter-kicks",
-        "glute-kickback"
+        "glute-kickback",
+        "leg-lift"
       ]
     },
     {
@@ -1916,12 +1814,7 @@
         "limit": 8
       },
       "out": [
-        "seated-good-mornings",
-        "seated-calf-raise",
-        "seated-leg-curl",
-        "barbell-seated-calf-raise",
-        "dumbbell-seated-one-leg-calf-raise",
-        "seated-band-hamstring-curl"
+        "seated-good-mornings"
       ]
     },
     {
@@ -1935,16 +1828,7 @@
         "area": "Knee",
         "limit": 8
       },
-      "out": [
-        "calf-raises-with-bands",
-        "seated-calf-raise",
-        "standing-calf-raises",
-        "calf-raise-on-a-dumbbell",
-        "donkey-calf-raises",
-        "standing-dumbbell-calf-raise",
-        "barbell-seated-calf-raise",
-        "rocking-standing-calf-raise"
-      ]
+      "out": []
     },
     {
       "name": "swap_rdl_area_Back",
@@ -1962,10 +1846,7 @@
         "barbell-hip-thrust",
         "butt-lift-bridge",
         "single-leg-glute-bridge",
-        "physioball-hip-bridge",
-        "barbell-lunge",
-        "dumbbell-step-ups",
-        "front-squats-with-two-kettlebells"
+        "physioball-hip-bridge"
       ]
     },
     {
@@ -1980,14 +1861,14 @@
         "limit": 8
       },
       "out": [
+        "barbell-deadlift",
         "good-morning",
+        "one-arm-kettlebell-swings",
         "band-good-morning",
+        "hyperextensions-back-extensions",
         "stiff-legged-dumbbell-deadlift",
-        "good-morning-off-pins",
-        "hanging-bar-good-morning",
-        "stiff-legged-barbell-deadlift",
-        "sumo-deadlift",
-        "sumo-deadlift-with-bands"
+        "deficit-deadlift",
+        "good-morning-off-pins"
       ]
     },
     {
@@ -2002,14 +1883,14 @@
         "limit": 8
       },
       "out": [
+        "barbell-deadlift",
         "good-morning",
+        "one-arm-kettlebell-swings",
         "band-good-morning",
+        "hyperextensions-back-extensions",
         "stiff-legged-dumbbell-deadlift",
-        "good-morning-off-pins",
-        "hanging-bar-good-morning",
-        "stiff-legged-barbell-deadlift",
-        "sumo-deadlift",
-        "sumo-deadlift-with-bands"
+        "deficit-deadlift",
+        "good-morning-off-pins"
       ]
     },
     {
@@ -2024,14 +1905,14 @@
         "limit": 8
       },
       "out": [
+        "barbell-deadlift",
         "good-morning",
+        "one-arm-kettlebell-swings",
         "band-good-morning",
+        "hyperextensions-back-extensions",
         "stiff-legged-dumbbell-deadlift",
-        "good-morning-off-pins",
-        "hanging-bar-good-morning",
-        "stiff-legged-barbell-deadlift",
-        "sumo-deadlift",
-        "sumo-deadlift-with-bands"
+        "deficit-deadlift",
+        "good-morning-off-pins"
       ]
     },
     {
@@ -2045,16 +1926,7 @@
         "area": "Hip",
         "limit": 8
       },
-      "out": [
-        "calf-raises-with-bands",
-        "leg-extensions",
-        "lying-leg-curls",
-        "seated-calf-raise",
-        "seated-leg-curl",
-        "standing-calf-raises",
-        "calf-raise-on-a-dumbbell",
-        "donkey-calf-raises"
-      ]
+      "out": []
     },
     {
       "name": "swap_rdl_area_Ankle",
@@ -2068,14 +1940,14 @@
         "limit": 8
       },
       "out": [
+        "barbell-deadlift",
         "good-morning",
+        "one-arm-kettlebell-swings",
         "band-good-morning",
+        "hyperextensions-back-extensions",
         "stiff-legged-dumbbell-deadlift",
-        "good-morning-off-pins",
-        "hanging-bar-good-morning",
-        "stiff-legged-barbell-deadlift",
-        "sumo-deadlift",
-        "sumo-deadlift-with-bands"
+        "deficit-deadlift",
+        "good-morning-off-pins"
       ]
     },
     {
@@ -2090,14 +1962,14 @@
         "limit": 8
       },
       "out": [
+        "barbell-deadlift",
         "good-morning",
+        "one-arm-kettlebell-swings",
         "band-good-morning",
+        "hyperextensions-back-extensions",
         "stiff-legged-dumbbell-deadlift",
-        "good-morning-off-pins",
-        "hanging-bar-good-morning",
-        "stiff-legged-barbell-deadlift",
-        "sumo-deadlift",
-        "sumo-deadlift-with-bands"
+        "deficit-deadlift",
+        "good-morning-off-pins"
       ]
     },
     {
@@ -2156,11 +2028,9 @@
         "limit": 8
       },
       "out": [
-        "body-tricep-press",
         "incline-push-up-close-grip",
         "standing-towel-triceps-extension",
         "body-up",
-        "close-grip-push-up-off-of-a-dumbbell",
         "push-ups-close-triceps-position"
       ]
     },
@@ -2182,8 +2052,8 @@
         "upright-row-with-bands",
         "upright-cable-row",
         "middle-back-shrug",
-        "seated-good-mornings",
-        "triceps-pushdown"
+        "triceps-pushdown",
+        "dumbbell-bicep-curl"
       ]
     },
     {
@@ -2241,16 +2111,7 @@
         "area": "Shoulder",
         "limit": 8
       },
-      "out": [
-        "bent-over-barbell-row",
-        "bent-over-two-dumbbell-row",
-        "inverted-row",
-        "one-arm-dumbbell-row",
-        "alternating-kettlebell-row",
-        "kneeling-high-pulley-row",
-        "kneeling-single-arm-high-pulley-row",
-        "shotgun-row"
-      ]
+      "out": []
     },
     {
       "name": "swap_row_area_Elbow",
@@ -2265,13 +2126,13 @@
       },
       "out": [
         "barbell-shrug",
-        "hyperextensions-back-extensions",
-        "barbell-deadlift",
         "cable-shrugs",
         "barbell-shrug-behind-the-back",
         "calf-machine-shoulder-shrug",
         "clean-shrug",
-        "dumbbell-shrug"
+        "dumbbell-shrug",
+        "leverage-shrug",
+        "smith-machine-behind-the-back-shrug"
       ]
     },
     {
@@ -2479,16 +2340,7 @@
         "area": "Back",
         "limit": 8
       },
-      "out": [
-        "butt-lift-bridge",
-        "single-leg-glute-bridge",
-        "barbell-glute-bridge",
-        "barbell-hip-thrust",
-        "flutter-kicks",
-        "glute-kickback",
-        "leg-lift",
-        "step-up-with-knee-raise"
-      ]
+      "out": []
     },
     {
       "name": "swap_plank_area_Shoulder",
@@ -2504,12 +2356,12 @@
       "out": [
         "crunches",
         "dead-bug",
-        "side-bridge",
         "cable-crunch",
         "russian-twist",
-        "ab-roller",
         "hanging-leg-raise",
-        "3-4-sit-up"
+        "3-4-sit-up",
+        "air-bike",
+        "alternate-heel-touchers"
       ]
     },
     {
@@ -2548,12 +2400,12 @@
       "out": [
         "crunches",
         "dead-bug",
-        "side-bridge",
         "cable-crunch",
         "russian-twist",
-        "ab-roller",
         "hanging-leg-raise",
-        "3-4-sit-up"
+        "3-4-sit-up",
+        "air-bike",
+        "alternate-heel-touchers"
       ]
     },
     {
@@ -2678,14 +2530,14 @@
         "limit": 8
       },
       "out": [
-        "body-tricep-press",
         "standing-towel-triceps-extension",
         "body-up",
         "incline-push-up-close-grip",
-        "close-grip-push-up-off-of-a-dumbbell",
         "push-ups-close-triceps-position",
         "incline-push-up",
-        "pushups"
+        "pushups",
+        "decline-push-up",
+        "incline-push-up-medium"
       ]
     },
     {
@@ -2706,8 +2558,8 @@
         "cross-body-hammer-curl",
         "dumbbell-alternate-bicep-curl",
         "one-arm-dumbbell-preacher-curl",
-        "palms-down-dumbbell-wrist-curl-over-a-bench",
-        "palms-up-dumbbell-wrist-curl-over-a-bench"
+        "preacher-hammer-dumbbell-curl",
+        "seated-dumbbell-curl"
       ]
     },
     {
@@ -2788,14 +2640,7 @@
         "limit": 8
       },
       "out": [
-        "bottoms-up-clean-from-the-hang-position",
-        "barbell-shrug",
-        "hyperextensions-back-extensions",
-        "barbell-deadlift",
-        "dumbbell-shrug",
-        "standing-dumbbell-upright-row",
-        "barbell-shrug-behind-the-back",
-        "cable-shrugs"
+        "bottoms-up-clean-from-the-hang-position"
       ]
     },
     {
@@ -2809,16 +2654,7 @@
         "area": "Wrist",
         "limit": 8
       },
-      "out": [
-        "bent-over-two-dumbbell-row",
-        "dumbbell-flyes",
-        "one-arm-dumbbell-row",
-        "band-assisted-pull-up",
-        "barbell-shrug",
-        "bent-over-barbell-row",
-        "butterfly",
-        "cable-crossover"
-      ]
+      "out": []
     },
     {
       "name": "swap_curl_area_Hip",
@@ -2923,11 +2759,11 @@
         "butt-lift-bridge",
         "single-leg-glute-bridge",
         "stiff-legged-dumbbell-deadlift",
-        "flutter-kicks",
-        "glute-kickback",
-        "leg-lift",
         "dumbbell-step-ups",
-        "bodyweight-squat"
+        "bodyweight-squat",
+        "bodyweight-walking-lunge",
+        "dumbbell-lunges",
+        "dumbbell-squat"
       ]
     },
     {
@@ -2944,12 +2780,9 @@
       "out": [
         "butt-lift-bridge",
         "single-leg-glute-bridge",
-        "flutter-kicks",
-        "glute-kickback",
-        "leg-lift",
         "bodyweight-squat",
         "bodyweight-walking-lunge",
-        "floor-glute-ham-raise"
+        "freehand-jump-squat"
       ]
     },
     {
@@ -2983,16 +2816,7 @@
         "area": "Knee",
         "limit": 8
       },
-      "out": [
-        "thigh-abductor",
-        "calf-raises-with-bands",
-        "seated-calf-raise",
-        "standing-calf-raises",
-        "calf-raise-on-a-dumbbell",
-        "donkey-calf-raises",
-        "standing-dumbbell-calf-raise",
-        "barbell-seated-calf-raise"
-      ]
+      "out": []
     },
     {
       "name": "swap_hipthrust_area_Back",
@@ -3009,11 +2833,7 @@
         "barbell-glute-bridge",
         "butt-lift-bridge",
         "single-leg-glute-bridge",
-        "physioball-hip-bridge",
-        "one-legged-cable-kickback",
-        "flutter-kicks",
-        "glute-kickback",
-        "hip-extension-with-bands"
+        "physioball-hip-bridge"
       ]
     },
     {
@@ -3093,16 +2913,7 @@
         "area": "Hip",
         "limit": 8
       },
-      "out": [
-        "one-legged-cable-kickback",
-        "leg-lift",
-        "calf-raises-with-bands",
-        "leg-extensions",
-        "lying-leg-curls",
-        "seated-calf-raise",
-        "seated-leg-curl",
-        "standing-calf-raises"
-      ]
+      "out": []
     },
     {
       "name": "swap_hipthrust_area_Ankle",
