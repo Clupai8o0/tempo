@@ -147,7 +147,8 @@ def test_main_missing_master(tree):
     (thumbs / "kept.png").write_bytes(b"old set")
     assert t.main(["--source", "server", "--thumbs-only"]) == 1
     assert [p.name for p in thumbs.iterdir()] == ["kept.png"]  # bundled set untouched
-    manifest = json.loads((tree / "art" / "staging" / "manifest.json").read_text())
+    (staging,) = (tree / "art").glob("staging-*")
+    manifest = json.loads((staging / "manifest.json").read_text())
     assert manifest["count"] == 2
 
 

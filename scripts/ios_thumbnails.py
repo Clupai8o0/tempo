@@ -30,6 +30,7 @@ import json
 import os
 import shutil
 import sys
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -284,9 +285,11 @@ def main(argv: list[str] | None = None) -> int:
     # budget, so v1/thumbs never mixes sources or holds a partial set. It is built in a git-ignored
     # staging folder first. Subset runs (samples, --only, --limit) go to art/samples for review.
     full = not (args.samples or args.only or args.limit)
-    out = CATALOG / "art" / ("staging" if full else f"samples/{args.source}")
-    if full:
-        shutil.rmtree(out, ignore_errors=True)
+    if full:  # a folder per run, so two runs at once cannot mix sets
+        (CATALOG / "art").mkdir(parents=True, exist_ok=True)
+        out = Path(tempfile.mkdtemp(prefix="staging-", dir=CATALOG / "art"))
+    else:
+        out = CATALOG / "art" / "samples" / args.source
     missing = []
     for m in moves:
         if (MASTERS / args.source / f"{m['slug']}.png").exists():
