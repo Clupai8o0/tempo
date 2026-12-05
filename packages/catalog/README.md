@@ -184,3 +184,25 @@ Level rank: beginner 0, intermediate 1, expert 2.
 - Nothing left: add the first fitting staple core move without `area` in `loads`, holds first, then by
   slug, 3 sets.
 - Returns `{items, changes:[{from, to, kind}]}` like Android `hurtApplyItems`.
+
+## Thumbnails (step D)
+**Answer:** one small alpha-only PNG per move in `v1/thumbs/<slug>.png` (192 px, 64 pt at @3x), plus
+`v1/thumbs/manifest.json` (count, bytes, sha256 per file). iOS draws each as a template image tinted
+with the theme colour: lines are solid, the working muscle is a lighter fill (`MUSCLE_ALPHA`).
+
+| | |
+|---|---|
+| Script | `scripts/ios_thumbnails.py` (offline only) |
+| Sources | `server`: the live server art, converted (free). `gpt`: GPT Image 2 draws black on white (costs money, about $0.011 a move at low) |
+| Masters | `art/masters/<source>/` (git-ignored, 1024 px, with a `.json` of model and prompt). Remaking `gpt` masters costs money again |
+| Budget | All thumbnails under 6 MB (the app must download under 30 MB). A full run fails if over budget or a move is missing |
+| Samples | `--samples` (the 8 approval moves) or `--only` write to `art/samples/<source>/`, never to `v1/thumbs` |
+
+```
+uv run --project scripts python scripts/ios_thumbnails.py --source gpt --samples          # 8 samples
+uv run --project scripts python scripts/ios_thumbnails.py --source gpt --dry-run          # price a run
+OPENAI_API_KEY=... uv run --project scripts python scripts/ios_thumbnails.py --source gpt # all moves
+uv run --project scripts python scripts/ios_thumbnails.py --source gpt --thumbs-only      # rebuild thumbs
+uv run --project scripts --with pytest pytest scripts/test_ios_thumbnails.py -q
+```
+A full run resumes: masters that exist are skipped, failures are listed and a rerun retries them.

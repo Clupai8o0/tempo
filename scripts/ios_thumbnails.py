@@ -49,6 +49,7 @@ USD_PER_IMAGE = {"low": 0.011, "medium": 0.042, "high": 0.167}  # 1024x1024, app
 STYLE_VERSION = "ios-3"
 THUMB_PX = 192  # 64 pt at @3x, the library row size
 MUSCLE_ALPHA = 0.42  # muscle fill strength relative to a line
+ALPHA_LEVELS = 32  # coverage steps kept in a thumbnail
 MARGIN = 0.08  # empty border around the trimmed figure, as a share of the side
 BUDGET_BYTES = 6 * 1024 * 1024  # all thumbnails together; the whole app must stay under 30 MB
 
@@ -142,10 +143,18 @@ def thumbnail(mask: Image.Image, px: int = THUMB_PX) -> Image.Image:
     return square.resize((px, px), Image.LANCZOS)
 
 
+def quantize_alpha(alpha: Image.Image) -> Image.Image:
+    """Snap coverage to ALPHA_LEVELS even steps (0 and 255 kept). Invisible at thumbnail size,
+    and it is what keeps the full set inside BUDGET_BYTES (6.0 MB at 256 levels, 3.7 MB at 32)."""
+    step = 255 / (ALPHA_LEVELS - 1)
+    return alpha.point(lambda v: round(round(v / step) * step))
+
+
 def encode_thumb(alpha: Image.Image) -> bytes:
     """Alpha-only PNG (grey+alpha, grey all black). iOS uses only alpha for a template image."""
     out = io.BytesIO()
-    Image.merge("LA", (Image.new("L", alpha.size, 0), alpha)).save(out, "PNG", optimize=True)
+    merged = Image.merge("LA", (Image.new("L", alpha.size, 0), quantize_alpha(alpha)))
+    merged.save(out, "PNG", optimize=True)
     return out.getvalue()
 
 
