@@ -48,7 +48,7 @@ OPENAI_URL = "https://api.openai.com/v1/images/generations"
 MODEL = "gpt-image-2"
 USD_PER_IMAGE = {"low": 0.011, "medium": 0.042, "high": 0.167}  # 1024x1024, apps/api cost.py
 
-STYLE_VERSION = "ios-3"
+STYLE_VERSION = "ios-4-silhouette"
 THUMB_PX = 192  # 64 pt at @3x, the library row size
 MUSCLE_ALPHA = 0.42  # muscle fill strength relative to a line
 ALPHA_LEVELS = 32  # coverage steps kept in a thumbnail
@@ -68,14 +68,13 @@ SAMPLES = (
 )
 
 _PROMPT = (
-    "Bold minimal icon-style line drawing of {subject}. {equipment}{cues}"
-    "Show the movement at its most recognizable moment, side or three-quarter view. "
-    "Thick heavy pure black outlines of one uniform weight, like a pictogram, on a pure white "
-    "background. Faceless neutral mannequin, strongly simplified anatomy, no muscle lines or "
-    "interior detail except the {muscles} muscles, which are filled solid flat mid grey with "
-    "no hatching. No other fills, no shading, no gradients, no shadows, no floor line, no text, "
-    "no scenery. Only the implement named. Figure centered with generous margins, square "
-    "composition, consistent proportions. Exactly one figure, one moment, no before-and-after."
+    "Solid black filled silhouette pictogram of {subject}, like a sports pictogram. "
+    "{equipment}{cues}"
+    "One single pose only, never a sequence or several figures. Side view (profile) wherever the "
+    "movement allows. Simple rounded body shapes, no outlines inside, no face. The {muscles} "
+    "muscles are a solid mid grey area inside the black body. Pure black on a pure white "
+    "background. No text, no scenery, no floor line, no shading, no gradients. Only the "
+    "implement named. Exactly one figure, centered, generous margins, square composition."
 )
 
 
@@ -187,10 +186,21 @@ def generate_gpt(move: dict, client: httpx.Client, quality: str) -> tuple[bytes,
     raise AssertionError("unreachable")
 
 
+def master_current(source: str, slug: str) -> bool:
+    """A master exists and, for GPT, was drawn in the current style."""
+    path = MASTERS / source / f"{slug}.png"
+    if not path.exists():
+        return False
+    if source == "server":
+        return True
+    meta_path = path.with_suffix(".json")
+    return meta_path.exists() and json.loads(meta_path.read_text()).get("style") == STYLE_VERSION
+
+
 def make_master(move: dict, source: str, quality: str, force: bool) -> dict:
     path = MASTERS / source / f"{move['slug']}.png"
     meta_path = path.with_suffix(".json")
-    if path.exists() and not force:
+    if master_current(source, move["slug"]) and not force:
         return json.loads(meta_path.read_text()) if meta_path.exists() else {"source": source}
     path.parent.mkdir(parents=True, exist_ok=True)
     with httpx.Client() as client:
@@ -200,6 +210,7 @@ def make_master(move: dict, source: str, quality: str, force: bool) -> dict:
             data, prompt = generate_gpt(move, client, quality)
             meta = {
                 "source": "gpt",
+                "style": STYLE_VERSION,
                 "model": MODEL,
                 "quality": quality,
                 "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
@@ -263,7 +274,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.limit:
         moves = moves[: args.limit]
 
-    todo = [m for m in moves if args.force or not (MASTERS / args.source / f"{m['slug']}.png").exists()]
+    todo = [m for m in moves if args.force or not master_current(args.source, m["slug"])]
     cost = len(todo) * USD_PER_IMAGE[args.quality] if args.source == "gpt" else 0.0
     print(f"{len(moves)} moves, {len(todo)} masters to make, about ${cost:.2f}")
     if args.dry_run:
