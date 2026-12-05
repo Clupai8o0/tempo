@@ -176,7 +176,7 @@
   ],
   "band-assisted-pull-up": [
     "Knee in the band, full hang",
-    "Pull the chest to the bar",
+    "Pull until your chin clears the bar",
     "Lower all the way down"
   ],
   "band-good-morning": [
@@ -220,7 +220,7 @@
     "Lower to straight arms"
   ],
   "barbell-curls-lying-against-an-incline": [
-    "Lie back on the incline, arms hang",
+    "Lie chest down on the incline, arms hanging",
     "Curl the bar, elbows still",
     "Lower to a full stretch"
   ],
@@ -347,7 +347,7 @@
   ],
   "bench-press-with-bands": [
     "Lie back, band handles at shoulder width",
-    "Lower the hands to the chest",
+    "Lower until elbows bend to 90",
     "Press up against the band"
   ],
   "bench-press-with-chains": [
@@ -392,7 +392,7 @@
   ],
   "bent-over-one-arm-long-bar-row": [
     "Hinge over the bar, flat back",
-    "Row the bar to the hip",
+    "Pull until plates touch the lower chest",
     "Lower to a full stretch"
   ],
   "bent-over-two-arm-long-bar-row": [
@@ -446,7 +446,7 @@
     "Squeeze the chest to pull them in"
   ],
   "bodyweight-mid-row": [
-    "Hang, then hook the legs over the bar",
+    "Hang, tuck knees and lean back",
     "Pull until the legs touch the bar",
     "Lower to straight arms"
   ],
@@ -462,7 +462,7 @@
   ],
   "bosu-ball-cable-crunch-with-side-bends": [
     "Lie back over the ball, handles in hand",
-    "Crunch up and bend to one side",
+    "Crunch with arms straight, side bend afterward",
     "Return slow to the stretch"
   ],
   "bottoms-up": [
@@ -507,7 +507,7 @@
   ],
   "bradford-rocky-presses": [
     "Bar on the front shoulders",
-    "Press just over the head",
+    "Press overhead until your arms lock out",
     "Lower behind, then press back front"
   ],
   "butt-lift-bridge": [
@@ -572,7 +572,7 @@
   ],
   "cable-iron-cross": [
     "Arms out in a T, elbows straight",
-    "Pull the arms in front of you",
+    "Pull straight arms down to your sides",
     "Open back slow"
   ],
   "cable-judo-flip": [
@@ -592,7 +592,7 @@
   ],
   "cable-preacher-curl": [
     "Arms flat on the pad",
-    "Curl the bar to the chin",
+    "Curl the bar toward the shoulders",
     "Lower to almost straight"
   ],
   "cable-rear-delt-fly": [
@@ -717,7 +717,7 @@
   ],
   "chain-press": [
     "Lie flat, chain handles over the chest",
-    "Lower the handles to the chest",
+    "Lower until your elbows reach 90",
     "Press up as the chains lift"
   ],
   "chair-leg-extended-stretch": [
@@ -753,7 +753,7 @@
   "chest-push-multiple-response": [
     "Kneel tall, ball at the chest",
     "Push the ball out hard",
-    "Catch and push again fast"
+    "Catch yourself on the hands, then rise"
   ],
   "chest-push-single-response": [
     "Kneel tall, ball at the chest",
@@ -827,7 +827,7 @@
   ],
   "clock-push-up": [
     "Push-up position, body straight",
-    "Step around a quarter each rep",
+    "Push off and rotate about 30",
     "Keep the body in one line"
   ],
   "close-grip-barbell-bench-press": [
@@ -846,7 +846,7 @@
     "Lower to straight arms"
   ],
   "close-grip-ez-bar-curl-with-band": [
-    "Narrow grip, band under the feet",
+    "Narrow grip, one foot on the band",
     "Curl hard through the band",
     "Lower slow, elbows still"
   ],
@@ -881,7 +881,7 @@
     "Stay upright, brace hard"
   ],
   "concentration-curls": [
-    "Elbow against the inner thigh",
+    "Rest the upper arm on the inner thigh",
     "Curl to the shoulder",
     "Lower all the way down"
   ],
@@ -937,7 +937,7 @@
   ],
   "dead-bug": [
     "Lower back pressed to the floor",
-    "Reach opposite arm and leg away",
+    "Arms stay up, extend one leg",
     "Exhale and return slow"
   ],
   "deadlift-with-bands": [
@@ -962,7 +962,7 @@
   ],
   "decline-crunch": [
     "Feet locked, back on the bench",
-    "Curl the chest to the knees",
+    "Lift shoulders slightly, low back stays down",
     "Lower slow, keep tension"
   ],
   "decline-dumbbell-bench-press": [
@@ -1017,7 +1017,7 @@
   ],
   "dip-machine": [
     "Sit tall, handles at the sides",
-    "Push down to straight arms",
+    "Push down, keeping a slight elbow bend",
     "Return slow to 90"
   ],
   "dips-chest-version": [
@@ -1132,7 +1132,7 @@
   ],
   "dumbbell-lying-pronation": [
     "Face down, elbow bent to 90",
-    "Rotate the palm down",
+    "Upper arm level, rotate the forearm forward",
     "Return slow"
   ],
   "dumbbell-lying-rear-lateral-raise": [
@@ -1142,7 +1142,7 @@
   ],
   "dumbbell-lying-supination": [
     "Lie on your side, elbow at 90",
-    "Rotate the palm up",
+    "Upper arm still, rotate the forearm up",
     "Return slow"
   ],
   "dumbbell-one-arm-shoulder-press": [
@@ -1167,7 +1167,7 @@
   ],
   "dumbbell-raise": [
     "Bells at the sides, palms back",
-    "Raise out to shoulder height",
+    "Lead with elbows, raise bells near chin height",
     "Lower slow, no swinging"
   ],
   "dumbbell-rear-lunge": [
@@ -1621,12 +1621,12 @@
     "Pull them toward the shoulders"
   ],
   "hurdle-hops": [
-    "Feet hip width, arms ready",
+    "Feet shoulder width, arms ready",
     "Jump the hurdle, knees up",
     "Land soft and go again"
   ],
   "hyperextensions-back-extensions": [
-    "Hips on the pad, feet locked",
+    "Upper thighs on the pad, ankles secured",
     "Lower with a flat back",
     "Rise until the body is straight"
   ],
@@ -1646,7 +1646,7 @@
     "Walk the feet in to the hands"
   ],
   "incline-barbell-triceps-extension": [
-    "Arms straight over the shoulders",
+    "Extend arms above your head in line with torso",
     "Bend at the elbows only",
     "Extend back to lockout"
   ],
@@ -1783,7 +1783,7 @@
   "isometric-wipers": [
     "Hands wide in a push-up position",
     "Shift your weight over one hand",
-    "Hold low, then shift across"
+    "Push up before lowering to the other side"
   ],
   "it-band-and-glute-stretch": [
     "Lie back, belt around one foot",
@@ -1898,7 +1898,7 @@
   "kettlebell-turkish-get-up-squat-style": [
     "Lock the arm, eyes on the bell",
     "Rise to the hand and lift the hips",
-    "Sit into a squat, then stand"
+    "Move into a lunge, then stand slowly"
   ],
   "kettlebell-windmill": [
     "Bell locked overhead",
@@ -1916,7 +1916,7 @@
     "Keep both shoulders down"
   ],
   "knee-circles": [
-    "Feet together, hands on the knees",
+    "Feet together, hands by your waist",
     "Circle the knees slowly",
     "Switch direction"
   ],
@@ -1988,12 +1988,12 @@
   "lateral-bound": [
     "Load the outside leg",
     "Bound sideways",
-    "Stick the landing on one leg"
+    "Land and bound straight back"
   ],
   "lateral-box-jump": [
     "Stand beside the box",
     "Jump sideways onto it",
-    "Land soft, step down"
+    "Land softly, jump down to the opposite side"
   ],
   "lateral-cone-hops": [
     "Feet together beside the cone",
@@ -2021,7 +2021,7 @@
     "Lower slowly"
   ],
   "leg-over-floor-press": [
-    "Lie down, leg over the working side",
+    "Cross the working side leg over the other leg",
     "Press the bell straight up",
     "Lower to the floor slowly"
   ],
@@ -2062,7 +2062,7 @@
   ],
   "leverage-incline-chest-press": [
     "Handles at the upper chest",
-    "Press up to lockout",
+    "Press the handles forward",
     "Return slowly to a stretch"
   ],
   "leverage-iso-row": [
@@ -2136,7 +2136,7 @@
     "Hold on tender spots"
   ],
   "lunge-pass-through": [
-    "Step back into a lunge",
+    "Step forward into a lunge",
     "Pass the bell under the front leg",
     "Stand and switch sides"
   ],
@@ -2162,11 +2162,11 @@
   ],
   "lying-close-grip-bar-curl-on-high-pulley": [
     "Lie flat, arms up to the pulley",
-    "Curl the bar to the forehead",
+    "Curl the bar to the chin",
     "Keep the upper arms still"
   ],
   "lying-close-grip-barbell-triceps-extension-behind-the-head": [
-    "Close grip, arms over the chest",
+    "Arms overhead and parallel to the floor",
     "Lower behind the head",
     "Extend to lockout"
   ],
@@ -2218,17 +2218,17 @@
   "lying-machine-squat": [
     "Back flat on the pad",
     "Lower until thighs are parallel",
-    "Drive through the heels"
+    "Press through the balls of the feet"
   ],
   "lying-one-arm-lateral-raise": [
-    "Lie on your side, bell in front",
-    "Raise to vertical",
+    "Lie chest down on a flat bench",
+    "Raise sideways until elbow is shoulder high",
     "Lower slowly"
   ],
   "lying-prone-quadriceps": [
     "Partner holds the knee and ankle",
     "Try to straighten the knee",
-    "Relax as they press the heel down"
+    "Relax as they guide the foot toward the glutes"
   ],
   "lying-rear-delt-raise": [
     "Chest on the bench, palms in",
@@ -2421,7 +2421,7 @@
     "Press up to lockout"
   ],
   "one-arm-high-pulley-cable-side-bends": [
-    "Stand side on, handle overhead",
+    "Stand side on, handle by the shoulder",
     "Bend sideways down",
     "Return to tall"
   ],
@@ -2481,7 +2481,7 @@
     "Lock out, then step together"
   ],
   "one-arm-kettlebell-split-snatch": [
-    "Hike the bell back",
+    "Squat down, then extend to raise the bell",
     "Snap the hips and split the feet",
     "Lock out overhead"
   ],
@@ -2666,7 +2666,7 @@
     "Stand tall and hold"
   ],
   "plate-twist": [
-    "Sit back, feet up, plate at the chest",
+    "Sit back, feet up, plate in front of your abs",
     "Rotate side to side",
     "Keep the chest up"
   ],
@@ -2741,7 +2741,7 @@
     "Lower to almost straight"
   ],
   "press-sit-up": [
-    "Bar over the chest, knees bent",
+    "Bar resting on chest, legs secured",
     "Sit up as you press",
     "Lower back slowly"
   ],
@@ -2903,9 +2903,9 @@
     "Lower under control"
   ],
   "reverse-flyes-with-external-rotation": [
-    "Chest on the pad, arms hanging",
-    "Raise to the side, elbows bent",
-    "Rotate the forearms up",
+    "Chest on pad, arms perpendicular to bench",
+    "Raise to the side, slight elbow bend",
+    "Turn palms inward as the arms rise",
     "Reverse slowly"
   ],
   "reverse-grip-bent-over-rows": [
@@ -2917,13 +2917,13 @@
   "reverse-grip-triceps-pushdown": [
     "Palms up, elbows at your sides",
     "Push down to full lockout",
-    "Let the bar rise only to the elbows"
+    "Let the bar rise to chest level"
   ],
   "reverse-hyperextension": [
     "Hips off the back of the pad",
     "Hold the handles tight",
     "Kick the legs back with the glutes",
-    "Stop at a straight line"
+    "Stop short of full hip extension"
   ],
   "reverse-machine-flyes": [
     "Sit tall, handles at shoulder level",
@@ -2994,7 +2994,7 @@
     "Climb down hand over hand"
   ],
   "rope-crunch": [
-    "Kneel, rope by your ears",
+    "Kneel upright, hands reaching overhead",
     "Curl the ribs to the hips",
     "Hips stay still",
     "Uncurl slowly"
@@ -3050,7 +3050,7 @@
   "scissor-kick": [
     "Low back pressed down",
     "Lift the legs a few inches",
-    "Cross the legs fast, small range",
+    "Alternate legs up to 45 and down",
     "Keep the arms still"
   ],
   "scissors-jump": [
@@ -3389,8 +3389,8 @@
   ],
   "single-leg-lateral-hop": [
     "Balance on one leg",
-    "Hop sideways over the line",
-    "Land soft and stick it"
+    "Hop sideways over the cone or hurdle",
+    "Land softly and immediately hop back"
   ],
   "single-leg-leg-extension": [
     "One leg under the pad",
@@ -3462,9 +3462,9 @@
     "Switch sides"
   ],
   "smith-incline-shoulder-raise": [
-    "Lie on the incline, arms locked",
+    "Lie on the incline, elbows slightly bent",
     "Push the bar up with the shoulders",
-    "Lower without bending the elbows"
+    "Return to the slight elbow bend"
   ],
   "smith-machine-behind-the-back-shrug": [
     "Bar behind you, arms long",
@@ -3488,7 +3488,7 @@
   ],
   "smith-machine-close-grip-bench-press": [
     "Hands shoulder width, elbows in",
-    "Lower to the lower chest",
+    "Lower to the middle chest",
     "Press to lockout"
   ],
   "smith-machine-decline-press": [
@@ -3552,9 +3552,9 @@
     "Squeeze to stand"
   ],
   "smith-machine-upright-row": [
-    "Hands inside shoulder width",
+    "Hands shoulder width",
     "Lead with the elbows",
-    "Bar to chest height",
+    "Lift until the bar nears the chin",
     "Lower slowly"
   ],
   "smith-single-leg-split-squat": [
@@ -3620,12 +3620,12 @@
   ],
   "spider-crawl": [
     "Push-up position, arms at 90 degrees",
-    "Knee to elbow as you step",
+    "Bring one knee toward the same side elbow",
     "Body long, hips low",
-    "Keep crawling forward"
+    "Return the leg, then switch sides"
   ],
   "spider-curl": [
-    "Chest on the incline, arms hanging",
+    "Support upper arms on the inside bench pad",
     "Curl without moving the elbows",
     "Squeeze, then lower slowly"
   ],
@@ -3649,7 +3649,7 @@
   ],
   "split-jump": [
     "Start in a lunge",
-    "Jump and switch legs",
+    "Jump, bring feet together, land in same stance",
     "Land soft in the lunge"
   ],
   "split-snatch": [
@@ -3711,9 +3711,9 @@
     "Lower slowly to a stretch"
   ],
   "standing-barbell-press-behind-neck": [
-    "Bar behind the neck",
+    "Bar behind the head, below the neck",
     "Press straight up",
-    "Lower slowly to the neck"
+    "Lower to the back of the shoulders"
   ],
   "standing-bent-over-one-arm-dumbbell-triceps-extension": [
     "Hinge, upper arm by your side",
@@ -3771,9 +3771,9 @@
     "Lower slowly to a stretch"
   ],
   "standing-dumbbell-press": [
-    "Weights at the shoulders",
+    "Weights at head height, elbows bent to 90",
     "Press straight up",
-    "Lower to the shoulders"
+    "Lower slowly to head height"
   ],
   "standing-dumbbell-reverse-curl": [
     "Palms down, elbows pinned",
@@ -3801,7 +3801,7 @@
     "Feel the front of the thigh"
   ],
   "standing-front-barbell-raise-over-head": [
-    "Arms straight, bar at the thighs",
+    "Elbows slightly bent, bar at the thighs",
     "Raise overhead",
     "Lower slowly"
   ],
@@ -3826,7 +3826,7 @@
     "Feel the front of the hip"
   ],
   "standing-inner-biceps-curl": [
-    "Palms facing out",
+    "Start with palms facing inward",
     "Curl out to the sides",
     "Lower slowly"
   ],
@@ -3856,10 +3856,10 @@
     "Lower slowly"
   ],
   "standing-military-press": [
-    "Bar at the chin, brace",
+    "Bar at the collarbone, brace",
     "Press straight up",
     "Head through at the top",
-    "Lower to the chin"
+    "Lower to the collarbone"
   ],
   "standing-olympic-plate-hand-squeeze": [
     "Hold the plates by the ridge",
@@ -4063,7 +4063,7 @@
   ],
   "t-bar-row-with-handle": [
     "Hinge, back flat",
-    "Row to the chest",
+    "Row to the upper abdomen",
     "Lower slowly"
   ],
   "tate-press": [
@@ -4195,7 +4195,7 @@
   "upright-barbell-row": [
     "Hands close, bar at the thighs",
     "Lead with the elbows",
-    "Bar to chest height",
+    "Raise the bar until nearly at the chin",
     "Lower slowly"
   ],
   "upright-cable-row": [
@@ -4268,7 +4268,7 @@
   ],
   "weighted-sissy-squat": [
     "Hold the rack, plate on your chest",
-    "Rise onto the toes, lean back",
+    "Keep toes raised as knees and pelvis move forward",
     "Knees forward, lower slowly",
     "Drive back up"
   ],
@@ -4340,7 +4340,7 @@
   ],
   "world-s-greatest-stretch": [
     "Lunge, hand inside the foot",
-    "Rotate and reach up",
+    "Place the elbow beside the front foot",
     "Feel the hips and back open"
   ],
   "wrist-circles": [

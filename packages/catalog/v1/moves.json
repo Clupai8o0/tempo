@@ -1343,7 +1343,7 @@
       "assisted": false,
       "cues": [
         "Knee in the band, full hang",
-        "Pull the chest to the bar",
+        "Pull until your chin clears the bar",
         "Lower all the way down"
       ],
       "loads": [
@@ -1708,7 +1708,7 @@
       "base_kg": 20.0,
       "assisted": false,
       "cues": [
-        "Lie back on the incline, arms hang",
+        "Lie chest down on the incline, arms hanging",
         "Curl the bar, elbows still",
         "Lower to a full stretch"
       ],
@@ -2778,7 +2778,7 @@
       "assisted": false,
       "cues": [
         "Lie back, band handles at shoulder width",
-        "Lower the hands to the chest",
+        "Lower until elbows bend to 90",
         "Press up against the band"
       ],
       "loads": [
@@ -3122,7 +3122,7 @@
       "assisted": false,
       "cues": [
         "Hinge over the bar, flat back",
-        "Row the bar to the hip",
+        "Pull until plates touch the lower chest",
         "Lower to a full stretch"
       ],
       "loads": [
@@ -3544,7 +3544,7 @@
       "base_kg": 0.0,
       "assisted": false,
       "cues": [
-        "Hang, then hook the legs over the bar",
+        "Hang, tuck knees and lean back",
         "Pull until the legs touch the bar",
         "Lower to straight arms"
       ],
@@ -3663,7 +3663,7 @@
       "assisted": false,
       "cues": [
         "Lie back over the ball, handles in hand",
-        "Crunch up and bend to one side",
+        "Crunch with arms straight, side bend afterward",
         "Return slow to the stretch"
       ],
       "loads": [
@@ -4016,7 +4016,7 @@
       "assisted": false,
       "cues": [
         "Bar on the front shoulders",
-        "Press just over the head",
+        "Press overhead until your arms lock out",
         "Lower behind, then press back front"
       ],
       "loads": [
@@ -4479,7 +4479,7 @@
       "assisted": false,
       "cues": [
         "Arms out in a T, elbows straight",
-        "Pull the arms in front of you",
+        "Pull straight arms down to your sides",
         "Open back slow"
       ],
       "loads": [
@@ -4618,7 +4618,7 @@
       "assisted": false,
       "cues": [
         "Arms flat on the pad",
-        "Curl the bar to the chin",
+        "Curl the bar toward the shoulders",
         "Lower to almost straight"
       ],
       "loads": [
@@ -5505,7 +5505,7 @@
       "assisted": false,
       "cues": [
         "Lie flat, chain handles over the chest",
-        "Lower the handles to the chest",
+        "Lower until your elbows reach 90",
         "Press up as the chains lift"
       ],
       "loads": [
@@ -5759,7 +5759,7 @@
       "cues": [
         "Kneel tall, ball at the chest",
         "Push the ball out hard",
-        "Catch and push again fast"
+        "Catch yourself on the hands, then rise"
       ],
       "loads": [
         "Knee",
@@ -6373,7 +6373,7 @@
       "assisted": false,
       "cues": [
         "Push-up position, body straight",
-        "Step around a quarter each rep",
+        "Push off and rotate about 30",
         "Keep the body in one line"
       ],
       "loads": [
@@ -6525,7 +6525,7 @@
       "base_kg": 20.0,
       "assisted": false,
       "cues": [
-        "Narrow grip, band under the feet",
+        "Narrow grip, one foot on the band",
         "Curl hard through the band",
         "Lower slow, elbows still"
       ],
@@ -6791,7 +6791,7 @@
       "base_kg": 6.0,
       "assisted": false,
       "cues": [
-        "Elbow against the inner thigh",
+        "Rest the upper arm on the inner thigh",
         "Curl to the shoulder",
         "Lower all the way down"
       ],
@@ -7200,7 +7200,7 @@
       "assisted": false,
       "cues": [
         "Lower back pressed to the floor",
-        "Reach opposite arm and leg away",
+        "Arms stay up, extend one leg",
         "Exhale and return slow"
       ],
       "loads": [
@@ -7395,7 +7395,7 @@
       "assisted": false,
       "cues": [
         "Feet locked, back on the bench",
-        "Curl the chest to the knees",
+        "Lift shoulders slightly, low back stays down",
         "Lower slow, keep tension"
       ],
       "loads": [
@@ -7802,7 +7802,7 @@
       "assisted": false,
       "cues": [
         "Sit tall, handles at the sides",
-        "Push down to straight arms",
+        "Push down, keeping a slight elbow bend",
         "Return slow to 90"
       ],
       "loads": [
@@ -8739,7 +8739,7 @@
       "assisted": false,
       "cues": [
         "Face down, elbow bent to 90",
-        "Rotate the palm down",
+        "Upper arm level, rotate the forearm forward",
         "Return slow"
       ],
       "loads": [
@@ -8808,7 +8808,7 @@
       "assisted": false,
       "cues": [
         "Lie on your side, elbow at 90",
-        "Rotate the palm up",
+        "Upper arm still, rotate the forearm up",
         "Return slow"
       ],
       "loads": [
@@ -8994,7 +8994,7 @@
       "assisted": false,
       "cues": [
         "Bells at the sides, palms back",
-        "Raise out to shoulder height",
+        "Lead with elbows, raise bells near chin height",
         "Lower slow, no swinging"
       ],
       "loads": [
@@ -12409,7 +12409,7 @@
       "base_kg": 0.0,
       "assisted": false,
       "cues": [
-        "Feet hip width, arms ready",
+        "Feet shoulder width, arms ready",
         "Jump the hurdle, knees up",
         "Land soft and go again"
       ],
@@ -12447,7 +12447,7 @@
       "base_kg": 0.0,
       "assisted": false,
       "cues": [
-        "Hips on the pad, feet locked",
+        "Upper thighs on the pad, ankles secured",
         "Lower with a flat back",
         "Rise until the body is straight"
       ],
@@ -12587,7 +12587,7 @@
       "base_kg": 20.0,
       "assisted": false,
       "cues": [
-        "Arms straight over the shoulders",
+        "Extend arms above your head in line with torso",
         "Bend at the elbows only",
         "Extend back to lockout"
       ],
@@ -13602,7 +13602,7 @@
       "cues": [
         "Hands wide in a push-up position",
         "Shift your weight over one hand",
-        "Hold low, then shift across"
+        "Push up before lowering to the other side"
       ],
       "loads": [
         "Shoulder",
@@ -14504,7 +14504,7 @@
       "cues": [
         "Lock the arm, eyes on the bell",
         "Rise to the hand and lift the hips",
-        "Sit into a squat, then stand"
+        "Move into a lunge, then stand slowly"
       ],
       "loads": [
         "Knee",
@@ -14661,7 +14661,7 @@
       "base_kg": 0.0,
       "assisted": false,
       "cues": [
-        "Feet together, hands on the knees",
+        "Feet together, hands by your waist",
         "Circle the knees slowly",
         "Switch direction"
       ],
@@ -15192,7 +15192,7 @@
       "cues": [
         "Load the outside leg",
         "Bound sideways",
-        "Stick the landing on one leg"
+        "Land and bound straight back"
       ],
       "loads": [
         "Knee",
@@ -15236,7 +15236,7 @@
       "cues": [
         "Stand beside the box",
         "Jump sideways onto it",
-        "Land soft, step down"
+        "Land softly, jump down to the opposite side"
       ],
       "loads": [
         "Knee",
@@ -15450,7 +15450,7 @@
       "base_kg": 12.0,
       "assisted": false,
       "cues": [
-        "Lie down, leg over the working side",
+        "Cross the working side leg over the other leg",
         "Press the bell straight up",
         "Lower to the floor slowly"
       ],
@@ -15751,7 +15751,7 @@
       "assisted": false,
       "cues": [
         "Handles at the upper chest",
-        "Press up to lockout",
+        "Press the handles forward",
         "Return slowly to a stretch"
       ],
       "loads": [
@@ -16315,7 +16315,7 @@
       "base_kg": 12.0,
       "assisted": false,
       "cues": [
-        "Step back into a lunge",
+        "Step forward into a lunge",
         "Pass the bell under the front leg",
         "Stand and switch sides"
       ],
@@ -16494,7 +16494,7 @@
       "assisted": false,
       "cues": [
         "Lie flat, arms up to the pulley",
-        "Curl the bar to the forehead",
+        "Curl the bar to the chin",
         "Keep the upper arms still"
       ],
       "loads": [
@@ -16527,7 +16527,7 @@
       "base_kg": 20.0,
       "assisted": false,
       "cues": [
-        "Close grip, arms over the chest",
+        "Arms overhead and parallel to the floor",
         "Lower behind the head",
         "Extend to lockout"
       ],
@@ -16875,7 +16875,7 @@
       "cues": [
         "Back flat on the pad",
         "Lower until thighs are parallel",
-        "Drive through the heels"
+        "Press through the balls of the feet"
       ],
       "loads": [
         "Knee",
@@ -16908,8 +16908,8 @@
       "base_kg": 6.0,
       "assisted": false,
       "cues": [
-        "Lie on your side, bell in front",
-        "Raise to vertical",
+        "Lie chest down on a flat bench",
+        "Raise sideways until elbow is shoulder high",
         "Lower slowly"
       ],
       "loads": [
@@ -16944,7 +16944,7 @@
       "cues": [
         "Partner holds the knee and ankle",
         "Try to straighten the knee",
-        "Relax as they press the heel down"
+        "Relax as they guide the foot toward the glutes"
       ],
       "loads": [],
       "seated": false,
@@ -18396,7 +18396,7 @@
       "base_kg": 10.0,
       "assisted": false,
       "cues": [
-        "Stand side on, handle overhead",
+        "Stand side on, handle by the shoulder",
         "Bend sideways down",
         "Return to tall"
       ],
@@ -18868,7 +18868,7 @@
       "base_kg": 12.0,
       "assisted": false,
       "cues": [
-        "Hike the bell back",
+        "Squat down, then extend to raise the bell",
         "Snap the hips and split the feet",
         "Lock out overhead"
       ],
@@ -20319,7 +20319,7 @@
       "base_kg": 10.0,
       "assisted": false,
       "cues": [
-        "Sit back, feet up, plate at the chest",
+        "Sit back, feet up, plate in front of your abs",
         "Rotate side to side",
         "Keep the chest up"
       ],
@@ -20919,7 +20919,7 @@
       "base_kg": 20.0,
       "assisted": false,
       "cues": [
-        "Bar over the chest, knees bent",
+        "Bar resting on chest, legs secured",
         "Sit up as you press",
         "Lower back slowly"
       ],
@@ -22231,9 +22231,9 @@
       "base_kg": 6.0,
       "assisted": false,
       "cues": [
-        "Chest on the pad, arms hanging",
-        "Raise to the side, elbows bent",
-        "Rotate the forearms up",
+        "Chest on pad, arms perpendicular to bench",
+        "Raise to the side, slight elbow bend",
+        "Turn palms inward as the arms rise",
         "Reverse slowly"
       ],
       "loads": [
@@ -22308,7 +22308,7 @@
       "cues": [
         "Palms up, elbows at your sides",
         "Push down to full lockout",
-        "Let the bar rise only to the elbows"
+        "Let the bar rise to chest level"
       ],
       "loads": [
         "Elbow",
@@ -22347,7 +22347,7 @@
         "Hips off the back of the pad",
         "Hold the handles tight",
         "Kick the legs back with the glutes",
-        "Stop at a straight line"
+        "Stop short of full hip extension"
       ],
       "loads": [
         "Knee",
@@ -22884,7 +22884,7 @@
       "base_kg": 10.0,
       "assisted": false,
       "cues": [
-        "Kneel, rope by your ears",
+        "Kneel upright, hands reaching overhead",
         "Curl the ribs to the hips",
         "Hips stay still",
         "Uncurl slowly"
@@ -23266,7 +23266,7 @@
       "cues": [
         "Low back pressed down",
         "Lift the legs a few inches",
-        "Cross the legs fast, small range",
+        "Alternate legs up to 45 and down",
         "Keep the arms still"
       ],
       "loads": [],
@@ -25724,8 +25724,8 @@
       "assisted": false,
       "cues": [
         "Balance on one leg",
-        "Hop sideways over the line",
-        "Land soft and stick it"
+        "Hop sideways over the cone or hurdle",
+        "Land softly and immediately hop back"
       ],
       "loads": [
         "Knee",
@@ -26254,9 +26254,9 @@
       "base_kg": 20.0,
       "assisted": false,
       "cues": [
-        "Lie on the incline, arms locked",
+        "Lie on the incline, elbows slightly bent",
         "Push the bar up with the shoulders",
-        "Lower without bending the elbows"
+        "Return to the slight elbow bend"
       ],
       "loads": [
         "Shoulder"
@@ -26437,7 +26437,7 @@
       "assisted": false,
       "cues": [
         "Hands shoulder width, elbows in",
-        "Lower to the lower chest",
+        "Lower to the middle chest",
         "Press to lockout"
       ],
       "loads": [
@@ -26897,9 +26897,9 @@
       "base_kg": 20.0,
       "assisted": false,
       "cues": [
-        "Hands inside shoulder width",
+        "Hands shoulder width",
         "Lead with the elbows",
-        "Bar to chest height",
+        "Lift until the bar nears the chin",
         "Lower slowly"
       ],
       "loads": [
@@ -27403,9 +27403,9 @@
       "assisted": false,
       "cues": [
         "Push-up position, arms at 90 degrees",
-        "Knee to elbow as you step",
+        "Bring one knee toward the same side elbow",
         "Body long, hips low",
-        "Keep crawling forward"
+        "Return the leg, then switch sides"
       ],
       "loads": [
         "Back",
@@ -27441,7 +27441,7 @@
       "base_kg": 20.0,
       "assisted": false,
       "cues": [
-        "Chest on the incline, arms hanging",
+        "Support upper arms on the inside bench pad",
         "Curl without moving the elbows",
         "Squeeze, then lower slowly"
       ],
@@ -27611,7 +27611,7 @@
       "assisted": false,
       "cues": [
         "Start in a lunge",
-        "Jump and switch legs",
+        "Jump, bring feet together, land in same stance",
         "Land soft in the lunge"
       ],
       "loads": [
@@ -28099,9 +28099,9 @@
       "base_kg": 30.0,
       "assisted": false,
       "cues": [
-        "Bar behind the neck",
+        "Bar behind the head, below the neck",
         "Press straight up",
-        "Lower slowly to the neck"
+        "Lower to the back of the shoulders"
       ],
       "loads": [
         "Shoulder",
@@ -28527,9 +28527,9 @@
       "base_kg": 10.0,
       "assisted": false,
       "cues": [
-        "Weights at the shoulders",
+        "Weights at head height, elbows bent to 90",
         "Press straight up",
-        "Lower to the shoulders"
+        "Lower slowly to head height"
       ],
       "loads": [
         "Shoulder",
@@ -28738,7 +28738,7 @@
       "base_kg": 20.0,
       "assisted": false,
       "cues": [
-        "Arms straight, bar at the thighs",
+        "Elbows slightly bent, bar at the thighs",
         "Raise overhead",
         "Lower slowly"
       ],
@@ -28908,7 +28908,7 @@
       "base_kg": 6.0,
       "assisted": false,
       "cues": [
-        "Palms facing out",
+        "Start with palms facing inward",
         "Curl out to the sides",
         "Lower slowly"
       ],
@@ -29126,10 +29126,10 @@
       "base_kg": 30.0,
       "assisted": false,
       "cues": [
-        "Bar at the chin, brace",
+        "Bar at the collarbone, brace",
         "Press straight up",
         "Head through at the top",
-        "Lower to the chin"
+        "Lower to the collarbone"
       ],
       "loads": [
         "Shoulder",
@@ -30645,7 +30645,7 @@
       "assisted": false,
       "cues": [
         "Hinge, back flat",
-        "Row to the chest",
+        "Row to the upper abdomen",
         "Lower slowly"
       ],
       "loads": [
@@ -31612,7 +31612,7 @@
       "cues": [
         "Hands close, bar at the thighs",
         "Lead with the elbows",
-        "Bar to chest height",
+        "Raise the bar until nearly at the chin",
         "Lower slowly"
       ],
       "loads": [
@@ -32137,7 +32137,7 @@
       "assisted": false,
       "cues": [
         "Hold the rack, plate on your chest",
-        "Rise onto the toes, lean back",
+        "Keep toes raised as knees and pelvis move forward",
         "Knees forward, lower slowly",
         "Drive back up"
       ],
@@ -32670,7 +32670,7 @@
       "assisted": false,
       "cues": [
         "Lunge, hand inside the foot",
-        "Rotate and reach up",
+        "Place the elbow beside the front foot",
         "Feel the hips and back open"
       ],
       "loads": [],
