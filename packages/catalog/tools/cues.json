@@ -1,0 +1,4382 @@
+{
+  "3-4-sit-up": [
+    "Feet anchored, knees bent",
+    "Curl up until the torso is upright",
+    "Lower only three quarters of the way"
+  ],
+  "90-90-hamstring": [
+    "Hip and knee bent to 90",
+    "Straighten the leg toward the ceiling",
+    "Pause, then lower back to 90"
+  ],
+  "ab-crunch-machine": [
+    "Triceps on the pads, feet under rollers",
+    "Crunch as the legs lift",
+    "Return slow, keep tension"
+  ],
+  "ab-roller": [
+    "Start on hands and knees",
+    "Roll out as far as you can hold",
+    "Pull back with the abs"
+  ],
+  "adductor": [
+    "Lie face down, roller on the inner thigh",
+    "Roll slowly from hip to knee",
+    "Pause on tight spots"
+  ],
+  "adductor-groin": [
+    "Lie back, partner holds your feet",
+    "Squeeze the legs together against them",
+    "Relax as they ease the legs apart"
+  ],
+  "advanced-kettlebell-windmill": [
+    "Lock the bell overhead, eyes on it",
+    "Free arm behind the back, feet turned out",
+    "Push the hips toward the bell and lower"
+  ],
+  "air-bike": [
+    "Hands beside the head, legs up",
+    "Elbow meets the opposite knee",
+    "Twist from the ribs, keep pedaling"
+  ],
+  "all-fours-quad-stretch": [
+    "Start on hands and knees",
+    "Grab one foot behind you",
+    "Pull the heel to the glute and hold"
+  ],
+  "alternate-hammer-curl": [
+    "Palms face in, elbows pinned",
+    "Curl one side at a time",
+    "Lower all the way under control"
+  ],
+  "alternate-heel-touchers": [
+    "Lie back, knees bent, shoulders up",
+    "Side bend to touch each heel",
+    "Keep the head off the floor"
+  ],
+  "alternate-incline-dumbbell-curl": [
+    "Sit back on the incline, arms hang",
+    "Curl and turn the palm up",
+    "Lower to a full stretch"
+  ],
+  "alternate-leg-diagonal-bound": [
+    "Push off the front leg",
+    "Drive the opposite knee high",
+    "Cover ground side to side"
+  ],
+  "alternating-cable-shoulder-press": [
+    "Handles at shoulder height, palms forward",
+    "Press one arm straight up",
+    "Head and chest up"
+  ],
+  "alternating-deltoid-raise": [
+    "Elbows slightly bent",
+    "Alternate front and side raises",
+    "Stop at shoulder height, no swinging"
+  ],
+  "alternating-floor-press": [
+    "Press both bells up over the chest",
+    "Lower one bell to the chest",
+    "Press it back up, then switch"
+  ],
+  "alternating-hang-clean": [
+    "Bell hangs between the legs",
+    "Snap the hips, pull it to the rack",
+    "Let the bell roll, don't flip it"
+  ],
+  "alternating-kettlebell-press": [
+    "Bell in the rack, wrist straight",
+    "Press one arm overhead",
+    "Lock out, then lower to the rack"
+  ],
+  "alternating-kettlebell-row": [
+    "Hinge forward, flat back",
+    "Row one bell to the ribs",
+    "Lower to a full hang"
+  ],
+  "alternating-renegade-row": [
+    "Plank on the bells, feet wide",
+    "Row one bell, hips stay square",
+    "Set it down quietly, switch"
+  ],
+  "ankle-circles": [
+    "Hold a rack for balance",
+    "Lift one foot just off the floor",
+    "Draw big circles with the big toe"
+  ],
+  "ankle-on-the-knee": [
+    "Lie back, ankle on the opposite knee",
+    "Pull both legs toward the chest",
+    "Relax the neck and shoulders"
+  ],
+  "anterior-tibialis-smr": [
+    "Sit with knees bent, feet down",
+    "Roll the outside of the shin",
+    "Pause on tight spots"
+  ],
+  "anti-gravity-press": [
+    "Lie face down on an incline bench",
+    "Press the bar straight out",
+    "Keep the arms parallel to the floor"
+  ],
+  "arm-circles": [
+    "Arms straight out to the sides",
+    "Make small, controlled circles",
+    "Switch direction halfway"
+  ],
+  "arnold-dumbbell-press": [
+    "Bells at the upper chest, palms in",
+    "Rotate the palms out as you press",
+    "Reverse the turn on the way down"
+  ],
+  "around-the-worlds": [
+    "Lie flat, bells by the thighs, palms up",
+    "Sweep the bells overhead in an arc",
+    "Keep a soft bend in the elbows"
+  ],
+  "atlas-stone-trainer": [
+    "Straddle the bar, arms wrapped",
+    "Pull past the knees, then lap it",
+    "Drive the hips through to stand"
+  ],
+  "atlas-stones": [
+    "Wrap the stone, flat back",
+    "Lap it, then reset the grip",
+    "Drive the hips through to load it"
+  ],
+  "axle-deadlift": [
+    "Shins to the thick bar, grip hard",
+    "Push the floor away",
+    "Lock out with the glutes"
+  ],
+  "back-flyes-with-bands": [
+    "Arms out front, band taut",
+    "Pull wide, squeeze the shoulder blades",
+    "Return slow against the band"
+  ],
+  "backward-drag": [
+    "Lean back, arms long",
+    "Short, fast steps backward",
+    "Push through the legs"
+  ],
+  "backward-medicine-ball-throw": [
+    "Squat with the ball between the legs",
+    "Explode up and throw overhead",
+    "Full extension at the finish"
+  ],
+  "balance-board": [
+    "Step on and find your balance",
+    "Stay centered, knees soft",
+    "Small ankle corrections"
+  ],
+  "ball-leg-curl": [
+    "Ankles on the ball, hips lifted",
+    "Curl the ball toward the glutes",
+    "Roll out slow, hips stay up"
+  ],
+  "band-assisted-pull-up": [
+    "Knee in the band, full hang",
+    "Pull the chest to the bar",
+    "Lower all the way down"
+  ],
+  "band-good-morning": [
+    "Stand on the band, loop it behind the neck",
+    "Legs straight, flat back as you bend",
+    "Drive the hips to stand tall"
+  ],
+  "band-good-morning-pull-through": [
+    "Band from the post around the neck",
+    "Push the hips back, flat back",
+    "Drive the hips through to stand"
+  ],
+  "band-hip-adductions": [
+    "Band on the ankle, hold the post",
+    "Raise the straight leg out to the side",
+    "Return slow, stay tall"
+  ],
+  "band-pull-apart": [
+    "Arms straight, band at chest height",
+    "Pull the band to the chest",
+    "Squeeze the back, return slow"
+  ],
+  "band-skull-crusher": [
+    "Elbows point at the ceiling",
+    "Straighten the arms against the band",
+    "Bend back slowly, upper arms still"
+  ],
+  "barbell-ab-rollout": [
+    "Push-up position, hands on the bar",
+    "Roll the bar toward your feet",
+    "Let the hips rise as you roll"
+  ],
+  "barbell-ab-rollout-on-knees": [
+    "Kneel, hands on the bar",
+    "Roll forward as far as you can hold",
+    "Pull the bar back under you"
+  ],
+  "barbell-curl": [
+    "Shoulder width grip, elbows at sides",
+    "Curl without swinging",
+    "Lower to straight arms"
+  ],
+  "barbell-curls-lying-against-an-incline": [
+    "Lie back on the incline, arms hang",
+    "Curl the bar, elbows still",
+    "Lower to a full stretch"
+  ],
+  "barbell-glute-bridge": [
+    "Bar over the hips, feet flat",
+    "Drive through the heels",
+    "Squeeze the glutes at the top"
+  ],
+  "barbell-guillotine-bench-press": [
+    "Medium grip, bar over the neck",
+    "Lower slowly to an inch off the neck",
+    "Pause, then press up"
+  ],
+  "barbell-hack-squat": [
+    "Bar behind you, palms back",
+    "Squat until the thighs are parallel",
+    "Drive through the heels to stand"
+  ],
+  "barbell-incline-bench-press-medium-grip": [
+    "Shoulder blades pinned to the bench",
+    "Lower to the upper chest",
+    "Press up and slightly back"
+  ],
+  "barbell-incline-shoulder-raise": [
+    "Lie on the incline, arms locked",
+    "Push the bar up with the shoulders",
+    "Let the shoulder blades sink back"
+  ],
+  "barbell-lunge": [
+    "Bar on the upper back, tall chest",
+    "Step and drop the back knee",
+    "Push through the front heel to return"
+  ],
+  "barbell-rear-delt-row": [
+    "Hinge forward, wide grip",
+    "Row toward the upper chest",
+    "Elbows flare wide, lower slow"
+  ],
+  "barbell-rollout-from-bench": [
+    "Knees on the bench, arms straight",
+    "Roll the bar out past your head",
+    "Pull it back with the abs"
+  ],
+  "barbell-seated-calf-raise": [
+    "Balls of the feet on the block",
+    "Bar on the thighs above the knees",
+    "Rise high, then lower slow"
+  ],
+  "barbell-shoulder-press": [
+    "Sit tall, bar locked out overhead",
+    "Lower slowly to the shoulders",
+    "Press back to lockout"
+  ],
+  "barbell-shrug": [
+    "Arms long, bar against the thighs",
+    "Lift the shoulders to the ears",
+    "Pause, then lower slow"
+  ],
+  "barbell-shrug-behind-the-back": [
+    "Bar behind the hips, arms long",
+    "Shrug straight up",
+    "Lower with control"
+  ],
+  "barbell-side-bend": [
+    "Bar on the back, feet shoulder width",
+    "Bend only at the waist",
+    "Pull back to center with the obliques"
+  ],
+  "barbell-side-split-squat": [
+    "Wide stance, lead foot angled out",
+    "Sit into the lead hip",
+    "Push back up to the start"
+  ],
+  "barbell-squat": [
+    "Bar sits on the upper back, not the neck",
+    "Brace, then sit between your heels",
+    "Knees track over the toes",
+    "Drive the floor away to stand"
+  ],
+  "barbell-squat-to-a-bench": [
+    "Bar on the upper back, brace",
+    "Sit back until you touch the bench",
+    "Stand without bouncing off"
+  ],
+  "barbell-step-ups": [
+    "Whole foot on the box",
+    "Drive through the front heel",
+    "Step down with control"
+  ],
+  "barbell-walking-lunge": [
+    "Bar on the back, chest tall",
+    "Long step, back knee drops",
+    "Drive through and step forward"
+  ],
+  "battling-ropes": [
+    "Rope ends in hand, arms at sides",
+    "Snap one arm up to shoulder level",
+    "Alternate arms fast"
+  ],
+  "bear-crawl-sled-drags": [
+    "Hands down, back flat, knees bent",
+    "Drive with the legs",
+    "Hands help balance and pull"
+  ],
+  "behind-head-chest-stretch": [
+    "Sit tall, hands behind the head",
+    "Push the elbows back, partner holds",
+    "Relax as they ease them back"
+  ],
+  "bench-dips": [
+    "Hands on the bench edge, hips close",
+    "Lower until the elbows hit 90",
+    "Press back up through the palms"
+  ],
+  "bench-jump": [
+    "Bench in front, feet shoulder width",
+    "Swing the arms and jump over",
+    "Land with bent knees to absorb it"
+  ],
+  "bench-press-powerlifting": [
+    "Arch, feet planted, blades pinned",
+    "Touch the bar to the lower chest",
+    "Drive back toward the face"
+  ],
+  "bench-press-with-bands": [
+    "Lie back, band handles at shoulder width",
+    "Lower the hands to the chest",
+    "Press up against the band"
+  ],
+  "bench-press-with-chains": [
+    "Blades back, feet planted",
+    "Lower to the chest",
+    "Drive up as the chains lift"
+  ],
+  "bench-sprint": [
+    "One foot on the bench",
+    "Push off the top foot",
+    "Switch feet fast"
+  ],
+  "bent-arm-barbell-pullover": [
+    "Lie flat, bar over the chest",
+    "Lower behind the head, elbows bent",
+    "Pull back over the same arc"
+  ],
+  "bent-arm-dumbbell-pullover": [
+    "Shoulders across the bench, hips low",
+    "Lower the bell behind the head",
+    "Pull it back over the chest"
+  ],
+  "bent-knee-hip-raise": [
+    "Knees bent, feet just off the floor",
+    "Draw the knees in, hips curl up",
+    "Lower slow, no swinging"
+  ],
+  "bent-over-barbell-row": [
+    "Hinge to near parallel, flat back",
+    "Row the bar to the lower ribs",
+    "Lower to straight arms"
+  ],
+  "bent-over-dumbbell-rear-delt-raise-with-head-on-bench": [
+    "Forehead on the bench, arms hang",
+    "Raise the bells out wide",
+    "Lower slow, no shrugging"
+  ],
+  "bent-over-low-pulley-side-lateral": [
+    "Hinge forward, free hand on the thigh",
+    "Raise the arm out to the side",
+    "Lower under control"
+  ],
+  "bent-over-one-arm-long-bar-row": [
+    "Hinge over the bar, flat back",
+    "Row the bar to the hip",
+    "Lower to a full stretch"
+  ],
+  "bent-over-two-arm-long-bar-row": [
+    "Hinge forward, knees soft",
+    "Row the plates to the chest",
+    "Lower slow to a full hang"
+  ],
+  "bent-over-two-dumbbell-row": [
+    "Hinge forward, flat back",
+    "Row the bells to the hips",
+    "Lower to straight arms"
+  ],
+  "bent-over-two-dumbbell-row-with-palms-in": [
+    "Palms face each other, flat back",
+    "Elbows drive back past the ribs",
+    "Lower under control"
+  ],
+  "bent-press": [
+    "Bell in the rack, feet wide",
+    "Lean away and under the bell",
+    "Lock the arm, stand up beneath it"
+  ],
+  "bicycling": [
+    "Steady cadence",
+    "Relax the shoulders",
+    "Keep the core quiet"
+  ],
+  "bicycling-stationary": [
+    "Set the seat to your height",
+    "Smooth, steady pedal strokes",
+    "Sit tall, loose shoulders"
+  ],
+  "board-press": [
+    "Board on the chest, blades back",
+    "Touch the board, stay tight",
+    "Press to lockout"
+  ],
+  "body-tricep-press": [
+    "Hands on a bar, body straight",
+    "Bend the elbows to lower the head",
+    "Straighten the arms to push back"
+  ],
+  "body-up": [
+    "Forearm plank, body straight",
+    "Push up onto the hands",
+    "Lower back to the elbows slowly"
+  ],
+  "bodyweight-flyes": [
+    "Hands on the bars, body straight",
+    "Let the arms spread wide",
+    "Squeeze the chest to pull them in"
+  ],
+  "bodyweight-mid-row": [
+    "Hang, then hook the legs over the bar",
+    "Pull until the legs touch the bar",
+    "Lower to straight arms"
+  ],
+  "bodyweight-squat": [
+    "Feet shoulder width, chest up",
+    "Sit between your heels",
+    "Drive up through the whole foot"
+  ],
+  "bodyweight-walking-lunge": [
+    "Stand tall, hands on hips",
+    "Long step, back knee drops",
+    "Push through the front heel"
+  ],
+  "bosu-ball-cable-crunch-with-side-bends": [
+    "Lie back over the ball, handles in hand",
+    "Crunch up and bend to one side",
+    "Return slow to the stretch"
+  ],
+  "bottoms-up": [
+    "Tuck the knees, then legs straight up",
+    "Lift the hips off the floor",
+    "Lower slow, no swinging"
+  ],
+  "bottoms-up-clean-from-the-hang-position": [
+    "Swing the bell back hard",
+    "Crush the handle",
+    "Bring it to the shoulder bottom up"
+  ],
+  "box-jump-multiple-response": [
+    "Stand an arm's length from the box",
+    "Jump onto the box, land soft",
+    "Drop down and go again fast"
+  ],
+  "box-skip": [
+    "Skip up onto the box",
+    "Drive the knee high",
+    "Land light and keep rhythm"
+  ],
+  "box-squat": [
+    "Bar on the back, wide stance",
+    "Sit back onto the box",
+    "Stay tight, drive up off it"
+  ],
+  "box-squat-with-bands": [
+    "Wide stance, brace hard",
+    "Sit back to the box, pause",
+    "Explode up through the bands"
+  ],
+  "box-squat-with-chains": [
+    "Wide stance, brace hard",
+    "Sit back to the box, pause",
+    "Drive up as the chains lift"
+  ],
+  "brachialis-smr": [
+    "Lie on your side, roller under the arm",
+    "Lift the hips to load the arm",
+    "Hold on the tight spot"
+  ],
+  "bradford-rocky-presses": [
+    "Bar on the front shoulders",
+    "Press just over the head",
+    "Lower behind, then press back front"
+  ],
+  "butt-lift-bridge": [
+    "Knees bent, feet shoulder width",
+    "Push through the heels",
+    "Hold the top, then lower slow"
+  ],
+  "butt-ups": [
+    "Forearms down, elbows at 90",
+    "Raise the glutes, squeeze the abs",
+    "Lower slow to the start"
+  ],
+  "butterfly": [
+    "Back flat, upper arms parallel to floor",
+    "Squeeze the handles together",
+    "Open slow to a stretch"
+  ],
+  "cable-chest-press": [
+    "Sit tall, elbows bent to 90",
+    "Press the handles together in front",
+    "Return slow"
+  ],
+  "cable-crossover": [
+    "Step forward, slight lean",
+    "Sweep the hands together low",
+    "Open wide under control"
+  ],
+  "cable-crunch": [
+    "Kneel, rope beside the head",
+    "Crunch the ribs to the hips",
+    "Hips stay still, return slow"
+  ],
+  "cable-deadlifts": [
+    "Squat down to grab the handles",
+    "Drive through the heels to stand",
+    "Hands hang at your sides"
+  ],
+  "cable-hammer-curls-rope-attachment": [
+    "Palms in, elbows pinned",
+    "Curl the rope to the shoulders",
+    "Lower all the way"
+  ],
+  "cable-hip-adduction": [
+    "Cuff on the inner ankle",
+    "Pull the leg across the body",
+    "Return slow, stay upright"
+  ],
+  "cable-incline-pushdown": [
+    "Lie on the incline, bar overhead",
+    "Pull the bar down to the thighs",
+    "Arms straight, return slow"
+  ],
+  "cable-incline-triceps-extension": [
+    "Narrow grip, elbows tucked in",
+    "Bend only at the elbows",
+    "Extend fully and squeeze"
+  ],
+  "cable-internal-rotation": [
+    "Elbow at 90, tucked to the side",
+    "Rotate the hand across the belly",
+    "Return slow, elbow stays put"
+  ],
+  "cable-iron-cross": [
+    "Arms out in a T, elbows straight",
+    "Pull the arms in front of you",
+    "Open back slow"
+  ],
+  "cable-judo-flip": [
+    "Side to a low pulley, wide stance",
+    "Twist away, rope over the shoulder",
+    "Shift weight between the feet"
+  ],
+  "cable-lying-triceps-extension": [
+    "Lie flat, arms up over the torso",
+    "Bend only at the elbows",
+    "Extend fully to the start"
+  ],
+  "cable-one-arm-tricep-extension": [
+    "Elbow pinned at the side",
+    "Push the handle straight down",
+    "Lock out, return slow"
+  ],
+  "cable-preacher-curl": [
+    "Arms flat on the pad",
+    "Curl the bar to the chin",
+    "Lower to almost straight"
+  ],
+  "cable-rear-delt-fly": [
+    "Arms crossed, cables taut",
+    "Pull the hands out wide",
+    "Return slow, no shrugging"
+  ],
+  "cable-reverse-crunch": [
+    "Lie back, knees bent to 90",
+    "Curl the knees to the chest",
+    "Lower slow, back stays down"
+  ],
+  "cable-rope-overhead-triceps-extension": [
+    "Rope overhead, elbows by the head",
+    "Lower the rope behind the head",
+    "Extend back up, elbows still"
+  ],
+  "cable-rope-rear-delt-rows": [
+    "Sit tall, arms long, elbows flared",
+    "Row with the elbows out wide",
+    "Return slow to straight arms"
+  ],
+  "cable-russian-twists": [
+    "Lie on the ball, arms straight",
+    "Rotate the cable across the body",
+    "Hips stay still, return slow"
+  ],
+  "cable-seated-crunch": [
+    "Back to the pulley, rope on shoulders",
+    "Curl the ribs down",
+    "Return slow, keep tension"
+  ],
+  "cable-seated-lateral-raise": [
+    "Cable across the body, slight bend",
+    "Raise the arm to shoulder height",
+    "Lower under control"
+  ],
+  "cable-shoulder-press": [
+    "Handles at shoulder height, palms forward",
+    "Press straight up",
+    "Head and chest up, lower slow"
+  ],
+  "cable-shrugs": [
+    "Bar at the thighs, arms long",
+    "Shrug the shoulders to the ears",
+    "Pause, then lower slow"
+  ],
+  "cable-wrist-curl": [
+    "Forearms on the thighs",
+    "Curl the wrists up",
+    "Lower to a full stretch"
+  ],
+  "calf-machine-shoulder-shrug": [
+    "Pads on the shoulders, arms relaxed",
+    "Shrug straight up",
+    "Lower to a full stretch"
+  ],
+  "calf-press": [
+    "Balls of the feet on the plate",
+    "Press to full tiptoe",
+    "Lower to a deep stretch"
+  ],
+  "calf-press-on-the-leg-press-machine": [
+    "Balls of the feet on the edge",
+    "Push through the big toes",
+    "Lower slow to a stretch"
+  ],
+  "calf-raise-on-a-dumbbell": [
+    "Ball of the foot on the dumbbell",
+    "Rise as high as you can",
+    "Lower slow, heel drops"
+  ],
+  "calf-raises-with-bands": [
+    "Band under the toes, hands by the head",
+    "Rise high onto the toes",
+    "Lower slow"
+  ],
+  "calf-stretch-elbows-against-wall": [
+    "Lean on your forearms against the wall",
+    "Keep the heels down",
+    "Hold where the calves pull"
+  ],
+  "calf-stretch-hands-against-wall": [
+    "Hands on the wall, one foot forward",
+    "Heel, hip and head in a line",
+    "Hold where the calf pulls"
+  ],
+  "calves-smr": [
+    "Roller under the calf",
+    "Roll slowly ankle to knee",
+    "Pause on tight spots"
+  ],
+  "car-deadlift": [
+    "Handles at the hips, flat back",
+    "Drive the hips through to stand",
+    "Lower with control"
+  ],
+  "car-drivers": [
+    "Hold the plate out at chest height",
+    "Turn it like a steering wheel",
+    "Arms stay straight"
+  ],
+  "carioca-quick-step": [
+    "Step behind and pull the knee up",
+    "Drive the arms with the knee",
+    "Feet face forward, eyes ahead"
+  ],
+  "cat-stretch": [
+    "Start on hands and knees",
+    "Round the back up to the ceiling",
+    "Breathe and hold"
+  ],
+  "catch-and-overhead-throw": [
+    "Ball behind the head, big stretch",
+    "Throw forward hard",
+    "Follow through, ready for the rebound"
+  ],
+  "chain-handle-extension": [
+    "Lie flat, elbows pointing up",
+    "Straighten the arms fully",
+    "Lower slow, upper arms still"
+  ],
+  "chain-press": [
+    "Lie flat, chain handles over the chest",
+    "Lower the handles to the chest",
+    "Press up as the chains lift"
+  ],
+  "chair-leg-extended-stretch": [
+    "Sit tall, grip the seat",
+    "Straighten one leg, flex the ankle",
+    "Move it out wide, then back"
+  ],
+  "chair-lower-back-stretch": [
+    "Sit tall on the chair",
+    "Reach one arm over the head",
+    "Bend to the side and hold"
+  ],
+  "chair-squat": [
+    "Bar on the back, feet forward",
+    "Sit back, chest up",
+    "Stand through the heels"
+  ],
+  "chair-upper-body-stretch": [
+    "Sit on the edge, grip the chair back",
+    "Arms straight, back straight",
+    "Pull forward until you feel it"
+  ],
+  "chest-and-front-of-shoulder-stretch": [
+    "Hold a pole, palms down, grip wide",
+    "Lift it up and behind your head",
+    "Hold where the chest opens"
+  ],
+  "chest-push-from-3-point-stance": [
+    "Low 3 point stance, ball in front",
+    "Step and pull the ball to the chest",
+    "Push it out hard on the second step"
+  ],
+  "chest-push-multiple-response": [
+    "Kneel tall, ball at the chest",
+    "Push the ball out hard",
+    "Catch and push again fast"
+  ],
+  "chest-push-single-response": [
+    "Kneel tall, ball at the chest",
+    "Explode and push the ball out",
+    "Fall forward onto the hands"
+  ],
+  "chest-push-with-run-release": [
+    "Athletic stance, ball near the legs",
+    "Step and draw the ball to the chest",
+    "Push it out, then sprint"
+  ],
+  "chest-stretch-on-stability-ball": [
+    "Kneel, elbow on the ball",
+    "Sink the chest toward the floor",
+    "Hold where the chest opens"
+  ],
+  "child-s-pose": [
+    "Sit back onto the heels",
+    "Let the arms drag back to the feet",
+    "Forehead down, breathe into the back"
+  ],
+  "chin-to-chest-stretch": [
+    "Sit tall, hands behind the head",
+    "Draw the chin to the chest",
+    "Hold where the neck stretches"
+  ],
+  "chin-up": [
+    "Palms face you, full hang",
+    "Pull the chin over the bar",
+    "Lower all the way down"
+  ],
+  "circus-bell": [
+    "Clean the bell to the shoulder",
+    "Dip and drive it overhead",
+    "Lock out, then lower with control"
+  ],
+  "clean": [
+    "Bar over the mid foot, flat back",
+    "Explode up, then pull under",
+    "Catch it high on the shoulders"
+  ],
+  "clean-and-jerk": [
+    "Clean it to the front rack",
+    "Dip and drive the bar overhead",
+    "Split under and lock out"
+  ],
+  "clean-and-press": [
+    "Clean the bar to the shoulders",
+    "Press straight overhead",
+    "Lower to the shoulders, then down"
+  ],
+  "clean-deadlift": [
+    "Hips low, chest up",
+    "Push the floor away",
+    "Keep the bar against the legs"
+  ],
+  "clean-from-blocks": [
+    "Bar on the blocks, hips set",
+    "Explode up and pull under",
+    "Catch it in the front rack"
+  ],
+  "clean-pull": [
+    "Bar over the mid foot",
+    "Drive the legs, then shrug hard",
+    "Finish tall on the toes"
+  ],
+  "clean-shrug": [
+    "Bar at mid thigh, slight lean",
+    "Shrug hard to the ears",
+    "Keep it fast, don't overload"
+  ],
+  "clock-push-up": [
+    "Push-up position, body straight",
+    "Step around a quarter each rep",
+    "Keep the body in one line"
+  ],
+  "close-grip-barbell-bench-press": [
+    "Hands shoulder width, blades back",
+    "Elbows tuck as you lower",
+    "Press up with the triceps"
+  ],
+  "close-grip-dumbbell-press": [
+    "Shoulders across the bench, hips low",
+    "Hold the bell over the chest",
+    "Lower and press with the elbows in"
+  ],
+  "close-grip-ez-bar-curl": [
+    "Narrow grip, elbows at sides",
+    "Curl without swinging",
+    "Lower to straight arms"
+  ],
+  "close-grip-ez-bar-curl-with-band": [
+    "Narrow grip, band under the feet",
+    "Curl hard through the band",
+    "Lower slow, elbows still"
+  ],
+  "close-grip-ez-bar-press": [
+    "Narrow grip, elbows tucked",
+    "Lower to the lower chest",
+    "Press up to lockout"
+  ],
+  "close-grip-front-lat-pulldown": [
+    "Narrow grip, chest up",
+    "Pull the bar to the upper chest",
+    "Let the arms rise all the way"
+  ],
+  "close-grip-push-up-off-of-a-dumbbell": [
+    "Hands on the bell, body straight",
+    "Lower the chest to the bell",
+    "Elbows tuck, press up"
+  ],
+  "close-grip-standing-barbell-curl": [
+    "Narrow grip, elbows at sides",
+    "Curl to the shoulders",
+    "Lower all the way"
+  ],
+  "cocoons": [
+    "Lie flat, arms overhead",
+    "Pull the knees and arms in together",
+    "Extend back out slowly"
+  ],
+  "conan-s-wheel": [
+    "Bar in the crook of the arms",
+    "Walk the circle in short steps",
+    "Stay upright, brace hard"
+  ],
+  "concentration-curls": [
+    "Elbow against the inner thigh",
+    "Curl to the shoulder",
+    "Lower all the way down"
+  ],
+  "cross-body-crunch": [
+    "Hands behind the head",
+    "Bring elbow toward opposite knee",
+    "Lower slow, switch sides"
+  ],
+  "cross-body-hammer-curl": [
+    "Palms in, arms at sides",
+    "Curl across to the opposite shoulder",
+    "Lower under control"
+  ],
+  "cross-over-with-bands": [
+    "Band behind the back, arms wide",
+    "Bring the hands together in front",
+    "Open back slow"
+  ],
+  "crossover-reverse-lunge": [
+    "Step back into a lunge",
+    "Rotate the torso over the front leg",
+    "Pause, then return to stand"
+  ],
+  "crucifix": [
+    "Arms straight out to the sides",
+    "Hold the weight level",
+    "Stay tall, don't shrug"
+  ],
+  "crunch-hands-overhead": [
+    "Lie flat, arms overhead",
+    "Curl the shoulders up",
+    "Lower slow, arms stay long"
+  ],
+  "crunch-legs-on-exercise-ball": [
+    "Feet on the ball, knees at 90",
+    "Curl the shoulders up",
+    "Lower slow, keep tension"
+  ],
+  "crunches": [
+    "Knees bent, feet flat",
+    "Curl the ribs toward the hips",
+    "Lower slow, chin off the chest"
+  ],
+  "cuban-press": [
+    "Upper arms out, elbows at 90",
+    "Rotate the hands up",
+    "Press overhead, then reverse"
+  ],
+  "dancer-s-stretch": [
+    "Sit up, cross one leg over",
+    "Arm against the bent knee",
+    "Rotate toward the knee and hold"
+  ],
+  "dead-bug": [
+    "Lower back pressed to the floor",
+    "Reach opposite arm and leg away",
+    "Exhale and return slow"
+  ],
+  "deadlift-with-bands": [
+    "Shins to the bar, flat back",
+    "Push the floor away",
+    "Lock out hard through the band"
+  ],
+  "deadlift-with-chains": [
+    "Shins to the bar, flat back",
+    "Push the floor away",
+    "Finish tall as the chains lift"
+  ],
+  "decline-barbell-bench-press": [
+    "Feet locked, blades back",
+    "Lower to the lower chest",
+    "Press straight up"
+  ],
+  "decline-close-grip-bench-to-skull-crusher": [
+    "Narrow grip, decline bench",
+    "Press, then lower to the forehead",
+    "Extend the elbows to finish"
+  ],
+  "decline-crunch": [
+    "Feet locked, back on the bench",
+    "Curl the chest to the knees",
+    "Lower slow, keep tension"
+  ],
+  "decline-dumbbell-bench-press": [
+    "Feet locked, bells at the chest",
+    "Press up and together",
+    "Lower slow to the chest"
+  ],
+  "decline-dumbbell-flyes": [
+    "Slight bend in the elbows",
+    "Open the arms wide",
+    "Hug them back together"
+  ],
+  "decline-dumbbell-triceps-extension": [
+    "Arms up over the chest",
+    "Bend at the elbows only",
+    "Extend fully, squeeze"
+  ],
+  "decline-ez-bar-triceps-extension": [
+    "Arms up over the chest",
+    "Lower the bar to the forehead",
+    "Extend the arms back up"
+  ],
+  "decline-oblique-crunch": [
+    "Feet locked, torso raised partway",
+    "One hand by the head, one on the thigh",
+    "Twist up, then lower slow"
+  ],
+  "decline-push-up": [
+    "Feet on the bench, body straight",
+    "Lower the chest to the floor",
+    "Press up, hips stay level"
+  ],
+  "decline-reverse-crunch": [
+    "Grip the top of the bench",
+    "Legs together, held off the bench",
+    "Lift with the abs, lower slow"
+  ],
+  "decline-smith-press": [
+    "Wide grip, bar over the chest",
+    "Lower to the lower chest",
+    "Press to lockout"
+  ],
+  "deficit-deadlift": [
+    "Stand on the plate, flat back",
+    "Push the floor away",
+    "Hips and chest rise together"
+  ],
+  "depth-jump-leap": [
+    "Step off the low box",
+    "Land and leap onto the high box",
+    "Spend little time on the ground"
+  ],
+  "dip-machine": [
+    "Sit tall, handles at the sides",
+    "Push down to straight arms",
+    "Return slow to 90"
+  ],
+  "dips-chest-version": [
+    "Lean forward, elbows flare",
+    "Lower until the chest stretches",
+    "Press up to lockout"
+  ],
+  "dips-triceps-version": [
+    "Stay upright, elbows tucked",
+    "Lower until the elbows hit 90",
+    "Press up to lockout"
+  ],
+  "donkey-calf-raises": [
+    "Hips under the pad, balls of feet up",
+    "Rise high onto the toes",
+    "Lower to a deep stretch"
+  ],
+  "double-kettlebell-alternating-hang-clean": [
+    "Bells hang between the legs",
+    "Snap the hips, clean one bell",
+    "Let it roll, then switch"
+  ],
+  "double-kettlebell-jerk": [
+    "Bells in the rack, elbows down",
+    "Dip, drive, drop under",
+    "Lock out, then stand up"
+  ],
+  "double-kettlebell-push-press": [
+    "Bells in the rack",
+    "Dip and drive with the legs",
+    "Press to lockout overhead"
+  ],
+  "double-kettlebell-snatch": [
+    "Hike both bells back",
+    "Snap the hips, punch overhead",
+    "Lock out, bells behind the wrists"
+  ],
+  "double-kettlebell-windmill": [
+    "One bell overhead, one low",
+    "Push the hip out, hinge sideways",
+    "Eyes on the top bell, rise slow"
+  ],
+  "double-leg-butt-kick": [
+    "Jump straight up",
+    "Kick the heels to the glutes",
+    "Land soft and go again"
+  ],
+  "downward-facing-balance": [
+    "Lie face down on the ball",
+    "Walk the hands out on the floor",
+    "Lift the legs, elbows and knees straight"
+  ],
+  "drag-curl": [
+    "Bar against the thighs",
+    "Drag it up the body, elbows back",
+    "Lower the same path"
+  ],
+  "drop-push": [
+    "Hands on the boxes, body straight",
+    "Drop between them and catch",
+    "Push back up explosively"
+  ],
+  "dumbbell-alternate-bicep-curl": [
+    "Palms face the thighs, elbows pinned",
+    "Turn the palm up as you curl",
+    "Lower all the way down"
+  ],
+  "dumbbell-bench-press": [
+    "Blades back, bells at the chest",
+    "Press up and together",
+    "Lower slow to a stretch"
+  ],
+  "dumbbell-bench-press-with-neutral-grip": [
+    "Palms face in, blades back",
+    "Press straight up",
+    "Lower to the chest slowly"
+  ],
+  "dumbbell-clean": [
+    "Bells to the floor, hips back",
+    "Explode up and catch at the shoulders",
+    "Absorb with soft knees"
+  ],
+  "dumbbell-floor-press": [
+    "Lie flat, bells pressed up",
+    "Lower until the upper arms touch",
+    "Press back up"
+  ],
+  "dumbbell-flyes": [
+    "Slight bend in the elbows",
+    "Open wide to a stretch",
+    "Hug the bells back together"
+  ],
+  "dumbbell-incline-row": [
+    "Chest on the incline, palms in",
+    "Row the bells to your sides",
+    "Lower to a full hang"
+  ],
+  "dumbbell-incline-shoulder-raise": [
+    "Arms locked over the shoulders",
+    "Push the shoulders up",
+    "Let the blades sink back"
+  ],
+  "dumbbell-lunges": [
+    "Bells at sides, chest tall",
+    "Step and drop the back knee",
+    "Push through the front heel"
+  ],
+  "dumbbell-lying-one-arm-rear-lateral-raise": [
+    "Chest down on a low incline",
+    "Raise the arm out to the side",
+    "Lower slow"
+  ],
+  "dumbbell-lying-pronation": [
+    "Face down, elbow bent to 90",
+    "Rotate the palm down",
+    "Return slow"
+  ],
+  "dumbbell-lying-rear-lateral-raise": [
+    "Chest on the bench, arms hang",
+    "Raise the bells out wide",
+    "Lower slow, no shrugging"
+  ],
+  "dumbbell-lying-supination": [
+    "Lie on your side, elbow at 90",
+    "Rotate the palm up",
+    "Return slow"
+  ],
+  "dumbbell-one-arm-shoulder-press": [
+    "Bell at the shoulder, brace",
+    "Press straight overhead",
+    "Lower slow, no leaning"
+  ],
+  "dumbbell-one-arm-triceps-extension": [
+    "Arm straight overhead",
+    "Lower the bell behind the head",
+    "Extend fully, elbow still"
+  ],
+  "dumbbell-one-arm-upright-row": [
+    "Bell in front of the thigh",
+    "Pull up with the elbow leading",
+    "Lower slow"
+  ],
+  "dumbbell-prone-incline-curl": [
+    "Chest on the incline, arms hang",
+    "Curl, elbows stay down",
+    "Lower to a full stretch"
+  ],
+  "dumbbell-raise": [
+    "Bells at the sides, palms back",
+    "Raise out to shoulder height",
+    "Lower slow, no swinging"
+  ],
+  "dumbbell-rear-lunge": [
+    "Bells at sides, stand tall",
+    "Step back, back knee drops",
+    "Drive through the front heel"
+  ],
+  "dumbbell-scaption": [
+    "Thumbs up, arms angled forward",
+    "Raise to shoulder height",
+    "Lower slow, no shrugging"
+  ],
+  "dumbbell-seated-box-jump": [
+    "Sit on the bench, bell at the chest",
+    "Lean forward and jump onto the box",
+    "Land soft and stick it"
+  ],
+  "dumbbell-seated-one-leg-calf-raise": [
+    "Bell on the thigh above the knee",
+    "Raise the heel high",
+    "Lower to a deep stretch"
+  ],
+  "dumbbell-shoulder-press": [
+    "Bells at shoulder height",
+    "Press up without arching",
+    "Lower slow to the shoulders"
+  ],
+  "dumbbell-shrug": [
+    "Arms long, bells at sides",
+    "Shrug the shoulders to the ears",
+    "Pause, then lower slow"
+  ],
+  "dumbbell-side-bend": [
+    "Bell in one hand, other on the waist",
+    "Bend only at the waist",
+    "Return up with the obliques"
+  ],
+  "dumbbell-squat": [
+    "Bells at sides, chest up",
+    "Sit between your heels",
+    "Drive up through the whole foot"
+  ],
+  "dumbbell-squat-to-a-bench": [
+    "Bells at sides, brace",
+    "Sit back to touch the bench",
+    "Stand without bouncing"
+  ],
+  "dumbbell-step-ups": [
+    "Whole foot on the box",
+    "Drive through the front heel",
+    "Step down with control"
+  ],
+  "dumbbell-tricep-extension-pronated-grip": [
+    "Arms up, palms face forward",
+    "Bend at the elbows only",
+    "Extend fully, elbows tucked"
+  ],
+  "dynamic-back-stretch": [
+    "Stand tall, arms forward",
+    "Swing the arms through a full range",
+    "Move smooth and controlled"
+  ],
+  "dynamic-chest-stretch": [
+    "Arms out in front",
+    "Swing them back to open the chest",
+    "Swing forward with control"
+  ],
+  "elbow-circles": [
+    "Hands on the shoulders, elbows out",
+    "Draw slow circles with the elbows",
+    "Keep the elbows at shoulder height"
+  ],
+  "elbow-to-knee": [
+    "Cross one leg over the bent knee",
+    "Hands behind the head",
+    "Twist the elbow to the raised knee"
+  ],
+  "elbows-back": [
+    "Hands on the lower back",
+    "Draw the elbows together",
+    "Hold where the chest opens"
+  ],
+  "elevated-back-lunge": [
+    "Bar on the back, feet on the platform",
+    "Step back down and drop the knee",
+    "Drive through the front heel"
+  ],
+  "elevated-cable-rows": [
+    "Sit tall, arms long",
+    "Row the handle to the waist",
+    "Return slow to a stretch"
+  ],
+  "elliptical-trainer": [
+    "Stand tall on the pedals",
+    "Smooth, steady stride",
+    "Light hands, push through the heels"
+  ],
+  "exercise-ball-crunch": [
+    "Ball under the lower back",
+    "Curl the ribs up",
+    "Lower to a stretch over the ball"
+  ],
+  "exercise-ball-pull-in": [
+    "Plank, shins on the ball",
+    "Pull the knees to the chest",
+    "Roll back out slow"
+  ],
+  "extended-range-one-arm-kettlebell-floor-press": [
+    "Lie back, same side knee bent across",
+    "Press the bell up and across",
+    "Lower under control"
+  ],
+  "external-rotation": [
+    "Lie on your side, elbow at 90",
+    "Rotate the hand up",
+    "Return slow"
+  ],
+  "external-rotation-with-band": [
+    "Elbow tucked to the side",
+    "Rotate the band out",
+    "Return slow, elbow stays put"
+  ],
+  "external-rotation-with-cable": [
+    "Elbow at 90, tucked to the side",
+    "Rotate the handle out",
+    "Return slow"
+  ],
+  "ez-bar-curl": [
+    "Grip the angled handles",
+    "Curl, elbows at sides",
+    "Lower all the way"
+  ],
+  "ez-bar-skullcrusher": [
+    "Arms up over the chest",
+    "Lower the bar to the forehead",
+    "Extend, elbows stay in"
+  ],
+  "face-pull": [
+    "Rope on a high pulley",
+    "Pull it toward your face",
+    "Upper arms level, hands apart"
+  ],
+  "farmer-s-walk": [
+    "Stand tall, shoulders back",
+    "Grip hard",
+    "Short, quick steps"
+  ],
+  "fast-skipping": [
+    "Skip on the balls of the feet",
+    "Drive the knees and arms",
+    "Stay quick and light"
+  ],
+  "finger-curls": [
+    "Bar in the fingertips",
+    "Curl the fingers closed",
+    "Let the bar roll back down"
+  ],
+  "flat-bench-cable-flyes": [
+    "Lie flat, cables wide",
+    "Sweep the hands together up top",
+    "Open slow to a stretch"
+  ],
+  "flat-bench-leg-pull-in": [
+    "Lie back, legs straight off the end",
+    "Pull the knees to the chest",
+    "Extend the legs slowly"
+  ],
+  "flat-bench-lying-leg-raise": [
+    "Lie flat, grip the bench",
+    "Raise straight legs up",
+    "Lower slow, back stays down"
+  ],
+  "flexor-incline-dumbbell-curls": [
+    "Sit back on the incline",
+    "Keep the wrists bent back",
+    "Lower to a full stretch"
+  ],
+  "floor-glute-ham-raise": [
+    "Kneel tall, feet held down",
+    "Lower forward slowly",
+    "Pull back up with the hamstrings"
+  ],
+  "floor-press": [
+    "Lie flat, bar over the chest",
+    "Lower until the elbows touch",
+    "Press back up"
+  ],
+  "floor-press-with-chains": [
+    "Lie flat, chains on the bar",
+    "Lower until the elbows touch",
+    "Drive up as the chains lift"
+  ],
+  "flutter-kicks": [
+    "Face down, hips on the bench edge",
+    "Legs straight, level with the hips",
+    "Small, fast kicks"
+  ],
+  "foot-smr": [
+    "Sit, roller under the arch",
+    "Press down and roll slowly",
+    "Pause on tight spots"
+  ],
+  "forward-drag-with-press": [
+    "Straps in hand, lean forward",
+    "Step and press the arms out",
+    "Return and step again"
+  ],
+  "frankenstein-squat": [
+    "Arms straight out in front",
+    "Squat with the bar on the shoulders",
+    "Stay upright, drive up"
+  ],
+  "freehand-jump-squat": [
+    "Feet shoulder width",
+    "Squat, then jump high",
+    "Land soft into the next one"
+  ],
+  "frog-hops": [
+    "Hands behind the head, squat low",
+    "Jump forward, not high",
+    "Absorb the landing and go again"
+  ],
+  "frog-sit-ups": [
+    "Soles together, knees out",
+    "Curl up toward the feet",
+    "Lower slow"
+  ],
+  "front-barbell-squat": [
+    "Bar on the front shoulders, elbows high",
+    "Sit straight down",
+    "Drive up, chest stays tall"
+  ],
+  "front-barbell-squat-to-a-bench": [
+    "Bar in the front rack, elbows high",
+    "Sit back to touch the bench",
+    "Stand without bouncing"
+  ],
+  "front-box-jump": [
+    "Arms back, hips back",
+    "Jump onto the box",
+    "Land soft, full foot on top"
+  ],
+  "front-cable-raise": [
+    "Face away, handle in front of the thigh",
+    "Raise to shoulder height",
+    "Lower slow"
+  ],
+  "front-cone-hops-or-hurdle-hops": [
+    "Feet shoulder width, arms ready",
+    "Swing the arms, hop each cone",
+    "Land light, stay quick"
+  ],
+  "front-dumbbell-raise": [
+    "Bells in front of the thighs",
+    "Raise to shoulder height",
+    "Lower slow, no swinging"
+  ],
+  "front-incline-dumbbell-raise": [
+    "Sit back, arms straight, palms down",
+    "Raise the bells up in front",
+    "Lower slow"
+  ],
+  "front-leg-raises": [
+    "Hold a chair, stand tall",
+    "Swing the straight leg forward",
+    "Let it swing back as far as you can"
+  ],
+  "front-plate-raise": [
+    "Hold the plate at nine and three",
+    "Raise a little above shoulder level",
+    "Lower slowly, no swinging"
+  ],
+  "front-raise-and-pullover": [
+    "Lie back, bar over the thighs",
+    "Arc the bar up and behind the head",
+    "Pull it back over to the thighs"
+  ],
+  "front-squat-clean-grip": [
+    "Elbows high, bar on the shoulders",
+    "Sit straight down between the heels",
+    "Drive up with the chest tall"
+  ],
+  "front-squats-with-two-kettlebells": [
+    "Bells in the rack, elbows tucked",
+    "Sit down between the heels",
+    "Chest up, drive the floor away"
+  ],
+  "front-two-dumbbell-raise": [
+    "Bells in front of the thighs",
+    "Lift just above parallel, palms down",
+    "Lower slowly, no swinging"
+  ],
+  "full-range-of-motion-lat-pulldown": [
+    "Cross the arms, palms forward",
+    "Pull down in a wide arc",
+    "Turn the palms to face at the bottom"
+  ],
+  "gironda-sternum-chins": [
+    "Underhand grip, chest out, lean back",
+    "Pull until the collarbone passes the bar",
+    "Lower to a full hang"
+  ],
+  "glute-ham-raise": [
+    "Feet on the plate, knees behind the pad",
+    "Keep the back arched",
+    "Curl up until the body is upright"
+  ],
+  "glute-kickback": [
+    "Knees bent to 90, arms shoulder width",
+    "Lift until the thigh lines up with the back",
+    "Squeeze the glute at the top"
+  ],
+  "goblet-squat": [
+    "Hold the bell at the chest",
+    "Elbows inside the knees at the bottom",
+    "Drive up through the whole foot"
+  ],
+  "good-morning": [
+    "Bar on the upper back, soft knees",
+    "Push the hips back, flat back",
+    "Stand by driving the hips forward"
+  ],
+  "good-morning-off-pins": [
+    "Set up under the bar on the pins",
+    "Brace, then drive the hips through",
+    "Lower back to the pins under control"
+  ],
+  "gorilla-chin-crunch": [
+    "Hang with knees bent",
+    "Pull up and curl knees to the chest",
+    "Lower to a full hang"
+  ],
+  "groin-and-back-stretch": [
+    "Feet together, hands behind the head",
+    "Curl down, elbows inside the thighs",
+    "Return with a straight back"
+  ],
+  "groiners": [
+    "Start in a push-up position",
+    "Jump both feet up beside the hands",
+    "Keep the head up, then jump back"
+  ],
+  "hack-squat": [
+    "Back flat on the pad",
+    "Lower until thighs are parallel",
+    "Push through the heels to stand"
+  ],
+  "hammer-curls": [
+    "Palms face each other",
+    "Elbows pinned to your sides",
+    "Lower all the way down"
+  ],
+  "hammer-grip-incline-db-bench-press": [
+    "Palms face each other",
+    "Lower to the sides of the chest",
+    "Press up to lockout"
+  ],
+  "hamstring-smr": [
+    "Roller under the hamstrings",
+    "Roll slowly from knee to hip",
+    "Pause on tender spots"
+  ],
+  "hamstring-stretch": [
+    "Lie back, belt over the ball of the foot",
+    "Leg straight up, hip at 90",
+    "Hold where the hamstrings pull"
+  ],
+  "handstand-push-ups": [
+    "Hands shoulder width, back to the wall",
+    "Lower slowly until the head nearly touches",
+    "Press back to straight arms"
+  ],
+  "hang-clean": [
+    "Bar at the thighs, hips back",
+    "Jump and shrug the bar up",
+    "Elbows fast into the catch"
+  ],
+  "hang-clean-below-the-knees": [
+    "Bar below the knees, back flat",
+    "Sweep it in and extend hard",
+    "Elbows fast into the catch"
+  ],
+  "hang-snatch": [
+    "Wide grip, bar at the hips",
+    "Extend hard, keep it close",
+    "Pull under into the catch"
+  ],
+  "hang-snatch-below-knees": [
+    "Wide grip, bar just below the knees",
+    "Extend hard, keep it close",
+    "Pull under into the catch"
+  ],
+  "hanging-bar-good-morning": [
+    "Start bent over, bar across the back",
+    "Drive the hips through to stand",
+    "Lower back to near parallel"
+  ],
+  "hanging-leg-raise": [
+    "Hang still, no swing",
+    "Raise the legs with the abs",
+    "Lower slowly"
+  ],
+  "hanging-pike": [
+    "Knees bent, thighs level",
+    "Pull the shins up to the bar",
+    "Lower under control"
+  ],
+  "heaving-snatch-balance": [
+    "Bar on the back, snatch grip",
+    "Small dip, push the bar up",
+    "Drop under into a deep squat"
+  ],
+  "heavy-bag-thrust": [
+    "Staggered stance, hand on the bag",
+    "Twist and drive the bag away",
+    "Receive it as it swings back"
+  ],
+  "high-cable-curls": [
+    "Arms out level with the shoulders",
+    "Curl the handles toward the ears",
+    "Keep the upper arms still"
+  ],
+  "hip-circles-prone": [
+    "On hands and knees",
+    "Lift one knee out to the side",
+    "Draw slow circles with the hip"
+  ],
+  "hip-extension-with-bands": [
+    "Face the post and hold on",
+    "Move the leg back, knee straight",
+    "Return with control"
+  ],
+  "hip-flexion-with-band": [
+    "Face away from the post",
+    "Raise the knee to 90 and pause",
+    "Return with control"
+  ],
+  "hip-lift-with-band": [
+    "Band over the hips, feet flat",
+    "Drive the hips up",
+    "Squeeze the glutes at the top"
+  ],
+  "hug-a-ball": [
+    "Straddle the ball, hips low",
+    "Hug your arms around it",
+    "Feet flat, knees over the ankles"
+  ],
+  "hug-knees-to-chest": [
+    "Lie on your back",
+    "Hold under the knees, not over",
+    "Pull them toward the shoulders"
+  ],
+  "hurdle-hops": [
+    "Feet hip width, arms ready",
+    "Jump the hurdle, knees up",
+    "Land soft and go again"
+  ],
+  "hyperextensions-back-extensions": [
+    "Hips on the pad, feet locked",
+    "Lower with a flat back",
+    "Rise until the body is straight"
+  ],
+  "hyperextensions-with-no-hyperextension-bench": [
+    "Partner holds the ankles",
+    "Lower with a flat back",
+    "Rise until the body is straight"
+  ],
+  "iliotibial-tract-smr": [
+    "Lie on the roller on your side",
+    "Roll from hip to knee slowly",
+    "Pause on tender spots"
+  ],
+  "inchworm": [
+    "Fold down, hands to the floor",
+    "Walk the hands out to a plank",
+    "Walk the feet in to the hands"
+  ],
+  "incline-barbell-triceps-extension": [
+    "Arms straight over the shoulders",
+    "Bend at the elbows only",
+    "Extend back to lockout"
+  ],
+  "incline-bench-pull": [
+    "Chest on the bench, palms down, elbows out",
+    "Pull the upper arms up to back level",
+    "Lower to a full hang"
+  ],
+  "incline-cable-chest-press": [
+    "Sit tall, elbows bent to 90",
+    "Press the handles together in front",
+    "Keep the shoulder blades back"
+  ],
+  "incline-cable-flye": [
+    "Start with hands together over the face",
+    "Open wide in an arc to a stretch",
+    "Slight elbow bend throughout"
+  ],
+  "incline-dumbbell-bench-with-palms-facing-in": [
+    "Palms face each other",
+    "Lower to the sides of the chest",
+    "Press up to lockout"
+  ],
+  "incline-dumbbell-curl": [
+    "Arms hang straight down",
+    "Curl without moving the elbows",
+    "Lower to a full stretch"
+  ],
+  "incline-dumbbell-flyes": [
+    "Pinkies together over the chest",
+    "Lower wide, turning the palms to face",
+    "Slight elbow bend throughout"
+  ],
+  "incline-dumbbell-flyes-with-a-twist": [
+    "Pinkies together over the chest",
+    "Open wide as the palms turn in",
+    "Return and turn the pinkies together"
+  ],
+  "incline-dumbbell-press": [
+    "Shoulder blades pinned to the bench",
+    "Lower to the upper chest",
+    "Press up to lockout"
+  ],
+  "incline-hammer-curls": [
+    "Arms hang, palms face in",
+    "Curl without moving the elbows",
+    "Lower to a full stretch"
+  ],
+  "incline-inner-biceps-curl": [
+    "Arms hang, palms turned out",
+    "Curl out toward the shoulders",
+    "Lower to a full stretch"
+  ],
+  "incline-push-up": [
+    "Hands on the bench, body straight",
+    "Lower the chest to the edge",
+    "Push the bench away"
+  ],
+  "incline-push-up-close-grip": [
+    "Hands together on the bar",
+    "Lower the chest to the bar",
+    "Press back to straight arms"
+  ],
+  "incline-push-up-depth-jump": [
+    "Feet on the box, hands inside the steps",
+    "Lower, then push off the floor",
+    "Land on the steps, elbows soft"
+  ],
+  "incline-push-up-medium": [
+    "Hands shoulder width on the bar",
+    "Lower the chest to the bar",
+    "Press back to straight arms"
+  ],
+  "incline-push-up-reverse-grip": [
+    "Palms up, hands shoulder width",
+    "Lower the chest to the bar",
+    "Press back to straight arms"
+  ],
+  "incline-push-up-wide": [
+    "Hands wide on the bar",
+    "Lower the chest to the bar",
+    "Press back to straight arms"
+  ],
+  "intermediate-groin-stretch": [
+    "Lie back, belt around one foot",
+    "Swing that leg out to the side",
+    "Pull gently, feel the inner thigh"
+  ],
+  "intermediate-hip-flexor-and-quad-stretch": [
+    "Lie face down, belt around one foot",
+    "Pull until the knee lifts off the floor",
+    "Feel it in the hip flexor and quad"
+  ],
+  "internal-rotation-with-band": [
+    "Elbow at your side, bent to 90",
+    "Turn the hand in across the belly",
+    "Return slowly"
+  ],
+  "inverted-row": [
+    "Body straight under the bar",
+    "Pull the chest to the bar",
+    "Lower to straight arms"
+  ],
+  "inverted-row-with-straps": [
+    "Lean back, body in one line",
+    "Pull the chest to the handles",
+    "Lower to straight arms"
+  ],
+  "iron-cross": [
+    "Bells at the thighs, arms straight",
+    "Raise front and side to shoulder height",
+    "Lower with control"
+  ],
+  "iron-crosses-stretch": [
+    "Lie face down, arms out wide",
+    "Swing one heel across to the other hand",
+    "Keep the chest down"
+  ],
+  "isometric-chest-squeezes": [
+    "Press the palms together hard",
+    "Elbows up at chest height",
+    "Breathe and hold the squeeze"
+  ],
+  "isometric-neck-exercise-front-and-back": [
+    "Both hands on the front of the head",
+    "Push into the hands, head still",
+    "Breathe and hold, then switch"
+  ],
+  "isometric-neck-exercise-sides": [
+    "Hand on the side of the head",
+    "Push the head into the hand",
+    "Keep the head still and hold"
+  ],
+  "isometric-wipers": [
+    "Hands wide in a push-up position",
+    "Shift your weight over one hand",
+    "Hold low, then shift across"
+  ],
+  "it-band-and-glute-stretch": [
+    "Lie back, belt around one foot",
+    "Swing the straight leg across",
+    "Pull the toes up toward you"
+  ],
+  "jackknife-sit-up": [
+    "Lie flat, arms overhead",
+    "Lift arms and legs to meet",
+    "Lower both slowly"
+  ],
+  "janda-sit-up": [
+    "Squeeze glutes and hamstrings first",
+    "Rise slowly over three to six seconds",
+    "Lower with control"
+  ],
+  "jefferson-squats": [
+    "Straddle the bar, one hand front one back",
+    "Squat down with a tall chest",
+    "Stand through the whole foot"
+  ],
+  "jerk-balance": [
+    "Bar in the rack, split stance",
+    "Dip, drive, and step the front foot",
+    "Lock out overhead"
+  ],
+  "jerk-dip-squat": [
+    "Bar in the rack, torso vertical",
+    "Dip the knees, hips stay put",
+    "Drive up hard through the feet"
+  ],
+  "jm-press": [
+    "Close grip, elbows forward",
+    "Lower the bar toward the chin",
+    "Press back to lockout"
+  ],
+  "jogging-treadmill": [
+    "Run tall, relaxed shoulders",
+    "Land under the hips",
+    "Hold an easy, steady pace"
+  ],
+  "keg-load": [
+    "Tilt the keg, grab the bottom edge",
+    "Lift it high to the chest",
+    "Extend the hips to load it"
+  ],
+  "kettlebell-arnold-press": [
+    "Bell at the shoulder, palm in",
+    "Rotate as you press overhead",
+    "Lower back to the rack"
+  ],
+  "kettlebell-dead-clean": [
+    "Bell between the feet, hips back",
+    "Pull and let the bell roll over",
+    "Catch soft at the shoulder"
+  ],
+  "kettlebell-figure-8": [
+    "Hinge with a flat back",
+    "Pass the bell around each leg",
+    "Keep the hips steady"
+  ],
+  "kettlebell-hang-clean": [
+    "Bell hangs, hips back",
+    "Snap the hips, pull it in close",
+    "Catch soft at the shoulder"
+  ],
+  "kettlebell-one-legged-deadlift": [
+    "Stand on one leg, soft knee",
+    "Hinge until the body is level",
+    "Drive the hip forward to stand"
+  ],
+  "kettlebell-pass-between-the-legs": [
+    "Hinge with a flat back",
+    "Pass the bell through the legs",
+    "Swap hands smoothly each time"
+  ],
+  "kettlebell-pirate-ships": [
+    "Wide stance, bell hangs at the waist",
+    "Turn and swing it to head height",
+    "Let it drop as you turn across"
+  ],
+  "kettlebell-pistol-squat": [
+    "Bell at the chest, one leg out",
+    "Sit down slowly on one leg",
+    "Drive up through the heel"
+  ],
+  "kettlebell-seated-press": [
+    "Sit tall, bell in the rack",
+    "Press straight overhead",
+    "Lower back to the rack"
+  ],
+  "kettlebell-seesaw-press": [
+    "Bells in the rack",
+    "Press one up as the other lowers",
+    "Keep the torso still"
+  ],
+  "kettlebell-sumo-high-pull": [
+    "Wide stance, bell between the feet",
+    "Drive the hips, pull to the shoulders",
+    "Elbows high, then lower"
+  ],
+  "kettlebell-thruster": [
+    "Bells in the rack",
+    "Squat down, chest tall",
+    "Drive up and press overhead"
+  ],
+  "kettlebell-turkish-get-up-lunge-style": [
+    "Lock the arm, eyes on the bell",
+    "Rise to the elbow, then the hand",
+    "Sweep the leg back to a lunge"
+  ],
+  "kettlebell-turkish-get-up-squat-style": [
+    "Lock the arm, eyes on the bell",
+    "Rise to the hand and lift the hips",
+    "Sit into a squat, then stand"
+  ],
+  "kettlebell-windmill": [
+    "Bell locked overhead",
+    "Push the hip out, slide down the leg",
+    "Keep your eyes on the bell"
+  ],
+  "kipping-muscle-up": [
+    "False grip on the rings",
+    "Swing and pull the rings to the armpits",
+    "Roll forward, press to lockout"
+  ],
+  "knee-across-the-body": [
+    "Lie on your back",
+    "Pull one knee across the body",
+    "Keep both shoulders down"
+  ],
+  "knee-circles": [
+    "Feet together, hands on the knees",
+    "Circle the knees slowly",
+    "Switch direction"
+  ],
+  "knee-hip-raise-on-parallel-bars": [
+    "Forearms on the pads, back to the pad",
+    "Lift straight legs to parallel",
+    "Lower without swinging"
+  ],
+  "knee-tuck-jump": [
+    "Quick dip, then jump",
+    "Tuck the knees to the chest",
+    "Land soft and bounce up"
+  ],
+  "kneeling-arm-drill": [
+    "One knee down, press the front heel",
+    "Swing the arms like a sprint",
+    "Speed up as the hands pass the hip"
+  ],
+  "kneeling-cable-crunch-with-alternating-oblique-twists": [
+    "Rope by the head, hips still",
+    "Crunch down toward one knee",
+    "Alternate sides each rep"
+  ],
+  "kneeling-cable-triceps-extension": [
+    "Head and upper arms on the bench",
+    "Press out until the elbows lock",
+    "Keep the elbows in"
+  ],
+  "kneeling-forearm-stretch": [
+    "Kneel, hands flat, fingers back",
+    "Lean back slowly",
+    "Feel it in the forearms"
+  ],
+  "kneeling-high-pulley-row": [
+    "Kneel, arms extended in front",
+    "Pull the rope to the upper chest",
+    "Elbows out, return slowly"
+  ],
+  "kneeling-hip-flexor": [
+    "Back knee down, tall chest",
+    "Shift your weight forward",
+    "Feel it in the front of the hip"
+  ],
+  "kneeling-jump-squat": [
+    "Kneel with the bar on the back",
+    "Snap the hips to jump to your feet",
+    "Land in a squat, then stand"
+  ],
+  "kneeling-single-arm-high-pulley-row": [
+    "Kneel, arm extended, palm forward",
+    "Pull down, turning the palm to you",
+    "Return slowly"
+  ],
+  "kneeling-squat": [
+    "Kneel with the bar on the back",
+    "Sit back until you touch the calves",
+    "Return the torso upright"
+  ],
+  "landmine-180-s": [
+    "Arms long, bar at shoulder height",
+    "Swing it down to one side",
+    "Turn the hips with it"
+  ],
+  "landmine-linear-jammer": [
+    "Bar end at the shoulder",
+    "Dip, then drive up and press",
+    "Lower back to the shoulder"
+  ],
+  "lateral-bound": [
+    "Load the outside leg",
+    "Bound sideways",
+    "Stick the landing on one leg"
+  ],
+  "lateral-box-jump": [
+    "Stand beside the box",
+    "Jump sideways onto it",
+    "Land soft, step down"
+  ],
+  "lateral-cone-hops": [
+    "Feet together beside the cone",
+    "Hop sideways over it",
+    "Quick, light contacts"
+  ],
+  "lateral-raise-with-bands": [
+    "Stand on the band, soft elbows",
+    "Raise out to shoulder height",
+    "Lower slowly"
+  ],
+  "latissimus-dorsi-smr": [
+    "Roller just behind the armpit",
+    "Shift your weight onto the lat",
+    "Hold on tender spots"
+  ],
+  "leg-extensions": [
+    "Pad on the lower shins",
+    "Kick up to straight legs",
+    "Lower slowly"
+  ],
+  "leg-lift": [
+    "Hold on for balance",
+    "Curl one heel up behind you",
+    "Lower slowly"
+  ],
+  "leg-over-floor-press": [
+    "Lie down, leg over the working side",
+    "Press the bell straight up",
+    "Lower to the floor slowly"
+  ],
+  "leg-press": [
+    "Feet flat, shoulder width",
+    "Lower until knees reach 90",
+    "Press through the heels, soft lockout"
+  ],
+  "leg-pull-in": [
+    "Lie back, hands beside you",
+    "Pull the knees to the chest",
+    "Shins stay level, extend back out"
+  ],
+  "leg-up-hamstring-stretch": [
+    "Other foot flat on the floor",
+    "Straighten the raised leg",
+    "Pull it gently toward your nose"
+  ],
+  "leverage-chest-press": [
+    "Handles at mid chest",
+    "Press out to lockout",
+    "Return slowly to a stretch"
+  ],
+  "leverage-deadlift": [
+    "Hips back, flat back",
+    "Drive the floor away",
+    "Stand tall, then lower slowly"
+  ],
+  "leverage-decline-chest-press": [
+    "Handles at the lower chest",
+    "Press out to lockout",
+    "Return slowly"
+  ],
+  "leverage-high-row": [
+    "Chest on the pad",
+    "Pull elbows down and back",
+    "Return slowly"
+  ],
+  "leverage-incline-chest-press": [
+    "Handles at the upper chest",
+    "Press up to lockout",
+    "Return slowly to a stretch"
+  ],
+  "leverage-iso-row": [
+    "Chest on the pad",
+    "Pull elbows back past the ribs",
+    "Squeeze, then return slowly"
+  ],
+  "leverage-shoulder-press": [
+    "Handles at shoulder height",
+    "Press straight up",
+    "Lower slowly"
+  ],
+  "leverage-shrug": [
+    "Arms straight",
+    "Shrug the shoulders to the ears",
+    "Lower all the way"
+  ],
+  "linear-3-part-start-technique": [
+    "Toe by the ankle, hand on the line",
+    "Head below the hips, weight forward",
+    "Explode out low and fast"
+  ],
+  "linear-acceleration-wall-drill": [
+    "Lean into the wall at 45",
+    "Drive one knee up, then down",
+    "Switch legs as fast as you can"
+  ],
+  "linear-depth-jump": [
+    "Step off the box",
+    "Land soft, hips and knees bent",
+    "Jump straight onto the next box"
+  ],
+  "log-lift": [
+    "Hips back, pull the log to the lap",
+    "Roll it to the chest",
+    "Dip and press overhead"
+  ],
+  "london-bridges": [
+    "Stand on the bar, hold the rope",
+    "Lean back hand over hand",
+    "Body straight, climb back up"
+  ],
+  "looking-at-ceiling": [
+    "Kneel, hands on the heels",
+    "Push the hips forward",
+    "Look up and open the chest"
+  ],
+  "low-cable-crossover": [
+    "Handles low, slight elbow bend",
+    "Sweep up and in to chest height",
+    "Lower slowly"
+  ],
+  "low-cable-triceps-extension": [
+    "Lie face up, upper arms to the ceiling",
+    "Extend the forearms",
+    "Keep the elbows in"
+  ],
+  "low-pulley-row-to-neck": [
+    "Sit tall, arms long",
+    "Pull the handle to the neck",
+    "Elbows high and wide"
+  ],
+  "lower-back-curl": [
+    "Lie face down, arms out wide",
+    "Lift the chest with the low back",
+    "Don't push with the arms"
+  ],
+  "lower-back-smr": [
+    "Roller under the low back",
+    "Shift off the spine to one side",
+    "Hold on tender spots"
+  ],
+  "lunge-pass-through": [
+    "Step back into a lunge",
+    "Pass the bell under the front leg",
+    "Stand and switch sides"
+  ],
+  "lunge-sprint": [
+    "Split stance, bar on the back",
+    "Lower the back knee near the floor",
+    "Jump and switch the legs"
+  ],
+  "lying-bent-leg-groin": [
+    "Soles together, partner holds the knees",
+    "Squeeze the knees together",
+    "Relax as they ease the knees down"
+  ],
+  "lying-cable-curl": [
+    "Lie flat, arms straight",
+    "Curl the bar to the chest",
+    "Lower slowly"
+  ],
+  "lying-cambered-barbell-row": [
+    "Chest on the bench",
+    "Pull the bar up to the chest",
+    "Lower to a full stretch"
+  ],
+  "lying-close-grip-bar-curl-on-high-pulley": [
+    "Lie flat, arms up to the pulley",
+    "Curl the bar to the forehead",
+    "Keep the upper arms still"
+  ],
+  "lying-close-grip-barbell-triceps-extension-behind-the-head": [
+    "Close grip, arms over the chest",
+    "Lower behind the head",
+    "Extend to lockout"
+  ],
+  "lying-close-grip-barbell-triceps-press-to-chin": [
+    "Close grip, elbows in",
+    "Lower the bar to the chin",
+    "Press back to lockout"
+  ],
+  "lying-crossover": [
+    "Cross the bent knee over the body",
+    "Push the knee up against the partner",
+    "Relax as they deepen the stretch"
+  ],
+  "lying-dumbbell-tricep-extension": [
+    "Arms straight up, palms in",
+    "Lower the bells beside the ears",
+    "Extend back to lockout"
+  ],
+  "lying-face-down-plate-neck-resistance": [
+    "Shoulders just past the bench end",
+    "Lower the head slowly",
+    "Raise it back up"
+  ],
+  "lying-face-up-plate-neck-resistance": [
+    "Shoulders just past the bench end",
+    "Lower the head back slowly",
+    "Raise it back up"
+  ],
+  "lying-glute": [
+    "Foot over the opposite hip",
+    "Push the leg against the partner",
+    "Relax as they deepen the stretch"
+  ],
+  "lying-hamstring": [
+    "Partner holds the raised leg",
+    "Try to bend the knee against them",
+    "Relax as they push the leg further"
+  ],
+  "lying-high-bench-barbell-curl": [
+    "Chest on the bench, arms hang",
+    "Curl the bar up",
+    "Lower to a full stretch"
+  ],
+  "lying-leg-curls": [
+    "Hips pressed into the pad",
+    "Curl the heels to the glutes",
+    "Lower slowly"
+  ],
+  "lying-machine-squat": [
+    "Back flat on the pad",
+    "Lower until thighs are parallel",
+    "Drive through the heels"
+  ],
+  "lying-one-arm-lateral-raise": [
+    "Lie on your side, bell in front",
+    "Raise to vertical",
+    "Lower slowly"
+  ],
+  "lying-prone-quadriceps": [
+    "Partner holds the knee and ankle",
+    "Try to straighten the knee",
+    "Relax as they press the heel down"
+  ],
+  "lying-rear-delt-raise": [
+    "Chest on the bench, palms in",
+    "Raise out to shoulder height",
+    "Lower slowly"
+  ],
+  "lying-supine-dumbbell-curl": [
+    "Lie back, arms hang off the bench",
+    "Curl without moving the elbows",
+    "Lower to a full stretch"
+  ],
+  "lying-t-bar-row": [
+    "Chest on the pad",
+    "Pull the handles to the chest",
+    "Lower to a full stretch"
+  ],
+  "lying-triceps-press": [
+    "Arms straight over the chest",
+    "Lower the bar to the forehead",
+    "Extend back to lockout"
+  ],
+  "machine-bench-press": [
+    "Handles at chest level",
+    "Press out to lockout",
+    "Return slowly"
+  ],
+  "machine-bicep-curl": [
+    "Upper arms flat on the pad",
+    "Curl the handles up",
+    "Lower slowly"
+  ],
+  "machine-preacher-curls": [
+    "Arms flat on the pad",
+    "Curl up and squeeze",
+    "Lower to almost straight"
+  ],
+  "machine-shoulder-military-press": [
+    "Handles at shoulder height",
+    "Press straight up",
+    "Lower slowly"
+  ],
+  "machine-triceps-extension": [
+    "Elbows on the pad",
+    "Push down to straight arms",
+    "Return slowly"
+  ],
+  "medicine-ball-chest-pass": [
+    "Ball at the chest",
+    "Step and push it out hard",
+    "Follow through with the arms"
+  ],
+  "medicine-ball-full-twist": [
+    "Stand back to back with a partner",
+    "Turn the hips and shoulders together",
+    "Pass the ball and twist back"
+  ],
+  "medicine-ball-scoop-throw": [
+    "Semi squat, ball near the feet",
+    "Jump and swing it overhead",
+    "Release at the top, throw behind"
+  ],
+  "middle-back-shrug": [
+    "Chest on the incline bench",
+    "Squeeze the shoulder blades together",
+    "Lower slowly"
+  ],
+  "middle-back-stretch": [
+    "Feet shoulder width, hands on hips",
+    "Twist at the waist",
+    "Hold, then twist the other way"
+  ],
+  "mixed-grip-chin": [
+    "One palm in, one palm out",
+    "Pull the chest to the bar",
+    "Lower to a full hang"
+  ],
+  "monster-walk": [
+    "Bands at the ankles and knees",
+    "Take short steps forward",
+    "Walk back the same way"
+  ],
+  "mountain-climbers": [
+    "Hands under shoulders",
+    "Drive the knees in fast",
+    "Keep the hips low"
+  ],
+  "moving-claw-series": [
+    "Run tall",
+    "Kick the heel toward the glutes",
+    "Attack the ground on each step"
+  ],
+  "muscle-snatch": [
+    "Wide grip, bar close",
+    "Extend and pull high",
+    "Press up without dropping under"
+  ],
+  "muscle-up": [
+    "False grip on the rings",
+    "Pull the rings to the armpits",
+    "Roll forward, press to lockout"
+  ],
+  "narrow-stance-hack-squats": [
+    "Feet close on the platform",
+    "Lower until thighs are parallel",
+    "Drive through the heels"
+  ],
+  "narrow-stance-leg-press": [
+    "Feet close on the platform",
+    "Lower until knees reach 90",
+    "Press through the heels"
+  ],
+  "narrow-stance-squats": [
+    "Feet close, bar on the back",
+    "Sit straight down, chest up",
+    "Drive up through the heels"
+  ],
+  "natural-glute-ham-raise": [
+    "Kneel, ankles anchored",
+    "Lower forward slowly, hips straight",
+    "Pull back with the hamstrings"
+  ],
+  "neck-press": [
+    "Medium grip, bar over the neck",
+    "Lower slowly to the neck",
+    "Press back to lockout"
+  ],
+  "neck-smr": [
+    "Roller behind the neck, off the spine",
+    "Roll slowly down the neck",
+    "Pause on tender spots"
+  ],
+  "oblique-crunches": [
+    "Feet up, one hand by the head",
+    "Lift that shoulder toward the knee",
+    "Lower slowly"
+  ],
+  "oblique-crunches-on-the-floor": [
+    "Lie on your side, knees slightly bent",
+    "Crunch the top elbow up",
+    "Lower slowly"
+  ],
+  "olympic-squat": [
+    "Bar high on the back",
+    "Sit deep, chest upright",
+    "Drive straight up"
+  ],
+  "on-your-back-quad-stretch": [
+    "Hang one leg off the bench",
+    "Hold the foot, belly button in",
+    "Press the foot into your hand"
+  ],
+  "on-your-side-quad-stretch": [
+    "Bottom knee bent in front of you",
+    "Hold the top foot behind you",
+    "Push the hip forward"
+  ],
+  "one-arm-against-wall": [
+    "Bent arm against the wall",
+    "Lean toward the arm",
+    "Feel it in the lats"
+  ],
+  "one-arm-chin-up": [
+    "One hand on the bar, one on a towel",
+    "Lean back, chest out",
+    "Pull the bar to the upper chest"
+  ],
+  "one-arm-dumbbell-bench-press": [
+    "Brace so the body stays square",
+    "Lower to the chest",
+    "Press up to lockout"
+  ],
+  "one-arm-dumbbell-preacher-curl": [
+    "Arm flat on the pad",
+    "Curl up and squeeze",
+    "Lower to almost straight"
+  ],
+  "one-arm-dumbbell-row": [
+    "Hand and knee on the bench, flat back",
+    "Pull the elbow to the hip",
+    "Lower to a full stretch"
+  ],
+  "one-arm-flat-bench-dumbbell-flye": [
+    "Brace, slight bend in the elbow",
+    "Open wide to a chest stretch",
+    "Hug it back over the chest"
+  ],
+  "one-arm-floor-press": [
+    "Knees bent, neutral grip",
+    "Lower until the elbow taps the floor",
+    "Press up to lockout"
+  ],
+  "one-arm-high-pulley-cable-side-bends": [
+    "Stand side on, handle overhead",
+    "Bend sideways down",
+    "Return to tall"
+  ],
+  "one-arm-incline-lateral-raise": [
+    "Lie side on, on the incline",
+    "Raise the arm out wide",
+    "Lower slowly"
+  ],
+  "one-arm-kettlebell-clean": [
+    "Hike the bell back",
+    "Snap the hips, pull it close",
+    "Catch soft at the shoulder"
+  ],
+  "one-arm-kettlebell-clean-and-jerk": [
+    "Clean the bell to the rack",
+    "Dip and drive it up",
+    "Lock out overhead"
+  ],
+  "one-arm-kettlebell-floor-press": [
+    "Lie down, bell at the chest",
+    "Press straight up",
+    "Lower until the elbow taps"
+  ],
+  "one-arm-kettlebell-jerk": [
+    "Bell in the rack",
+    "Dip, drive, dip again under it",
+    "Lock out overhead"
+  ],
+  "one-arm-kettlebell-military-press-to-the-side": [
+    "Bell in the rack",
+    "Lean slightly as you press",
+    "Lock out overhead"
+  ],
+  "one-arm-kettlebell-para-press": [
+    "Bell at the shoulder, palm forward",
+    "Press straight up",
+    "Lower with control"
+  ],
+  "one-arm-kettlebell-push-press": [
+    "Bell in the rack",
+    "Dip and drive with the legs",
+    "Press to lockout"
+  ],
+  "one-arm-kettlebell-row": [
+    "Hinge, flat back",
+    "Pull the bell to the stomach",
+    "Lower to a full stretch"
+  ],
+  "one-arm-kettlebell-snatch": [
+    "Hike the bell back",
+    "Snap the hips, keep it close",
+    "Punch through to lockout"
+  ],
+  "one-arm-kettlebell-split-jerk": [
+    "Bell in the rack",
+    "Dip, drive, split the feet",
+    "Lock out, then step together"
+  ],
+  "one-arm-kettlebell-split-snatch": [
+    "Hike the bell back",
+    "Snap the hips and split the feet",
+    "Lock out overhead"
+  ],
+  "one-arm-lat-pulldown": [
+    "Reach up, stretch the lat",
+    "Pull the elbow down to the ribs",
+    "Return slowly"
+  ],
+  "one-arm-long-bar-row": [
+    "Hinge, flat back",
+    "Pull the bar end to the hip",
+    "Lower to a full stretch"
+  ],
+  "one-arm-medicine-ball-slam": [
+    "Ball overhead in one hand",
+    "Slam it down hard",
+    "Hinge to catch the bounce"
+  ],
+  "one-arm-open-palm-kettlebell-clean": [
+    "Raise the bell fast",
+    "Let the ball flip into the palm",
+    "Throw it out, catch the handle"
+  ],
+  "one-arm-overhead-kettlebell-squats": [
+    "Bell locked overhead",
+    "Sit down, arm stays vertical",
+    "Drive up through the heels"
+  ],
+  "one-arm-pronated-dumbbell-triceps-extension": [
+    "Arm straight up, palm toward the feet",
+    "Lower slowly, upper arm still",
+    "Extend to lockout"
+  ],
+  "one-arm-side-deadlift": [
+    "Stand beside the bar",
+    "Hinge and grip the middle",
+    "Stand tall, keep the torso square"
+  ],
+  "one-arm-side-laterals": [
+    "Soft elbow",
+    "Raise out to shoulder height",
+    "Lower slowly"
+  ],
+  "one-arm-supinated-dumbbell-triceps-extension": [
+    "Arm straight up, palm toward the face",
+    "Lower slowly, upper arm still",
+    "Extend to lockout"
+  ],
+  "one-half-locust": [
+    "Lie face down, hold one foot",
+    "Lift the foot and shoulders together",
+    "Feel the hip flexor open"
+  ],
+  "one-handed-hang": [
+    "Grip the bar with one hand",
+    "Feet stay on the floor",
+    "Let most of your weight hang"
+  ],
+  "one-knee-to-chest": [
+    "Lie down, one leg straight",
+    "Hold under the other knee",
+    "Tug it gently toward your nose"
+  ],
+  "one-leg-barbell-squat": [
+    "Rear foot on the bench",
+    "Lower straight down",
+    "Drive up through the front heel"
+  ],
+  "one-legged-cable-kickback": [
+    "Cuff on the ankle, hold the frame",
+    "Kick the leg straight back",
+    "Squeeze the glute, return slowly"
+  ],
+  "open-palm-kettlebell-clean": [
+    "Clean the bell up fast",
+    "Let the ball flip into the palms",
+    "Release it, catch the handle"
+  ],
+  "otis-up": [
+    "Plate at the chest, feet anchored",
+    "Lean back, then sit up",
+    "Press the plate up as you rise"
+  ],
+  "overhead-cable-curl": [
+    "Arms out to the high pulleys",
+    "Curl the handles to the ears",
+    "Keep the upper arms still"
+  ],
+  "overhead-lat": [
+    "Hand behind your back, elbow up",
+    "Pull the arm down against the partner",
+    "Relax as they deepen the stretch"
+  ],
+  "overhead-slam": [
+    "Ball overhead, rise to the toes",
+    "Slam it down hard",
+    "Catch and go again"
+  ],
+  "overhead-squat": [
+    "Wide grip, bar locked overhead",
+    "Sit down, bar over the midfoot",
+    "Drive up, arms locked"
+  ],
+  "overhead-stretch": [
+    "Fingers laced, palms to the ceiling",
+    "Shoulders down as you reach",
+    "Feel the front and back of the torso"
+  ],
+  "overhead-triceps": [
+    "Hand behind your back, elbow up",
+    "Try to straighten the arm",
+    "Relax as they deepen the stretch"
+  ],
+  "pallof-press": [
+    "Stand side on, handle at the chest",
+    "Press straight out",
+    "Resist the turn"
+  ],
+  "pallof-press-with-rotation": [
+    "Stand side on, handle at the chest",
+    "Press out, then rotate away",
+    "Return under control"
+  ],
+  "palms-down-dumbbell-wrist-curl-over-a-bench": [
+    "Forearms on the bench, palms down",
+    "Lift the back of the hand",
+    "Lower slowly"
+  ],
+  "palms-down-wrist-curl-over-a-bench": [
+    "Forearms on the bench, palms down",
+    "Lift the back of the hands",
+    "Lower slowly"
+  ],
+  "palms-up-barbell-wrist-curl-over-a-bench": [
+    "Forearms on the bench, palms up",
+    "Curl the wrists up",
+    "Lower slowly"
+  ],
+  "palms-up-dumbbell-wrist-curl-over-a-bench": [
+    "Forearms on the bench, palms up",
+    "Curl the wrists up",
+    "Lower slowly"
+  ],
+  "parallel-bar-dip": [
+    "Shoulders down, slight lean",
+    "Lower until the upper arms are level",
+    "Press back to lockout"
+  ],
+  "pelvic-tilt-into-bridge": [
+    "Flatten the low back first",
+    "Peel the hips up",
+    "Lower one vertebra at a time"
+  ],
+  "peroneals-smr": [
+    "Roller under the outer calf",
+    "Roll from ankle to knee",
+    "Pause on tender spots"
+  ],
+  "peroneals-stretch": [
+    "Belt around one foot, leg straight",
+    "Pull the inside of the foot toward you",
+    "Hold the stretch"
+  ],
+  "physioball-hip-bridge": [
+    "Shoulders on the ball, feet flat",
+    "Drive the hips up",
+    "Squeeze the glutes"
+  ],
+  "pin-presses": [
+    "Bar starts on the pins",
+    "Brace and press up",
+    "Lower back to the pins"
+  ],
+  "piriformis-smr": [
+    "Sit on the roller, ankle over knee",
+    "Lean into the crossed side",
+    "Roll slowly"
+  ],
+  "plate-pinch": [
+    "Pinch plates smooth side out",
+    "Squeeze hard with the fingers",
+    "Stand tall and hold"
+  ],
+  "plate-twist": [
+    "Sit back, feet up, plate at the chest",
+    "Rotate side to side",
+    "Keep the chest up"
+  ],
+  "platform-hamstring-slides": [
+    "Lie back, towel under one heel",
+    "Slide the heel toward you",
+    "Slide back out straight"
+  ],
+  "plie-dumbbell-squat": [
+    "Wide stance, toes out",
+    "Bell hangs between the legs",
+    "Sit down, knees over toes"
+  ],
+  "plyo-kettlebell-pushups": [
+    "Hand on the bell, body straight",
+    "Push hard to switch hands",
+    "Land soft and lower"
+  ],
+  "plyo-push-up": [
+    "Body straight in a push-up",
+    "Push hard so the hands leave",
+    "Land soft and lower"
+  ],
+  "posterior-tibialis-stretch": [
+    "Belt around one foot, leg straight",
+    "Pull the outside of the foot toward you",
+    "Hold the stretch"
+  ],
+  "power-clean": [
+    "Bar over the midfoot, flat back",
+    "Push the floor, then extend hard",
+    "Elbows fast into the catch"
+  ],
+  "power-clean-from-blocks": [
+    "Bar on the blocks, flat back",
+    "Extend hard, keep it close",
+    "Elbows fast into the catch"
+  ],
+  "power-jerk": [
+    "Bar in the rack",
+    "Dip and drive straight up",
+    "Punch under and lock out"
+  ],
+  "power-partials": [
+    "Bells at the sides, palms in",
+    "Raise out to shoulder height",
+    "Lower with control"
+  ],
+  "power-snatch": [
+    "Wide grip, flat back",
+    "Extend hard, keep it close",
+    "Punch overhead into the catch"
+  ],
+  "power-snatch-from-blocks": [
+    "Bar on the blocks, wide grip",
+    "Extend hard, keep it close",
+    "Punch overhead into the catch"
+  ],
+  "power-stairs": [
+    "Grip the handles, flat back",
+    "Drive up onto each step",
+    "Lower with control"
+  ],
+  "preacher-curl": [
+    "Arms flat on the pad",
+    "Curl up and squeeze",
+    "Lower to almost straight"
+  ],
+  "preacher-hammer-dumbbell-curl": [
+    "Arms on the pad, palms in",
+    "Curl up and squeeze",
+    "Lower to almost straight"
+  ],
+  "press-sit-up": [
+    "Bar over the chest, knees bent",
+    "Sit up as you press",
+    "Lower back slowly"
+  ],
+  "prone-manual-hamstring": [
+    "Lie face down",
+    "Curl against the partner",
+    "Keep the hips down"
+  ],
+  "prowler-sprint": [
+    "Arms long, low lean",
+    "Drive with short fast steps",
+    "Keep the back flat"
+  ],
+  "pull-through": [
+    "Face away, rope between the legs",
+    "Hinge, hips back",
+    "Snap the hips through to stand"
+  ],
+  "push-press": [
+    "Bar in the rack",
+    "Dip and drive with the legs",
+    "Press to lockout"
+  ],
+  "push-press-behind-the-neck": [
+    "Bar on the back, wide grip",
+    "Dip and drive with the legs",
+    "Press to lockout"
+  ],
+  "push-up-to-side-plank": [
+    "Do one push-up",
+    "Rotate up to a side plank",
+    "Stack the hips, then return"
+  ],
+  "push-up-wide": [
+    "Hands wide, body straight",
+    "Don't let the hips sag",
+    "Lower the chest, then press up"
+  ],
+  "push-ups-close-triceps-position": [
+    "Hands closer than shoulder width",
+    "Lower the chest almost to the floor",
+    "Press back up and squeeze"
+  ],
+  "push-ups-with-feet-elevated": [
+    "Toes on the bench, body straight",
+    "Lower the chest almost to the floor",
+    "Press back up"
+  ],
+  "push-ups-with-feet-on-an-exercise-ball": [
+    "Toes on the ball, body straight",
+    "Lower the chest almost to the floor",
+    "Press back up"
+  ],
+  "pushups-close-and-wide-hand-positions": [
+    "Body straight, core braced",
+    "Lower the chest to the floor",
+    "Switch hand width each set"
+  ],
+  "pyramid": [
+    "Hips on top of the ball",
+    "Hands and feet on the floor",
+    "Let the body drape over it"
+  ],
+  "quad-stretch": [
+    "Lie on your side, belt on the top foot",
+    "Pull the heel toward the glutes",
+    "Feel it in the front of the thigh"
+  ],
+  "quadriceps-smr": [
+    "Face down, roller under the thigh",
+    "Roll from hip to knee",
+    "Pause on tender spots"
+  ],
+  "quick-leap": [
+    "Stand close to the box",
+    "Hop on, land with feet flat",
+    "Explode off, arms overhead"
+  ],
+  "rack-delivery": [
+    "Start in the scarecrow position",
+    "Rotate the elbows around the bar",
+    "Relax the grip into the rack"
+  ],
+  "rack-pull-with-bands": [
+    "Bar on the pins, flat back",
+    "Push the hips through",
+    "Lower to the pins slowly"
+  ],
+  "rack-pulls": [
+    "Bar on the pins, flat back",
+    "Drive the hips forward",
+    "Lower to the pins slowly"
+  ],
+  "rear-leg-raises": [
+    "On hands and knees",
+    "Extend one leg up and back",
+    "Lower with control"
+  ],
+  "recumbent-bike": [
+    "Sit back, feet strapped in",
+    "Pedal smooth circles",
+    "Hold a steady pace"
+  ],
+  "return-push-from-stance": [
+    "Start in an athletic stance",
+    "Move to receive the pass",
+    "Catch and throw it straight back"
+  ],
+  "reverse-band-bench-press": [
+    "Shoulder blades pinned",
+    "Lower to the chest",
+    "Press up to lockout"
+  ],
+  "reverse-band-box-squat": [
+    "Sit back to the box",
+    "Pause, stay tight",
+    "Drive up off the box"
+  ],
+  "reverse-band-deadlift": [
+    "Bar over the midfoot, flat back",
+    "Drive the floor away",
+    "Stand tall, hips through"
+  ],
+  "reverse-band-power-squat": [
+    "Bar on the back, brace",
+    "Sit back and down",
+    "Drive up to stand"
+  ],
+  "reverse-band-sumo-deadlift": [
+    "Wide stance, grip inside the knees",
+    "Chest up, pull the slack out",
+    "Push the floor apart to stand",
+    "Lock out with the glutes"
+  ],
+  "reverse-barbell-curl": [
+    "Overhand grip, elbows pinned",
+    "Curl without swinging",
+    "Lower all the way under control"
+  ],
+  "reverse-barbell-preacher-curls": [
+    "Upper arms flat on the pad",
+    "Palms down, curl to the top",
+    "Lower slowly to a soft lockout"
+  ],
+  "reverse-cable-curl": [
+    "Palms down, elbows at your sides",
+    "Curl without leaning back",
+    "Fight the cable on the way down"
+  ],
+  "reverse-crunch": [
+    "Press the lower back into the floor",
+    "Curl the hips off the floor",
+    "Lower the hips slowly"
+  ],
+  "reverse-flyes": [
+    "Chest on the incline pad",
+    "Lead with the elbows, slight bend",
+    "Squeeze the shoulder blades",
+    "Lower under control"
+  ],
+  "reverse-flyes-with-external-rotation": [
+    "Chest on the pad, arms hanging",
+    "Raise to the side, elbows bent",
+    "Rotate the forearms up",
+    "Reverse slowly"
+  ],
+  "reverse-grip-bent-over-rows": [
+    "Palms up, hinge to near parallel",
+    "Back flat, row to the lower belly",
+    "Elbows stay close",
+    "Lower to straight arms"
+  ],
+  "reverse-grip-triceps-pushdown": [
+    "Palms up, elbows at your sides",
+    "Push down to full lockout",
+    "Let the bar rise only to the elbows"
+  ],
+  "reverse-hyperextension": [
+    "Hips off the back of the pad",
+    "Hold the handles tight",
+    "Kick the legs back with the glutes",
+    "Stop at a straight line"
+  ],
+  "reverse-machine-flyes": [
+    "Sit tall, handles at shoulder level",
+    "Sweep the hands out and back",
+    "Keep a slight bend in the arms",
+    "Return slowly"
+  ],
+  "reverse-plate-curls": [
+    "Grip the plate at 11 and 1, palms down",
+    "Elbows by your sides",
+    "Curl up and lower slowly"
+  ],
+  "reverse-triceps-bench-press": [
+    "Palms up, hands shoulder width",
+    "Lower slowly to the mid chest",
+    "Elbows tucked, press to lockout"
+  ],
+  "rhomboids-smr": [
+    "Roller under the upper back",
+    "Cross the arms to spread the blades",
+    "Lift the hips and roll slowly",
+    "Pause on tender spots"
+  ],
+  "rickshaw-carry": [
+    "Stand centred, grip the handles",
+    "Chest up, drive through the heels",
+    "Short, quick steps",
+    "Stay tall, don't let it pull you"
+  ],
+  "rickshaw-deadlift": [
+    "Stand centred in the frame",
+    "Back flat, chest up",
+    "Drive through the heels to stand",
+    "Lower under control"
+  ],
+  "ring-dips": [
+    "Lock out on the rings",
+    "Lower until the elbows pass 90",
+    "No swinging",
+    "Press back to straight arms"
+  ],
+  "rocket-jump": [
+    "Quick half squat",
+    "Explode up, reach overhead",
+    "Land soft and sink into it"
+  ],
+  "rocking-standing-calf-raise": [
+    "Bar on the upper back, stand tall",
+    "Rise high onto the toes",
+    "Rock back onto the heels, toes up"
+  ],
+  "rocky-pull-ups-pulldowns": [
+    "Wide grip, chest up",
+    "Pull the chest to the bar",
+    "Lower to full hang",
+    "Alternate front and behind"
+  ],
+  "romanian-deadlift-from-deficit": [
+    "Stand on the platform, soft knees",
+    "Push the hips back",
+    "Bar slides down the legs",
+    "Stop when the hamstrings pull"
+  ],
+  "rope-climb": [
+    "Grip high, arms long",
+    "Pinch the rope with your feet",
+    "Pull and stand up the rope",
+    "Climb down hand over hand"
+  ],
+  "rope-crunch": [
+    "Kneel, rope by your ears",
+    "Curl the ribs to the hips",
+    "Hips stay still",
+    "Uncurl slowly"
+  ],
+  "rope-jumping": [
+    "Stay light on the balls of the feet",
+    "Turn the rope from the wrists",
+    "Elbows close, small hops"
+  ],
+  "rope-straight-arm-pulldown": [
+    "Hinge slightly, arms long",
+    "Sweep the rope to your thighs",
+    "Keep the elbows nearly straight",
+    "Let it rise slowly"
+  ],
+  "round-the-world-shoulder-stretch": [
+    "Stick behind the hips, wide grip",
+    "Lift the arms up behind you",
+    "Stop where it gets hard"
+  ],
+  "rowing-stationary": [
+    "Legs, then back, then arms",
+    "Sit tall, chest proud",
+    "Arms, back, then legs on return",
+    "Steady, even strokes"
+  ],
+  "runner-s-stretch": [
+    "Hands either side of the front foot",
+    "Keep the front heel down",
+    "Push the hips up, then lower slowly"
+  ],
+  "running-treadmill": [
+    "Run tall, eyes forward",
+    "Land under your hips",
+    "Relaxed shoulders, steady breath"
+  ],
+  "russian-twist": [
+    "Feet anchored, knees bent",
+    "Lean back into a V, arms out",
+    "Twist side to side"
+  ],
+  "sandbag-load": [
+    "Reach around the bag, hug it close",
+    "Drive the hips to lift it high",
+    "Walk it to the platform and load"
+  ],
+  "scapular-pull-up": [
+    "Hang on straight arms",
+    "Pull the shoulders down and back",
+    "Arms stay straight",
+    "Lower slowly to full hang"
+  ],
+  "scissor-kick": [
+    "Low back pressed down",
+    "Lift the legs a few inches",
+    "Cross the legs fast, small range",
+    "Keep the arms still"
+  ],
+  "scissors-jump": [
+    "Start in a lunge",
+    "Jump and switch legs in the air",
+    "Land soft in the lunge"
+  ],
+  "seated-band-hamstring-curl": [
+    "Band behind the ankles, legs straight",
+    "Curl the feet toward the bench",
+    "Return slowly"
+  ],
+  "seated-barbell-military-press": [
+    "Sit tall, grip wider than shoulders",
+    "Press straight overhead",
+    "Lower under control"
+  ],
+  "seated-barbell-twist": [
+    "Bar on the upper back, sit tall",
+    "Turn from the waist",
+    "Hips stay square",
+    "Smooth and controlled"
+  ],
+  "seated-bent-over-one-arm-dumbbell-triceps-extension": [
+    "Lean forward, upper arm by your side",
+    "Extend the elbow fully",
+    "Upper arm stays still",
+    "Lower slowly"
+  ],
+  "seated-bent-over-rear-delt-raise": [
+    "Chest near the thighs",
+    "Raise the weights wide, elbows soft",
+    "Squeeze the rear delts",
+    "Lower with control"
+  ],
+  "seated-bent-over-two-arm-dumbbell-triceps-extension": [
+    "Hinge forward, elbows high",
+    "Extend both arms back fully",
+    "Only the forearms move"
+  ],
+  "seated-biceps": [
+    "Arms straight behind, partner holds",
+    "Try to bend the elbows",
+    "Relax, then ease deeper"
+  ],
+  "seated-cable-shoulder-press": [
+    "Back tall, handles at the shoulders",
+    "Press up and slightly in",
+    "Lower to shoulder height"
+  ],
+  "seated-calf-raise": [
+    "Pad snug on the lower thighs",
+    "Drop the heels low",
+    "Press up onto the toes",
+    "Pause at the top"
+  ],
+  "seated-calf-stretch": [
+    "Sit tall, one leg long",
+    "Pull the toes toward you",
+    "Feel the calf stretch"
+  ],
+  "seated-close-grip-concentration-barbell-curl": [
+    "Upper arms on the inner thighs",
+    "Close grip, curl up",
+    "Lower all the way"
+  ],
+  "seated-dumbbell-curl": [
+    "Sit tall, palms facing in",
+    "Turn the palms up as you curl",
+    "Elbows pinned, lower slowly"
+  ],
+  "seated-dumbbell-inner-biceps-curl": [
+    "Sit tall, palms facing in",
+    "Curl out and up, palms turning out",
+    "Elbows stay fixed",
+    "Lower under control"
+  ],
+  "seated-dumbbell-palms-down-wrist-curl": [
+    "Forearms on the thighs, palms down",
+    "Lift the back of the hand",
+    "Lower slowly, only wrists move"
+  ],
+  "seated-dumbbell-palms-up-wrist-curl": [
+    "Forearms on the thighs, palms up",
+    "Curl the wrists up",
+    "Lower slowly to a full stretch"
+  ],
+  "seated-flat-bench-leg-pull-in": [
+    "Sit on the bench edge, lean back",
+    "Pull the knees to the chest",
+    "Extend the legs long, don't drop"
+  ],
+  "seated-floor-hamstring-stretch": [
+    "One leg long, other foot on the thigh",
+    "Lean forward from the hips",
+    "Hold where the hamstrings pull"
+  ],
+  "seated-front-deltoid": [
+    "Arms out wide, partner holds",
+    "Push forward against the hold",
+    "Relax, then ease further back"
+  ],
+  "seated-glute": [
+    "Ankle over the opposite knee",
+    "Lean forward from the hips",
+    "Feel the stretch in the glute"
+  ],
+  "seated-good-mornings": [
+    "Bar on the upper back, sit tall",
+    "Hinge forward, back flat",
+    "Rise by squeezing the hips"
+  ],
+  "seated-hamstring": [
+    "Legs long, lean forward",
+    "Press back into your partner",
+    "Relax, then ease deeper"
+  ],
+  "seated-hamstring-and-calf-stretch": [
+    "Loop the strap round one foot",
+    "Lean forward, pull the toes back",
+    "Feel the hamstring and calf"
+  ],
+  "seated-head-harness-neck-resistance": [
+    "Lean forward, harness snug",
+    "Raise the head slowly",
+    "Lower under control",
+    "No jerking"
+  ],
+  "seated-leg-curl": [
+    "Lap pad snug above the knees",
+    "Curl the heels under fully",
+    "Return slowly"
+  ],
+  "seated-leg-tucks": [
+    "Sit on the edge, lean back",
+    "Tuck the knees to the chest",
+    "Extend without touching down"
+  ],
+  "seated-one-arm-cable-pulley-rows": [
+    "Sit tall, arm long",
+    "Row the elbow past your side",
+    "Squeeze the back",
+    "Let it go forward slowly"
+  ],
+  "seated-one-arm-dumbbell-palms-down-wrist-curl": [
+    "Forearm on the thigh, palm down",
+    "Lift the back of the hand",
+    "Lower slowly"
+  ],
+  "seated-one-arm-dumbbell-palms-up-wrist-curl": [
+    "Forearm on the thigh, palm up",
+    "Curl the wrist up",
+    "Lower to a full stretch"
+  ],
+  "seated-overhead-stretch": [
+    "Soles together, sit tall",
+    "Hand behind the head, elbow up",
+    "Lean away to open the side"
+  ],
+  "seated-palm-up-barbell-wrist-curl": [
+    "Forearms on the thighs, palms up",
+    "Curl the wrists up",
+    "Lower slowly, forearms still"
+  ],
+  "seated-palms-down-barbell-wrist-curl": [
+    "Forearms on the thighs, palms down",
+    "Lift the knuckles up",
+    "Lower slowly"
+  ],
+  "seated-side-lateral-raise": [
+    "Sit tall, slight elbow bend",
+    "Raise out to shoulder height",
+    "Lead with the elbows",
+    "Lower slowly"
+  ],
+  "seated-triceps-press": [
+    "Weight overhead, elbows in",
+    "Lower behind the head",
+    "Extend back to straight arms"
+  ],
+  "seated-two-arm-palms-up-low-pulley-wrist-curl": [
+    "Forearms on the thighs, palms up",
+    "Curl the wrists up",
+    "Resist on the way down"
+  ],
+  "see-saw-press-alternating-side-press": [
+    "Weights at the shoulders, palms in",
+    "Press one up, turning the palm forward",
+    "Lower as the other presses"
+  ],
+  "shotgun-row": [
+    "Wide split stance, arm long",
+    "Row and turn the palm up",
+    "Pause, then return slowly"
+  ],
+  "shoulder-circles": [
+    "Arms relaxed at your sides",
+    "Roll the shoulders in big circles",
+    "Slow and smooth"
+  ],
+  "shoulder-press-with-bands": [
+    "Stand on the band, hands at shoulders",
+    "Press straight overhead",
+    "Lower to the shoulders slowly"
+  ],
+  "shoulder-raise": [
+    "Arms relaxed at your sides",
+    "Shrug up toward your ears",
+    "Lower all the way down"
+  ],
+  "shoulder-stretch": [
+    "Arm straight across the chest",
+    "Pull gently above the elbow",
+    "Feel the back of the shoulder"
+  ],
+  "side-bridge": [
+    "Elbow under the shoulder",
+    "Hips high, body in a line",
+    "Breathe behind the brace",
+    "Hold the line"
+  ],
+  "side-hop-sprint": [
+    "Feet together beside the cone",
+    "Hop side to side quickly",
+    "Stay light on the toes",
+    "Sprint out on the last hop"
+  ],
+  "side-jackknife": [
+    "Lie on your side, legs stacked",
+    "Lift the legs and torso together",
+    "Squeeze the obliques",
+    "Lower slowly"
+  ],
+  "side-lateral-raise": [
+    "Slight bend in the elbows",
+    "Raise out to shoulder height",
+    "Lead with the elbows",
+    "Lower slowly"
+  ],
+  "side-laterals-to-front-raise": [
+    "Raise in front to shoulder height",
+    "Sweep them out to the sides",
+    "Lower with control"
+  ],
+  "side-leg-raises": [
+    "Hold the chair, stand tall",
+    "Swing the leg out to the side",
+    "Let it cross back in front"
+  ],
+  "side-lying-floor-stretch": [
+    "Lie on your side, front knee bent",
+    "Reach the top arm overhead",
+    "Feel the side body lengthen"
+  ],
+  "side-lying-groin-stretch": [
+    "Lie on your side, bottom knee bent",
+    "Hold the top leg behind the knee",
+    "Pull the knee toward the shoulder"
+  ],
+  "side-neck-stretch": [
+    "Sit or stand tall",
+    "Tilt the ear to the shoulder",
+    "Keep the other shoulder down"
+  ],
+  "side-standing-long-jump": [
+    "Athletic stance, chest up",
+    "Lean and drive with the arms",
+    "Jump sideways as far as you can",
+    "Land soft and balanced"
+  ],
+  "side-to-side-box-shuffle": [
+    "One foot on the box",
+    "Shuffle across the top",
+    "Land light and switch feet",
+    "Swing the arms"
+  ],
+  "side-to-side-chins": [
+    "Wide grip, chest up",
+    "Pull up toward one hand",
+    "Lower, then pull to the other side"
+  ],
+  "side-wrist-pull": [
+    "Arm across the body at the hips",
+    "Straighten and lift to shoulder height",
+    "Feel the side of the arm and back"
+  ],
+  "single-arm-cable-crossover": [
+    "Staggered stance, lean forward",
+    "Sweep one hand across",
+    "Squeeze the chest",
+    "Return slowly"
+  ],
+  "single-arm-linear-jammer": [
+    "Bar at the shoulder, wide stance",
+    "Dip and drive through the legs",
+    "Press the bar up and out",
+    "Catch it back at the shoulder"
+  ],
+  "single-arm-push-up": [
+    "Feet wide, hand under the shoulder",
+    "Brace and keep hips square",
+    "Lower the chest",
+    "Press back up"
+  ],
+  "single-cone-sprint-drill": [
+    "Fast, choppy feet",
+    "Circle the cone tight",
+    "Knees up, arms driving"
+  ],
+  "single-dumbbell-raise": [
+    "Wide stance, grip the dumbbell head",
+    "Raise above shoulder height",
+    "Arms long, torso still",
+    "Lower slowly"
+  ],
+  "single-leg-butt-kick": [
+    "Hop off one leg",
+    "Snap the heel to the glute",
+    "Land soft and go again"
+  ],
+  "single-leg-glute-bridge": [
+    "One foot planted, other leg up",
+    "Drive through the heel",
+    "Squeeze the glute at the top",
+    "Hips stay level"
+  ],
+  "single-leg-high-box-squat": [
+    "Hold the band for balance",
+    "Step up to stand on one leg",
+    "Step down with control"
+  ],
+  "single-leg-hop-progression": [
+    "Balance on one leg, knee up",
+    "Hop cone to cone on one leg",
+    "Land soft, knee over toes"
+  ],
+  "single-leg-lateral-hop": [
+    "Balance on one leg",
+    "Hop sideways over the line",
+    "Land soft and stick it"
+  ],
+  "single-leg-leg-extension": [
+    "One leg under the pad",
+    "Kick up to full extension",
+    "Squeeze the quad",
+    "Lower slowly"
+  ],
+  "single-leg-push-off": [
+    "One foot on the box, heel near edge",
+    "Push off for maximum height",
+    "Land soft on the box"
+  ],
+  "single-leg-stride-jump": [
+    "One foot on the box",
+    "Drive up through the top leg",
+    "Swing the arms for height",
+    "Land back on the box"
+  ],
+  "sit-squats": [
+    "Feet shoulder width",
+    "Sit back to above parallel",
+    "Reverse quickly to stand"
+  ],
+  "sit-up": [
+    "Feet anchored, hands behind the head",
+    "Curl up into a V",
+    "Don't yank the neck",
+    "Lower slowly"
+  ],
+  "skating": [
+    "Knees bent, weight forward",
+    "Push out to the side",
+    "Smooth, steady strides"
+  ],
+  "sled-drag-harness": [
+    "Lean into the direction of travel",
+    "Drive through the hips and knees",
+    "Short powerful steps"
+  ],
+  "sled-overhead-backward-walk": [
+    "Hands overhead, line tight",
+    "Elbows locked, core braced",
+    "Walk back in small steps"
+  ],
+  "sled-overhead-triceps-extension": [
+    "Face away, hands overhead",
+    "Extend the elbows fully",
+    "Step forward to reset tension"
+  ],
+  "sled-push": [
+    "Lean in, arms fully extended",
+    "Push as fast as you can",
+    "Drive the hips and knees"
+  ],
+  "sled-reverse-flye": [
+    "Face the sled, handles at waist",
+    "Fly the arms out wide",
+    "Walk back to keep tension"
+  ],
+  "sled-row": [
+    "Face the sled, arms long",
+    "Row the handles to your ribs",
+    "Step back and repeat"
+  ],
+  "sledgehammer-swings": [
+    "Staggered stance, hands apart",
+    "Slide the top hand down as you swing",
+    "Strike the tire with the hips",
+    "Switch sides"
+  ],
+  "smith-incline-shoulder-raise": [
+    "Lie on the incline, arms locked",
+    "Push the bar up with the shoulders",
+    "Lower without bending the elbows"
+  ],
+  "smith-machine-behind-the-back-shrug": [
+    "Bar behind you, arms long",
+    "Shrug straight up",
+    "Pause, then lower slowly"
+  ],
+  "smith-machine-bench-press": [
+    "Shoulder blades pinned",
+    "Lower to the mid chest",
+    "Press to lockout"
+  ],
+  "smith-machine-bent-over-row": [
+    "Hinge, back flat",
+    "Row the bar to the belly",
+    "Lower to straight arms"
+  ],
+  "smith-machine-calf-raise": [
+    "Balls of the feet on the block",
+    "Drop the heels low",
+    "Rise high and pause"
+  ],
+  "smith-machine-close-grip-bench-press": [
+    "Hands shoulder width, elbows in",
+    "Lower to the lower chest",
+    "Press to lockout"
+  ],
+  "smith-machine-decline-press": [
+    "Feet locked, blades pinned",
+    "Lower to the lower chest",
+    "Press back up"
+  ],
+  "smith-machine-hang-power-clean": [
+    "Hips back, arms long",
+    "Jump the hips through",
+    "Shrug and pull high",
+    "Catch at the shoulders"
+  ],
+  "smith-machine-hip-raise": [
+    "Lie on the bench, feet on the bar",
+    "Lift the hips to push the bar up",
+    "Lower slowly"
+  ],
+  "smith-machine-incline-bench-press": [
+    "Blades back on the incline",
+    "Lower to the upper chest",
+    "Press straight up"
+  ],
+  "smith-machine-leg-press": [
+    "Middle of the feet on the bar",
+    "Knees tucked to the chest",
+    "Drive the bar up",
+    "Lower with control"
+  ],
+  "smith-machine-one-arm-upright-row": [
+    "Wide grip, free hand off the bar",
+    "Raise the elbow up and out",
+    "Lower slowly"
+  ],
+  "smith-machine-overhead-shoulder-press": [
+    "Sit tall under the bar",
+    "Press straight up",
+    "Lower with control"
+  ],
+  "smith-machine-pistol-squat": [
+    "Bar on the back, one foot forward",
+    "Free leg out in front",
+    "Sit down on one leg",
+    "Drive up through the heel"
+  ],
+  "smith-machine-reverse-calf-raises": [
+    "Heels on the platform, toes off",
+    "Lift the toes high",
+    "Lower slowly"
+  ],
+  "smith-machine-squat": [
+    "Bar across the back of the shoulders",
+    "Sit down between the heels",
+    "Knees track over the toes",
+    "Drive up to stand"
+  ],
+  "smith-machine-stiff-legged-deadlift": [
+    "Soft knees, bar at the thighs",
+    "Push the hips back",
+    "Stop when the hamstrings pull",
+    "Squeeze to stand"
+  ],
+  "smith-machine-upright-row": [
+    "Hands inside shoulder width",
+    "Lead with the elbows",
+    "Bar to chest height",
+    "Lower slowly"
+  ],
+  "smith-single-leg-split-squat": [
+    "Bar on back, rear foot on the bench",
+    "Drop the back knee straight down",
+    "Drive up through the front heel"
+  ],
+  "snatch": [
+    "Wide grip, chest up",
+    "Push the floor, then jump",
+    "Pull under fast",
+    "Catch overhead in a squat"
+  ],
+  "snatch-balance": [
+    "Bar on the back, snatch grip",
+    "Dip and drive",
+    "Punch under into a squat",
+    "Lock out overhead"
+  ],
+  "snatch-deadlift": [
+    "Wide grip, back flat",
+    "Push the floor away",
+    "Bar close to the legs",
+    "Stand tall"
+  ],
+  "snatch-from-blocks": [
+    "Bar on the blocks, snatch grip",
+    "Extend hips hard",
+    "Pull under fast",
+    "Catch in a deep squat"
+  ],
+  "snatch-pull": [
+    "Wide grip, chest up",
+    "Bar close past the knees",
+    "Extend fully and shrug"
+  ],
+  "snatch-shrug": [
+    "Snatch grip, bar at the thighs",
+    "Shrug straight up",
+    "Arms stay long",
+    "Lower slowly"
+  ],
+  "speed-band-overhead-triceps": [
+    "Band behind the head, elbows up",
+    "Extend fast to the top",
+    "Control the return"
+  ],
+  "speed-box-squat": [
+    "Sit back to the box",
+    "Pause, stay tight",
+    "Explode up fast"
+  ],
+  "speed-squats": [
+    "Brace hard",
+    "Drop under control",
+    "Drive up fast"
+  ],
+  "spell-caster": [
+    "Wide stance, weights in hand",
+    "Swing both to one hip",
+    "Rotate and sweep across",
+    "Control the switch"
+  ],
+  "spider-crawl": [
+    "Push-up position, arms at 90 degrees",
+    "Knee to elbow as you step",
+    "Body long, hips low",
+    "Keep crawling forward"
+  ],
+  "spider-curl": [
+    "Chest on the incline, arms hanging",
+    "Curl without moving the elbows",
+    "Squeeze, then lower slowly"
+  ],
+  "spinal-stretch": [
+    "Sit tall, hands behind the head",
+    "Twist to one side",
+    "Lean forward and reach",
+    "Breathe through it"
+  ],
+  "split-clean": [
+    "Pull from the floor",
+    "Extend and shrug",
+    "Split the feet as you catch",
+    "Bring the feet together"
+  ],
+  "split-jerk": [
+    "Bar on the shoulders",
+    "Dip and drive",
+    "Split and punch under",
+    "Lock out, feet together"
+  ],
+  "split-jump": [
+    "Start in a lunge",
+    "Jump and switch legs",
+    "Land soft in the lunge"
+  ],
+  "split-snatch": [
+    "Wide grip, chest up",
+    "Jump and pull under",
+    "Split the feet to catch",
+    "Recover feet together"
+  ],
+  "split-squat-with-dumbbells": [
+    "Rear foot up, dumbbells at sides",
+    "Drop the back knee straight down",
+    "Torso tall",
+    "Drive up through the front heel"
+  ],
+  "split-squats": [
+    "Jump into a split stance",
+    "Land soft, lower the hips",
+    "Jump and switch legs"
+  ],
+  "squat-jerk": [
+    "Bar on the shoulders",
+    "Dip and drive",
+    "Drop into a squat to catch",
+    "Stand up locked out"
+  ],
+  "squat-with-bands": [
+    "Bar on the upper back",
+    "Sit down between the heels",
+    "Drive hard against the bands"
+  ],
+  "squat-with-chains": [
+    "Bar on the upper back",
+    "Sit down between the heels",
+    "Push through as the chains lift"
+  ],
+  "squat-with-plate-movers": [
+    "Bar on the upper back",
+    "Sit down between the heels",
+    "Drive up through the floor"
+  ],
+  "squats-with-bands": [
+    "Stand on the band, hands at shoulders",
+    "Sit down between the heels",
+    "Drive up to stand"
+  ],
+  "stairmaster": [
+    "Stand tall, light grip",
+    "Full steps, whole foot down",
+    "Steady pace"
+  ],
+  "standing-alternating-dumbbell-press": [
+    "Weights at the shoulders",
+    "Press one up, brace the core",
+    "Lower and switch"
+  ],
+  "standing-barbell-calf-raise": [
+    "Bar on the upper back",
+    "Rise high onto the toes",
+    "Lower slowly to a stretch"
+  ],
+  "standing-barbell-press-behind-neck": [
+    "Bar behind the neck",
+    "Press straight up",
+    "Lower slowly to the neck"
+  ],
+  "standing-bent-over-one-arm-dumbbell-triceps-extension": [
+    "Hinge, upper arm by your side",
+    "Extend the elbow fully",
+    "Lower slowly"
+  ],
+  "standing-bent-over-two-arm-dumbbell-triceps-extension": [
+    "Hinge, elbows high",
+    "Extend both arms back",
+    "Only the forearms move"
+  ],
+  "standing-biceps-cable-curl": [
+    "Elbows pinned at your sides",
+    "Curl without swinging",
+    "Lower slowly"
+  ],
+  "standing-biceps-stretch": [
+    "Clasp the hands behind your back",
+    "Straighten and turn palms down",
+    "Raise the arms until the biceps pull"
+  ],
+  "standing-bradford-press": [
+    "Bar at the front",
+    "Press just over the head",
+    "Lower behind the neck and back"
+  ],
+  "standing-cable-chest-press": [
+    "Split stance, handles at chest",
+    "Press forward",
+    "Return slowly"
+  ],
+  "standing-cable-lift": [
+    "Stand side on, cable low",
+    "Pull up and across",
+    "Rotate through the torso"
+  ],
+  "standing-cable-wood-chop": [
+    "Stand side on, cable high",
+    "Chop down and across",
+    "Rotate through the torso"
+  ],
+  "standing-calf-raises": [
+    "Pads on the shoulders",
+    "Drop the heels low",
+    "Rise high and pause"
+  ],
+  "standing-concentration-curl": [
+    "Hinge forward, arm hanging",
+    "Curl to the shoulder",
+    "Lower slowly"
+  ],
+  "standing-dumbbell-calf-raise": [
+    "Dumbbells at your sides",
+    "Rise high onto the toes",
+    "Lower slowly to a stretch"
+  ],
+  "standing-dumbbell-press": [
+    "Weights at the shoulders",
+    "Press straight up",
+    "Lower to the shoulders"
+  ],
+  "standing-dumbbell-reverse-curl": [
+    "Palms down, elbows pinned",
+    "Curl up",
+    "Lower slowly"
+  ],
+  "standing-dumbbell-straight-arm-front-delt-raise-above-head": [
+    "Arms straight in front",
+    "Raise overhead",
+    "Lower slowly"
+  ],
+  "standing-dumbbell-triceps-extension": [
+    "Weight overhead, elbows in",
+    "Lower behind the head",
+    "Extend fully"
+  ],
+  "standing-dumbbell-upright-row": [
+    "Overhand grip, hands close",
+    "Pull the elbows high",
+    "Lower slowly"
+  ],
+  "standing-elevated-quad-stretch": [
+    "Back foot on the bench",
+    "Support knee slightly bent",
+    "Feel the front of the thigh"
+  ],
+  "standing-front-barbell-raise-over-head": [
+    "Arms straight, bar at the thighs",
+    "Raise overhead",
+    "Lower slowly"
+  ],
+  "standing-gastrocnemius-calf-stretch": [
+    "Heel on the step, knee straight",
+    "Pull the toes toward you",
+    "Feel the calf stretch"
+  ],
+  "standing-hamstring-and-calf-stretch": [
+    "Strap round the front foot",
+    "Front leg straight, back knee bent",
+    "Lift the toes and lean forward"
+  ],
+  "standing-hip-circles": [
+    "Hold a support, knee up to 90",
+    "Open the hip, circle the knee wide",
+    "Move slowly"
+  ],
+  "standing-hip-flexors": [
+    "One foot slightly forward",
+    "Back heel up, press the hip forward",
+    "Feel the front of the hip"
+  ],
+  "standing-inner-biceps-curl": [
+    "Palms facing out",
+    "Curl out to the sides",
+    "Lower slowly"
+  ],
+  "standing-lateral-stretch": [
+    "Soft knees, hand behind the head",
+    "Lean to the side",
+    "Feel the side body stretch"
+  ],
+  "standing-leg-curl": [
+    "Pad just under the calf",
+    "Curl the heel up",
+    "Lower slowly"
+  ],
+  "standing-long-jump": [
+    "Feet shoulder width, partial squat",
+    "Swing the arms and jump",
+    "Reach the feet forward to land"
+  ],
+  "standing-low-pulley-deltoid-raise": [
+    "Stand side on, cable low",
+    "Raise out to the side",
+    "Lower slowly"
+  ],
+  "standing-low-pulley-one-arm-triceps-extension": [
+    "Face away, arm overhead",
+    "Extend the elbow fully",
+    "Lower slowly"
+  ],
+  "standing-military-press": [
+    "Bar at the chin, brace",
+    "Press straight up",
+    "Head through at the top",
+    "Lower to the chin"
+  ],
+  "standing-olympic-plate-hand-squeeze": [
+    "Hold the plates by the ridge",
+    "Let them roll toward the fingertips",
+    "Squeeze back into a fist"
+  ],
+  "standing-one-arm-cable-curl": [
+    "Elbow at your side",
+    "Curl the hand up",
+    "Lower slowly"
+  ],
+  "standing-one-arm-dumbbell-curl-over-incline-bench": [
+    "Arm over the bench",
+    "Curl up",
+    "Lower to straight"
+  ],
+  "standing-one-arm-dumbbell-triceps-extension": [
+    "Weight overhead, elbow up",
+    "Lower behind the head",
+    "Extend fully"
+  ],
+  "standing-overhead-barbell-triceps-extension": [
+    "Bar overhead, elbows in",
+    "Lower behind the head",
+    "Extend fully"
+  ],
+  "standing-palm-in-one-arm-dumbbell-press": [
+    "Palm in, weight at the shoulder",
+    "Press straight up",
+    "Lower slowly"
+  ],
+  "standing-palms-in-dumbbell-press": [
+    "Palms in, weights at shoulders",
+    "Press straight up",
+    "Lower slowly"
+  ],
+  "standing-palms-up-barbell-behind-the-back-wrist-curl": [
+    "Bar behind you, palms back",
+    "Curl the wrists up",
+    "Lower slowly"
+  ],
+  "standing-pelvic-tilt": [
+    "Feet hip width, soft knees",
+    "Tilt the tailbone forward",
+    "Hold and breathe"
+  ],
+  "standing-rope-crunch": [
+    "Back to the cable, rope at the chest",
+    "Crunch the ribs down",
+    "Uncurl slowly"
+  ],
+  "standing-soleus-and-achilles-stretch": [
+    "Back knee bent",
+    "Heel down",
+    "Feel the lower calf"
+  ],
+  "standing-toe-touches": [
+    "Legs straight, bend at the waist",
+    "Let the upper body hang",
+    "Arms hang loose"
+  ],
+  "standing-towel-triceps-extension": [
+    "Arms overhead, elbows in",
+    "Bend and extend against the towel",
+    "Upper arms stay still"
+  ],
+  "standing-two-arm-overhead-throw": [
+    "Reach the ball deep behind your head",
+    "Throw forward with the whole body",
+    "Follow through from the hips"
+  ],
+  "star-jump": [
+    "Squat down",
+    "Explode up, arms and legs out",
+    "Land soft"
+  ],
+  "step-mill": [
+    "Stand tall, light grip",
+    "Full steps",
+    "Steady pace"
+  ],
+  "step-up-with-knee-raise": [
+    "Foot on the box",
+    "Drive through the heel",
+    "Raise the opposite knee",
+    "Step down slowly"
+  ],
+  "stiff-leg-barbell-good-morning": [
+    "Bar on the upper back",
+    "Legs straight, hinge forward",
+    "Back flat",
+    "Rise with the hips"
+  ],
+  "stiff-legged-barbell-deadlift": [
+    "Soft knees, bar at the thighs",
+    "Push the hips back",
+    "Bar slides down the legs",
+    "Stop when the hamstrings pull"
+  ],
+  "stiff-legged-dumbbell-deadlift": [
+    "Soft knees, weights at the thighs",
+    "Push the hips back",
+    "Stop when the hamstrings pull"
+  ],
+  "stomach-vacuum": [
+    "Exhale all the air",
+    "Pull the belly button in",
+    "Hold and breathe shallow"
+  ],
+  "straight-arm-dumbbell-pullover": [
+    "Lie across the bench",
+    "Arms straight overhead",
+    "Lower behind the head",
+    "Pull back over the chest"
+  ],
+  "straight-arm-pulldown": [
+    "Arms long, slight hinge",
+    "Sweep the bar to the thighs",
+    "Let it rise slowly"
+  ],
+  "straight-bar-bench-mid-rows": [
+    "Stand on the bench, hinge",
+    "Row the bar to the belly",
+    "Lower slowly"
+  ],
+  "straight-raises-on-incline-bench": [
+    "Chest on the incline",
+    "Raise the bar forward",
+    "Lower slowly"
+  ],
+  "stride-jump-crossover": [
+    "Inside foot on the box",
+    "Swing the arms and jump",
+    "Cross over to the other side"
+  ],
+  "sumo-deadlift": [
+    "Wide stance, grip inside knees",
+    "Chest up, pull the slack",
+    "Push the floor apart",
+    "Lock out with the glutes"
+  ],
+  "sumo-deadlift-with-bands": [
+    "Wide stance, grip inside knees",
+    "Push the floor apart",
+    "Fight the bands to lockout"
+  ],
+  "sumo-deadlift-with-chains": [
+    "Wide stance, grip inside knees",
+    "Push the floor apart",
+    "Drive through the chains"
+  ],
+  "superman": [
+    "Lie face down, arms forward",
+    "Lift arms, legs and chest together",
+    "Hold and squeeze the lower back"
+  ],
+  "supine-chest-throw": [
+    "Lie back, knees bent, ball on chest",
+    "Throw straight up",
+    "Catch and reset"
+  ],
+  "supine-one-arm-overhead-throw": [
+    "Lie back, ball behind your head",
+    "Throw forward as you sit up",
+    "Go for distance"
+  ],
+  "supine-two-arm-overhead-throw": [
+    "Lie back, ball behind your head",
+    "Throw forward as you sit up",
+    "Go for distance"
+  ],
+  "suspended-fallout": [
+    "Lean into the straps",
+    "Fall forward with the arms",
+    "Pull back with the core"
+  ],
+  "suspended-push-up": [
+    "Hands in the straps",
+    "Lower the chest",
+    "Press back up"
+  ],
+  "suspended-reverse-crunch": [
+    "Feet in the straps, plank",
+    "Pull the knees in",
+    "Extend back out"
+  ],
+  "suspended-row": [
+    "Lean back, body straight",
+    "Row the chest to the hands",
+    "Lower slowly"
+  ],
+  "suspended-split-squat": [
+    "Back foot in the strap",
+    "Drop the back knee",
+    "Drive up through the front heel"
+  ],
+  "svend-press": [
+    "Squeeze the plates together",
+    "Press straight out",
+    "Bring back to the chest"
+  ],
+  "t-bar-row-with-handle": [
+    "Hinge, back flat",
+    "Row to the chest",
+    "Lower slowly"
+  ],
+  "tate-press": [
+    "Weights over the chest",
+    "Lower to the chest",
+    "Extend fully"
+  ],
+  "the-straddle": [
+    "Legs wide in a V",
+    "Lean forward from the hips",
+    "Hold where the inner thighs pull"
+  ],
+  "thigh-abductor": [
+    "Sit tall, pads outside the knees",
+    "Push the knees out",
+    "Return slowly"
+  ],
+  "thigh-adductor": [
+    "Sit tall, pads inside the knees",
+    "Squeeze the knees in",
+    "Return slowly"
+  ],
+  "tire-flip": [
+    "Grip under the tread, feet back",
+    "Chest into the tire, drive up",
+    "Knee it at 45 degrees, then push"
+  ],
+  "toe-touchers": [
+    "Lie on your back, legs up",
+    "Reach for the toes",
+    "Lower slowly"
+  ],
+  "torso-rotation": [
+    "Hold the ball out",
+    "Rotate to one side",
+    "Eyes on the ball"
+  ],
+  "trail-running-walking": [
+    "Look ahead, short steps",
+    "Lean into hills",
+    "Steady breath"
+  ],
+  "trap-bar-deadlift": [
+    "Stand in the middle",
+    "Chest up, back flat",
+    "Drive through the floor",
+    "Stand tall"
+  ],
+  "tricep-dumbbell-kickback": [
+    "Hinge, upper arm by your side",
+    "Extend the arm back",
+    "Lower slowly"
+  ],
+  "tricep-side-stretch": [
+    "Arm across the shoulder",
+    "Hold the elbow",
+    "Feel the triceps"
+  ],
+  "triceps-overhead-extension-with-rope": [
+    "Face away, rope behind the head",
+    "Extend overhead",
+    "Lower slowly"
+  ],
+  "triceps-pushdown": [
+    "Elbows at your sides",
+    "Push to lockout",
+    "Let it rise to the elbows"
+  ],
+  "triceps-pushdown-rope-attachment": [
+    "Elbows pinned",
+    "Push down and spread the rope",
+    "Return slowly"
+  ],
+  "triceps-pushdown-v-bar-attachment": [
+    "Elbows pinned",
+    "Push to lockout",
+    "Return slowly"
+  ],
+  "triceps-stretch": [
+    "Hand behind the head",
+    "Pull the elbow gently",
+    "Feel the triceps"
+  ],
+  "tuck-crunch": [
+    "Lie back, thighs up, ankles crossed",
+    "Curl the chest toward the knees",
+    "Lower slowly"
+  ],
+  "two-arm-dumbbell-preacher-curl": [
+    "Arms flat on the pad",
+    "Curl up",
+    "Lower slowly"
+  ],
+  "two-arm-kettlebell-clean": [
+    "Bells between the feet",
+    "Drive the hips",
+    "Catch at the shoulders"
+  ],
+  "two-arm-kettlebell-jerk": [
+    "Bells at the shoulders",
+    "Dip and drive",
+    "Lock out overhead"
+  ],
+  "two-arm-kettlebell-military-press": [
+    "Bells at the shoulders",
+    "Press straight up",
+    "Lower slowly"
+  ],
+  "two-arm-kettlebell-row": [
+    "Hinge, back flat",
+    "Row to the ribs",
+    "Lower slowly"
+  ],
+  "underhand-cable-pulldowns": [
+    "Palms toward you",
+    "Pull the bar to the chest",
+    "Let it rise slowly"
+  ],
+  "upper-back-leg-grab": [
+    "Hug the thighs from below",
+    "Chest to the knees",
+    "Pull the back away to stretch"
+  ],
+  "upper-back-stretch": [
+    "Clasp the hands, thumbs down",
+    "Round the shoulders",
+    "Reach forward"
+  ],
+  "upright-barbell-row": [
+    "Hands close, bar at the thighs",
+    "Lead with the elbows",
+    "Bar to chest height",
+    "Lower slowly"
+  ],
+  "upright-cable-row": [
+    "Bar at the thighs",
+    "Pull the elbows high",
+    "Lower slowly"
+  ],
+  "upright-row-with-bands": [
+    "Stand on the band",
+    "Pull the elbows high",
+    "Lower slowly"
+  ],
+  "upward-stretch": [
+    "Hands overhead, palms together",
+    "Push up and back",
+    "Keep the back straight"
+  ],
+  "v-bar-pulldown": [
+    "Lean back slightly",
+    "Pull the handle to the chest",
+    "Let it rise slowly"
+  ],
+  "v-bar-pullup": [
+    "Hang on the V-bar",
+    "Pull the chest to the bar",
+    "Lower to full hang"
+  ],
+  "vertical-swing": [
+    "Weight between the legs",
+    "Hinge and swing back",
+    "Drive the hips to swing up"
+  ],
+  "walking-treadmill": [
+    "Walk tall, arms swing",
+    "Heel to toe",
+    "Steady pace"
+  ],
+  "weighted-ball-hyperextension": [
+    "Torso on the ball, feet planted",
+    "Hold the plate at your chin",
+    "Raise the torso",
+    "Lower slowly"
+  ],
+  "weighted-ball-side-bend": [
+    "Side on the ball, feet on the floor",
+    "Plate held by your head",
+    "Crunch up sideways",
+    "Lower slowly"
+  ],
+  "weighted-bench-dip": [
+    "Hands on one bench, heels on the other",
+    "Weight on your lap",
+    "Lower to 90 degrees",
+    "Press back up"
+  ],
+  "weighted-crunches": [
+    "Weight on the chest",
+    "Curl the ribs up",
+    "Lower slowly"
+  ],
+  "weighted-jump-squat": [
+    "Bar on the upper back",
+    "Squat down",
+    "Jump up and land soft"
+  ],
+  "weighted-pull-ups": [
+    "Dip belt on, full hang",
+    "Pull the chest to the bar",
+    "Lower slowly"
+  ],
+  "weighted-sissy-squat": [
+    "Hold the rack, plate on your chest",
+    "Rise onto the toes, lean back",
+    "Knees forward, lower slowly",
+    "Drive back up"
+  ],
+  "weighted-sit-ups-with-bands": [
+    "Legs locked in the decline bench",
+    "Hold the bands",
+    "Sit up fully",
+    "Lower slowly"
+  ],
+  "weighted-squat": [
+    "Stand on two benches, weight hanging",
+    "Toes out, sit down",
+    "Drive up to stand"
+  ],
+  "wide-grip-barbell-bench-press": [
+    "Wide grip, blades pinned",
+    "Lower to the chest",
+    "Press to lockout"
+  ],
+  "wide-grip-decline-barbell-bench-press": [
+    "Feet locked, wide grip",
+    "Lower to the lower chest",
+    "Press to lockout"
+  ],
+  "wide-grip-decline-barbell-pullover": [
+    "Lie on the decline",
+    "Lower behind the head",
+    "Pull back over the chest"
+  ],
+  "wide-grip-lat-pulldown": [
+    "Wide grip, chest up",
+    "Pull the bar to the chest",
+    "Let it rise slowly"
+  ],
+  "wide-grip-pulldown-behind-the-neck": [
+    "Wide grip",
+    "Pull the bar behind the neck",
+    "Let it rise slowly"
+  ],
+  "wide-grip-rear-pull-up": [
+    "Wide grip, hang",
+    "Pull the neck to the bar",
+    "Lower slowly"
+  ],
+  "wide-grip-standing-barbell-curl": [
+    "Wide grip, elbows pinned",
+    "Curl up",
+    "Lower slowly"
+  ],
+  "wide-stance-barbell-squat": [
+    "Wide stance, toes out",
+    "Sit down between the heels",
+    "Drive up"
+  ],
+  "wide-stance-stiff-legs": [
+    "Wide stance, legs nearly straight",
+    "Hips back, back flat",
+    "Drive the hips to stand"
+  ],
+  "wind-sprints": [
+    "Hang from the bar",
+    "Drive one knee high",
+    "Switch fast without swinging"
+  ],
+  "windmills": [
+    "Lie back, arms wide",
+    "Swing the leg across",
+    "Shoulders stay down"
+  ],
+  "world-s-greatest-stretch": [
+    "Lunge, hand inside the foot",
+    "Rotate and reach up",
+    "Feel the hips and back open"
+  ],
+  "wrist-circles": [
+    "Arms out to the sides, palms down",
+    "Circle the wrists slowly",
+    "Both directions"
+  ],
+  "wrist-roller": [
+    "Arms straight out",
+    "Roll the weight up",
+    "Lower slowly"
+  ],
+  "wrist-rotations-with-straight-bar": [
+    "Palms down, arms long",
+    "Roll the wrists one at a time",
+    "Smooth and steady"
+  ],
+  "yoke-walk": [
+    "Under the yoke, brace",
+    "Stand tall",
+    "Short, quick steps"
+  ],
+  "zercher-squats": [
+    "Bar in the elbows",
+    "Chest up",
+    "Sit down and drive up"
+  ],
+  "zottman-curl": [
+    "Palms in, elbows pinned",
+    "Curl up, palms up",
+    "Turn palms down at the top",
+    "Lower slowly"
+  ],
+  "zottman-preacher-curl": [
+    "Arms on the pad, palms down",
+    "Lower slowly, palms down",
+    "Turn palms up and curl back"
+  ]
+}

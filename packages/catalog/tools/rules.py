@@ -2,8 +2,23 @@
 
 from __future__ import annotations
 
+import json
 import re
+from functools import cache
+from pathlib import Path
 from typing import Any
+
+CUES_PATH = Path(__file__).with_name("cues.json")
+
+
+@cache
+def written_cues() -> dict[str, list[str]]:
+    """Hand-written gym cues by slug (tools/cues.json); empty if the file is missing."""
+    if not CUES_PATH.exists():
+        return {}
+    data: dict[str, list[str]] = json.loads(CUES_PATH.read_text(encoding="utf-8"))
+    return data
+
 
 MUSCLES = ("Legs", "Back", "Chest", "Shoulders", "Glutes", "Core", "Arms")
 EQUIPMENT_ENUM = (
@@ -739,10 +754,13 @@ def extract_cues(
     pattern: str,
     *,
     overrides: dict[str, Any] | None = None,
+    written: list[str] | None = None,
 ) -> tuple[list[str], int, bool]:
     if overrides and "cues" in overrides:
         clean = [c.replace("\u2014", ", ") for c in overrides["cues"]]
         return clean, 0, False
+    if written:
+        return list(written), 0, False
 
     cues: list[str] = []
     cut_count = 0
@@ -992,7 +1010,9 @@ def to_move(rec: Any, overrides: dict[str, dict[str, Any]] | None = None) -> dic
     )
     assisted = equipment == "Machine" and "assisted" in _name_lower(name)
     ov = (overrides or {}).get(slug) or ANDROID_OVERRIDES.get(slug)
-    cues, _, _ = extract_cues(fields["instructions"], pattern, overrides=ov)
+    cues, _, _ = extract_cues(
+        fields["instructions"], pattern, overrides=ov, written=written_cues().get(slug)
+    )
     if ov:
         muscle = ov["muscle"]
         base_kg = float(ov["base_kg"])
@@ -1056,7 +1076,9 @@ def build_moves(
             mechanic=fields["mechanic"],
         )
         ov = (overrides or {}).get(slug) or ANDROID_OVERRIDES.get(slug)
-        _, cut, fb = extract_cues(fields["instructions"], pattern, overrides=ov)
+        _, cut, fb = extract_cues(
+            fields["instructions"], pattern, overrides=ov, written=written_cues().get(slug)
+        )
         stats["cues_cut"] += cut
         if fb:
             stats["fallback_cues"] += 1

@@ -96,12 +96,15 @@ Isolation patterns: curl, extend, raise, fly, leg_iso, calf, core, other. kind p
 
 ### Cues
 1. Overrides first (above).
-2. Otherwise from the dataset instructions, in order: take each step's first sentence, trim, drop
-   the trailing period, skip it if under 12 chars or if it mentions "starting position", "repeat",
+2. Otherwise the hand-written cues in `tools/cues.json` (slug to 2 to 4 cues). Written by Opus from
+   each move's instructions: short coaching cues, at most 50 chars each, no trailing period, no
+   dashes, ordered setup, move, finish. Every slug in the catalogue has an entry.
+3. Fallback, for a slug missing from `cues.json` (a new dataset pin): from the dataset
+   instructions, in order: take each step's first sentence, trim, drop the trailing period, skip it if under 12 chars or if it mentions "starting position", "repeat",
    "recommended", "desired amount" or "number of repetitions". Over 120 chars: cut at the last comma
    or semicolon before 120 if that keeps at least 30 chars, else at the last space before 117 and add
    "...". Drop duplicates. Keep the first 4.
-3. Fewer than 2: add the pattern's fallback cues (in `tools/rules.py`) until there are 2.
+4. Fewer than 2: add the pattern's fallback cues (in `tools/rules.py`) until there are 2.
 
 ### Loads
 | Pattern | Loads |

@@ -111,6 +111,21 @@ def test_move_fields(moves_doc: dict) -> None:
             assert "\u2014" not in cue
 
 
+def test_written_cues_cover_every_move(moves: dict[str, dict]) -> None:
+    written = rules.written_cues()
+    missing = [s for s in moves if s not in rules.ANDROID_OVERRIDES and s not in written]
+    assert not missing, missing[:10]
+    assert set(written) <= set(moves)
+    for slug, cues in written.items():
+        assert 2 <= len(cues) <= 4, slug
+        assert moves[slug]["cues"] == cues or slug in rules.ANDROID_OVERRIDES
+        for cue in cues:
+            assert 1 <= len(cue) <= 50, (slug, cue)
+            assert not cue.endswith((".", "...")), (slug, cue)
+            assert "—" not in cue and "–" not in cue, (slug, cue)
+            assert cue == cue.strip(), (slug, cue)
+
+
 def test_android_ids(moves: dict[str, dict]) -> None:
     doc = _load_json("android_ids.json")
     for slug in doc["ids"].values():
