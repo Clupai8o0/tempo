@@ -324,8 +324,7 @@
         "single-leg-glute-bridge",
         "body-up",
         "push-ups-close-triceps-position",
-        "incline-push-up-close-grip",
-        "standing-towel-triceps-extension"
+        "incline-push-up-close-grip"
       ]
     },
     {
@@ -1301,7 +1300,6 @@
       },
       "out": [
         "incline-push-up-close-grip",
-        "standing-towel-triceps-extension",
         "body-up",
         "push-ups-close-triceps-position"
       ]
@@ -2029,7 +2027,6 @@
       },
       "out": [
         "incline-push-up-close-grip",
-        "standing-towel-triceps-extension",
         "body-up",
         "push-ups-close-triceps-position"
       ]
@@ -2530,14 +2527,14 @@
         "limit": 8
       },
       "out": [
-        "standing-towel-triceps-extension",
         "body-up",
         "incline-push-up-close-grip",
         "push-ups-close-triceps-position",
         "incline-push-up",
         "pushups",
         "decline-push-up",
-        "incline-push-up-medium"
+        "incline-push-up-medium",
+        "incline-push-up-reverse-grip"
       ]
     },
     {

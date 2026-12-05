@@ -85,7 +85,7 @@ other to Other.
 | Kettlebell | hinge 16; else 12 | hinge 15; power 5; else 8 |
 | Cable | compound patterns 25; else 10 | compound 10; else 12 |
 | Machine | squat 60; other compound patterns 40; else 20 | compound 10; else 12 |
-| Other | `n` has medicine ball or equipment medicine ball 4; plate, svend 10; sled, prowler, sandbag, circus bell 20; stone, log, tire, keg, axle, trap bar, rickshaw, car deadlift 40; else 0 (so a "weighted" pull-up or dip stays a bodyweight move with added load, per the contract). The medicine ball check uses the raw dataset equipment | 8, or 10 when 0 |
+| Other | `n` has medicine ball or equipment medicine ball 4; plate, svend, crucifix 10; sled, prowler, sandbag, circus bell, drag, chain 20; stone, log, tire, keg, axle, trap bar, rickshaw, car deadlift, power stairs 40; else 0 (so a "weighted" pull-up or dip stays a bodyweight move with added load, per the contract). The medicine ball check uses the raw dataset equipment | 8, or 10 when 0 |
 
 Compound patterns: squat, lunge, hinge, bridge, push_h, push_v, pull_h, pull_v, power, carry.
 Isolation patterns: curl, extend, raise, fly, leg_iso, calf, core, other. kind plyo always gets
@@ -115,7 +115,7 @@ Isolation patterns: curl, extend, raise, fly, leg_iso, calf, core, other. kind p
 | pull_h | Back, Shoulder, Elbow |
 | pull_v | Shoulder, Elbow |
 | carry | Back, Wrist, Hip |
-| core | Back (+Shoulder, Wrist if `n` has plank, side bridge, mountain climber, ab roller, push, bear crawl) |
+| core | Back (+Shoulder, Wrist if `n` has plank, side bridge, mountain climber, ab roller, push, bear crawl, spider) |
 | curl, extend | Elbow, Wrist |
 | raise | Shoulder (+Neck if `n` has shrug) |
 | fly | Shoulder, Elbow |
@@ -135,7 +135,7 @@ Primary neck adds Neck. `n` with overhead, get-up, windmill, snatch or jerk adds
 - `No equipment`: Bodyweight and `n` has none of pull-up, pullup, chin-up, chin up, chinup, dip,
   bar, bench, box, ring, hanging, step, inverted, rack, rope, suspension, glute ham, glute-ham, sled,
   dumbbell, ball, decline crunch, decline oblique, decline reverse, gorilla, wind sprint, body tricep
-  press, manual (each needs gear or a partner).
+  press, manual, towel, partner (each needs gear or a partner).
 - `Home dumbbells`: No equipment or Dumbbell. `Bands`: No equipment or Bands.
   `Seated setup`: `seated`. `Full gym`: every move.
 - A person fits a move as in Android `kitAllows`: with Seated setup, only seated moves; else with

@@ -637,11 +637,24 @@ def _other_base(name: str, equipment: str | None) -> float:
     eq = (equipment or "").lower()
     if _has(n, ("medicine ball",)) or eq == "medicine ball":
         return 4.0
-    if _has(n, ("plate", "svend")):
+    if _has(n, ("plate", "svend", "crucifix")):
         return 10.0
-    if _has(n, ("sled", "prowler", "sandbag", "circus bell")):
+    if _has(n, ("sled", "prowler", "sandbag", "circus bell", "drag", "chain")):
         return 20.0
-    if _has(n, ("stone", "log", "tire", "keg", "axle", "trap bar", "rickshaw", "car deadlift")):
+    if _has(
+        n,
+        (
+            "stone",
+            "log",
+            "tire",
+            "keg",
+            "axle",
+            "trap bar",
+            "rickshaw",
+            "car deadlift",
+            "power stairs",
+        ),
+    ):
         return 40.0
     return 0.0
 
@@ -801,7 +814,18 @@ def compute_loads(
         loads = ["Back", "Wrist", "Hip"]
     elif pattern == "core":
         loads = ["Back"]
-        if _has(n, ("plank", "side bridge", "mountain climber", "ab roller", "push", "bear crawl")):
+        if _has(
+            n,
+            (
+                "plank",
+                "side bridge",
+                "mountain climber",
+                "ab roller",
+                "push",
+                "bear crawl",
+                "spider",
+            ),
+        ):
             loads.extend(["Shoulder", "Wrist"])
     elif pattern in ("curl", "extend"):
         loads = ["Elbow", "Wrist"]
@@ -919,6 +943,8 @@ def _no_equipment_ok(name: str, equipment: str) -> bool:
         "wind sprint",
         "body tricep press",
         "manual",
+        "towel",
+        "partner",
     )
     return not _has(n, blocked)
 

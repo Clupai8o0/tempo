@@ -1195,8 +1195,8 @@
       "mechanic": "compound",
       "force": "pull",
       "hold": false,
-      "reps": 10,
-      "base_kg": 0.0,
+      "reps": 8,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Load a sled with the desired weight, attaching a rope or straps to the sled that you can hold onto",
@@ -5476,8 +5476,8 @@
       "mechanic": "isolation",
       "force": "push",
       "hold": false,
-      "reps": 10,
-      "base_kg": 0.0,
+      "reps": 8,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "You will need two cable handle attachments and a flat bench, as well as chains, for this exercise",
@@ -5512,8 +5512,8 @@
       "mechanic": "compound",
       "force": "push",
       "hold": false,
-      "reps": 10,
-      "base_kg": 0.0,
+      "reps": 8,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Begin by connecting the chains to the cable handle attachments",
@@ -6994,7 +6994,7 @@
       "force": "static",
       "hold": true,
       "reps": 30,
-      "base_kg": 0.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "In the crucifix, you statically hold weights out to the side for time",
@@ -10521,8 +10521,8 @@
       "mechanic": "compound",
       "force": "push",
       "hold": false,
-      "reps": 10,
-      "base_kg": 0.0,
+      "reps": 8,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Attach a dual handled chain or rope attachment to the sled",
@@ -20855,8 +20855,8 @@
       "mechanic": "compound",
       "force": "pull",
       "hold": false,
-      "reps": 10,
-      "base_kg": 0.0,
+      "reps": 8,
+      "base_kg": 40.0,
       "assisted": false,
       "cues": [
         "In the power stairs, implements are moved up a staircase",
@@ -27415,7 +27415,9 @@
         "Initiate the movement by raising one foot off of the ground"
       ],
       "loads": [
-        "Back"
+        "Back",
+        "Shoulder",
+        "Wrist"
       ],
       "seated": false,
       "kit": [
@@ -29607,10 +29609,7 @@
       ],
       "seated": false,
       "kit": [
-        "Full gym",
-        "Home dumbbells",
-        "Bands",
-        "No equipment"
+        "Full gym"
       ],
       "staple": false
     },
