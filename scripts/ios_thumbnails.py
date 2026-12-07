@@ -42,13 +42,14 @@ CATALOG = ROOT / "packages" / "catalog"
 MOVES = CATALOG / "v1" / "moves.json"
 MASTERS = CATALOG / "art" / "masters"
 THUMBS = CATALOG / "v1" / "thumbs"
+FIXES = ROOT / "scripts" / "ios_thumbnail_fixes.json"
 
 SERVER_ART = "https://e5bcdyfrocurklpo.public.blob.vercel-storage.com/exercises/{slug}.png"
 OPENAI_URL = "https://api.openai.com/v1/images/generations"
 MODEL = "gpt-image-2"
 USD_PER_IMAGE = {"low": 0.011, "medium": 0.042, "high": 0.167}  # 1024x1024, apps/api cost.py
 
-STYLE_VERSION = "ios-4-silhouette"
+STYLE_VERSION = "ios-5-pictogram"
 THUMB_PX = 192  # 64 pt at @3x, the library row size
 MUSCLE_ALPHA = 0.42  # muscle fill strength relative to a line
 ALPHA_LEVELS = 32  # coverage steps kept in a thumbnail
@@ -69,7 +70,14 @@ SAMPLES = (
 
 _PROMPT = (
     "Solid black filled silhouette pictogram of {subject}, like a sports pictogram. "
-    "{equipment}{cues}"
+    "Figure style, identical for every image: the head is a plain perfect circle with a small white "
+    "gap above the neck, no face, no hair, no nose. Torso and limbs are smooth tapered capsules of "
+    "even, fairly thick width, no fingers. Both arms and both legs are there wherever the pose "
+    "shows them. The person fills about 70% of the image height or width. "
+    "Equipment is solid black, simplified but correct and complete, as it really looks and works: a "
+    "barbell is one straight bar with a plate at each end; a Smith machine bar slides on two rigid "
+    "upright rails; only cable machines have cables. Nothing floats; every hand holds what it grips. "
+    "{equipment}{cues}{fix}"
     "One single pose only, never a sequence or several figures. Side view (profile) wherever the "
     "movement allows. Simple rounded body shapes, no outlines inside, no face. The {muscles} "
     "muscles are a solid mid grey area inside the black body. Pure black on a pure white "
@@ -89,11 +97,21 @@ def build_prompt(move: dict, anonymous: bool = False) -> str:
     else:
         subject = f'a person performing "{move["name"]}"'
     eq = move["equipment"]
-    equipment = "" if eq == "Bodyweight" else f"Using a {eq.lower()}. "
+    if eq == "Bodyweight":  # "Air Bike" is a crunch; a name can sound like a machine
+        equipment = "Bodyweight only: no machine, bike or weight, whatever the name suggests. "
+    else:
+        equipment = f"Using a {eq.lower()}. "
     # The cues pin down the pose ("Pullups" alone was drawn as a pulldown). Left out when the name
     # is left out, since a refused name can hide in a cue too.
     cues = "" if anonymous else "The movement: " + "; ".join(move["cues"]) + ". "
-    return _PROMPT.format(subject=subject, equipment=equipment, cues=cues, muscles=muscles)
+    note = load_fixes().get(move.get("slug", ""))
+    fix = f"Get this right: {note.rstrip('.')}. " if note and not anonymous else ""
+    return _PROMPT.format(subject=subject, equipment=equipment, cues=cues, fix=fix, muscles=muscles)
+
+
+def load_fixes() -> dict[str, str]:
+    """Per-move corrections from the image check (slug -> what the drawing got wrong)."""
+    return json.loads(FIXES.read_text()) if FIXES.exists() else {}
 
 
 # --- masks -----------------------------------------------------------------------------------

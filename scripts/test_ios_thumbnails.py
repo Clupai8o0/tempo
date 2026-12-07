@@ -72,6 +72,7 @@ def test_encode_thumb():
 
 
 MOVE = {
+    "slug": "pullups",
     "name": "Pullups",
     "equipment": "Bodyweight",
     "primary": ["lats"],
@@ -86,6 +87,7 @@ def test_build_prompt_named():
     assert "Hang from the bar" in p and "Pull chest to bar" in p
     assert "lats" in p
     assert "Using a" not in p
+    assert "Bodyweight only" in p
 
 
 def test_build_prompt_equipment():
@@ -97,6 +99,15 @@ def test_build_prompt_anonymous():
     assert "Pullups" not in p
     assert "Hang from the bar" not in p and "Pull chest to bar" not in p
     assert "lats" in p
+
+
+def test_build_prompt_fix_note(tmp_path, monkeypatch):
+    fixes = tmp_path / "fixes.json"
+    fixes.write_text('{"pullups": "Both hands grip the bar."}')
+    monkeypatch.setattr(t, "FIXES", fixes)
+    assert "Get this right: Both hands grip the bar. " in t.build_prompt(MOVE)
+    assert "Both hands" not in t.build_prompt(MOVE, anonymous=True)
+    assert "Get this right" not in t.build_prompt({**MOVE, "slug": "other"})
 
 
 @pytest.fixture
