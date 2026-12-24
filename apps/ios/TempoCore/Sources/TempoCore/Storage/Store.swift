@@ -10,6 +10,8 @@ public enum StoreError: Error, Sendable, Hashable {
     /// No live row with that id.
     case notFound
     case weightOutOfRange
+    /// A session cannot finish with no ticked set.
+    case nothingLogged
     /// A stored value that cannot be read back.
     case corrupt(String)
 }
