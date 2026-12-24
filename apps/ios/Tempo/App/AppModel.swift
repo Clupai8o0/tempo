@@ -1,0 +1,353 @@
+import Foundation
+import Observation
+import SwiftUI
+import TempoCore
+import UIKit
+
+/// The whole app's state: one snapshot of the database, what is worked out from it, and where the person is.
+/// Screens read this and call `change` to write; every write is followed by a fresh snapshot.
+@MainActor
+@Observable
+final class AppModel {
+    enum Phase {
+        case loading, firstRun, ready, broken
+    }
+
+    private(set) var phase = Phase.loading
+    private(set) var app = Snapshot(food: FoodSnapshot(day: LocalDay(number: 0)))
+    private(set) var catalogue = Catalogue(moves: [])
+    private(set) var day = DayModel.empty
+    private(set) var today = LocalDay(Date(), in: .current)
+    /// Goes up with every fresh snapshot, for screens that read more than the snapshot holds.
+    private(set) var version = 0
+
+    var tab = Tab.home {
+        didSet { visited.insert(tab) }
+    }
+    /// Tabs that were opened at least once; only those are built.
+    private(set) var visited: Set<Tab> = [.home]
+    /// Pushed screens, one stack per tab.
+    var paths: [Tab: [Route]] = [:]
+    var sheet: Sheet?
+    /// Preview, live workout and summary, over everything else.
+    var train: TrainStage?
+    private(set) var workout: WorkoutModel?
+    /// The plan open on the plan page.
+    var draft: PlanDraft?
+    /// Shown by the launch read-out: proof that the database really opened.
+    private(set) var databaseStatus = "not opened"
+    private(set) var toast: Toast?
+    var comfort = Comfort.load() {
+        didSet { comfort.save() }
+    }
+
+    @ObservationIgnored private(set) var store: Store?
+    @ObservationIgnored private var bundled = Catalogue(moves: [])
+    @ObservationIgnored private var writes: Task<Void, Never>?
+    @ObservationIgnored private var toastAction: (() -> Void)?
+    @ObservationIgnored private var toastTimer: Task<Void, Never>?
+
+    /// The palette of the last run, so the first frame already has the right colours.
+    private(set) var palette = Palette.named(UserDefaults.standard.string(forKey: "theme"))
+
+    var person: Person? { app.person }
+    var unit: WeightUnit { app.person?.unit ?? .kg }
+    var firstName: String { app.person?.displayName.split(separator: " ").first.map(String.init) ?? "" }
+
+    // MARK: Start and refresh
+
+    /// Opens the database and the catalogue off the main thread, then shows the app.
+    func start() async {
+        guard store == nil else {
+            return
+        }
+        phase = .loading
+        do {
+            let opened = try await Task.detached(priority: .userInitiated) {
+                async let catalogue = Catalogue.bundled()
+                #if DEBUG
+                if let demo = Demo.name {
+                    return try await Demo.open(demo, catalogue: try await catalogue)
+                }
+                #endif
+                let database = try AppDatabase.openOnDisk()
+                return Store(database: database, catalogue: try await catalogue)
+            }.value
+            store = opened
+            bundled = opened.catalogue
+            try await reload()
+            databaseStatus = "SQLite open, \(app.sessions.count) sessions"
+            phase = app.person == nil ? .firstRun : .ready
+            #if DEBUG
+            if Demo.name != nil {
+                RestNotice.enabled = false
+                openDemoPlace()
+            }
+            #endif
+            if let open = app.open {
+                await resume(open)
+            }
+        } catch {
+            LaunchClock.log.error("start failed: \(error.localizedDescription, privacy: .public)")
+            store = nil
+            phase = .broken
+        }
+    }
+
+    /// Reads everything again. A new day, a write and a return to the app all come through here.
+    func reload() async throws {
+        guard let store else {
+            return
+        }
+        let now = Date()
+        let zone = TimeZone.current
+        let bundled = bundled
+        let moves = catalogue.moves.count
+        let custom = app.customMoves
+        let current = catalogue
+        let fresh = try await store.snapshot(now: now, zone: zone)
+        let today = LocalDay(now, in: zone)
+        let (merged, day) = await Task.detached(priority: .userInitiated) {
+            // The merged catalogue only changes with the person's own moves.
+            let merged = moves > 0 && custom == fresh.customMoves ? current : bundled.adding(custom: fresh.customMoves)
+            return (merged, DayModel(fresh, catalogue: merged, today: today))
+        }.value
+        catalogue = merged
+        self.today = today
+        app = fresh
+        self.day = day
+        version += 1
+        apply(theme: fresh.person?.theme)
+    }
+
+    /// The day may have changed while the app was away, and a rest that is still running needs a notice.
+    func sceneChanged(active: Bool) {
+        workout?.sceneChanged(active: active)
+        guard active, phase == .ready else {
+            return
+        }
+        Task {
+            try? await reload()
+        }
+    }
+
+    func apply(theme: String?) {
+        guard let theme, theme != palette.id else {
+            return
+        }
+        palette = Palette.named(theme)
+        UserDefaults.standard.set(theme, forKey: "theme")
+    }
+
+    // MARK: Writes
+
+    /// One write at a time, in the order they were asked for, each followed by a fresh snapshot.
+    @discardableResult
+    func change(_ work: @escaping @Sendable (Store) async throws -> Void) -> Task<Void, Never> {
+        let before = writes
+        let task = Task { [weak self] in
+            await before?.value
+            guard let self, let store = self.store else {
+                return
+            }
+            do {
+                try await work(store)
+                try await self.reload()
+            } catch {
+                LaunchClock.log.error("write failed: \(error.localizedDescription, privacy: .public)")
+                self.show(Toast(icon: "x", title: "That did not save", note: "Your other data is safe. Try again."))
+            }
+        }
+        writes = task
+        return task
+    }
+
+    func updatePerson(_ edit: (inout Person) -> Void) {
+        guard var person = app.person else {
+            return
+        }
+        edit(&person)
+        let saved = person
+        // Shown at once; the write follows.
+        app.person = saved
+        apply(theme: saved.theme)
+        change { try await $0.updatePerson(saved, now: Date()) }
+    }
+
+    func finishFirstRun(_ person: Person, weekGoal: Int) async {
+        await change { store in
+            let now = Date()
+            try await store.createPerson(person, now: now)
+            try await store.setWeekGoal(weekGoal, now: now, zone: .current)
+        }.value
+        if app.person != nil {
+            phase = .ready
+        }
+    }
+
+    /// Back to a phone that has never seen Tempo.
+    func deleteEverything() async {
+        await change { try await $0.deleteEverything() }.value
+        if app.person == nil {
+            workout = nil
+            train = nil
+            paths = [:]
+            tab = .home
+            phase = .firstRun
+        }
+    }
+
+    // MARK: Messages
+
+    func show(_ toast: Toast, action: (() -> Void)? = nil) {
+        toastTimer?.cancel()
+        toastAction = action
+        withAnimation(Motion.pick(Motion.slow, calm: comfort.calm)) {
+            self.toast = toast
+        }
+        UIAccessibility.post(notification: .announcement, argument: [toast.title, toast.note].compactMap(\.self).joined(separator: ". "))
+        toastTimer = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(action == nil ? 2.8 : 5))
+            if !Task.isCancelled {
+                self?.hideToast()
+            }
+        }
+    }
+
+    func hideToast() {
+        toastTimer?.cancel()
+        withAnimation(Motion.pick(Motion.base, calm: comfort.calm)) {
+            toast = nil
+        }
+        toastAction = nil
+    }
+
+    func tapToast() {
+        let action = toastAction
+        hideToast()
+        action?()
+    }
+
+    // MARK: Going places
+
+    func open(_ route: Route) {
+        paths[tab, default: []].append(route)
+    }
+
+    func back() {
+        if paths[tab]?.isEmpty == false {
+            paths[tab]?.removeLast()
+        }
+    }
+
+    /// The dock: a second tap on the current place goes back to its top.
+    func pick(_ tab: Tab) {
+        if tab == .train {
+            openTraining()
+        } else if tab == self.tab {
+            paths[tab] = []
+        } else {
+            self.tab = tab
+        }
+    }
+
+    // MARK: Training
+
+    /// Back into the live workout, or on to today's session.
+    func openTraining() {
+        train = workout == nil ? .preview : .workout
+    }
+
+    /// Starts today's lines as they were trimmed on the preview.
+    func startWorkout(_ lines: [FitLine]) async {
+        guard let store, workout == nil else {
+            return
+        }
+        let now = Date()
+        let session = day.session
+        let slugs = lines.filter(\.kept).map(\.line.exercise)
+        guard let facts = try? await store.facts(for: slugs, day: today) else {
+            show(Toast(icon: "x", title: "The session did not open", note: "Try again."))
+            return
+        }
+        let open = OpenWorkout.start(
+            id: store.newId(now: now), lines: lines, planId: session.planId, planName: session.name,
+            quiet: app.isQuiet(on: today), facts: facts, unit: unit, now: now, zone: .current
+        ) {
+            store.newId(now: now)
+        }
+        workout = WorkoutModel(open, facts: facts, app: self, store: store)
+        workout?.save()
+        train = .workout
+    }
+
+    private func resume(_ open: OpenWorkout) async {
+        guard let store, let facts = try? await store.facts(for: open.slugs, day: today) else {
+            return
+        }
+        workout = WorkoutModel(open, facts: facts, app: self, store: store)
+    }
+
+    /// The live session is over: `summary` when it was finished, nil when it was left.
+    func endWorkout(_ summary: SummaryModel?) {
+        workout = nil
+        if let summary {
+            train = .summary(summary)
+        } else {
+            train = nil
+        }
+    }
+}
+
+/// What the training cover shows.
+enum TrainStage: Equatable {
+    case preview
+    case workout
+    case summary(SummaryModel)
+
+    static func == (a: TrainStage, b: TrainStage) -> Bool {
+        switch (a, b) {
+        case (.preview, .preview), (.workout, .workout):
+            return true
+        case (.summary(let x), .summary(let y)):
+            return x === y
+        default:
+            return false
+        }
+    }
+}
+
+/// Screens opened from a tab.
+enum Route: Hashable {
+    case lift(String)
+    case week
+    case plan(String)
+    case newPlan(weekday: Int?)
+    case receipts
+    case milestones
+    case settings
+    case profile
+    case data
+    case foodDay
+    case foodTarget
+    case weights
+}
+
+/// Settings that belong to this phone, not to the training log.
+struct Comfort: Codable, Equatable {
+    var calm = false
+    var largeText = false
+    var restSound = true
+    var restNotice = true
+
+    static func load() -> Comfort {
+        guard let data = UserDefaults.standard.data(forKey: "comfort"), let saved = try? JSONDecoder().decode(Comfort.self, from: data) else {
+            return Comfort()
+        }
+        return saved
+    }
+
+    func save() {
+        UserDefaults.standard.set(try? JSONEncoder().encode(self), forKey: "comfort")
+    }
+}

@@ -67,6 +67,8 @@ targets:
           - GeistMono-Medium.ttf
         # Export compliance: the app uses no encryption beyond what iOS provides (no network in 1.0).
         ITSAppUsesNonExemptEncryption: false
+        # "Save Image" in the share sheet of a weekly receipt.
+        NSPhotoLibraryAddUsageDescription: Saves your weekly receipt to your photos.
         UILaunchScreen:
           UIColorName: LaunchBackground
         UIApplicationSceneManifest:

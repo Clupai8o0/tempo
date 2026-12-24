@@ -4,6 +4,7 @@ import UIKit
 
 @main
 struct TempoApp: App {
+    @State private var app = AppModel()
     @State private var launch = LaunchState()
 
     init() {
@@ -16,31 +17,52 @@ struct TempoApp: App {
             if let theme = UserDefaults.standard.string(forKey: "gallery") {
                 Gallery(theme: theme)
             } else {
-                RootView()
-                    .environment(launch)
+                root
             }
             #else
-            RootView()
-                .environment(launch)
+            root
             #endif
         }
     }
+
+    private var root: some View {
+        RootView()
+            .environment(app)
+            .environment(launch)
+            .overlay(alignment: .bottom) {
+                // Launch with `-readout YES` to see and measure the launch time on a real phone.
+                if UserDefaults.standard.bool(forKey: "readout") {
+                    LaunchReadout()
+                        .environment(launch)
+                }
+            }
+    }
 }
 
-/// Launch timing and the database, opened after the first frame so it never delays it.
+/// How long the first frame took.
 @MainActor
 @Observable
 final class LaunchState {
     private(set) var firstFrameMs: Double?
+    /// When the person's own data was first on screen.
+    private(set) var contentMs: Double?
     private(set) var budgetMs: Double = SpeedBudget.launchMsSlowest
     private(set) var databaseStatus = "not opened"
-    private(set) var database: AppDatabase?
     private let probe = FirstFrameProbe()
 
     /// Call from the root view's onAppear; records the time at the next display refresh.
     func rootAppeared(maxFramesPerSecond: Int) {
         probe.start { [weak self] shownAt in
             self?.firstFrameShown(at: shownAt, maxFramesPerSecond: maxFramesPerSecond)
+        }
+    }
+
+    func contentShown(databaseStatus: String) {
+        contentMs = LaunchClock.millisecondsSinceStart(now: Date())
+        self.databaseStatus = databaseStatus
+        LaunchClock.signposter.emitEvent("content")
+        if let contentMs {
+            LaunchClock.log.notice("content \(contentMs, format: .fixed(precision: 0)) ms")
         }
     }
 
@@ -54,44 +76,6 @@ final class LaunchState {
         LaunchClock.signposter.emitEvent("first-frame")
         if let ms {
             LaunchClock.log.notice("first frame \(ms, format: .fixed(precision: 0)) ms, budget \(self.budgetMs, format: .fixed(precision: 0)) ms, prewarmed \(LaunchClock.isPrewarmed)")
-        }
-        Task {
-            await openDatabase()
-        }
-    }
-
-    private func openDatabase() async {
-        do {
-            let db = try await Task.detached(priority: .utility) {
-                try AppDatabase.openOnDisk()
-            }.value
-            let version = try await Task.detached(priority: .utility) {
-                try db.sqliteVersion()
-            }.value
-            database = db
-            databaseStatus = "SQLite \(version)"
-        } catch {
-            LaunchClock.log.error("database open failed: \(error.localizedDescription, privacy: .public)")
-            databaseStatus = "open failed"
-        }
-    }
-}
-
-struct RootView: View {
-    @Environment(LaunchState.self) private var launch
-
-    var body: some View {
-        ZStack(alignment: .bottom) {
-            Text("Tempo")
-                .font(.system(size: 34, weight: .semibold))
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-            // Shown in every build while the app is the empty scaffold, so a TestFlight install
-            // reads its own launch time on a real iPhone. Phase 8 replaces this screen.
-            LaunchReadout()
-        }
-        .onAppear {
-            let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene
-            launch.rootAppeared(maxFramesPerSecond: scene?.screen.maximumFramesPerSecond ?? 60)
         }
     }
 }
@@ -107,11 +91,17 @@ private struct LaunchReadout: View {
                     .accessibilityIdentifier("launch-ms")
                     .accessibilityValue(Text(verbatim: String(format: "%.1f %.0f", ms, launch.budgetMs)))
             }
+            if let ms = launch.contentMs {
+                Text("Your data \(Int(ms.rounded())) ms")
+                    .accessibilityIdentifier("content-ms")
+            }
             Text(launch.databaseStatus)
                 .accessibilityIdentifier("db-status")
         }
         .font(.footnote.monospacedDigit())
-        .foregroundStyle(.secondary)
-        .padding(.bottom, 24)
+        .padding(8)
+        .background(.regularMaterial, in: .rect(cornerRadius: 12))
+        .padding(.bottom, 90)
+        .allowsHitTesting(false)
     }
 }

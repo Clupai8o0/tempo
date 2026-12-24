@@ -2,6 +2,8 @@ import SwiftUI
 
 /// The prototype's type scale. Every size follows Dynamic Type.
 enum TextRole {
+    /// The one line on the welcome page.
+    case welcome
     /// Screen titles: "Morning, Maya".
     case hero
     /// A title on a poster card: "Upper A".
@@ -30,6 +32,8 @@ enum TextRole {
 
     var font: Font {
         switch self {
+        case .welcome:
+            return .custom(FontName.displayBold, size: 52, relativeTo: .largeTitle)
         case .hero:
             return .custom(FontName.displayBold, size: 44, relativeTo: .largeTitle)
         case .poster:
@@ -63,7 +67,7 @@ enum TextRole {
 
     var tracking: CGFloat {
         switch self {
-        case .hero, .poster:
+        case .welcome, .hero, .poster:
             return -0.8
         case .giant:
             return -3.4
@@ -77,7 +81,7 @@ enum TextRole {
     /// Extra room between words, for the display face only.
     var wordSpace: CGFloat {
         switch self {
-        case .hero, .poster:
+        case .welcome, .hero, .poster:
             return 3
         case .title, .statement, .stat:
             return 1.8
@@ -91,7 +95,7 @@ enum TextRole {
     /// Clash Display is drawn tight in the prototype; Geist keeps its own line height.
     var lineHeight: CGFloat? {
         switch self {
-        case .hero, .poster:
+        case .welcome, .hero, .poster:
             return 0.98
         case .giant:
             return 0.86

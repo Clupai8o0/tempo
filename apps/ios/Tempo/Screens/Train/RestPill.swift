@@ -1,0 +1,74 @@
+import SwiftUI
+
+/// The rest clock over the finish button: a ring that empties, the time, what is next, and two buttons.
+struct RestPill: View {
+    let rest: WorkoutModel.Rest
+    let next: String?
+    let model: WorkoutModel
+    @Environment(\.palette) private var palette
+    @State private var amount = 1.0
+
+    var body: some View {
+        HStack(spacing: 2) {
+            Ring(amount: amount, width: 4, track: palette.bg.opacity(0.18), fill: palette.bg)
+                .frame(width: 44, height: 44)
+                .accessibilityHidden(true)
+            Text(timerInterval: min(rest.start, rest.end)...rest.end, countsDown: true)
+                .font(.custom(FontName.mono, size: 17, relativeTo: .body))
+                .monospacedDigit()
+                .lineLimit(1)
+                .frame(minWidth: 52)
+                .fixedSize()
+                .padding(.leading, 6)
+                .accessibilityLabel("Rest left")
+            if let next {
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(next)
+                        .type(.smallStrong)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                    Text("next set")
+                        .type(.caption)
+                        .opacity(0.7)
+                }
+                .padding(.leading, 6)
+                .accessibilityElement(children: .combine)
+            }
+            Spacer(minLength: 4)
+            button("+15s", label: "15 more seconds") {
+                model.addRest()
+            }
+            button("Skip", label: "Skip the rest") {
+                Haptics.tap()
+                model.endRest()
+            }
+        }
+        .padding(6)
+        .padding(.trailing, 4)
+        .foregroundStyle(palette.bg)
+        .background(palette.text, in: .capsule)
+        .padding(.horizontal, Metrics.gutter + 12)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        .accessibilityIdentifier("rest")
+        .onAppear {
+            let left = max(0, rest.end.timeIntervalSinceNow)
+            amount = left / max(rest.total, 1)
+            withAnimation(.linear(duration: left)) {
+                amount = 0
+            }
+        }
+    }
+
+    private func button(_ title: String, label: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .type(.smallStrong)
+                .fixedSize()
+                .padding(.horizontal, 10)
+                .frame(minHeight: Metrics.tap)
+                .contentShape(.rect)
+        }
+        .buttonStyle(.press)
+        .accessibilityLabel(label)
+    }
+}

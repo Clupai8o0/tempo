@@ -143,7 +143,7 @@ struct LineChart: View {
             let at = spot(end)
             context.fill(Path(ellipseIn: CGRect(x: at.x - 5, y: at.y - 5, width: 10, height: 10)), with: .color(palette.accent))
             if let lastLabel {
-                let text = context.resolve(Text(lastLabel).font(.custom(FontName.mono, size: 14, relativeTo: .caption)).foregroundStyle(palette.text))
+                let text = context.resolve(Text(lastLabel).font(.custom(FontName.sansMedium, size: 13, relativeTo: .caption)).foregroundStyle(palette.text))
                 let width = text.measure(in: size).width
                 context.draw(text, at: CGPoint(x: min(at.x, size.width - width / 2), y: at.y - 20))
             }

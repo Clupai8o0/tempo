@@ -79,6 +79,11 @@ public struct LocalDay: Sendable, Hashable, Comparable, CustomStringConvertible 
         LocalDay(number: day.number + days)
     }
 
+    /// The day this many days earlier.
+    public static func - (day: LocalDay, days: Int) -> LocalDay {
+        day + -days
+    }
+
     /// Whole days from `b` to `a`.
     public static func - (a: LocalDay, b: LocalDay) -> Int {
         a.number - b.number

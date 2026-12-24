@@ -24,6 +24,8 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Saves your weekly receipt to your photos.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>ClashDisplay-Medium.ttf</string>

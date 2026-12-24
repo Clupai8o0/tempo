@@ -183,6 +183,54 @@ struct ChipFlow<Value: Hashable>: View {
     }
 }
 
+/// Choices that need more than a word each, one of them picked.
+struct ChoiceRows<Value: Hashable>: View {
+    struct Option {
+        let value: Value
+        let icon: String
+        let title: String
+        var note: String?
+    }
+
+    let options: [Option]
+    let picked: Value?
+    let pick: (Value) -> Void
+    @Environment(\.palette) private var palette
+
+    var body: some View {
+        VStack(spacing: 6) {
+            ForEach(options, id: \.value) { option in
+                let on = option.value == picked
+                Button {
+                    Haptics.tick()
+                    pick(option.value)
+                } label: {
+                    HStack(spacing: 14) {
+                        RowTile(content: .icon(option.icon), active: on)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(option.title)
+                                .type(.bodyStrong)
+                            if let note = option.note {
+                                Text(note)
+                                    .type(.small)
+                                    .foregroundStyle(palette.muted)
+                            }
+                        }
+                        .multilineTextAlignment(.leading)
+                        Spacer(minLength: 0)
+                    }
+                    .padding(6)
+                    .background(on ? palette.surface2 : .clear, in: .rect(cornerRadius: Metrics.radius))
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.press)
+                .accessibilityAddTraits(on ? .isSelected : [])
+            }
+        }
+        .padding(.horizontal, -6)
+    }
+}
+
 /// One row of chips that scrolls sideways, edge to edge.
 struct ChipScroller<Value: Hashable>: View {
     let options: [(value: Value, title: String)]
@@ -337,14 +385,16 @@ struct TField: View {
     @Binding var text: String
     var keyboard = UIKeyboardType.default
     var unit: String?
+    var autofocus = false
     @FocusState private var focused: Bool
     @Environment(\.palette) private var palette
 
-    init(_ placeholder: String, text: Binding<String>, keyboard: UIKeyboardType = .default, unit: String? = nil) {
+    init(_ placeholder: String, text: Binding<String>, keyboard: UIKeyboardType = .default, unit: String? = nil, autofocus: Bool = false) {
         self.placeholder = placeholder
         _text = text
         self.keyboard = keyboard
         self.unit = unit
+        self.autofocus = autofocus
     }
 
     var body: some View {
@@ -371,6 +421,11 @@ struct TField: View {
         .contentShape(.rect)
         .onTapGesture {
             focused = true
+        }
+        .onAppear {
+            if autofocus {
+                focused = true
+            }
         }
     }
 }
@@ -425,22 +480,25 @@ struct SearchField: View {
     }
 }
 
-/// Minus, a number, plus. Tapping the number is for typing it; holding a side repeats.
+/// Minus, a number, plus. Tapping the number is for typing it, sliding along it steps, and holding a side repeats.
 struct StepCell: View {
     let value: String
     let unit: String
     let label: String
-    var canStep = true
+    var canMinus = true
+    var canPlus = true
     var bare = false
     var highlight = false
     let minus: () -> Void
     let plus: () -> Void
     let edit: () -> Void
     @Environment(\.palette) private var palette
+    /// Steps already taken by the running slide.
+    @State private var slid = 0
 
     var body: some View {
         HStack(spacing: 0) {
-            side("minus", action: minus)
+            side("minus", can: canMinus, action: minus)
             Button(action: edit) {
                 VStack(spacing: 3) {
                     Text(value)
@@ -457,21 +515,26 @@ struct StepCell: View {
                 .contentShape(.rect)
             }
             .buttonStyle(.press)
-            side("plus", action: plus)
+            .gesture(SidewaysDrag(enabled: !bare) { _, moved in
+                slide(moved)
+            } ended: {
+                slid = 0
+            })
+            side("plus", can: canPlus, action: plus)
         }
         .background(bare ? .clear : palette.surface, in: .rect(cornerRadius: Metrics.radius))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(label)
         .accessibilityValue("\(value) \(unit)")
         .accessibilityAdjustableAction { direction in
-            guard canStep, !bare else {
+            guard !bare else {
                 return
             }
             switch direction {
             case .increment:
-                plus()
+                step(1)
             case .decrement:
-                minus()
+                step(-1)
             @unknown default:
                 break
             }
@@ -479,7 +542,28 @@ struct StepCell: View {
         .accessibilityAction(.default, edit)
     }
 
-    @ViewBuilder private func side(_ icon: String, action: @escaping () -> Void) -> some View {
+    /// One step every 14 points.
+    private func slide(_ moved: CGFloat) {
+        let steps = Int((moved / 14).rounded(.towardZero))
+        guard steps != slid else {
+            return
+        }
+        for _ in 0..<abs(steps - slid) {
+            step((steps - slid).signum())
+        }
+        slid = steps
+        Haptics.tick()
+    }
+
+    private func step(_ direction: Int) {
+        if direction > 0 && canPlus {
+            plus()
+        } else if direction < 0 && canMinus {
+            minus()
+        }
+    }
+
+    private func side(_ icon: String, can: Bool, action: @escaping () -> Void) -> some View {
         Button {
             Haptics.tick()
             action()
@@ -491,7 +575,50 @@ struct StepCell: View {
         }
         .buttonStyle(.press(0.88))
         .buttonRepeatBehavior(.enabled)
-        .disabled(!canStep || bare)
-        .opacity(bare ? 0 : (canStep ? 1 : 0.22))
+        .disabled(!can || bare)
+        .opacity(bare ? 0 : (can ? 1 : 0.22))
+    }
+}
+
+/// A sideways drag that leaves up and down to the page. Reports where the finger is and how far it went.
+struct SidewaysDrag: UIGestureRecognizerRepresentable {
+    var enabled = true
+    let changed: (_ x: CGFloat, _ moved: CGFloat) -> Void
+    var ended: () -> Void = {}
+
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        func gestureRecognizerShouldBegin(_ recognizer: UIGestureRecognizer) -> Bool {
+            guard let pan = recognizer as? UIPanGestureRecognizer else {
+                return false
+            }
+            let speed = pan.velocity(in: pan.view)
+            return abs(speed.x) > abs(speed.y) * 1.5
+        }
+    }
+
+    func makeCoordinator(converter: CoordinateSpaceConverter) -> Coordinator {
+        Coordinator()
+    }
+
+    func makeUIGestureRecognizer(context: Context) -> UIPanGestureRecognizer {
+        let pan = UIPanGestureRecognizer()
+        pan.delegate = context.coordinator
+        pan.isEnabled = enabled
+        return pan
+    }
+
+    func updateUIGestureRecognizer(_ recognizer: UIPanGestureRecognizer, context: Context) {
+        recognizer.isEnabled = enabled
+    }
+
+    func handleUIGestureRecognizerAction(_ recognizer: UIPanGestureRecognizer, context: Context) {
+        switch recognizer.state {
+        case .began, .changed:
+            changed(context.converter.localLocation.x, recognizer.translation(in: recognizer.view).x)
+        case .ended, .cancelled, .failed:
+            ended()
+        default:
+            break
+        }
     }
 }

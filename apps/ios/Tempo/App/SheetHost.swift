@@ -1,0 +1,98 @@
+import SwiftUI
+import TempoCore
+
+/// Every bottom sheet in the app. There is one place that shows them, so a sheet can open another.
+enum Sheet: Identifiable, Hashable {
+    case move(String, MoveSheet.Purpose)
+    case newMove
+    case weekGoal
+    case hurt
+    case adjusted
+    case rest
+    case milestone(Milestone)
+    case receipt(LocalDay)
+    case session(SessionRow)
+    case fixSet(LoggedSet)
+    case pickPlan(weekday: Int)
+    case planLine(PlanLine)
+    // The live workout
+    case addMove
+    case swap(block: Int)
+    case number(SetPosition, SetField)
+    /// A move's own weight step and rest time.
+    case movePrefs(String)
+    case shorthand(block: Int)
+    case finish
+    case leave
+    // Food
+    /// On an earlier food day, or today when nil.
+    case logMeal(LocalDay?)
+    case meal(Meal)
+    case weighIn
+    case foodTarget
+    /// The questions behind a suggested calorie number.
+    case body
+
+    var id: Self { self }
+}
+
+enum SetField: Hashable {
+    case weight, reps
+}
+
+struct SheetView: View {
+    let sheet: Sheet
+
+    var body: some View {
+        switch sheet {
+        case .move(let slug, let purpose):
+            MoveSheet(slug: slug, purpose: purpose)
+        case .newMove:
+            NewMoveSheet()
+        case .weekGoal:
+            WeekGoalSheet()
+        case .hurt:
+            HurtSheet()
+        case .adjusted:
+            AdjustedSheet()
+        case .rest:
+            BreakSheet()
+        case .milestone(let milestone):
+            MilestoneSheet(milestone: milestone)
+        case .receipt(let week):
+            ReceiptSheet(week: week)
+        case .session(let session):
+            SessionSheet(session: session)
+        case .fixSet(let set):
+            FixSetSheet(set: set)
+        case .pickPlan(let weekday):
+            PickPlanSheet(weekday: weekday)
+        case .planLine(let line):
+            PlanLineSheet(line: line)
+        case .addMove:
+            AddMoveSheet()
+        case .swap(let block):
+            SwapSheet(block: block)
+        case .number(let at, let field):
+            NumberSheet(at: at, field: field)
+        case .movePrefs(let slug):
+            MovePrefsSheet(slug: slug)
+        case .shorthand(let block):
+            ShorthandSheet(block: block)
+        case .finish:
+            FinishSheet()
+        case .leave:
+            LeaveSheet()
+        case .logMeal(let day):
+            LogMealSheet(day: day)
+        case .meal(let meal):
+            MealSheet(meal: meal)
+        case .weighIn:
+            WeighInSheet()
+        case .foodTarget:
+            TargetSheet()
+        case .body:
+            BodySheet()
+        }
+    }
+}

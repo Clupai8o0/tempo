@@ -1,0 +1,298 @@
+import SwiftUI
+import TempoCore
+
+/// The live session. One tap logs a set; everything else is a slide or a second tap away.
+struct WorkoutScreen: View {
+    let model: WorkoutModel
+    @Environment(AppModel.self) private var app
+    @Environment(\.palette) private var palette
+    @Environment(\.calm) private var calm
+
+    var body: some View {
+        let open = model.open
+        let next = open.nextSet.flatMap { model.set($0)?.id }
+        let plan = open.planId.flatMap { id in app.app.plans.first { $0.id == id } }
+        let progress = open.progress
+        ScrollViewReader { scroller in
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 0) {
+                    ForEach(Array(open.blocks.enumerated()), id: \.element.id) { index, block in
+                        BlockView(
+                            block: block, index: index, blocks: open.blocks.count, facts: model.facts[block.exercise],
+                            planned: plan?.items.first { $0.exercise == block.exercise }, move: app.catalogue[block.exercise],
+                            quiet: open.quiet, unit: app.unit, nextId: next, ratingId: model.ratingId,
+                            hold: open.hold.flatMap { $0.block == index ? $0 : nil }, model: model
+                        )
+                        .equatable()
+                        .id(block.id)
+                    }
+                    TButton("Add an exercise", icon: "plus", kind: .soft, fill: true) {
+                        app.sheet = .addMove
+                    }
+                    .padding(.top, 40)
+                }
+                .padding(.horizontal, Metrics.gutter)
+                .padding(.bottom, 32)
+            }
+            .scrollIndicators(.hidden)
+            .onChange(of: model.focusId) { old, id in
+                scroll(to: id, from: old, with: scroller)
+            }
+        }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            topBar(open, progress: progress)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            VStack(spacing: 10) {
+                if let rest = model.rest {
+                    RestPill(rest: rest, next: model.nextShort, model: model)
+                        .id(rest.end)
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
+                foot(progress)
+            }
+            .animation(Motion.pick(Motion.slow, calm: calm), value: model.rest == nil)
+        }
+        .onAppear {
+            Haptics.prepare()
+        }
+    }
+
+    private func topBar(_ open: OpenWorkout, progress: WorkoutProgress) -> some View {
+        HStack(spacing: 0) {
+            IconButton("x", label: "Close the workout") {
+                if progress.done == 0 {
+                    Task {
+                        await model.leave()
+                    }
+                } else {
+                    app.sheet = .leave
+                }
+            }
+            .frame(width: 64, alignment: .leading)
+            VStack(spacing: 1) {
+                Text(open.planName ?? "Workout")
+                    .type(.small)
+                    .foregroundStyle(palette.muted)
+                    .lineLimit(1)
+                Text(timerInterval: open.startedAt...open.startedAt.addingTimeInterval(86_400), countsDown: false)
+                    .type(.mono)
+                    .monospacedDigit()
+                    .accessibilityLabel("Time so far")
+            }
+            .frame(maxWidth: .infinity)
+            Text("\(progress.done)/\(progress.total)")
+                .type(.smallStrong)
+                .monospacedDigit()
+                .foregroundStyle(palette.text2)
+                .frame(width: 64, alignment: .trailing)
+                .accessibilityLabel("\(progress.done) of \(progress.total) sets done")
+        }
+        .padding(.horizontal, Metrics.gutter)
+        .padding(.vertical, 10)
+        .background(palette.bg)
+    }
+
+    private func foot(_ progress: WorkoutProgress) -> some View {
+        TButton(progress.done == 0 ? "Tick a set to finish" : "Finish, \(Copy.count(progress.done, "set")) logged", fill: true) {
+            if progress.done < progress.total {
+                app.sheet = .finish
+            } else {
+                Task {
+                    await model.finish()
+                }
+            }
+        }
+        .disabled(progress.done == 0 || model.finishing)
+        .accessibilityIdentifier("finish")
+        .padding(.horizontal, Metrics.gutter)
+        .padding(.vertical, 12)
+        .background(palette.bg)
+    }
+
+    /// The same move keeps its place; a new move comes to the top with its picture and last time.
+    private func scroll(to id: String?, from old: String?, with scroller: ScrollViewProxy) {
+        guard let id, let at = model.position(of: id) else {
+            return
+        }
+        let block = model.open.blocks[at.block]
+        let same = old.map { old in block.sets.contains { $0.id == old } } ?? (at.block == 0)
+        withAnimation(Motion.pick(Motion.inOut, calm: calm)) {
+            if same {
+                scroller.scrollTo(id)
+            } else {
+                scroller.scrollTo(block.id, anchor: .top)
+            }
+        }
+    }
+}
+
+/// One move with its sets.
+private struct BlockView: View, Equatable {
+    let block: WorkoutBlock
+    let index: Int
+    let blocks: Int
+    let facts: MoveFacts?
+    let planned: PlanLine?
+    let move: Move?
+    let quiet: Bool
+    let unit: WeightUnit
+    let nextId: String?
+    let ratingId: String?
+    let hold: HoldTimer?
+    let model: WorkoutModel
+    @Environment(AppModel.self) private var app
+    @Environment(\.palette) private var palette
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    nonisolated static func == (a: BlockView, b: BlockView) -> Bool {
+        a.block == b.block && a.index == b.index && a.blocks == b.blocks && a.facts == b.facts && a.planned == b.planned
+            && a.move == b.move && a.quiet == b.quiet && a.unit == b.unit && a.hold == b.hold
+            && a.mine(a.nextId) == b.mine(b.nextId) && a.mine(a.ratingId) == b.mine(b.ratingId)
+    }
+
+    /// Only an id in this block matters to it.
+    private nonisolated func mine(_ id: String?) -> String? {
+        block.sets.contains { $0.id == id } ? id : nil
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            head
+                .padding(.bottom, 18)
+            if let hold, block.sets.indices.contains(hold.set) {
+                HoldRing(timer: hold, model: model)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 12)
+            }
+            VStack(alignment: .leading, spacing: 8) {
+                ForEach(Array(block.sets.enumerated()), id: \.element.id) { number, set in
+                    SetRow(
+                        set: set, at: SetPosition(block: index, set: number), isNext: set.id == nextId, traits: move?.traits,
+                        previousBest: facts?.record.heaviestKg, unit: unit, rating: set.id == ratingId, running: hold?.set == number, model: model
+                    )
+                    .equatable()
+                    .id(set.id)
+                }
+            }
+            links
+        }
+        .padding(.top, 32)
+    }
+
+    private var head: some View {
+        HStack(alignment: .bottom, spacing: 12) {
+            VStack(alignment: .leading, spacing: 6) {
+                Heading(move?.name ?? "Exercise", .title)
+                    .accessibilityAddTraits(.isHeader)
+                if let target {
+                    HStack(spacing: 4) {
+                        if planned != nil {
+                            Text("Plan")
+                                .foregroundStyle(palette.text2)
+                        }
+                        Text(target)
+                            .fontWeight(.semibold)
+                    }
+                    .type(.small)
+                    .accessibilityElement(children: .combine)
+                }
+                Text(history)
+                    .type(.small)
+                    .foregroundStyle(palette.muted)
+                if let bump {
+                    Text(bump)
+                        .type(.small)
+                        .foregroundStyle(palette.accent)
+                }
+            }
+            .frame(maxWidth: .infinity, minHeight: typeSize < .accessibility1 ? 96 : 0, alignment: .bottomLeading)
+            if typeSize < .accessibility1 {
+                Button {
+                    app.sheet = .move(block.exercise, .workout(block: index))
+                } label: {
+                    Thumb(slug: block.exercise)
+                        .frame(width: 92, height: 96)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.press)
+                .accessibilityLabel("How to do it")
+            }
+        }
+    }
+
+    private var words: SetWords { SetWords(move: move, unit: unit) }
+
+    private var target: String? {
+        if let planned {
+            return words.plan(sets: planned.sets, reps: planned.reps, weightKg: planned.weightKg ?? block.sets.first?.weightKg)
+        }
+        guard let first = block.sets.first else {
+            return nil
+        }
+        return words.plan(sets: block.sets.count, reps: first.reps, weightKg: first.weightKg)
+    }
+
+    private var history: String {
+        guard let facts, !facts.lastSets.isEmpty else {
+            return move?.traits.isLoaded == true
+                ? "First time. Pick a weight you could lift 12 times." : "First time. This becomes your starting point."
+        }
+        let last = "Last time \(words.many(facts.lastSets))"
+        return quiet ? "\(last). Lighter today, on purpose." : last
+    }
+
+    private var bump: String? {
+        guard !quiet, let kg = facts?.bumpKg, kg > 0 else {
+            return nil
+        }
+        return facts?.bumpWhy == "rpe" ? "+\(unit.full(kg)), top sets had room left" : "+\(unit.full(kg)), felt easy last time"
+    }
+
+    private var links: some View {
+        HStack(spacing: 22) {
+            LinkButton("Add a set") {
+                model.addSet(block: index)
+            }
+            .disabled(block.sets.count >= 20)
+            LinkButton("Swap") {
+                app.sheet = .swap(block: index)
+            }
+            Spacer(minLength: 0)
+            Menu {
+                Button("Type your sets", systemImage: "keyboard") {
+                    app.sheet = .shorthand(block: index)
+                }
+                Button("Weight step and rest", systemImage: "timer") {
+                    app.sheet = .movePrefs(block.exercise)
+                }
+                if block.sets.count > 1 && block.sets.contains(where: { !$0.isDone }) {
+                    Button("Remove a set", systemImage: "minus") {
+                        model.removeLastSet(block: index)
+                    }
+                }
+                if index > 0 {
+                    Button("Move up", systemImage: "arrow.up") {
+                        model.moveBlock(from: index, to: index - 1)
+                    }
+                }
+                if index < blocks - 1 {
+                    Button("Move down", systemImage: "arrow.down") {
+                        model.moveBlock(from: index, to: index + 1)
+                    }
+                }
+                Button("Remove exercise", systemImage: "trash", role: .destructive) {
+                    model.removeMove(block: index)
+                }
+            } label: {
+                Icon("more", size: 22)
+                    .foregroundStyle(palette.text2)
+                    .frame(width: Metrics.tap, height: Metrics.tap)
+                    .contentShape(.rect)
+            }
+            .accessibilityLabel("More for \(move?.name ?? "this exercise")")
+        }
+        .padding(.leading, 26)
+        .padding(.top, 4)
+    }
+}

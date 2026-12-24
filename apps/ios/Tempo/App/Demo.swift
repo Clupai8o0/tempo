@@ -1,0 +1,164 @@
+#if DEBUG
+import Foundation
+import TempoCore
+
+/// Made-up people for screenshots and tests, kept in memory only.
+/// `-demo fresh|maya|big`, then optionally `-tab progress`, `-route week`, `-sheet logMeal`.
+enum Demo {
+    static var name: String? {
+        UserDefaults.standard.string(forKey: "demo")
+    }
+
+    static func open(_ name: String, catalogue: Catalogue) async throws -> Store {
+        let store = Store(database: try AppDatabase.inMemory(), catalogue: catalogue)
+        let now = Date()
+        let zone = TimeZone.current
+        let today = LocalDay(now, in: zone)
+        guard name != "new" else {
+            return store
+        }
+        let theme = UserDefaults.standard.string(forKey: "demo-theme") ?? "ember"
+        try await store.createPerson(
+            Person(
+                id: store.newId(now: now), displayName: "Maya", pronouns: "She/her", avatar: "avatar_woman", trainGoal: "stronger",
+                kit: ["Full gym"], unit: WeightUnit(rawValue: UserDefaults.standard.string(forKey: "demo-unit") ?? "kg") ?? .kg, theme: theme
+            ),
+            now: now
+        )
+        try await store.setWeekGoal(3, now: now, zone: zone)
+        if name == "maya" || name == "big" {
+            try await history(store, sessions: name == "big" ? 800 : 46, today: today, now: now, zone: zone)
+            try await plans(store, now: now)
+            try await food(store, today: today, now: now, zone: zone)
+        }
+        return store
+    }
+
+    private static let days: [(name: String, moves: [(slug: String, kg: Double, reps: Int, step: Double)])] = [
+        ("Upper A", [
+            ("barbell-bench-press-medium-grip", 70, 5, 0.9), ("pullups", 0, 6, 0), ("dumbbell-shoulder-press", 16, 8, 0.2),
+            ("seated-cable-rows", 45, 10, 0.6), ("triceps-pushdown", 20, 12, 0.3),
+        ]),
+        ("Lower A", [
+            ("barbell-full-squat", 85, 5, 1.2), ("romanian-deadlift", 70, 8, 0.8), ("standing-calf-raises", 60, 12, 0.5), ("plank", 0, 45, 0),
+        ]),
+        ("Upper B", [
+            ("incline-dumbbell-press", 22, 8, 0.25), ("seated-cable-rows", 47.5, 10, 0.6), ("dumbbell-shoulder-press", 17, 8, 0.2),
+            ("dumbbell-bicep-curl", 10, 12, 0.1),
+        ]),
+    ]
+
+    private static func history(_ store: Store, sessions count: Int, today: LocalDay, now: Date, zone: TimeZone) async throws {
+        var rows: [[String: Any]] = []
+        for index in 0..<count {
+            let back = count - index
+            let week = (back - 1) / 3
+            let day = today + -(week * 7 + [2, 4, 6][(back - 1) % 3])
+            // A missed week in the middle, as real people have.
+            if week == 7 && count < 100 {
+                continue
+            }
+            let plan = days[index % 3]
+            var lifts: [String: [[String: Any]]] = [:]
+            var sets = 0
+            var volume = 0.0
+            for move in plan.moves {
+                let kg = move.kg == 0 ? 0 : ((move.kg + move.step * Double(min(index, 46) / 3)) / 2.5).rounded() * 2.5
+                lifts[move.slug] = (0..<3).map { set in
+                    let reps = max(1, move.reps - (set == 2 && index % 2 == 0 ? 1 : 0))
+                    sets += 1
+                    volume += kg * Double(reps)
+                    return ["w": kg, "r": reps, "rpe": 7 + Double(set) * 0.5]
+                }
+            }
+            rows.append([
+                "date": day.description, "ex": plan.moves.map(\.slug), "sets": sets, "volume": volume, "hour": 18, "goal": 3,
+                "mins": 41 + index % 13, "feel": ["Good", "Hard", "Good", "Easy"][index % 4], "lifts": lifts,
+            ])
+        }
+        let file: [String: Any] = ["id": "demo", "history": rows]
+        try await store.importAndroid(JSONSerialization.data(withJSONObject: file), now: now, zone: zone)
+    }
+
+    private static func plans(_ store: Store, now: Date) async throws {
+        let weekday = LocalDay(now, in: .current).weekday
+        for (index, day) in days.enumerated() {
+            let plan = Plan(id: store.newId(now: now), name: day.name, items: day.moves.map {
+                PlanLine(id: store.newId(now: now), exercise: $0.slug, sets: 3)
+            })
+            try await store.savePlan(plan, now: now)
+            try await store.setWeekSlot(weekday: (weekday - 1 + index * 2) % 7 + 1, planId: plan.id, now: now)
+        }
+    }
+
+    private static func food(_ store: Store, today: LocalDay, now: Date, zone: TimeZone) async throws {
+        try await store.saveBody(BodyProfile(sex: .female, birthYear: 1994, heightCm: 168, weightKg: 66, activity: 2, goal: .lose, pace: .gentle), now: now)
+        try await store.setTarget(kcal: 1950, byClinician: false, now: now, zone: zone)
+        let meals: [(String, Int)] = [("Porridge and berries", 380), ("Chicken wrap", 560), ("Pasta with pesto", 720), ("Greek yoghurt", 180)]
+        for back in stride(from: 20, through: 1, by: -1) where back != 9 {
+            for (index, meal) in meals.enumerated() where index < 3 || back % 2 == 0 {
+                let seconds: Double = Double(index * 60 - back * 86_400)
+                let kcal: Int = meal.1 + (back * 37 + index * 53) % 160
+                try await store.addMeal(
+                    title: meal.0, breakdown: .typed(kcal), source: .typed, occurredAt: now.addingTimeInterval(seconds), now: now, zone: zone
+                )
+            }
+        }
+        for (index, meal) in meals.prefix(2).enumerated() {
+            try await store.addMeal(
+                title: meal.0, breakdown: .typed(meal.1), source: .typed,
+                occurredAt: now.addingTimeInterval(Double(index - 2) * 60), now: now, zone: zone
+            )
+        }
+        for back in stride(from: 54, through: 0, by: -3) {
+            let kg: Double = 66 + Double(back) * 0.03 + Double(back % 4) * 0.2
+            let at = now.addingTimeInterval(Double(back * -86_400 - 60))
+            try await store.addWeighIn(value: EnteredWeight(body: kg, unit: .kg), at: at, now: now, zone: zone)
+        }
+    }
+}
+
+extension AppModel {
+    /// Goes straight to the screen named in the launch arguments.
+    func openDemoPlace() {
+        let settings = UserDefaults.standard
+        if let name = settings.string(forKey: "tab"), let tab = Tab.allCases.first(where: { String(describing: $0) == name }) {
+            self.tab = tab
+        }
+        let routes: [String: Route] = [
+            "week": .week, "newPlan": .newPlan(weekday: 2), "receipts": .receipts, "milestones": .milestones, "settings": .settings,
+            "profile": .profile, "data": .data, "foodDay": .foodDay, "foodTarget": .foodTarget, "weights": .weights,
+            "lift": .lift("barbell-bench-press-medium-grip"), "plan": .plan(app.plans.first?.id ?? ""),
+        ]
+        if let route = settings.string(forKey: "route").flatMap({ routes[$0] }) {
+            open(route)
+        }
+        let sheets: [String: Sheet] = [
+            "move": .move("barbell-bench-press-medium-grip", .library), "newMove": .newMove, "addMove": .addMove, "weekGoal": .weekGoal,
+            "hurt": .hurt, "rest": .rest, "logMeal": .logMeal(nil), "body": .body, "weighIn": .weighIn, "foodTarget": .foodTarget, "pickPlan": .pickPlan(weekday: 2),
+            "milestone": .milestone(.first), "receipt": .receipt(today.weekStart + -7),
+        ]
+        if let sheet = settings.string(forKey: "sheet").flatMap({ sheets[$0] }) {
+            self.sheet = sheet
+        } else if settings.string(forKey: "sheet") == "session", let last = app.sessions.last {
+            sheet = .session(last)
+        } else if settings.string(forKey: "sheet") == "fixSet", let last = app.sessions.last {
+            Task {
+                sheet = try? await store?.session(id: last.id).first.map { .fixSet($0) }
+            }
+        } else if settings.string(forKey: "sheet") == "meal", let last = app.food.meals.first {
+            sheet = .meal(last)
+        }
+        switch settings.string(forKey: "train") {
+        case "preview":
+            train = .preview
+        case "workout":
+            Task {
+                await startWorkout(day.session.lines.map { FitLine(line: $0, sets: $0.sets, kept: true) })
+            }
+        default:
+            break
+        }
+    }
+}
+#endif

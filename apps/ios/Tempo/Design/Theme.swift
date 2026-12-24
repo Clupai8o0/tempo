@@ -4,7 +4,9 @@ import TempoCore
 /// A theme's colours, ready to draw with. Read it with `@Environment(\.palette)`; never use raw colours in a screen.
 struct Palette: Equatable {
     let id: String
-    let bg, surface, surface2, surface3: Color
+    let bg: Color
+    private(set) var surface: Color
+    let surface2, surface3: Color
     let text, text2, muted: Color
     let accent, accent2, onAccent: Color
     let success, danger, ink: Color
@@ -26,6 +28,13 @@ struct Palette: Equatable {
         danger = Color(hex: p.danger)
         ink = Color(hex: p.ink)
         isDark = p.isDark
+    }
+
+    /// For controls inside a sheet or card, which is itself `surface`: one shade up, so they still stand out.
+    var raised: Palette {
+        var lifted = self
+        lifted.surface = surface2
+        return lifted
     }
 
     static func named(_ id: String?) -> Palette {
