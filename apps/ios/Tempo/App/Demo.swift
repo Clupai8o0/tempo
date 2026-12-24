@@ -153,6 +153,7 @@ extension AppModel {
         case "preview":
             train = .preview
         case "workout":
+            train = .preview
             Task {
                 await startWorkout(day.session.lines.map { FitLine(line: $0, sets: $0.sets, kept: true) })
             }

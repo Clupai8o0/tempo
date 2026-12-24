@@ -28,3 +28,14 @@ appId: com.clupai.tempo
     element: { id: "save-move" }
 - tapOn: { id: "save-move" }
 - takeScreenshot: 84-made
+- assertVisible: "Added to your library.*"
+- tapOn: { id: "search" }
+- inputText: "deadlift"
+- pressKey: Enter
+- scrollUntilVisible:
+    element: "Mine"
+    direction: RIGHT
+- tapOn: "Mine"
+- assertVisible: "Only exercises you made are showing."
+- tapOn: "Show the whole library"
+- assertNotVisible: "Only exercises you made are showing."

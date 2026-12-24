@@ -5,11 +5,18 @@ import TempoCore
 struct WeekFacts: Identifiable {
     let week: LocalDay
     let sessions: [SessionRow]
+    /// This week is measured against the goal as it is now, an earlier one against the goal it had.
+    let goal: Int
+
+    init(week: LocalDay, sessions: [SessionRow], now: (day: LocalDay, goal: Int)) {
+        self.week = week
+        self.sessions = sessions
+        goal = week == now.day.weekStart ? now.goal : sessions.last?.weekGoalThen ?? now.goal
+    }
 
     var id: Int { week.number }
     /// Days trained, which is what a week goal counts.
     var days: Int { Set(sessions.map(\.localDay)).count }
-    var goal: Int { sessions.last?.weekGoalThen ?? 0 }
     var sets: Int { sessions.reduce(0) { $0 + $1.sets } }
     var volumeKg: Double { sessions.reduce(0) { $0 + $1.volumeKg } }
     var minutes: Int { sessions.reduce(0) { $0 + $1.minutes } }
@@ -17,8 +24,8 @@ struct WeekFacts: Identifiable {
     var name: String { "Week of \(DateSpan.words(week, week + 6))" }
 
     /// Every week with a session in it, newest first.
-    static func all(_ sessions: [SessionRow]) -> [WeekFacts] {
-        Dictionary(grouping: sessions, by: \.localDay.weekStart).map { WeekFacts(week: $0, sessions: $1) }.sorted { $0.week > $1.week }
+    static func all(_ sessions: [SessionRow], now: (day: LocalDay, goal: Int)) -> [WeekFacts] {
+        Dictionary(grouping: sessions, by: \.localDay.weekStart).map { WeekFacts(week: $0, sessions: $1, now: now) }.sorted { $0.week > $1.week }
     }
 }
 
@@ -27,7 +34,7 @@ struct ReceiptsScreen: View {
     @Environment(\.palette) private var palette
 
     var body: some View {
-        let weeks = WeekFacts.all(app.app.sessions)
+        let weeks = WeekFacts.all(app.app.sessions, now: (app.today, app.app.weekGoal))
         Page(bottom: 40) {
             BackBar {
                 app.back()
@@ -95,7 +102,9 @@ struct ReceiptSheet: View {
     @State private var picture: ReceiptPicture?
 
     var body: some View {
-        let facts = WeekFacts(week: week, sessions: app.app.sessions.filter { $0.localDay.weekStart == week })
+        let facts = WeekFacts(
+            week: week, sessions: app.app.sessions.filter { $0.localDay.weekStart == week }, now: (app.today, app.app.weekGoal)
+        )
         SheetBody(nil) {
             ReceiptCard(facts: facts, rows: rows(facts), foot: foot(facts))
             HStack(spacing: 12) {

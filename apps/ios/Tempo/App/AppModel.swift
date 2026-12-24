@@ -43,7 +43,7 @@ final class AppModel {
 
     @ObservationIgnored private(set) var store: Store?
     @ObservationIgnored private var bundled = Catalogue(moves: [])
-    @ObservationIgnored private var writes: Task<Void, Never>?
+    @ObservationIgnored private var writes: Task<Bool, Never>?
     @ObservationIgnored private var toastAction: (() -> Void)?
     @ObservationIgnored private var toastTimer: Task<Void, Never>?
 
@@ -147,20 +147,23 @@ final class AppModel {
     // MARK: Writes
 
     /// One write at a time, in the order they were asked for, each followed by a fresh snapshot.
+    /// The task's value says whether it was saved.
     @discardableResult
-    func change(_ work: @escaping @Sendable (Store) async throws -> Void) -> Task<Void, Never> {
+    func change(_ work: @escaping @Sendable (Store) async throws -> Void) -> Task<Bool, Never> {
         let before = writes
         let task = Task { [weak self] in
-            await before?.value
+            _ = await before?.value
             guard let self, let store = self.store else {
-                return
+                return false
             }
             do {
                 try await work(store)
                 try await self.reload()
+                return true
             } catch {
                 LaunchClock.log.error("write failed: \(error.localizedDescription, privacy: .public)")
                 self.show(Toast(icon: "x", title: "That did not save", note: "Your other data is safe. Try again."))
+                return false
             }
         }
         writes = task
@@ -180,7 +183,7 @@ final class AppModel {
     }
 
     func finishFirstRun(_ person: Person, weekGoal: Int) async {
-        await change { store in
+        _ = await change { store in
             let now = Date()
             try await store.createPerson(person, now: now)
             try await store.setWeekGoal(weekGoal, now: now, zone: .current)
@@ -193,7 +196,7 @@ final class AppModel {
     /// Back to a phone that has never seen Tempo.
     func deleteEverything() async {
         await workout?.standDown()
-        await change { try await $0.deleteEverything() }.value
+        _ = await change { try await $0.deleteEverything() }.value
         if app.person == nil {
             workout?.silence()
             #if FOOD_AI
@@ -283,8 +286,8 @@ final class AppModel {
             show(Toast(icon: "x", title: "The session did not open", note: "Try again."))
             return
         }
-        // A second tap on Start can get here while the first is still reading.
-        guard workout == nil else {
+        // A second tap on Start can get here while the first is still reading, and so can Close.
+        guard workout == nil, train == .preview else {
             return
         }
         let open = OpenWorkout.start(
@@ -302,7 +305,7 @@ final class AppModel {
         guard let store, let facts = try? await store.facts(for: open.slugs, day: today) else {
             return
         }
-        workout = WorkoutModel(open, facts: facts, app: self, store: store)
+        workout = WorkoutModel(open, facts: facts, app: self, store: store, touched: true)
     }
 
     /// The live session is over: `summary` when it was finished, nil when it was left.

@@ -15,6 +15,8 @@ final class PlanDraft {
     @ObservationIgnored let week: [Int: String]
     /// Set when the plan was deleted, so leaving does not bring it back.
     @ObservationIgnored var dropped = false
+    /// What going to the background stored, which may no longer be what is on screen.
+    @ObservationIgnored fileprivate var stored: (plan: Plan, days: Set<Int>)?
     @ObservationIgnored private let newId: () -> String
 
     init(plan: Plan?, weekday: Int?, week: [Int: String], newId: @escaping () -> String) {
@@ -82,11 +84,17 @@ extension AppModel {
             return
         }
         self.draft = nil
-        guard draft.changed, !draft.dropped else {
+        guard !draft.dropped else {
             return
         }
-        guard !draft.plan.items.isEmpty else {
-            show(Toast(icon: "x", title: "Nothing changed", note: "A plan needs at least one exercise."))
+        guard draft.changed, !draft.plan.items.isEmpty else {
+            // The edits were taken back, so a copy stored on the way to the background goes too.
+            if draft.stored != nil {
+                undo(draft)
+            }
+            if draft.changed {
+                show(Toast(icon: "x", title: "Nothing changed", note: "A plan needs at least one exercise."))
+            }
             return
         }
         save(draft)
@@ -106,6 +114,8 @@ extension AppModel {
         let plan = draft.finished
         let days = draft.days
         let week = draft.week
+        let taken = draft.stored?.days ?? []
+        draft.stored = (draft.plan, days)
         change { store in
             let now = Date()
             try await store.savePlan(plan, now: now)
@@ -114,6 +124,8 @@ extension AppModel {
                     try await store.setWeekSlot(weekday: weekday, planId: plan.id, now: now)
                 } else if week[weekday] == plan.id {
                     try await store.setWeekSlot(weekday: weekday, planId: nil, now: now)
+                } else if taken.contains(weekday) {
+                    try await store.setWeekSlot(weekday: weekday, planId: week[weekday], now: now)
                 }
             }
         }

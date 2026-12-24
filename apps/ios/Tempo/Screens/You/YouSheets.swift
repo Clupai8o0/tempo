@@ -7,7 +7,7 @@ struct WeekGoalSheet: View {
 
     var body: some View {
         SheetBody("Your week goal", note: "Resets every Monday. A missed week never wipes your record.") {
-            FieldLabel("Sessions per week")
+            FieldLabel("Days per week")
             DaysPicker(days: $days)
             TButton("Save", fill: true) {
                 let goal = days
@@ -62,7 +62,8 @@ struct HurtSheet: View {
     @Environment(AppModel.self) private var app
     @Environment(\.palette) private var palette
     @State private var area: String?
-    @State private var span = 0
+    /// Nil keeps the end that was picked before.
+    @State private var span: Int? = 0
 
     static let areas = ["Neck", "Shoulder", "Elbow", "Wrist", "Back", "Hip", "Knee", "Ankle"]
 
@@ -83,6 +84,12 @@ struct HurtSheet: View {
             } pick: { value in
                 span = value
             }
+            if span == nil, let hurt = app.app.hurt {
+                Text("Now until \(Copy.date(hurt.untilDay)).")
+                    .type(.small)
+                    .foregroundStyle(palette.text2)
+                    .padding(.top, 12)
+            }
             Text("Tempo is not medical advice. If it is sharp or getting worse, see a professional.")
                 .type(.small)
                 .foregroundStyle(palette.muted)
@@ -91,10 +98,11 @@ struct HurtSheet: View {
                 guard let area else {
                     return
                 }
-                let hurt = Hurt(area: area, untilDay: spans[span].until)
+                let hurt = Hurt(area: area, untilDay: span.map { spans[$0].until } ?? app.app.hurt?.untilDay ?? app.today)
                 Task {
-                    await app.change { try await $0.setHurt(hurt, now: Date()) }.value
-                    app.sheet = app.workout == nil ? .adjusted : nil
+                    if await app.change({ try await $0.setHurt(hurt, now: Date()) }).value {
+                        app.sheet = app.workout == nil ? .adjusted : nil
+                    }
                 }
             }
             .disabled(area == nil)
@@ -102,7 +110,10 @@ struct HurtSheet: View {
             .padding(.top, 20)
         }
         .onAppear {
-            area = app.app.hurt?.area
+            if let hurt = app.app.hurt {
+                area = hurt.area
+                span = spans.firstIndex { $0.until == hurt.untilDay }
+            }
         }
     }
 }

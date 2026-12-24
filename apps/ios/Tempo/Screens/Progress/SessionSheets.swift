@@ -127,6 +127,7 @@ struct FixSetSheet: View {
     @State private var history: [LiftSession] = []
     @State private var typing: SetField?
     @State private var text = ""
+    @State private var problem: String?
 
     init(set: LoggedSet) {
         self.set = set
@@ -136,6 +137,7 @@ struct FixSetSheet: View {
 
     private var move: Move? { app.catalogue[set.exercise] }
     private var hold: Bool { move?.hold ?? false }
+    private var isOnly: Bool { app.app.sessions.last { $0.id == set.sessionId }?.sets == 1 }
 
     var body: some View {
         SheetBody("Fix this set", note: note) {
@@ -163,10 +165,16 @@ struct FixSetSheet: View {
                 .disabled(fact == set.fact)
                 .accessibilityIdentifier("save-fix")
                 .padding(.top, 24)
-                TButton("Delete set", kind: .danger, fill: true) {
+                TButton(isOnly ? "Delete the session" : "Delete set", kind: .danger, fill: true) {
                     remove()
                 }
                 .padding(.top, 10)
+                if isOnly {
+                    Text("This is the only set of that session, so the session goes with it.")
+                        .type(.small)
+                        .foregroundStyle(palette.muted)
+                        .padding(.top, 12)
+                }
             }
         }
         .task {
@@ -217,19 +225,32 @@ struct FixSetSheet: View {
                 field == .weight ? app.unit.text(fact.weightKg) : "\(fact.reps)", text: $text, keyboard: field == .weight ? .decimalPad : .numberPad,
                 unit: field == .weight ? app.unit.rawValue : (hold ? "s" : "reps"), autofocus: true
             )
+            if let problem {
+                Text(problem)
+                    .type(.small)
+                    .foregroundStyle(palette.danger)
+            }
             TButton("Set it", fill: true) {
-                if let value = Copy.parse(text) {
-                    if field == .weight {
-                        setWeight(value)
-                    } else {
-                        fact.reps = min(max(Int(min(value, 1000)), 1), 1000)
-                    }
+                guard let value = Copy.parse(text) else {
+                    return
+                }
+                problem = NumberSheet.problem(value, field: field, hold: hold, unit: app.unit, most: (1000, 1000))
+                guard problem == nil else {
+                    return
+                }
+                if field == .weight {
+                    setWeight(value)
+                } else {
+                    fact.reps = Int(value)
                 }
                 typing = nil
             }
             .disabled(Copy.parse(text) == nil)
         }
         .padding(.top, 20)
+        .onChange(of: text) {
+            problem = nil
+        }
     }
 
     // MARK: Edits
@@ -257,9 +278,10 @@ struct FixSetSheet: View {
 
     private func remove() {
         let id = set.id
+        let title = isOnly ? "Session deleted" : "Set deleted"
         app.sheet = nil
         app.change { try await $0.deleteSet(id: id, now: Date()) }
-        app.show(Toast(icon: "trash", title: "Set deleted"))
+        app.show(Toast(icon: "trash", title: title))
     }
 
     // MARK: Words

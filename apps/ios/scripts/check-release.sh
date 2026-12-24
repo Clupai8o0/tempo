@@ -17,7 +17,8 @@ if otool -L "$APP/Tempo" | grep -E "PhotosUI|Photos\.framework|AVFoundation|CFNe
   echo "FAILED: the release build links the frameworks above"
   bad=1
 fi
-if plutil -p "$APP/Info.plist" | grep -E "UsageDescription"; then
+# Saving a receipt from the share sheet needs leave to add one picture; that cannot read any.
+if plutil -p "$APP/Info.plist" | grep "UsageDescription" | grep -v "NSPhotoLibraryAddUsageDescription"; then
   echo "FAILED: the release build asks for the permissions above"
   bad=1
 fi

@@ -245,8 +245,9 @@ private struct WelcomeBackCard: View {
                     flag.easy = true
                     let saved = flag
                     Task {
-                        await app.change { try await $0.setDayFlag(saved, now: Date(), zone: .current) }.value
-                        app.openTraining()
+                        if await app.change({ try await $0.setDayFlag(saved, now: Date(), zone: .current) }).value {
+                            app.openTraining()
+                        }
                     }
                 }
                 .padding(.top, 20)

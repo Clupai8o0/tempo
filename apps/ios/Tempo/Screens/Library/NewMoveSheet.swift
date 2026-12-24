@@ -73,29 +73,17 @@ struct NewMoveSheet: View {
         }
     }
 
-    private var kit: [String] {
-        switch equipment {
-        case "Bodyweight":
-            return ["Full gym", "Home dumbbells", "Bands", "No equipment"]
-        case "Dumbbell":
-            return ["Full gym", "Home dumbbells"]
-        case "Bands":
-            return ["Full gym", "Bands"]
-        case "Other":
-            return Kit.all.filter { $0 != "Seated setup" }
-        default:
-            return ["Full gym"]
-        }
-    }
-
     private func save() {
         saving = true
         let move = Move(
             slug: "custom-new", name: clean, muscle: muscle, equipment: equipment, hold: hold,
-            reps: hold ? 30 : 10, baseKg: hold ? 0 : startKg, seated: seated, kit: kit
+            reps: hold ? 30 : 10, baseKg: hold ? 0 : startKg, seated: seated
         )
         Task {
-            await app.change { try await $0.saveCustomMove(move, now: Date()) }.value
+            guard await app.change({ try await $0.saveCustomMove(move, now: Date()) }).value else {
+                saving = false
+                return
+            }
             app.sheet = nil
             app.show(Toast(title: "Added to your library", note: "It shows up in swaps and plans too"))
         }

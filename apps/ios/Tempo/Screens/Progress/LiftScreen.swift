@@ -22,7 +22,7 @@ struct LiftScreen: View {
             if let move, let sessions {
                 let facts = LiftFacts(sessions, move: move, today: app.today)
                 if facts.chart.isEmpty {
-                    Text(sessions.isEmpty ? "Log it once and its history starts here." : "Nothing in the last 12 weeks.")
+                    Text(facts.emptyNote)
                         .type(.small)
                         .foregroundStyle(palette.muted)
                         .padding(.top, 10)
@@ -140,10 +140,14 @@ struct FactRow: View {
 /// What the page of one lift shows, worked out from its sessions.
 struct LiftFacts {
     private let move: Move
+    /// Every session, and the ones that count towards a best.
+    private let all: [LiftSession]
     private let counted: [LiftSession]
     private let shown: [LiftSession]
     private let measures: Measure
     let chart: [LineChart.Point]
+    /// Said in place of the chart when there is nothing to draw.
+    let emptyNote: String
 
     private enum Measure {
         case weight, help, reps, seconds
@@ -151,23 +155,43 @@ struct LiftFacts {
 
     init(_ sessions: [LiftSession], move: Move, today: LocalDay) {
         self.move = move
-        let quietFree = sessions.filter { !$0.quiet && !$0.sets.isEmpty }
+        let filled = sessions.filter { !$0.sets.isEmpty }
+        let quietFree = filled.filter { !$0.quiet }
+        all = filled
         counted = quietFree
         let from = today.weekStart + -77
         let window = quietFree.filter { $0.localDay >= from }
         shown = window
-        let loaded = quietFree.contains { $0.sets.contains { $0.fact.weightKg > 0 } }
-        let measure: Measure = move.hold ? .seconds : (move.assisted ? .help : (loaded ? .weight : .reps))
+        emptyNote = filled.isEmpty
+            ? "Log it once and its history starts here."
+            : (filled.contains { $0.localDay >= from } ? "Only lighter days in the last 12 weeks." : "Nothing in the last 12 weeks.")
+        // A vest on one push-up day does not turn push-ups into a weight lift.
+        let measure: Measure = move.hold ? .seconds : (move.assisted ? .help : (move.baseKg > 0 ? .weight : .reps))
         measures = measure
         chart = window.compactMap { session in
-            Self.top(session, assisted: move.assisted).map {
+            Self.top(session.sets.map(\.fact), measure, assisted: move.assisted).map {
                 LineChart.Point(x: Double(session.localDay.number), y: measure == .weight || measure == .help ? $0.weightKg : Double($0.reps))
             }
         }
     }
 
-    private static func top(_ session: LiftSession, assisted: Bool) -> SetFact? {
-        session.sets.map(\.fact).max { $0.isBelow($1, assisted: assisted) }
+    /// The best of some sets, the first one when several are as good.
+    private static func top(_ sets: [SetFact], _ measure: Measure, assisted: Bool) -> SetFact? {
+        sets.reduce(nil) { best, set in
+            guard let best else {
+                return set
+            }
+            return below(best, set, measure, assisted: assisted) ? set : best
+        }
+    }
+
+    private static func below(_ a: SetFact, _ b: SetFact, _ measure: Measure, assisted: Bool) -> Bool {
+        switch measure {
+        case .weight, .help:
+            return a.isBelow(b, assisted: assisted)
+        case .reps, .seconds:
+            return a.reps < b.reps
+        }
     }
 
     var chartNote: String {
@@ -217,9 +241,6 @@ struct LiftFacts {
     }
 
     func rows(unit: WeightUnit) -> [FactRow.Content] {
-        guard !counted.isEmpty else {
-            return []
-        }
         var rows: [FactRow.Content] = []
         switch measures {
         case .weight:
@@ -244,7 +265,7 @@ struct LiftFacts {
                 rows.append(.init(name: "Most in one session", value: Copy.number(most.total), note: "reps, \(Copy.short(most.day))"))
             }
         case .seconds:
-            if let set = counted.flatMap({ s in s.sets.map { (set: $0.fact, day: s.localDay) } }).max(by: { $0.set.reps < $1.set.reps }) {
+            if let set = best(where: { _ in true }) {
                 rows.append(.init(name: "Longest hold", value: "\(set.set.reps)", note: "s, \(Copy.short(set.day))"))
             }
             if let most = most({ Double($0.reps) }) {
@@ -258,16 +279,17 @@ struct LiftFacts {
     private func best(where matches: (SetFact) -> Bool) -> (set: SetFact, day: LocalDay)? {
         var found: (set: SetFact, day: LocalDay)?
         for session in counted {
-            for set in session.sets.map(\.fact) where matches(set) && (found?.set.isBelow(set, assisted: move.assisted) ?? true) {
+            for set in session.sets.map(\.fact) where matches(set) && (found.map { Self.below($0.set, set, measures, assisted: move.assisted) } ?? true) {
                 found = (set, session.localDay)
             }
         }
         return found
     }
 
+    /// The session that added up to the most. A lighter day counts here, because a total is not a best set.
     private func most(_ amount: (SetFact) -> Double) -> (total: Double, day: LocalDay)? {
         var found: (total: Double, day: LocalDay)?
-        for session in counted {
+        for session in all {
             let total = session.sets.reduce(0) { $0 + amount($1.fact) }
             if total > found?.total ?? -1 {
                 found = (total, session.localDay)

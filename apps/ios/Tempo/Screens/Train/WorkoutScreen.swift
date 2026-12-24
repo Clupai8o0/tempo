@@ -61,7 +61,7 @@ struct WorkoutScreen: View {
     private func topBar(_ open: OpenWorkout, progress: WorkoutProgress) -> some View {
         HStack(spacing: 0) {
             IconButton("x", label: "Close the workout") {
-                if progress.done == 0 {
+                if progress.done == 0 && !model.touched {
                     Task {
                         await model.leave()
                     }

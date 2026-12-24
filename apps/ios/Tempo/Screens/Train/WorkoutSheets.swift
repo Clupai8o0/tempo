@@ -6,7 +6,9 @@ struct NumberSheet: View {
     let at: SetPosition
     let field: SetField
     @Environment(AppModel.self) private var app
+    @Environment(\.palette) private var palette
     @State private var text = ""
+    @State private var problem: String?
 
     var body: some View {
         let move = app.workout.flatMap { app.catalogue[$0.open.blocks[safe: at.block]?.exercise ?? ""] }
@@ -17,11 +19,20 @@ struct NumberSheet: View {
             )
             .accessibilityIdentifier("number")
             .padding(.top, 20)
+            if let problem {
+                Text(problem)
+                    .type(.small)
+                    .foregroundStyle(palette.danger)
+                    .padding(.top, 10)
+            }
             TButton("Set it", fill: true) {
-                save()
+                save(hold: move?.hold ?? false)
             }
             .disabled(Copy.parse(text) == nil)
             .padding(.top, 16)
+        }
+        .onChange(of: text) {
+            problem = nil
         }
     }
 
@@ -32,16 +43,34 @@ struct NumberSheet: View {
         return field == .weight ? app.unit.text(set.weightKg) : "\(set.reps)"
     }
 
-    private func save() {
+    private func save(hold: Bool) {
         guard let value = Copy.parse(text), let workout = app.workout else {
+            return
+        }
+        problem = Self.problem(value, field: field, hold: hold, unit: app.unit)
+        guard problem == nil else {
             return
         }
         if field == .weight {
             workout.setWeight(at, typed: value)
         } else {
-            workout.setReps(at, Int(min(value, 1000)))
+            workout.setReps(at, Int(value))
         }
         app.sheet = nil
+    }
+
+    /// Why a typed number cannot be used, in the words quick entry uses for the same thing.
+    static func problem(_ value: Double, field: SetField, hold: Bool, unit: WeightUnit, most: (reps: Int, seconds: Int) = (100, 300)) -> String? {
+        if field == .weight {
+            return EnteredWeight(value: value, unit: unit).kg > 500 ? "Weights go up to \(unit.text(500)) \(unit.rawValue)." : nil
+        }
+        if value < 1 {
+            return hold ? "Each hold needs at least 1 second." : "Each set needs at least 1 rep."
+        }
+        if hold {
+            return value > Double(most.seconds) ? "Holds go up to \(most.seconds) seconds." : nil
+        }
+        return value > Double(most.reps) ? "Reps go up to \(most.reps) a set." : nil
     }
 }
 
@@ -157,7 +186,8 @@ struct LeaveSheet: View {
     @Environment(AppModel.self) private var app
 
     var body: some View {
-        SheetBody("Leave this workout?", note: "It can wait for you on Home, with every set you ticked.") {
+        let ticked = (app.workout?.open.progress.done ?? 0) > 0
+        SheetBody("Leave this workout?", note: "It can wait for you on Home, with \(ticked ? "every set you ticked" : "the changes you made").") {
             TButton("Keep it for later", fill: true) {
                 app.sheet = nil
                 app.train = nil
@@ -248,13 +278,11 @@ struct MovePrefsSheet: View {
                     }
                 }
                 FieldLabel("Rest after each set")
-                StepCell(value: Copy.clock(rest), unit: "minutes", label: "Rest after each set", canMinus: rest > 30, canPlus: rest < 300) {
+                StepCell(value: Copy.clock(rest), unit: "min:sec", label: "Rest after each set", canMinus: rest > 30, canPlus: rest < 300) {
                     pref.restSeconds = max(30, rest - 15)
                 } plus: {
                     pref.restSeconds = min(300, rest + 15)
-                } edit: {
-                    pref.restSeconds = nil
-                }
+                } edit: {}
                 TButton("Save", fill: true) {
                     save()
                 }

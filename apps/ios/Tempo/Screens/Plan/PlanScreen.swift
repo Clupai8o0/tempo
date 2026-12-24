@@ -234,13 +234,13 @@ struct PlanLineSheet: View {
         if let items = app.draft?.plan.items, let index = items.firstIndex(where: { $0.id == line.id }) {
             SideBySide(spacing: 8) {
                 TButton("Move up", kind: .soft, small: true, fill: true) {
+                    save()
                     app.draft?.move(line, by: -1)
-                    app.sheet = nil
                 }
                 .disabled(index == 0)
                 TButton("Move down", kind: .soft, small: true, fill: true) {
+                    save()
                     app.draft?.move(line, by: 1)
-                    app.sheet = nil
                 }
                 .disabled(index == items.count - 1)
             }

@@ -125,9 +125,18 @@ struct LibraryScreen: View {
     @ViewBuilder private func empty(_ kit: [String]) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             Heading("No matches.", .section)
-            let hidden = filter.kitOnly ? app.catalogue.search(text, muscle: filter.muscle, kit: []).count : 0
-            if hidden > 0 {
-                Text("\(Copy.count(hidden, "exercise")) need other kit.")
+            let hidden = filter.kitOnly && !filter.mine ? app.catalogue.search(text, muscle: filter.muscle, kit: []).count : 0
+            if filter.mine {
+                Text("Only exercises you made are showing.")
+                    .type(.body)
+                    .foregroundStyle(palette.text2)
+                    .padding(.top, 8)
+                TButton("Show the whole library", kind: .soft, small: true) {
+                    filter.mine = false
+                }
+                .padding(.top, 18)
+            } else if hidden > 0 {
+                Text("\(Copy.count(hidden, "exercise")) \(hidden == 1 ? "needs" : "need") other kit.")
                     .type(.body)
                     .foregroundStyle(palette.text2)
                     .padding(.top, 8)

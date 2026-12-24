@@ -398,8 +398,9 @@ private struct BodyResult: View {
             TButton("I'll set my own", kind: .ghost, fill: true) {
                 let saved = profile
                 Task {
-                    await app.change { try await $0.saveBody(saved, now: Date()) }.value
-                    app.sheet = .foodTarget
+                    if await app.change({ try await $0.saveBody(saved, now: Date()) }).value {
+                        app.sheet = .foodTarget
+                    }
                 }
             }
             .padding(.top, 10)

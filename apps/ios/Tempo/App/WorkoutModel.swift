@@ -22,6 +22,8 @@ final class WorkoutModel {
     /// The set to bring into view, changed by ticks only.
     private(set) var focusId: String?
     private(set) var finishing = false
+    /// Something was typed, swapped or logged, so closing asks before it throws the session away.
+    private(set) var touched: Bool
     /// The session is over or thrown away; nothing may write it again.
     @ObservationIgnored private var ended = false
 
@@ -35,8 +37,9 @@ final class WorkoutModel {
     @ObservationIgnored private var restTask: Task<Void, Never>?
     @ObservationIgnored private var holdTask: Task<Void, Never>?
 
-    init(_ open: OpenWorkout, facts: [String: MoveFacts], app: AppModel, store: Store) {
+    init(_ open: OpenWorkout, facts: [String: MoveFacts], app: AppModel, store: Store, touched: Bool = false) {
         self.open = open
+        self.touched = touched
         self.facts = facts
         self.app = app
         self.store = store
@@ -387,6 +390,7 @@ final class WorkoutModel {
             return
         }
         open = next
+        touched = true
         settleHold()
         save()
     }

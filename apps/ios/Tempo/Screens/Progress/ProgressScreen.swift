@@ -81,7 +81,7 @@ struct ProgressScreen: View {
     private var muscles: some View {
         let most = Double(app.day.muscles.map(\.sets).max() ?? 1)
         return VStack(alignment: .leading, spacing: 0) {
-            SectionHead("This month, sets per muscle")
+            SectionHead("Last 4 weeks, sets per muscle")
             ForEach(app.day.muscles) { item in
                 MuscleRow(name: item.muscle, sets: item.sets, share: Double(item.sets) / max(most, 1))
             }
@@ -176,7 +176,7 @@ enum ProgressWords {
                 .init(text: " since \(Copy.month(best.firstDay))."),
             ] + weeks
         }
-        let recent = sessions.suffix(40).filter { app.today - $0.localDay < 30 }
+        let recent = sessions.reversed().prefix { app.today - $0.localDay < 30 }
         guard !recent.isEmpty else {
             return Array(weeks.dropFirst().prefix(0)) + [.init(text: "You trained in "), weeks[1]]
         }
@@ -210,7 +210,7 @@ enum ProgressWords {
         guard total >= 20, let least = muscles.min(by: { $0.sets < $1.sets }), least.sets * muscles.count * 2 < total else {
             return nil
         }
-        let verb = least.muscle.hasSuffix("s") ? "are" : "is"
-        return [.init(text: "\(least.muscle) \(verb) light this month.", strong: true)]
+        let verb = least.muscle.hasSuffix("s") ? "have" : "has"
+        return [.init(text: "\(least.muscle) \(verb) been light lately.", strong: true)]
     }
 }

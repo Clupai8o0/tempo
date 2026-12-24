@@ -1,0 +1,42 @@
+# Taking things back: a workout that was only edited still asks, and a plan emptied after a trip to another app is gone.
+appId: com.clupai.tempo
+---
+- launchApp:
+    clearState: true
+    arguments: { demo: "maya", train: "workout" }
+- tapOn: { text: "Set 1 weight.*", index: 0 }
+- tapOn: { id: "number" }
+- inputText: "62.5"
+- tapOn: "Set it"
+- tapOn: "Close the workout"
+- assertVisible: "It can wait for you on Home, with the changes you made."
+- tapOn: "Delete this workout"
+- assertNotVisible: "Close the workout"
+- launchApp:
+    clearState: true
+    arguments: { demo: "maya", route: "week" }
+- tapOn: { id: "day-7" }
+- tapOn: "Make a new plan"
+- tapOn: { id: "plan-name" }
+- inputText: "Second thoughts"
+- pressKey: Enter
+- tapOn: { id: "add-exercise" }
+- tapOn: { id: "search-add" }
+- inputText: "goblet"
+- tapOn: "Goblet Squat.*"
+- assertVisible: "Goblet Squat.*"
+- pressKey: Home
+- launchApp:
+    stopApp: false
+- tapOn: "Goblet Squat.*"
+- scrollUntilVisible:
+    element: "Remove from this plan"
+- tapOn: "Remove from this plan"
+- takeScreenshot: 66-emptied
+- tapOn: "Back"
+- assertVisible: { id: "day-7" }
+- assertNotVisible: "Second thoughts.*"
+- scrollUntilVisible:
+    element: "Your plans"
+    centerElement: true
+- assertNotVisible: "Second thoughts.*"
