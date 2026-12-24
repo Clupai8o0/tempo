@@ -1,0 +1,5887 @@
+{
+  "fn": "food_weigh",
+  "version": 2,
+  "source": "nomnom@062f2f3",
+  "cases": [
+    {
+      "name": "day_weights_0",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w800-0",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 63.9,
+            "deleted": false
+          },
+          {
+            "id": "w194-1",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 69.8,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-23",
+            "kg": 69.8
+          },
+          {
+            "day": "2026-12-24",
+            "kg": 63.9
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_0",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w800-0",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 63.9,
+            "deleted": false
+          },
+          {
+            "id": "w194-1",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 69.8,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "day_weights_1",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w023-0",
+            "measured_at": 1797490800000,
+            "local_day": "2026-12-17",
+            "weight_kg": 81.1,
+            "deleted": false
+          },
+          {
+            "id": "w652-1",
+            "measured_at": 1797235200000,
+            "local_day": "2026-12-14",
+            "weight_kg": 76.5,
+            "deleted": false
+          },
+          {
+            "id": "w973-2",
+            "measured_at": 1797836400000,
+            "local_day": "2026-12-21",
+            "weight_kg": 83.8,
+            "deleted": false
+          },
+          {
+            "id": "w083-3",
+            "measured_at": 1797454800000,
+            "local_day": "2026-12-16",
+            "weight_kg": 72.1,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-14",
+            "kg": 76.5
+          },
+          {
+            "day": "2026-12-16",
+            "kg": 72.1
+          },
+          {
+            "day": "2026-12-17",
+            "kg": 81.1
+          },
+          {
+            "day": "2026-12-21",
+            "kg": 83.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_1",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w023-0",
+            "measured_at": 1797490800000,
+            "local_day": "2026-12-17",
+            "weight_kg": 81.1,
+            "deleted": false
+          },
+          {
+            "id": "w652-1",
+            "measured_at": 1797235200000,
+            "local_day": "2026-12-14",
+            "weight_kg": 76.5,
+            "deleted": false
+          },
+          {
+            "id": "w973-2",
+            "measured_at": 1797836400000,
+            "local_day": "2026-12-21",
+            "weight_kg": 83.8,
+            "deleted": false
+          },
+          {
+            "id": "w083-3",
+            "measured_at": 1797454800000,
+            "local_day": "2026-12-16",
+            "weight_kg": 72.1,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": 7.3
+      }
+    },
+    {
+      "name": "day_weights_2",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w577-0",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 73.9,
+            "deleted": true
+          },
+          {
+            "id": "w377-1",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 77.8,
+            "deleted": false
+          },
+          {
+            "id": "w432-2",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 89.6,
+            "deleted": false
+          },
+          {
+            "id": "w699-3",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 79.8,
+            "deleted": false
+          },
+          {
+            "id": "w330-4",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 77.8,
+            "deleted": false
+          },
+          {
+            "id": "w451-5",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 71,
+            "deleted": false
+          },
+          {
+            "id": "w192-6",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 86.7,
+            "deleted": false
+          },
+          {
+            "id": "w423-7",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 67.2,
+            "deleted": false
+          },
+          {
+            "id": "w267-8",
+            "measured_at": 1797922800000,
+            "local_day": "2026-12-22",
+            "weight_kg": 84.6,
+            "deleted": false
+          },
+          {
+            "id": "w389-9",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 80.3,
+            "deleted": false
+          },
+          {
+            "id": "w551-10",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 88.1,
+            "deleted": false
+          },
+          {
+            "id": "w756-11",
+            "measured_at": 1797922800000,
+            "local_day": "2026-12-22",
+            "weight_kg": 68.6,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-22",
+            "kg": 86.7
+          },
+          {
+            "day": "2026-12-23",
+            "kg": 80.3
+          },
+          {
+            "day": "2026-12-24",
+            "kg": 88.1
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_2",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w577-0",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 73.9,
+            "deleted": true
+          },
+          {
+            "id": "w377-1",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 77.8,
+            "deleted": false
+          },
+          {
+            "id": "w432-2",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 89.6,
+            "deleted": false
+          },
+          {
+            "id": "w699-3",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 79.8,
+            "deleted": false
+          },
+          {
+            "id": "w330-4",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 77.8,
+            "deleted": false
+          },
+          {
+            "id": "w451-5",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 71,
+            "deleted": false
+          },
+          {
+            "id": "w192-6",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 86.7,
+            "deleted": false
+          },
+          {
+            "id": "w423-7",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 67.2,
+            "deleted": false
+          },
+          {
+            "id": "w267-8",
+            "measured_at": 1797922800000,
+            "local_day": "2026-12-22",
+            "weight_kg": 84.6,
+            "deleted": false
+          },
+          {
+            "id": "w389-9",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 80.3,
+            "deleted": false
+          },
+          {
+            "id": "w551-10",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 88.1,
+            "deleted": false
+          },
+          {
+            "id": "w756-11",
+            "measured_at": 1797922800000,
+            "local_day": "2026-12-22",
+            "weight_kg": 68.6,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "day_weights_3",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w540-0",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 68.3,
+            "deleted": false
+          },
+          {
+            "id": "w433-1",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 66,
+            "deleted": false
+          },
+          {
+            "id": "w093-2",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 72.2,
+            "deleted": true
+          },
+          {
+            "id": "w159-3",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 84.7,
+            "deleted": false
+          },
+          {
+            "id": "w257-4",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 71.2,
+            "deleted": false
+          },
+          {
+            "id": "w470-5",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 78.7,
+            "deleted": false
+          },
+          {
+            "id": "w944-6",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 71,
+            "deleted": false
+          },
+          {
+            "id": "w583-7",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 74.1,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-22",
+            "kg": 78.7
+          },
+          {
+            "day": "2026-12-23",
+            "kg": 66
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_3",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w540-0",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 68.3,
+            "deleted": false
+          },
+          {
+            "id": "w433-1",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 66,
+            "deleted": false
+          },
+          {
+            "id": "w093-2",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 72.2,
+            "deleted": true
+          },
+          {
+            "id": "w159-3",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 84.7,
+            "deleted": false
+          },
+          {
+            "id": "w257-4",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 71.2,
+            "deleted": false
+          },
+          {
+            "id": "w470-5",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 78.7,
+            "deleted": false
+          },
+          {
+            "id": "w944-6",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 71,
+            "deleted": false
+          },
+          {
+            "id": "w583-7",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 74.1,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "day_weights_4",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w317-0",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 70.5,
+            "deleted": false
+          },
+          {
+            "id": "w839-1",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 87.1,
+            "deleted": false
+          },
+          {
+            "id": "w948-2",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 88.9,
+            "deleted": false
+          },
+          {
+            "id": "w053-3",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 71.2,
+            "deleted": true
+          },
+          {
+            "id": "w178-4",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 69.9,
+            "deleted": false
+          },
+          {
+            "id": "w901-5",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 84,
+            "deleted": false
+          },
+          {
+            "id": "w276-6",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 85,
+            "deleted": false
+          },
+          {
+            "id": "w114-7",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 64.1,
+            "deleted": false
+          },
+          {
+            "id": "w474-8",
+            "measured_at": 1797922800000,
+            "local_day": "2026-12-22",
+            "weight_kg": 64.6,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-22",
+            "kg": 64.6
+          },
+          {
+            "day": "2026-12-23",
+            "kg": 87.1
+          },
+          {
+            "day": "2026-12-24",
+            "kg": 88.9
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_4",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w317-0",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 70.5,
+            "deleted": false
+          },
+          {
+            "id": "w839-1",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 87.1,
+            "deleted": false
+          },
+          {
+            "id": "w948-2",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 88.9,
+            "deleted": false
+          },
+          {
+            "id": "w053-3",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 71.2,
+            "deleted": true
+          },
+          {
+            "id": "w178-4",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 69.9,
+            "deleted": false
+          },
+          {
+            "id": "w901-5",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 84,
+            "deleted": false
+          },
+          {
+            "id": "w276-6",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 85,
+            "deleted": false
+          },
+          {
+            "id": "w114-7",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 64.1,
+            "deleted": false
+          },
+          {
+            "id": "w474-8",
+            "measured_at": 1797922800000,
+            "local_day": "2026-12-22",
+            "weight_kg": 64.6,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "day_weights_5",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w289-0",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 76.8,
+            "deleted": false
+          },
+          {
+            "id": "w078-1",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 60.7,
+            "deleted": false
+          },
+          {
+            "id": "w264-2",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 84.7,
+            "deleted": false
+          },
+          {
+            "id": "w919-3",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 70.8,
+            "deleted": true
+          },
+          {
+            "id": "w324-4",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 76.9,
+            "deleted": true
+          },
+          {
+            "id": "w792-5",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 65.6,
+            "deleted": true
+          },
+          {
+            "id": "w729-6",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 85.4,
+            "deleted": true
+          },
+          {
+            "id": "w401-7",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 73.3,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-23",
+            "kg": 73.3
+          },
+          {
+            "day": "2026-12-24",
+            "kg": 84.7
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_5",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w289-0",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 76.8,
+            "deleted": false
+          },
+          {
+            "id": "w078-1",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 60.7,
+            "deleted": false
+          },
+          {
+            "id": "w264-2",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 84.7,
+            "deleted": false
+          },
+          {
+            "id": "w919-3",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 70.8,
+            "deleted": true
+          },
+          {
+            "id": "w324-4",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 76.9,
+            "deleted": true
+          },
+          {
+            "id": "w792-5",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 65.6,
+            "deleted": true
+          },
+          {
+            "id": "w729-6",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 85.4,
+            "deleted": true
+          },
+          {
+            "id": "w401-7",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 73.3,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "day_weights_6",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w752-0",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 63.1,
+            "deleted": true
+          },
+          {
+            "id": "w469-1",
+            "measured_at": 1797714000000,
+            "local_day": "2026-12-19",
+            "weight_kg": 62.9,
+            "deleted": false
+          },
+          {
+            "id": "w006-2",
+            "measured_at": 1797318000000,
+            "local_day": "2026-12-15",
+            "weight_kg": 89.3,
+            "deleted": false
+          },
+          {
+            "id": "w983-3",
+            "measured_at": 1797577200000,
+            "local_day": "2026-12-18",
+            "weight_kg": 60.5,
+            "deleted": true
+          },
+          {
+            "id": "w998-4",
+            "measured_at": 1797282000000,
+            "local_day": "2026-12-14",
+            "weight_kg": 89.7,
+            "deleted": false
+          },
+          {
+            "id": "w723-5",
+            "measured_at": 1797714000000,
+            "local_day": "2026-12-19",
+            "weight_kg": 83.7,
+            "deleted": true
+          },
+          {
+            "id": "w812-6",
+            "measured_at": 1797368400000,
+            "local_day": "2026-12-15",
+            "weight_kg": 72,
+            "deleted": false
+          },
+          {
+            "id": "w265-7",
+            "measured_at": 1797494400000,
+            "local_day": "2026-12-17",
+            "weight_kg": 71.1,
+            "deleted": false
+          },
+          {
+            "id": "w139-8",
+            "measured_at": 1797627600000,
+            "local_day": "2026-12-18",
+            "weight_kg": 69.1,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-14",
+            "kg": 89.7
+          },
+          {
+            "day": "2026-12-15",
+            "kg": 72
+          },
+          {
+            "day": "2026-12-17",
+            "kg": 71.1
+          },
+          {
+            "day": "2026-12-18",
+            "kg": 69.1
+          },
+          {
+            "day": "2026-12-19",
+            "kg": 62.9
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_6",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w752-0",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 63.1,
+            "deleted": true
+          },
+          {
+            "id": "w469-1",
+            "measured_at": 1797714000000,
+            "local_day": "2026-12-19",
+            "weight_kg": 62.9,
+            "deleted": false
+          },
+          {
+            "id": "w006-2",
+            "measured_at": 1797318000000,
+            "local_day": "2026-12-15",
+            "weight_kg": 89.3,
+            "deleted": false
+          },
+          {
+            "id": "w983-3",
+            "measured_at": 1797577200000,
+            "local_day": "2026-12-18",
+            "weight_kg": 60.5,
+            "deleted": true
+          },
+          {
+            "id": "w998-4",
+            "measured_at": 1797282000000,
+            "local_day": "2026-12-14",
+            "weight_kg": 89.7,
+            "deleted": false
+          },
+          {
+            "id": "w723-5",
+            "measured_at": 1797714000000,
+            "local_day": "2026-12-19",
+            "weight_kg": 83.7,
+            "deleted": true
+          },
+          {
+            "id": "w812-6",
+            "measured_at": 1797368400000,
+            "local_day": "2026-12-15",
+            "weight_kg": 72,
+            "deleted": false
+          },
+          {
+            "id": "w265-7",
+            "measured_at": 1797494400000,
+            "local_day": "2026-12-17",
+            "weight_kg": 71.1,
+            "deleted": false
+          },
+          {
+            "id": "w139-8",
+            "measured_at": 1797627600000,
+            "local_day": "2026-12-18",
+            "weight_kg": 69.1,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": -26.8
+      }
+    },
+    {
+      "name": "day_weights_7",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w248-0",
+            "measured_at": 1797404400000,
+            "local_day": "2026-12-16",
+            "weight_kg": 86.1,
+            "deleted": false
+          },
+          {
+            "id": "w614-1",
+            "measured_at": 1797800400000,
+            "local_day": "2026-12-20",
+            "weight_kg": 76.4,
+            "deleted": false
+          },
+          {
+            "id": "w860-2",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 68,
+            "deleted": true
+          },
+          {
+            "id": "w000-3",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 75.5,
+            "deleted": false
+          },
+          {
+            "id": "w113-4",
+            "measured_at": 1797667200000,
+            "local_day": "2026-12-19",
+            "weight_kg": 64.7,
+            "deleted": false
+          },
+          {
+            "id": "w676-5",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 87.8,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-16",
+            "kg": 86.1
+          },
+          {
+            "day": "2026-12-19",
+            "kg": 64.7
+          },
+          {
+            "day": "2026-12-20",
+            "kg": 76.4
+          },
+          {
+            "day": "2026-12-22",
+            "kg": 75.5
+          },
+          {
+            "day": "2026-12-23",
+            "kg": 87.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_7",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w248-0",
+            "measured_at": 1797404400000,
+            "local_day": "2026-12-16",
+            "weight_kg": 86.1,
+            "deleted": false
+          },
+          {
+            "id": "w614-1",
+            "measured_at": 1797800400000,
+            "local_day": "2026-12-20",
+            "weight_kg": 76.4,
+            "deleted": false
+          },
+          {
+            "id": "w860-2",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 68,
+            "deleted": true
+          },
+          {
+            "id": "w000-3",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 75.5,
+            "deleted": false
+          },
+          {
+            "id": "w113-4",
+            "measured_at": 1797667200000,
+            "local_day": "2026-12-19",
+            "weight_kg": 64.7,
+            "deleted": false
+          },
+          {
+            "id": "w676-5",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 87.8,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": 1.7
+      }
+    },
+    {
+      "name": "day_weights_8",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w464-0",
+            "measured_at": 1797195600000,
+            "local_day": "2026-12-13",
+            "weight_kg": 73.5,
+            "deleted": false
+          },
+          {
+            "id": "w452-1",
+            "measured_at": 1796418000000,
+            "local_day": "2026-12-04",
+            "weight_kg": 79.8,
+            "deleted": false
+          },
+          {
+            "id": "w109-2",
+            "measured_at": 1797494400000,
+            "local_day": "2026-12-17",
+            "weight_kg": 81.7,
+            "deleted": false
+          },
+          {
+            "id": "w572-3",
+            "measured_at": 1797753600000,
+            "local_day": "2026-12-20",
+            "weight_kg": 63.8,
+            "deleted": false
+          },
+          {
+            "id": "w704-4",
+            "measured_at": 1796713200000,
+            "local_day": "2026-12-08",
+            "weight_kg": 69.4,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-04",
+            "kg": 79.8
+          },
+          {
+            "day": "2026-12-08",
+            "kg": 69.4
+          },
+          {
+            "day": "2026-12-13",
+            "kg": 73.5
+          },
+          {
+            "day": "2026-12-17",
+            "kg": 81.7
+          },
+          {
+            "day": "2026-12-20",
+            "kg": 63.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_8",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w464-0",
+            "measured_at": 1797195600000,
+            "local_day": "2026-12-13",
+            "weight_kg": 73.5,
+            "deleted": false
+          },
+          {
+            "id": "w452-1",
+            "measured_at": 1796418000000,
+            "local_day": "2026-12-04",
+            "weight_kg": 79.8,
+            "deleted": false
+          },
+          {
+            "id": "w109-2",
+            "measured_at": 1797494400000,
+            "local_day": "2026-12-17",
+            "weight_kg": 81.7,
+            "deleted": false
+          },
+          {
+            "id": "w572-3",
+            "measured_at": 1797753600000,
+            "local_day": "2026-12-20",
+            "weight_kg": 63.8,
+            "deleted": false
+          },
+          {
+            "id": "w704-4",
+            "measured_at": 1796713200000,
+            "local_day": "2026-12-08",
+            "weight_kg": 69.4,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": -9.7
+      }
+    },
+    {
+      "name": "day_weights_9",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w796-0",
+            "measured_at": 1796803200000,
+            "local_day": "2026-12-09",
+            "weight_kg": 64.2,
+            "deleted": false
+          },
+          {
+            "id": "w991-1",
+            "measured_at": 1796630400000,
+            "local_day": "2026-12-07",
+            "weight_kg": 87.5,
+            "deleted": false
+          },
+          {
+            "id": "w242-2",
+            "measured_at": 1797627600000,
+            "local_day": "2026-12-18",
+            "weight_kg": 64.1,
+            "deleted": true
+          },
+          {
+            "id": "w610-3",
+            "measured_at": 1797494400000,
+            "local_day": "2026-12-17",
+            "weight_kg": 86.5,
+            "deleted": false
+          },
+          {
+            "id": "w291-4",
+            "measured_at": 1796889600000,
+            "local_day": "2026-12-10",
+            "weight_kg": 81.1,
+            "deleted": false
+          },
+          {
+            "id": "w579-5",
+            "measured_at": 1797195600000,
+            "local_day": "2026-12-13",
+            "weight_kg": 75.7,
+            "deleted": true
+          },
+          {
+            "id": "w591-6",
+            "measured_at": 1797408000000,
+            "local_day": "2026-12-16",
+            "weight_kg": 65.4,
+            "deleted": false
+          },
+          {
+            "id": "w232-7",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 65.6,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-07",
+            "kg": 87.5
+          },
+          {
+            "day": "2026-12-09",
+            "kg": 64.2
+          },
+          {
+            "day": "2026-12-10",
+            "kg": 81.1
+          },
+          {
+            "day": "2026-12-16",
+            "kg": 65.4
+          },
+          {
+            "day": "2026-12-17",
+            "kg": 86.5
+          },
+          {
+            "day": "2026-12-23",
+            "kg": 65.6
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_9",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w796-0",
+            "measured_at": 1796803200000,
+            "local_day": "2026-12-09",
+            "weight_kg": 64.2,
+            "deleted": false
+          },
+          {
+            "id": "w991-1",
+            "measured_at": 1796630400000,
+            "local_day": "2026-12-07",
+            "weight_kg": 87.5,
+            "deleted": false
+          },
+          {
+            "id": "w242-2",
+            "measured_at": 1797627600000,
+            "local_day": "2026-12-18",
+            "weight_kg": 64.1,
+            "deleted": true
+          },
+          {
+            "id": "w610-3",
+            "measured_at": 1797494400000,
+            "local_day": "2026-12-17",
+            "weight_kg": 86.5,
+            "deleted": false
+          },
+          {
+            "id": "w291-4",
+            "measured_at": 1796889600000,
+            "local_day": "2026-12-10",
+            "weight_kg": 81.1,
+            "deleted": false
+          },
+          {
+            "id": "w579-5",
+            "measured_at": 1797195600000,
+            "local_day": "2026-12-13",
+            "weight_kg": 75.7,
+            "deleted": true
+          },
+          {
+            "id": "w591-6",
+            "measured_at": 1797408000000,
+            "local_day": "2026-12-16",
+            "weight_kg": 65.4,
+            "deleted": false
+          },
+          {
+            "id": "w232-7",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 65.6,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": 0.2
+      }
+    },
+    {
+      "name": "day_weights_10",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w933-0",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 62.3,
+            "deleted": false
+          },
+          {
+            "id": "w859-1",
+            "measured_at": 1797922800000,
+            "local_day": "2026-12-22",
+            "weight_kg": 63.7,
+            "deleted": false
+          },
+          {
+            "id": "w422-2",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 76.1,
+            "deleted": false
+          },
+          {
+            "id": "w276-3",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 62.5,
+            "deleted": false
+          },
+          {
+            "id": "w231-4",
+            "measured_at": 1797922800000,
+            "local_day": "2026-12-22",
+            "weight_kg": 75,
+            "deleted": false
+          },
+          {
+            "id": "w206-5",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 72.2,
+            "deleted": false
+          },
+          {
+            "id": "w551-6",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 89.6,
+            "deleted": false
+          },
+          {
+            "id": "w864-7",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 61.4,
+            "deleted": false
+          },
+          {
+            "id": "w317-8",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 85.4,
+            "deleted": true
+          },
+          {
+            "id": "w961-9",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 88.5,
+            "deleted": false
+          },
+          {
+            "id": "w475-10",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 80.6,
+            "deleted": true
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-22",
+            "kg": 62.3
+          },
+          {
+            "day": "2026-12-23",
+            "kg": 88.5
+          },
+          {
+            "day": "2026-12-24",
+            "kg": 89.6
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_10",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w933-0",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 62.3,
+            "deleted": false
+          },
+          {
+            "id": "w859-1",
+            "measured_at": 1797922800000,
+            "local_day": "2026-12-22",
+            "weight_kg": 63.7,
+            "deleted": false
+          },
+          {
+            "id": "w422-2",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 76.1,
+            "deleted": false
+          },
+          {
+            "id": "w276-3",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 62.5,
+            "deleted": false
+          },
+          {
+            "id": "w231-4",
+            "measured_at": 1797922800000,
+            "local_day": "2026-12-22",
+            "weight_kg": 75,
+            "deleted": false
+          },
+          {
+            "id": "w206-5",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 72.2,
+            "deleted": false
+          },
+          {
+            "id": "w551-6",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 89.6,
+            "deleted": false
+          },
+          {
+            "id": "w864-7",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 61.4,
+            "deleted": false
+          },
+          {
+            "id": "w317-8",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 85.4,
+            "deleted": true
+          },
+          {
+            "id": "w961-9",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 88.5,
+            "deleted": false
+          },
+          {
+            "id": "w475-10",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 80.6,
+            "deleted": true
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "day_weights_11",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w308-0",
+            "measured_at": 1797922800000,
+            "local_day": "2026-12-22",
+            "weight_kg": 73.7,
+            "deleted": false
+          },
+          {
+            "id": "w699-1",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 83.1,
+            "deleted": false
+          },
+          {
+            "id": "w336-2",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 75.4,
+            "deleted": false
+          },
+          {
+            "id": "w215-3",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 62.3,
+            "deleted": true
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-22",
+            "kg": 73.7
+          },
+          {
+            "day": "2026-12-23",
+            "kg": 75.4
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_11",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w308-0",
+            "measured_at": 1797922800000,
+            "local_day": "2026-12-22",
+            "weight_kg": 73.7,
+            "deleted": false
+          },
+          {
+            "id": "w699-1",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 83.1,
+            "deleted": false
+          },
+          {
+            "id": "w336-2",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 75.4,
+            "deleted": false
+          },
+          {
+            "id": "w215-3",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 62.3,
+            "deleted": true
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "day_weights_12",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w718-0",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 76.9,
+            "deleted": false
+          },
+          {
+            "id": "w481-1",
+            "measured_at": 1797231600000,
+            "local_day": "2026-12-14",
+            "weight_kg": 70.5,
+            "deleted": false
+          },
+          {
+            "id": "w707-2",
+            "measured_at": 1797368400000,
+            "local_day": "2026-12-15",
+            "weight_kg": 76.4,
+            "deleted": false
+          },
+          {
+            "id": "w814-3",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 62.5,
+            "deleted": true
+          },
+          {
+            "id": "w684-4",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 78.2,
+            "deleted": false
+          },
+          {
+            "id": "w590-5",
+            "measured_at": 1797321600000,
+            "local_day": "2026-12-15",
+            "weight_kg": 63,
+            "deleted": false
+          },
+          {
+            "id": "w927-6",
+            "measured_at": 1797235200000,
+            "local_day": "2026-12-14",
+            "weight_kg": 85.1,
+            "deleted": false
+          },
+          {
+            "id": "w012-7",
+            "measured_at": 1797321600000,
+            "local_day": "2026-12-15",
+            "weight_kg": 80.9,
+            "deleted": false
+          },
+          {
+            "id": "w480-8",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 82.3,
+            "deleted": false
+          },
+          {
+            "id": "w795-9",
+            "measured_at": 1797404400000,
+            "local_day": "2026-12-16",
+            "weight_kg": 77.4,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-14",
+            "kg": 85.1
+          },
+          {
+            "day": "2026-12-15",
+            "kg": 76.4
+          },
+          {
+            "day": "2026-12-16",
+            "kg": 77.4
+          },
+          {
+            "day": "2026-12-23",
+            "kg": 76.9
+          },
+          {
+            "day": "2026-12-24",
+            "kg": 78.2
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_12",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w718-0",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 76.9,
+            "deleted": false
+          },
+          {
+            "id": "w481-1",
+            "measured_at": 1797231600000,
+            "local_day": "2026-12-14",
+            "weight_kg": 70.5,
+            "deleted": false
+          },
+          {
+            "id": "w707-2",
+            "measured_at": 1797368400000,
+            "local_day": "2026-12-15",
+            "weight_kg": 76.4,
+            "deleted": false
+          },
+          {
+            "id": "w814-3",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 62.5,
+            "deleted": true
+          },
+          {
+            "id": "w684-4",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 78.2,
+            "deleted": false
+          },
+          {
+            "id": "w590-5",
+            "measured_at": 1797321600000,
+            "local_day": "2026-12-15",
+            "weight_kg": 63,
+            "deleted": false
+          },
+          {
+            "id": "w927-6",
+            "measured_at": 1797235200000,
+            "local_day": "2026-12-14",
+            "weight_kg": 85.1,
+            "deleted": false
+          },
+          {
+            "id": "w012-7",
+            "measured_at": 1797321600000,
+            "local_day": "2026-12-15",
+            "weight_kg": 80.9,
+            "deleted": false
+          },
+          {
+            "id": "w480-8",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 82.3,
+            "deleted": false
+          },
+          {
+            "id": "w795-9",
+            "measured_at": 1797404400000,
+            "local_day": "2026-12-16",
+            "weight_kg": 77.4,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": 0.8
+      }
+    },
+    {
+      "name": "day_weights_13",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w104-0",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 73.8,
+            "deleted": true
+          },
+          {
+            "id": "w295-1",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 86.2,
+            "deleted": false
+          },
+          {
+            "id": "w334-2",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 69.3,
+            "deleted": true
+          },
+          {
+            "id": "w455-3",
+            "measured_at": 1797922800000,
+            "local_day": "2026-12-22",
+            "weight_kg": 68.6,
+            "deleted": true
+          },
+          {
+            "id": "w387-4",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 68.8,
+            "deleted": false
+          },
+          {
+            "id": "w729-5",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 83.9,
+            "deleted": false
+          },
+          {
+            "id": "w048-6",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 87,
+            "deleted": true
+          },
+          {
+            "id": "w423-7",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 88.3,
+            "deleted": false
+          },
+          {
+            "id": "w213-8",
+            "measured_at": 1797922800000,
+            "local_day": "2026-12-22",
+            "weight_kg": 64.3,
+            "deleted": true
+          },
+          {
+            "id": "w305-9",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 85.1,
+            "deleted": true
+          },
+          {
+            "id": "w965-10",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 67,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-23",
+            "kg": 88.3
+          },
+          {
+            "day": "2026-12-24",
+            "kg": 83.9
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_13",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w104-0",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 73.8,
+            "deleted": true
+          },
+          {
+            "id": "w295-1",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 86.2,
+            "deleted": false
+          },
+          {
+            "id": "w334-2",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 69.3,
+            "deleted": true
+          },
+          {
+            "id": "w455-3",
+            "measured_at": 1797922800000,
+            "local_day": "2026-12-22",
+            "weight_kg": 68.6,
+            "deleted": true
+          },
+          {
+            "id": "w387-4",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 68.8,
+            "deleted": false
+          },
+          {
+            "id": "w729-5",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 83.9,
+            "deleted": false
+          },
+          {
+            "id": "w048-6",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 87,
+            "deleted": true
+          },
+          {
+            "id": "w423-7",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 88.3,
+            "deleted": false
+          },
+          {
+            "id": "w213-8",
+            "measured_at": 1797922800000,
+            "local_day": "2026-12-22",
+            "weight_kg": 64.3,
+            "deleted": true
+          },
+          {
+            "id": "w305-9",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 85.1,
+            "deleted": true
+          },
+          {
+            "id": "w965-10",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 67,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "day_weights_14",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w853-0",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 81.9,
+            "deleted": false
+          },
+          {
+            "id": "w034-1",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 67.7,
+            "deleted": true
+          },
+          {
+            "id": "w865-2",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 79.9,
+            "deleted": false
+          },
+          {
+            "id": "w397-3",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 73.5,
+            "deleted": false
+          },
+          {
+            "id": "w402-4",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 72.7,
+            "deleted": false
+          },
+          {
+            "id": "w353-5",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 63.5,
+            "deleted": false
+          },
+          {
+            "id": "w255-6",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 63.6,
+            "deleted": false
+          },
+          {
+            "id": "w622-7",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 70.1,
+            "deleted": false
+          },
+          {
+            "id": "w210-8",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 60.8,
+            "deleted": false
+          },
+          {
+            "id": "w080-9",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 76.4,
+            "deleted": false
+          },
+          {
+            "id": "w628-10",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 82,
+            "deleted": false
+          },
+          {
+            "id": "w180-11",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 67.8,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-22",
+            "kg": 81.9
+          },
+          {
+            "day": "2026-12-23",
+            "kg": 72.7
+          },
+          {
+            "day": "2026-12-24",
+            "kg": 76.4
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_14",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w853-0",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 81.9,
+            "deleted": false
+          },
+          {
+            "id": "w034-1",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 67.7,
+            "deleted": true
+          },
+          {
+            "id": "w865-2",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 79.9,
+            "deleted": false
+          },
+          {
+            "id": "w397-3",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 73.5,
+            "deleted": false
+          },
+          {
+            "id": "w402-4",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 72.7,
+            "deleted": false
+          },
+          {
+            "id": "w353-5",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 63.5,
+            "deleted": false
+          },
+          {
+            "id": "w255-6",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 63.6,
+            "deleted": false
+          },
+          {
+            "id": "w622-7",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 70.1,
+            "deleted": false
+          },
+          {
+            "id": "w210-8",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 60.8,
+            "deleted": false
+          },
+          {
+            "id": "w080-9",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 76.4,
+            "deleted": false
+          },
+          {
+            "id": "w628-10",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 82,
+            "deleted": false
+          },
+          {
+            "id": "w180-11",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 67.8,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "day_weights_15",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w525-0",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 89.4,
+            "deleted": false
+          },
+          {
+            "id": "w402-1",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 72.1,
+            "deleted": false
+          },
+          {
+            "id": "w808-2",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 85.2,
+            "deleted": true
+          },
+          {
+            "id": "w635-3",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 73.6,
+            "deleted": false
+          },
+          {
+            "id": "w260-4",
+            "measured_at": 1797231600000,
+            "local_day": "2026-12-14",
+            "weight_kg": 64.6,
+            "deleted": false
+          },
+          {
+            "id": "w651-5",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 62.1,
+            "deleted": false
+          },
+          {
+            "id": "w276-6",
+            "measured_at": 1797490800000,
+            "local_day": "2026-12-17",
+            "weight_kg": 66.4,
+            "deleted": false
+          },
+          {
+            "id": "w358-7",
+            "measured_at": 1797321600000,
+            "local_day": "2026-12-15",
+            "weight_kg": 74.4,
+            "deleted": false
+          },
+          {
+            "id": "w384-8",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 60.4,
+            "deleted": false
+          },
+          {
+            "id": "w489-9",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 76.7,
+            "deleted": false
+          },
+          {
+            "id": "w317-10",
+            "measured_at": 1797580800000,
+            "local_day": "2026-12-18",
+            "weight_kg": 67.1,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-14",
+            "kg": 64.6
+          },
+          {
+            "day": "2026-12-15",
+            "kg": 74.4
+          },
+          {
+            "day": "2026-12-17",
+            "kg": 66.4
+          },
+          {
+            "day": "2026-12-18",
+            "kg": 67.1
+          },
+          {
+            "day": "2026-12-22",
+            "kg": 60.4
+          },
+          {
+            "day": "2026-12-23",
+            "kg": 89.4
+          },
+          {
+            "day": "2026-12-24",
+            "kg": 62.1
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_15",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w525-0",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 89.4,
+            "deleted": false
+          },
+          {
+            "id": "w402-1",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 72.1,
+            "deleted": false
+          },
+          {
+            "id": "w808-2",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 85.2,
+            "deleted": true
+          },
+          {
+            "id": "w635-3",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 73.6,
+            "deleted": false
+          },
+          {
+            "id": "w260-4",
+            "measured_at": 1797231600000,
+            "local_day": "2026-12-14",
+            "weight_kg": 64.6,
+            "deleted": false
+          },
+          {
+            "id": "w651-5",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 62.1,
+            "deleted": false
+          },
+          {
+            "id": "w276-6",
+            "measured_at": 1797490800000,
+            "local_day": "2026-12-17",
+            "weight_kg": 66.4,
+            "deleted": false
+          },
+          {
+            "id": "w358-7",
+            "measured_at": 1797321600000,
+            "local_day": "2026-12-15",
+            "weight_kg": 74.4,
+            "deleted": false
+          },
+          {
+            "id": "w384-8",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 60.4,
+            "deleted": false
+          },
+          {
+            "id": "w489-9",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 76.7,
+            "deleted": false
+          },
+          {
+            "id": "w317-10",
+            "measured_at": 1797580800000,
+            "local_day": "2026-12-18",
+            "weight_kg": 67.1,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": -4.3
+      }
+    },
+    {
+      "name": "day_weights_16",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w636-0",
+            "measured_at": 1796677200000,
+            "local_day": "2026-12-07",
+            "weight_kg": 73.3,
+            "deleted": false
+          },
+          {
+            "id": "w133-1",
+            "measured_at": 1797235200000,
+            "local_day": "2026-12-14",
+            "weight_kg": 77.2,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-07",
+            "kg": 73.3
+          },
+          {
+            "day": "2026-12-14",
+            "kg": 77.2
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_16",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w636-0",
+            "measured_at": 1796677200000,
+            "local_day": "2026-12-07",
+            "weight_kg": 73.3,
+            "deleted": false
+          },
+          {
+            "id": "w133-1",
+            "measured_at": 1797235200000,
+            "local_day": "2026-12-14",
+            "weight_kg": 77.2,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": 3.9
+      }
+    },
+    {
+      "name": "day_weights_17",
+      "in": {
+        "call": "day_weights",
+        "rows": []
+      },
+      "out": {
+        "days": []
+      }
+    },
+    {
+      "name": "week_change_17",
+      "in": {
+        "call": "week_change",
+        "rows": [],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "day_weights_18",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w684-0",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 62.2,
+            "deleted": false
+          },
+          {
+            "id": "w028-1",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 81.8,
+            "deleted": true
+          },
+          {
+            "id": "w639-2",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 76.8,
+            "deleted": false
+          },
+          {
+            "id": "w367-3",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 88.4,
+            "deleted": false
+          },
+          {
+            "id": "w716-4",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 61.9,
+            "deleted": true
+          },
+          {
+            "id": "w069-5",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 83.3,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-23",
+            "kg": 62.2
+          },
+          {
+            "day": "2026-12-24",
+            "kg": 76.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_18",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w684-0",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 62.2,
+            "deleted": false
+          },
+          {
+            "id": "w028-1",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 81.8,
+            "deleted": true
+          },
+          {
+            "id": "w639-2",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 76.8,
+            "deleted": false
+          },
+          {
+            "id": "w367-3",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 88.4,
+            "deleted": false
+          },
+          {
+            "id": "w716-4",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 61.9,
+            "deleted": true
+          },
+          {
+            "id": "w069-5",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 83.3,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "day_weights_19",
+      "in": {
+        "call": "day_weights",
+        "rows": []
+      },
+      "out": {
+        "days": []
+      }
+    },
+    {
+      "name": "week_change_19",
+      "in": {
+        "call": "week_change",
+        "rows": [],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "day_weights_20",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w490-0",
+            "measured_at": 1797663600000,
+            "local_day": "2026-12-19",
+            "weight_kg": 88.6,
+            "deleted": false
+          },
+          {
+            "id": "w149-1",
+            "measured_at": 1797886800000,
+            "local_day": "2026-12-21",
+            "weight_kg": 67.3,
+            "deleted": false
+          },
+          {
+            "id": "w708-2",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 84.2,
+            "deleted": false
+          },
+          {
+            "id": "w774-3",
+            "measured_at": 1797886800000,
+            "local_day": "2026-12-21",
+            "weight_kg": 63.8,
+            "deleted": false
+          },
+          {
+            "id": "w121-4",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 82.1,
+            "deleted": false
+          },
+          {
+            "id": "w076-5",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 67.9,
+            "deleted": true
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-19",
+            "kg": 88.6
+          },
+          {
+            "day": "2026-12-21",
+            "kg": 63.8
+          },
+          {
+            "day": "2026-12-22",
+            "kg": 84.2
+          },
+          {
+            "day": "2026-12-23",
+            "kg": 82.1
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_20",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w490-0",
+            "measured_at": 1797663600000,
+            "local_day": "2026-12-19",
+            "weight_kg": 88.6,
+            "deleted": false
+          },
+          {
+            "id": "w149-1",
+            "measured_at": 1797886800000,
+            "local_day": "2026-12-21",
+            "weight_kg": 67.3,
+            "deleted": false
+          },
+          {
+            "id": "w708-2",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 84.2,
+            "deleted": false
+          },
+          {
+            "id": "w774-3",
+            "measured_at": 1797886800000,
+            "local_day": "2026-12-21",
+            "weight_kg": 63.8,
+            "deleted": false
+          },
+          {
+            "id": "w121-4",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 82.1,
+            "deleted": false
+          },
+          {
+            "id": "w076-5",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 67.9,
+            "deleted": true
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "day_weights_21",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w786-0",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 65.9,
+            "deleted": true
+          },
+          {
+            "id": "w707-1",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 66.2,
+            "deleted": false
+          },
+          {
+            "id": "w716-2",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 75.1,
+            "deleted": false
+          },
+          {
+            "id": "w728-3",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 78.9,
+            "deleted": false
+          },
+          {
+            "id": "w943-4",
+            "measured_at": 1797922800000,
+            "local_day": "2026-12-22",
+            "weight_kg": 82,
+            "deleted": false
+          },
+          {
+            "id": "w300-5",
+            "measured_at": 1797922800000,
+            "local_day": "2026-12-22",
+            "weight_kg": 65.3,
+            "deleted": false
+          },
+          {
+            "id": "w294-6",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 87.7,
+            "deleted": false
+          },
+          {
+            "id": "w080-7",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 81.3,
+            "deleted": false
+          },
+          {
+            "id": "w500-8",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 60.9,
+            "deleted": false
+          },
+          {
+            "id": "w292-9",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 65.3,
+            "deleted": true
+          },
+          {
+            "id": "w769-10",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 81.7,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-22",
+            "kg": 81.7
+          },
+          {
+            "day": "2026-12-23",
+            "kg": 60.9
+          },
+          {
+            "day": "2026-12-24",
+            "kg": 66.2
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_21",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w786-0",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 65.9,
+            "deleted": true
+          },
+          {
+            "id": "w707-1",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 66.2,
+            "deleted": false
+          },
+          {
+            "id": "w716-2",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 75.1,
+            "deleted": false
+          },
+          {
+            "id": "w728-3",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 78.9,
+            "deleted": false
+          },
+          {
+            "id": "w943-4",
+            "measured_at": 1797922800000,
+            "local_day": "2026-12-22",
+            "weight_kg": 82,
+            "deleted": false
+          },
+          {
+            "id": "w300-5",
+            "measured_at": 1797922800000,
+            "local_day": "2026-12-22",
+            "weight_kg": 65.3,
+            "deleted": false
+          },
+          {
+            "id": "w294-6",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 87.7,
+            "deleted": false
+          },
+          {
+            "id": "w080-7",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 81.3,
+            "deleted": false
+          },
+          {
+            "id": "w500-8",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 60.9,
+            "deleted": false
+          },
+          {
+            "id": "w292-9",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 65.3,
+            "deleted": true
+          },
+          {
+            "id": "w769-10",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 81.7,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "day_weights_22",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w894-0",
+            "measured_at": 1797368400000,
+            "local_day": "2026-12-15",
+            "weight_kg": 81.2,
+            "deleted": false
+          },
+          {
+            "id": "w702-1",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 72.1,
+            "deleted": false
+          },
+          {
+            "id": "w305-2",
+            "measured_at": 1797490800000,
+            "local_day": "2026-12-17",
+            "weight_kg": 74.3,
+            "deleted": false
+          },
+          {
+            "id": "w460-3",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 73.7,
+            "deleted": false
+          },
+          {
+            "id": "w102-4",
+            "measured_at": 1797753600000,
+            "local_day": "2026-12-20",
+            "weight_kg": 84.5,
+            "deleted": false
+          },
+          {
+            "id": "w296-5",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 83.9,
+            "deleted": false
+          },
+          {
+            "id": "w680-6",
+            "measured_at": 1797408000000,
+            "local_day": "2026-12-16",
+            "weight_kg": 66.5,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-15",
+            "kg": 81.2
+          },
+          {
+            "day": "2026-12-16",
+            "kg": 66.5
+          },
+          {
+            "day": "2026-12-17",
+            "kg": 74.3
+          },
+          {
+            "day": "2026-12-20",
+            "kg": 84.5
+          },
+          {
+            "day": "2026-12-22",
+            "kg": 73.7
+          },
+          {
+            "day": "2026-12-24",
+            "kg": 72.1
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_22",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w894-0",
+            "measured_at": 1797368400000,
+            "local_day": "2026-12-15",
+            "weight_kg": 81.2,
+            "deleted": false
+          },
+          {
+            "id": "w702-1",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 72.1,
+            "deleted": false
+          },
+          {
+            "id": "w305-2",
+            "measured_at": 1797490800000,
+            "local_day": "2026-12-17",
+            "weight_kg": 74.3,
+            "deleted": false
+          },
+          {
+            "id": "w460-3",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 73.7,
+            "deleted": false
+          },
+          {
+            "id": "w102-4",
+            "measured_at": 1797753600000,
+            "local_day": "2026-12-20",
+            "weight_kg": 84.5,
+            "deleted": false
+          },
+          {
+            "id": "w296-5",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 83.9,
+            "deleted": false
+          },
+          {
+            "id": "w680-6",
+            "measured_at": 1797408000000,
+            "local_day": "2026-12-16",
+            "weight_kg": 66.5,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": -2.2
+      }
+    },
+    {
+      "name": "day_weights_23",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w049-0",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 60.5,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-23",
+            "kg": 60.5
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_23",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w049-0",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 60.5,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "day_weights_24",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w240-0",
+            "measured_at": 1797922800000,
+            "local_day": "2026-12-22",
+            "weight_kg": 77.6,
+            "deleted": false
+          },
+          {
+            "id": "w496-1",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 66.7,
+            "deleted": false
+          },
+          {
+            "id": "w353-2",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 85.2,
+            "deleted": true
+          },
+          {
+            "id": "w571-3",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 82.8,
+            "deleted": true
+          },
+          {
+            "id": "w999-4",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 81.5,
+            "deleted": false
+          },
+          {
+            "id": "w758-5",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 81.7,
+            "deleted": false
+          },
+          {
+            "id": "w181-6",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 88.9,
+            "deleted": false
+          },
+          {
+            "id": "w136-7",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 74.4,
+            "deleted": false
+          },
+          {
+            "id": "w177-8",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 60.1,
+            "deleted": false
+          },
+          {
+            "id": "w963-9",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 78.4,
+            "deleted": false
+          },
+          {
+            "id": "w472-10",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 68.9,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-22",
+            "kg": 88.9
+          },
+          {
+            "day": "2026-12-23",
+            "kg": 81.5
+          },
+          {
+            "day": "2026-12-24",
+            "kg": 81.7
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_24",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w240-0",
+            "measured_at": 1797922800000,
+            "local_day": "2026-12-22",
+            "weight_kg": 77.6,
+            "deleted": false
+          },
+          {
+            "id": "w496-1",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 66.7,
+            "deleted": false
+          },
+          {
+            "id": "w353-2",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 85.2,
+            "deleted": true
+          },
+          {
+            "id": "w571-3",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 82.8,
+            "deleted": true
+          },
+          {
+            "id": "w999-4",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 81.5,
+            "deleted": false
+          },
+          {
+            "id": "w758-5",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 81.7,
+            "deleted": false
+          },
+          {
+            "id": "w181-6",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 88.9,
+            "deleted": false
+          },
+          {
+            "id": "w136-7",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 74.4,
+            "deleted": false
+          },
+          {
+            "id": "w177-8",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 60.1,
+            "deleted": false
+          },
+          {
+            "id": "w963-9",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 78.4,
+            "deleted": false
+          },
+          {
+            "id": "w472-10",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 68.9,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "day_weights_25",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w238-0",
+            "measured_at": 1797580800000,
+            "local_day": "2026-12-18",
+            "weight_kg": 60.2,
+            "deleted": true
+          },
+          {
+            "id": "w003-1",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 63.5,
+            "deleted": false
+          },
+          {
+            "id": "w282-2",
+            "measured_at": 1797580800000,
+            "local_day": "2026-12-18",
+            "weight_kg": 81.3,
+            "deleted": false
+          },
+          {
+            "id": "w055-3",
+            "measured_at": 1797577200000,
+            "local_day": "2026-12-18",
+            "weight_kg": 80.5,
+            "deleted": true
+          },
+          {
+            "id": "w469-4",
+            "measured_at": 1797714000000,
+            "local_day": "2026-12-19",
+            "weight_kg": 75.6,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-18",
+            "kg": 81.3
+          },
+          {
+            "day": "2026-12-19",
+            "kg": 75.6
+          },
+          {
+            "day": "2026-12-22",
+            "kg": 63.5
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_25",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w238-0",
+            "measured_at": 1797580800000,
+            "local_day": "2026-12-18",
+            "weight_kg": 60.2,
+            "deleted": true
+          },
+          {
+            "id": "w003-1",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 63.5,
+            "deleted": false
+          },
+          {
+            "id": "w282-2",
+            "measured_at": 1797580800000,
+            "local_day": "2026-12-18",
+            "weight_kg": 81.3,
+            "deleted": false
+          },
+          {
+            "id": "w055-3",
+            "measured_at": 1797577200000,
+            "local_day": "2026-12-18",
+            "weight_kg": 80.5,
+            "deleted": true
+          },
+          {
+            "id": "w469-4",
+            "measured_at": 1797714000000,
+            "local_day": "2026-12-19",
+            "weight_kg": 75.6,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "day_weights_26",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w700-0",
+            "measured_at": 1797145200000,
+            "local_day": "2026-12-13",
+            "weight_kg": 79.3,
+            "deleted": true
+          },
+          {
+            "id": "w522-1",
+            "measured_at": 1797231600000,
+            "local_day": "2026-12-14",
+            "weight_kg": 69.9,
+            "deleted": false
+          },
+          {
+            "id": "w561-2",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 86.5,
+            "deleted": false
+          },
+          {
+            "id": "w752-3",
+            "measured_at": 1796630400000,
+            "local_day": "2026-12-07",
+            "weight_kg": 72.9,
+            "deleted": false
+          },
+          {
+            "id": "w364-4",
+            "measured_at": 1797145200000,
+            "local_day": "2026-12-13",
+            "weight_kg": 65.1,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-07",
+            "kg": 72.9
+          },
+          {
+            "day": "2026-12-13",
+            "kg": 65.1
+          },
+          {
+            "day": "2026-12-14",
+            "kg": 69.9
+          },
+          {
+            "day": "2026-12-22",
+            "kg": 86.5
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_26",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w700-0",
+            "measured_at": 1797145200000,
+            "local_day": "2026-12-13",
+            "weight_kg": 79.3,
+            "deleted": true
+          },
+          {
+            "id": "w522-1",
+            "measured_at": 1797231600000,
+            "local_day": "2026-12-14",
+            "weight_kg": 69.9,
+            "deleted": false
+          },
+          {
+            "id": "w561-2",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 86.5,
+            "deleted": false
+          },
+          {
+            "id": "w752-3",
+            "measured_at": 1796630400000,
+            "local_day": "2026-12-07",
+            "weight_kg": 72.9,
+            "deleted": false
+          },
+          {
+            "id": "w364-4",
+            "measured_at": 1797145200000,
+            "local_day": "2026-12-13",
+            "weight_kg": 65.1,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": 16.6
+      }
+    },
+    {
+      "name": "day_weights_27",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w364-0",
+            "measured_at": 1797404400000,
+            "local_day": "2026-12-16",
+            "weight_kg": 61.2,
+            "deleted": false
+          },
+          {
+            "id": "w710-1",
+            "measured_at": 1797231600000,
+            "local_day": "2026-12-14",
+            "weight_kg": 87.4,
+            "deleted": true
+          },
+          {
+            "id": "w049-2",
+            "measured_at": 1797577200000,
+            "local_day": "2026-12-18",
+            "weight_kg": 60.8,
+            "deleted": false
+          },
+          {
+            "id": "w248-3",
+            "measured_at": 1797663600000,
+            "local_day": "2026-12-19",
+            "weight_kg": 85.1,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-16",
+            "kg": 61.2
+          },
+          {
+            "day": "2026-12-18",
+            "kg": 60.8
+          },
+          {
+            "day": "2026-12-19",
+            "kg": 85.1
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_27",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w364-0",
+            "measured_at": 1797404400000,
+            "local_day": "2026-12-16",
+            "weight_kg": 61.2,
+            "deleted": false
+          },
+          {
+            "id": "w710-1",
+            "measured_at": 1797231600000,
+            "local_day": "2026-12-14",
+            "weight_kg": 87.4,
+            "deleted": true
+          },
+          {
+            "id": "w049-2",
+            "measured_at": 1797577200000,
+            "local_day": "2026-12-18",
+            "weight_kg": 60.8,
+            "deleted": false
+          },
+          {
+            "id": "w248-3",
+            "measured_at": 1797663600000,
+            "local_day": "2026-12-19",
+            "weight_kg": 85.1,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "day_weights_28",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w991-0",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 87.1,
+            "deleted": false
+          },
+          {
+            "id": "w350-1",
+            "measured_at": 1797321600000,
+            "local_day": "2026-12-15",
+            "weight_kg": 63.7,
+            "deleted": false
+          },
+          {
+            "id": "w609-2",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 86.8,
+            "deleted": true
+          },
+          {
+            "id": "w829-3",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 63.9,
+            "deleted": false
+          },
+          {
+            "id": "w027-4",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 74.6,
+            "deleted": false
+          },
+          {
+            "id": "w508-5",
+            "measured_at": 1797318000000,
+            "local_day": "2026-12-15",
+            "weight_kg": 68.5,
+            "deleted": false
+          },
+          {
+            "id": "w030-6",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 80,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-15",
+            "kg": 63.7
+          },
+          {
+            "day": "2026-12-23",
+            "kg": 63.9
+          },
+          {
+            "day": "2026-12-24",
+            "kg": 87.1
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_28",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w991-0",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 87.1,
+            "deleted": false
+          },
+          {
+            "id": "w350-1",
+            "measured_at": 1797321600000,
+            "local_day": "2026-12-15",
+            "weight_kg": 63.7,
+            "deleted": false
+          },
+          {
+            "id": "w609-2",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 86.8,
+            "deleted": true
+          },
+          {
+            "id": "w829-3",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 63.9,
+            "deleted": false
+          },
+          {
+            "id": "w027-4",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 74.6,
+            "deleted": false
+          },
+          {
+            "id": "w508-5",
+            "measured_at": 1797318000000,
+            "local_day": "2026-12-15",
+            "weight_kg": 68.5,
+            "deleted": false
+          },
+          {
+            "id": "w030-6",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 80,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": 23.4
+      }
+    },
+    {
+      "name": "day_weights_29",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w872-0",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 82.4,
+            "deleted": false
+          },
+          {
+            "id": "w152-1",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 88.5,
+            "deleted": false
+          },
+          {
+            "id": "w052-2",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 60.9,
+            "deleted": true
+          },
+          {
+            "id": "w407-3",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 74,
+            "deleted": false
+          },
+          {
+            "id": "w794-4",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 72,
+            "deleted": true
+          },
+          {
+            "id": "w888-5",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 77.3,
+            "deleted": false
+          },
+          {
+            "id": "w363-6",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 68.2,
+            "deleted": true
+          },
+          {
+            "id": "w792-7",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 64.1,
+            "deleted": false
+          },
+          {
+            "id": "w302-8",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 87.6,
+            "deleted": false
+          },
+          {
+            "id": "w278-9",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 62.7,
+            "deleted": true
+          },
+          {
+            "id": "w004-10",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 60,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-22",
+            "kg": 60
+          },
+          {
+            "day": "2026-12-23",
+            "kg": 88.5
+          },
+          {
+            "day": "2026-12-24",
+            "kg": 64.1
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_29",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w872-0",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 82.4,
+            "deleted": false
+          },
+          {
+            "id": "w152-1",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 88.5,
+            "deleted": false
+          },
+          {
+            "id": "w052-2",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 60.9,
+            "deleted": true
+          },
+          {
+            "id": "w407-3",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 74,
+            "deleted": false
+          },
+          {
+            "id": "w794-4",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 72,
+            "deleted": true
+          },
+          {
+            "id": "w888-5",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 77.3,
+            "deleted": false
+          },
+          {
+            "id": "w363-6",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 68.2,
+            "deleted": true
+          },
+          {
+            "id": "w792-7",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 64.1,
+            "deleted": false
+          },
+          {
+            "id": "w302-8",
+            "measured_at": 1798146000000,
+            "local_day": "2026-12-24",
+            "weight_kg": 87.6,
+            "deleted": false
+          },
+          {
+            "id": "w278-9",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 62.7,
+            "deleted": true
+          },
+          {
+            "id": "w004-10",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 60,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "day_weights_30",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w495-0",
+            "measured_at": 1797886800000,
+            "local_day": "2026-12-21",
+            "weight_kg": 84.4,
+            "deleted": true
+          },
+          {
+            "id": "w102-1",
+            "measured_at": 1797494400000,
+            "local_day": "2026-12-17",
+            "weight_kg": 89.9,
+            "deleted": true
+          },
+          {
+            "id": "w486-2",
+            "measured_at": 1796799600000,
+            "local_day": "2026-12-09",
+            "weight_kg": 62,
+            "deleted": true
+          },
+          {
+            "id": "w999-3",
+            "measured_at": 1797667200000,
+            "local_day": "2026-12-19",
+            "weight_kg": 63.2,
+            "deleted": true
+          },
+          {
+            "id": "w682-4",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 83.7,
+            "deleted": false
+          },
+          {
+            "id": "w059-5",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 89.8,
+            "deleted": false
+          },
+          {
+            "id": "w133-6",
+            "measured_at": 1797408000000,
+            "local_day": "2026-12-16",
+            "weight_kg": 80.8,
+            "deleted": false
+          },
+          {
+            "id": "w806-7",
+            "measured_at": 1796803200000,
+            "local_day": "2026-12-09",
+            "weight_kg": 76.1,
+            "deleted": false
+          },
+          {
+            "id": "w295-8",
+            "measured_at": 1796936400000,
+            "local_day": "2026-12-10",
+            "weight_kg": 62.6,
+            "deleted": true
+          },
+          {
+            "id": "w253-9",
+            "measured_at": 1797195600000,
+            "local_day": "2026-12-13",
+            "weight_kg": 83.1,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-09",
+            "kg": 76.1
+          },
+          {
+            "day": "2026-12-13",
+            "kg": 83.1
+          },
+          {
+            "day": "2026-12-16",
+            "kg": 80.8
+          },
+          {
+            "day": "2026-12-23",
+            "kg": 83.7
+          },
+          {
+            "day": "2026-12-24",
+            "kg": 89.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_30",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w495-0",
+            "measured_at": 1797886800000,
+            "local_day": "2026-12-21",
+            "weight_kg": 84.4,
+            "deleted": true
+          },
+          {
+            "id": "w102-1",
+            "measured_at": 1797494400000,
+            "local_day": "2026-12-17",
+            "weight_kg": 89.9,
+            "deleted": true
+          },
+          {
+            "id": "w486-2",
+            "measured_at": 1796799600000,
+            "local_day": "2026-12-09",
+            "weight_kg": 62,
+            "deleted": true
+          },
+          {
+            "id": "w999-3",
+            "measured_at": 1797667200000,
+            "local_day": "2026-12-19",
+            "weight_kg": 63.2,
+            "deleted": true
+          },
+          {
+            "id": "w682-4",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 83.7,
+            "deleted": false
+          },
+          {
+            "id": "w059-5",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 89.8,
+            "deleted": false
+          },
+          {
+            "id": "w133-6",
+            "measured_at": 1797408000000,
+            "local_day": "2026-12-16",
+            "weight_kg": 80.8,
+            "deleted": false
+          },
+          {
+            "id": "w806-7",
+            "measured_at": 1796803200000,
+            "local_day": "2026-12-09",
+            "weight_kg": 76.1,
+            "deleted": false
+          },
+          {
+            "id": "w295-8",
+            "measured_at": 1796936400000,
+            "local_day": "2026-12-10",
+            "weight_kg": 62.6,
+            "deleted": true
+          },
+          {
+            "id": "w253-9",
+            "measured_at": 1797195600000,
+            "local_day": "2026-12-13",
+            "weight_kg": 83.1,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": 9
+      }
+    },
+    {
+      "name": "day_weights_31",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w884-0",
+            "measured_at": 1797062400000,
+            "local_day": "2026-12-12",
+            "weight_kg": 84.3,
+            "deleted": false
+          },
+          {
+            "id": "w046-1",
+            "measured_at": 1797022800000,
+            "local_day": "2026-12-11",
+            "weight_kg": 71.7,
+            "deleted": false
+          },
+          {
+            "id": "w695-2",
+            "measured_at": 1797318000000,
+            "local_day": "2026-12-15",
+            "weight_kg": 85.6,
+            "deleted": false
+          },
+          {
+            "id": "w861-3",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 67.9,
+            "deleted": false
+          },
+          {
+            "id": "w510-4",
+            "measured_at": 1797148800000,
+            "local_day": "2026-12-13",
+            "weight_kg": 78,
+            "deleted": true
+          },
+          {
+            "id": "w037-5",
+            "measured_at": 1797368400000,
+            "local_day": "2026-12-15",
+            "weight_kg": 81.7,
+            "deleted": false
+          },
+          {
+            "id": "w876-6",
+            "measured_at": 1797282000000,
+            "local_day": "2026-12-14",
+            "weight_kg": 62.9,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-11",
+            "kg": 71.7
+          },
+          {
+            "day": "2026-12-12",
+            "kg": 84.3
+          },
+          {
+            "day": "2026-12-14",
+            "kg": 62.9
+          },
+          {
+            "day": "2026-12-15",
+            "kg": 81.7
+          },
+          {
+            "day": "2026-12-24",
+            "kg": 67.9
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_31",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w884-0",
+            "measured_at": 1797062400000,
+            "local_day": "2026-12-12",
+            "weight_kg": 84.3,
+            "deleted": false
+          },
+          {
+            "id": "w046-1",
+            "measured_at": 1797022800000,
+            "local_day": "2026-12-11",
+            "weight_kg": 71.7,
+            "deleted": false
+          },
+          {
+            "id": "w695-2",
+            "measured_at": 1797318000000,
+            "local_day": "2026-12-15",
+            "weight_kg": 85.6,
+            "deleted": false
+          },
+          {
+            "id": "w861-3",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 67.9,
+            "deleted": false
+          },
+          {
+            "id": "w510-4",
+            "measured_at": 1797148800000,
+            "local_day": "2026-12-13",
+            "weight_kg": 78,
+            "deleted": true
+          },
+          {
+            "id": "w037-5",
+            "measured_at": 1797368400000,
+            "local_day": "2026-12-15",
+            "weight_kg": 81.7,
+            "deleted": false
+          },
+          {
+            "id": "w876-6",
+            "measured_at": 1797282000000,
+            "local_day": "2026-12-14",
+            "weight_kg": 62.9,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": -13.8
+      }
+    },
+    {
+      "name": "day_weights_32",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w826-0",
+            "measured_at": 1797321600000,
+            "local_day": "2026-12-15",
+            "weight_kg": 76.4,
+            "deleted": true
+          },
+          {
+            "id": "w044-1",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 61.8,
+            "deleted": false
+          },
+          {
+            "id": "w335-2",
+            "measured_at": 1797321600000,
+            "local_day": "2026-12-15",
+            "weight_kg": 61.2,
+            "deleted": false
+          },
+          {
+            "id": "w529-3",
+            "measured_at": 1797231600000,
+            "local_day": "2026-12-14",
+            "weight_kg": 69.6,
+            "deleted": false
+          },
+          {
+            "id": "w592-4",
+            "measured_at": 1797490800000,
+            "local_day": "2026-12-17",
+            "weight_kg": 89.7,
+            "deleted": true
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-14",
+            "kg": 69.6
+          },
+          {
+            "day": "2026-12-15",
+            "kg": 61.2
+          },
+          {
+            "day": "2026-12-23",
+            "kg": 61.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_32",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w826-0",
+            "measured_at": 1797321600000,
+            "local_day": "2026-12-15",
+            "weight_kg": 76.4,
+            "deleted": true
+          },
+          {
+            "id": "w044-1",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 61.8,
+            "deleted": false
+          },
+          {
+            "id": "w335-2",
+            "measured_at": 1797321600000,
+            "local_day": "2026-12-15",
+            "weight_kg": 61.2,
+            "deleted": false
+          },
+          {
+            "id": "w529-3",
+            "measured_at": 1797231600000,
+            "local_day": "2026-12-14",
+            "weight_kg": 69.6,
+            "deleted": false
+          },
+          {
+            "id": "w592-4",
+            "measured_at": 1797490800000,
+            "local_day": "2026-12-17",
+            "weight_kg": 89.7,
+            "deleted": true
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": 0.6
+      }
+    },
+    {
+      "name": "day_weights_33",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w924-0",
+            "measured_at": 1797145200000,
+            "local_day": "2026-12-13",
+            "weight_kg": 83.8,
+            "deleted": true
+          }
+        ]
+      },
+      "out": {
+        "days": []
+      }
+    },
+    {
+      "name": "week_change_33",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w924-0",
+            "measured_at": 1797145200000,
+            "local_day": "2026-12-13",
+            "weight_kg": 83.8,
+            "deleted": true
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "day_weights_34",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w663-0",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 60.2,
+            "deleted": false
+          },
+          {
+            "id": "w998-1",
+            "measured_at": 1796544000000,
+            "local_day": "2026-12-06",
+            "weight_kg": 81.1,
+            "deleted": false
+          },
+          {
+            "id": "w943-2",
+            "measured_at": 1797836400000,
+            "local_day": "2026-12-21",
+            "weight_kg": 88.9,
+            "deleted": false
+          },
+          {
+            "id": "w202-3",
+            "measured_at": 1797922800000,
+            "local_day": "2026-12-22",
+            "weight_kg": 72.2,
+            "deleted": false
+          },
+          {
+            "id": "w745-4",
+            "measured_at": 1797494400000,
+            "local_day": "2026-12-17",
+            "weight_kg": 81.7,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-06",
+            "kg": 81.1
+          },
+          {
+            "day": "2026-12-17",
+            "kg": 81.7
+          },
+          {
+            "day": "2026-12-21",
+            "kg": 88.9
+          },
+          {
+            "day": "2026-12-22",
+            "kg": 72.2
+          },
+          {
+            "day": "2026-12-23",
+            "kg": 60.2
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_34",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w663-0",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 60.2,
+            "deleted": false
+          },
+          {
+            "id": "w998-1",
+            "measured_at": 1796544000000,
+            "local_day": "2026-12-06",
+            "weight_kg": 81.1,
+            "deleted": false
+          },
+          {
+            "id": "w943-2",
+            "measured_at": 1797836400000,
+            "local_day": "2026-12-21",
+            "weight_kg": 88.9,
+            "deleted": false
+          },
+          {
+            "id": "w202-3",
+            "measured_at": 1797922800000,
+            "local_day": "2026-12-22",
+            "weight_kg": 72.2,
+            "deleted": false
+          },
+          {
+            "id": "w745-4",
+            "measured_at": 1797494400000,
+            "local_day": "2026-12-17",
+            "weight_kg": 81.7,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": -21.5
+      }
+    },
+    {
+      "name": "day_weights_35",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w936-0",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 82.1,
+            "deleted": false
+          },
+          {
+            "id": "w527-1",
+            "measured_at": 1797321600000,
+            "local_day": "2026-12-15",
+            "weight_kg": 83.2,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-15",
+            "kg": 83.2
+          },
+          {
+            "day": "2026-12-24",
+            "kg": 82.1
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_35",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w936-0",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 82.1,
+            "deleted": false
+          },
+          {
+            "id": "w527-1",
+            "measured_at": 1797321600000,
+            "local_day": "2026-12-15",
+            "weight_kg": 83.2,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": -1.1
+      }
+    },
+    {
+      "name": "day_weights_36",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w633-0",
+            "measured_at": 1797580800000,
+            "local_day": "2026-12-18",
+            "weight_kg": 88.1,
+            "deleted": false
+          },
+          {
+            "id": "w616-1",
+            "measured_at": 1796976000000,
+            "local_day": "2026-12-11",
+            "weight_kg": 61.3,
+            "deleted": true
+          },
+          {
+            "id": "w312-2",
+            "measured_at": 1797490800000,
+            "local_day": "2026-12-17",
+            "weight_kg": 79.3,
+            "deleted": false
+          },
+          {
+            "id": "w734-3",
+            "measured_at": 1796936400000,
+            "local_day": "2026-12-10",
+            "weight_kg": 76.4,
+            "deleted": true
+          },
+          {
+            "id": "w204-4",
+            "measured_at": 1797318000000,
+            "local_day": "2026-12-15",
+            "weight_kg": 63.1,
+            "deleted": false
+          },
+          {
+            "id": "w330-5",
+            "measured_at": 1797231600000,
+            "local_day": "2026-12-14",
+            "weight_kg": 62.9,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-14",
+            "kg": 62.9
+          },
+          {
+            "day": "2026-12-15",
+            "kg": 63.1
+          },
+          {
+            "day": "2026-12-17",
+            "kg": 79.3
+          },
+          {
+            "day": "2026-12-18",
+            "kg": 88.1
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_36",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w633-0",
+            "measured_at": 1797580800000,
+            "local_day": "2026-12-18",
+            "weight_kg": 88.1,
+            "deleted": false
+          },
+          {
+            "id": "w616-1",
+            "measured_at": 1796976000000,
+            "local_day": "2026-12-11",
+            "weight_kg": 61.3,
+            "deleted": true
+          },
+          {
+            "id": "w312-2",
+            "measured_at": 1797490800000,
+            "local_day": "2026-12-17",
+            "weight_kg": 79.3,
+            "deleted": false
+          },
+          {
+            "id": "w734-3",
+            "measured_at": 1796936400000,
+            "local_day": "2026-12-10",
+            "weight_kg": 76.4,
+            "deleted": true
+          },
+          {
+            "id": "w204-4",
+            "measured_at": 1797318000000,
+            "local_day": "2026-12-15",
+            "weight_kg": 63.1,
+            "deleted": false
+          },
+          {
+            "id": "w330-5",
+            "measured_at": 1797231600000,
+            "local_day": "2026-12-14",
+            "weight_kg": 62.9,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "day_weights_37",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w193-0",
+            "measured_at": 1797282000000,
+            "local_day": "2026-12-14",
+            "weight_kg": 80.6,
+            "deleted": false
+          },
+          {
+            "id": "w097-1",
+            "measured_at": 1797235200000,
+            "local_day": "2026-12-14",
+            "weight_kg": 83.6,
+            "deleted": true
+          },
+          {
+            "id": "w806-2",
+            "measured_at": 1797840000000,
+            "local_day": "2026-12-21",
+            "weight_kg": 85.8,
+            "deleted": false
+          },
+          {
+            "id": "w373-3",
+            "measured_at": 1797667200000,
+            "local_day": "2026-12-19",
+            "weight_kg": 74.8,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-14",
+            "kg": 80.6
+          },
+          {
+            "day": "2026-12-19",
+            "kg": 74.8
+          },
+          {
+            "day": "2026-12-21",
+            "kg": 85.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_37",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w193-0",
+            "measured_at": 1797282000000,
+            "local_day": "2026-12-14",
+            "weight_kg": 80.6,
+            "deleted": false
+          },
+          {
+            "id": "w097-1",
+            "measured_at": 1797235200000,
+            "local_day": "2026-12-14",
+            "weight_kg": 83.6,
+            "deleted": true
+          },
+          {
+            "id": "w806-2",
+            "measured_at": 1797840000000,
+            "local_day": "2026-12-21",
+            "weight_kg": 85.8,
+            "deleted": false
+          },
+          {
+            "id": "w373-3",
+            "measured_at": 1797667200000,
+            "local_day": "2026-12-19",
+            "weight_kg": 74.8,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": 5.2
+      }
+    },
+    {
+      "name": "day_weights_38",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w705-0",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 88.6,
+            "deleted": false
+          },
+          {
+            "id": "w595-1",
+            "measured_at": 1797753600000,
+            "local_day": "2026-12-20",
+            "weight_kg": 75.8,
+            "deleted": false
+          },
+          {
+            "id": "w821-2",
+            "measured_at": 1797840000000,
+            "local_day": "2026-12-21",
+            "weight_kg": 87.6,
+            "deleted": true
+          },
+          {
+            "id": "w403-3",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 63.8,
+            "deleted": false
+          },
+          {
+            "id": "w897-4",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 73.4,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-20",
+            "kg": 75.8
+          },
+          {
+            "day": "2026-12-22",
+            "kg": 88.6
+          },
+          {
+            "day": "2026-12-23",
+            "kg": 63.8
+          },
+          {
+            "day": "2026-12-24",
+            "kg": 73.4
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_38",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w705-0",
+            "measured_at": 1797973200000,
+            "local_day": "2026-12-22",
+            "weight_kg": 88.6,
+            "deleted": false
+          },
+          {
+            "id": "w595-1",
+            "measured_at": 1797753600000,
+            "local_day": "2026-12-20",
+            "weight_kg": 75.8,
+            "deleted": false
+          },
+          {
+            "id": "w821-2",
+            "measured_at": 1797840000000,
+            "local_day": "2026-12-21",
+            "weight_kg": 87.6,
+            "deleted": true
+          },
+          {
+            "id": "w403-3",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 63.8,
+            "deleted": false
+          },
+          {
+            "id": "w897-4",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 73.4,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "day_weights_39",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w257-0",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 67.8,
+            "deleted": false
+          },
+          {
+            "id": "w890-1",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 78.7,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-23",
+            "kg": 78.7
+          },
+          {
+            "day": "2026-12-24",
+            "kg": 67.8
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_39",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w257-0",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 67.8,
+            "deleted": false
+          },
+          {
+            "id": "w890-1",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 78.7,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "day_weights_40",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w228-0",
+            "measured_at": 1797145200000,
+            "local_day": "2026-12-13",
+            "weight_kg": 62.6,
+            "deleted": false
+          },
+          {
+            "id": "w264-1",
+            "measured_at": 1796630400000,
+            "local_day": "2026-12-07",
+            "weight_kg": 86.9,
+            "deleted": false
+          },
+          {
+            "id": "w805-2",
+            "measured_at": 1797663600000,
+            "local_day": "2026-12-19",
+            "weight_kg": 67.9,
+            "deleted": false
+          },
+          {
+            "id": "w130-3",
+            "measured_at": 1797195600000,
+            "local_day": "2026-12-13",
+            "weight_kg": 63.6,
+            "deleted": false
+          },
+          {
+            "id": "w028-4",
+            "measured_at": 1797145200000,
+            "local_day": "2026-12-13",
+            "weight_kg": 72.7,
+            "deleted": false
+          },
+          {
+            "id": "w256-5",
+            "measured_at": 1796976000000,
+            "local_day": "2026-12-11",
+            "weight_kg": 88,
+            "deleted": false
+          },
+          {
+            "id": "w671-6",
+            "measured_at": 1797490800000,
+            "local_day": "2026-12-17",
+            "weight_kg": 75.5,
+            "deleted": false
+          },
+          {
+            "id": "w627-7",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 74.9,
+            "deleted": false
+          },
+          {
+            "id": "w414-8",
+            "measured_at": 1797886800000,
+            "local_day": "2026-12-21",
+            "weight_kg": 72.4,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-07",
+            "kg": 86.9
+          },
+          {
+            "day": "2026-12-11",
+            "kg": 88
+          },
+          {
+            "day": "2026-12-13",
+            "kg": 63.6
+          },
+          {
+            "day": "2026-12-17",
+            "kg": 75.5
+          },
+          {
+            "day": "2026-12-19",
+            "kg": 67.9
+          },
+          {
+            "day": "2026-12-21",
+            "kg": 72.4
+          },
+          {
+            "day": "2026-12-23",
+            "kg": 74.9
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_40",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w228-0",
+            "measured_at": 1797145200000,
+            "local_day": "2026-12-13",
+            "weight_kg": 62.6,
+            "deleted": false
+          },
+          {
+            "id": "w264-1",
+            "measured_at": 1796630400000,
+            "local_day": "2026-12-07",
+            "weight_kg": 86.9,
+            "deleted": false
+          },
+          {
+            "id": "w805-2",
+            "measured_at": 1797663600000,
+            "local_day": "2026-12-19",
+            "weight_kg": 67.9,
+            "deleted": false
+          },
+          {
+            "id": "w130-3",
+            "measured_at": 1797195600000,
+            "local_day": "2026-12-13",
+            "weight_kg": 63.6,
+            "deleted": false
+          },
+          {
+            "id": "w028-4",
+            "measured_at": 1797145200000,
+            "local_day": "2026-12-13",
+            "weight_kg": 72.7,
+            "deleted": false
+          },
+          {
+            "id": "w256-5",
+            "measured_at": 1796976000000,
+            "local_day": "2026-12-11",
+            "weight_kg": 88,
+            "deleted": false
+          },
+          {
+            "id": "w671-6",
+            "measured_at": 1797490800000,
+            "local_day": "2026-12-17",
+            "weight_kg": 75.5,
+            "deleted": false
+          },
+          {
+            "id": "w627-7",
+            "measured_at": 1798012800000,
+            "local_day": "2026-12-23",
+            "weight_kg": 74.9,
+            "deleted": false
+          },
+          {
+            "id": "w414-8",
+            "measured_at": 1797886800000,
+            "local_day": "2026-12-21",
+            "weight_kg": 72.4,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": -0.6
+      }
+    },
+    {
+      "name": "day_weights_41",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w830-0",
+            "measured_at": 1797836400000,
+            "local_day": "2026-12-21",
+            "weight_kg": 64.7,
+            "deleted": false
+          },
+          {
+            "id": "w265-1",
+            "measured_at": 1797800400000,
+            "local_day": "2026-12-20",
+            "weight_kg": 89,
+            "deleted": false
+          },
+          {
+            "id": "w202-2",
+            "measured_at": 1797195600000,
+            "local_day": "2026-12-13",
+            "weight_kg": 80.2,
+            "deleted": false
+          },
+          {
+            "id": "w617-3",
+            "measured_at": 1797836400000,
+            "local_day": "2026-12-21",
+            "weight_kg": 70.1,
+            "deleted": false
+          },
+          {
+            "id": "w302-4",
+            "measured_at": 1797714000000,
+            "local_day": "2026-12-19",
+            "weight_kg": 64.1,
+            "deleted": false
+          },
+          {
+            "id": "w751-5",
+            "measured_at": 1797490800000,
+            "local_day": "2026-12-17",
+            "weight_kg": 76.8,
+            "deleted": true
+          },
+          {
+            "id": "w660-6",
+            "measured_at": 1796716800000,
+            "local_day": "2026-12-08",
+            "weight_kg": 71,
+            "deleted": false
+          },
+          {
+            "id": "w989-7",
+            "measured_at": 1796972400000,
+            "local_day": "2026-12-11",
+            "weight_kg": 77.4,
+            "deleted": false
+          },
+          {
+            "id": "w692-8",
+            "measured_at": 1797922800000,
+            "local_day": "2026-12-22",
+            "weight_kg": 86,
+            "deleted": false
+          },
+          {
+            "id": "w644-9",
+            "measured_at": 1796371200000,
+            "local_day": "2026-12-04",
+            "weight_kg": 74,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-04",
+            "kg": 74
+          },
+          {
+            "day": "2026-12-08",
+            "kg": 71
+          },
+          {
+            "day": "2026-12-11",
+            "kg": 77.4
+          },
+          {
+            "day": "2026-12-13",
+            "kg": 80.2
+          },
+          {
+            "day": "2026-12-19",
+            "kg": 64.1
+          },
+          {
+            "day": "2026-12-20",
+            "kg": 89
+          },
+          {
+            "day": "2026-12-21",
+            "kg": 64.7
+          },
+          {
+            "day": "2026-12-22",
+            "kg": 86
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_41",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w830-0",
+            "measured_at": 1797836400000,
+            "local_day": "2026-12-21",
+            "weight_kg": 64.7,
+            "deleted": false
+          },
+          {
+            "id": "w265-1",
+            "measured_at": 1797800400000,
+            "local_day": "2026-12-20",
+            "weight_kg": 89,
+            "deleted": false
+          },
+          {
+            "id": "w202-2",
+            "measured_at": 1797195600000,
+            "local_day": "2026-12-13",
+            "weight_kg": 80.2,
+            "deleted": false
+          },
+          {
+            "id": "w617-3",
+            "measured_at": 1797836400000,
+            "local_day": "2026-12-21",
+            "weight_kg": 70.1,
+            "deleted": false
+          },
+          {
+            "id": "w302-4",
+            "measured_at": 1797714000000,
+            "local_day": "2026-12-19",
+            "weight_kg": 64.1,
+            "deleted": false
+          },
+          {
+            "id": "w751-5",
+            "measured_at": 1797490800000,
+            "local_day": "2026-12-17",
+            "weight_kg": 76.8,
+            "deleted": true
+          },
+          {
+            "id": "w660-6",
+            "measured_at": 1796716800000,
+            "local_day": "2026-12-08",
+            "weight_kg": 71,
+            "deleted": false
+          },
+          {
+            "id": "w989-7",
+            "measured_at": 1796972400000,
+            "local_day": "2026-12-11",
+            "weight_kg": 77.4,
+            "deleted": false
+          },
+          {
+            "id": "w692-8",
+            "measured_at": 1797922800000,
+            "local_day": "2026-12-22",
+            "weight_kg": 86,
+            "deleted": false
+          },
+          {
+            "id": "w644-9",
+            "measured_at": 1796371200000,
+            "local_day": "2026-12-04",
+            "weight_kg": 74,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": 5.8
+      }
+    },
+    {
+      "name": "day_weights_42",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w242-0",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 78.3,
+            "deleted": false
+          },
+          {
+            "id": "w079-1",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 66.4,
+            "deleted": false
+          },
+          {
+            "id": "w497-2",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 65.5,
+            "deleted": false
+          },
+          {
+            "id": "w555-3",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 63,
+            "deleted": true
+          },
+          {
+            "id": "w727-4",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 71.2,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-22",
+            "kg": 65.5
+          },
+          {
+            "day": "2026-12-23",
+            "kg": 71.2
+          },
+          {
+            "day": "2026-12-24",
+            "kg": 66.4
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_42",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w242-0",
+            "measured_at": 1798095600000,
+            "local_day": "2026-12-24",
+            "weight_kg": 78.3,
+            "deleted": false
+          },
+          {
+            "id": "w079-1",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 66.4,
+            "deleted": false
+          },
+          {
+            "id": "w497-2",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 65.5,
+            "deleted": false
+          },
+          {
+            "id": "w555-3",
+            "measured_at": 1798059600000,
+            "local_day": "2026-12-23",
+            "weight_kg": 63,
+            "deleted": true
+          },
+          {
+            "id": "w727-4",
+            "measured_at": 1798009200000,
+            "local_day": "2026-12-23",
+            "weight_kg": 71.2,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "day_weights_43",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "w515-0",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 72.7,
+            "deleted": false
+          },
+          {
+            "id": "w299-1",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 80,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-22",
+            "kg": 72.7
+          }
+        ]
+      }
+    },
+    {
+      "name": "week_change_43",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "w515-0",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 72.7,
+            "deleted": false
+          },
+          {
+            "id": "w299-1",
+            "measured_at": 1797926400000,
+            "local_day": "2026-12-22",
+            "weight_kg": 80,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "day_weights_44",
+      "in": {
+        "call": "day_weights",
+        "rows": []
+      },
+      "out": {
+        "days": []
+      }
+    },
+    {
+      "name": "week_change_44",
+      "in": {
+        "call": "week_change",
+        "rows": [],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "same_time_higher_id_wins",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "b",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 71,
+            "deleted": false
+          },
+          {
+            "id": "a",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 70,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-24",
+            "kg": 71
+          }
+        ]
+      }
+    },
+    {
+      "name": "later_wins_over_id",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "a",
+            "measured_at": 1798102800000,
+            "local_day": "2026-12-24",
+            "weight_kg": 70,
+            "deleted": false
+          },
+          {
+            "id": "b",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 71,
+            "deleted": false
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-24",
+            "kg": 70
+          }
+        ]
+      }
+    },
+    {
+      "name": "deleted_winner_skipped",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "a",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 70,
+            "deleted": false
+          },
+          {
+            "id": "b",
+            "measured_at": 1798102800000,
+            "local_day": "2026-12-24",
+            "weight_kg": 71,
+            "deleted": true
+          }
+        ]
+      },
+      "out": {
+        "days": [
+          {
+            "day": "2026-12-24",
+            "kg": 70
+          }
+        ]
+      }
+    },
+    {
+      "name": "all_deleted",
+      "in": {
+        "call": "day_weights",
+        "rows": [
+          {
+            "id": "a",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 70,
+            "deleted": true
+          }
+        ]
+      },
+      "out": {
+        "days": []
+      }
+    },
+    {
+      "name": "week_change_six_and_eight_days",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "a",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 70,
+            "deleted": false
+          },
+          {
+            "id": "b",
+            "measured_at": 1797580800000,
+            "local_day": "2026-12-18",
+            "weight_kg": 71,
+            "deleted": false
+          },
+          {
+            "id": "c",
+            "measured_at": 1797408000000,
+            "local_day": "2026-12-16",
+            "weight_kg": 73,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": -1
+      }
+    },
+    {
+      "name": "week_change_five_days",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "a",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 70,
+            "deleted": false
+          },
+          {
+            "id": "b",
+            "measured_at": 1797667200000,
+            "local_day": "2026-12-19",
+            "weight_kg": 71,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": -1
+      }
+    },
+    {
+      "name": "week_change_four_days_too_near",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "a",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 70,
+            "deleted": false
+          },
+          {
+            "id": "b",
+            "measured_at": 1797753600000,
+            "local_day": "2026-12-20",
+            "weight_kg": 71,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "week_change_ten_days_too_old",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "a",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 70,
+            "deleted": false
+          },
+          {
+            "id": "b",
+            "measured_at": 1797235200000,
+            "local_day": "2026-12-14",
+            "weight_kg": 71,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": null
+      }
+    },
+    {
+      "name": "week_change_future_ignored",
+      "in": {
+        "call": "week_change",
+        "rows": [
+          {
+            "id": "z",
+            "measured_at": 1798272000000,
+            "local_day": "2026-12-26",
+            "weight_kg": 60,
+            "deleted": false
+          },
+          {
+            "id": "a",
+            "measured_at": 1798099200000,
+            "local_day": "2026-12-24",
+            "weight_kg": 70,
+            "deleted": false
+          },
+          {
+            "id": "b",
+            "measured_at": 1797494400000,
+            "local_day": "2026-12-17",
+            "weight_kg": 70.25,
+            "deleted": false
+          }
+        ],
+        "today": "2026-12-24"
+      },
+      "out": {
+        "kg": -0.2
+      }
+    },
+    {
+      "name": "check_weight_0",
+      "in": {
+        "call": "check_weight",
+        "kg": 0
+      },
+      "out": {
+        "ok": false
+      }
+    },
+    {
+      "name": "check_weight_19.9",
+      "in": {
+        "call": "check_weight",
+        "kg": 19.9
+      },
+      "out": {
+        "ok": false
+      }
+    },
+    {
+      "name": "check_weight_20",
+      "in": {
+        "call": "check_weight",
+        "kg": 20
+      },
+      "out": {
+        "ok": true
+      }
+    },
+    {
+      "name": "check_weight_75.5",
+      "in": {
+        "call": "check_weight",
+        "kg": 75.5
+      },
+      "out": {
+        "ok": true
+      }
+    },
+    {
+      "name": "check_weight_400",
+      "in": {
+        "call": "check_weight",
+        "kg": 400
+      },
+      "out": {
+        "ok": true
+      }
+    },
+    {
+      "name": "check_weight_400.1",
+      "in": {
+        "call": "check_weight",
+        "kg": 400.1
+      },
+      "out": {
+        "ok": false
+      }
+    }
+  ]
+}

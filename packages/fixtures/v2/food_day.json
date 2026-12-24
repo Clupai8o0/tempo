@@ -1,0 +1,1976 @@
+{
+  "fn": "food_day",
+  "version": 2,
+  "source": "nomnom@062f2f3",
+  "cases": [
+    {
+      "name": "Australia/Sydney_plain_summer_00:00_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1798030800000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-12-23"
+      }
+    },
+    {
+      "name": "Australia/Sydney_plain_summer_00:30_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1798032600000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-12-23"
+      }
+    },
+    {
+      "name": "Australia/Sydney_plain_summer_01:30_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1798036200000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-12-23"
+      }
+    },
+    {
+      "name": "Australia/Sydney_plain_summer_02:30_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1798039800000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-12-23"
+      }
+    },
+    {
+      "name": "Australia/Sydney_plain_summer_03:00_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1798041600000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-12-23"
+      }
+    },
+    {
+      "name": "Australia/Sydney_plain_summer_03:59_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1798045140000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-12-23"
+      }
+    },
+    {
+      "name": "Australia/Sydney_plain_summer_04:00_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1798045200000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-12-24"
+      }
+    },
+    {
+      "name": "Australia/Sydney_plain_summer_04:01_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1798045260000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-12-24"
+      }
+    },
+    {
+      "name": "Australia/Sydney_plain_summer_05:00_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1798048800000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-12-24"
+      }
+    },
+    {
+      "name": "Australia/Sydney_plain_summer_12:00_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1798074000000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-12-24"
+      }
+    },
+    {
+      "name": "Australia/Sydney_plain_summer_23:59_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1798117140000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-12-24"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_start_00:00_utc10",
+      "in": {
+        "call": "day",
+        "instant": 1791036000000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-10-03"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_start_00:30_utc10",
+      "in": {
+        "call": "day",
+        "instant": 1791037800000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-10-03"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_start_01:30_utc10",
+      "in": {
+        "call": "day",
+        "instant": 1791041400000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-10-03"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_start_02:30_utc10",
+      "in": {
+        "call": "day",
+        "instant": 1791045000000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-10-03"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_start_03:00_utc10",
+      "in": {
+        "call": "day",
+        "instant": 1791046800000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-10-04"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_start_03:59_utc10",
+      "in": {
+        "call": "day",
+        "instant": 1791050340000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-10-04"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_start_04:00_utc10",
+      "in": {
+        "call": "day",
+        "instant": 1791050400000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-10-04"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_start_04:01_utc10",
+      "in": {
+        "call": "day",
+        "instant": 1791050460000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-10-04"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_start_05:00_utc10",
+      "in": {
+        "call": "day",
+        "instant": 1791054000000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-10-04"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_start_12:00_utc10",
+      "in": {
+        "call": "day",
+        "instant": 1791079200000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-10-04"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_start_23:59_utc10",
+      "in": {
+        "call": "day",
+        "instant": 1791122340000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-10-04"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_start_00:00_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1791032400000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-10-03"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_start_00:30_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1791034200000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-10-03"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_start_01:30_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1791037800000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-10-03"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_start_02:30_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1791041400000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-10-03"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_start_03:00_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1791043200000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-10-03"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_start_03:59_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1791046740000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-10-03"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_start_04:00_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1791046800000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-10-04"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_start_04:01_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1791046860000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-10-04"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_start_05:00_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1791050400000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-10-04"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_start_12:00_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1791075600000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-10-04"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_start_23:59_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1791118740000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-10-04"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_end_00:00_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1775307600000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-04-04"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_end_00:30_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1775309400000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-04-04"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_end_01:30_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1775313000000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-04-04"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_end_02:30_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1775316600000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-04-04"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_end_03:00_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1775318400000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-04-04"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_end_03:59_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1775321940000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-04-04"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_end_04:00_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1775322000000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-04-04"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_end_04:01_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1775322060000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-04-04"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_end_05:00_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1775325600000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-04-05"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_end_12:00_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1775350800000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-04-05"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_end_23:59_utc11",
+      "in": {
+        "call": "day",
+        "instant": 1775393940000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-04-05"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_end_00:00_utc10",
+      "in": {
+        "call": "day",
+        "instant": 1775311200000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-04-04"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_end_00:30_utc10",
+      "in": {
+        "call": "day",
+        "instant": 1775313000000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-04-04"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_end_01:30_utc10",
+      "in": {
+        "call": "day",
+        "instant": 1775316600000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-04-04"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_end_02:30_utc10",
+      "in": {
+        "call": "day",
+        "instant": 1775320200000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-04-04"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_end_03:00_utc10",
+      "in": {
+        "call": "day",
+        "instant": 1775322000000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-04-04"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_end_03:59_utc10",
+      "in": {
+        "call": "day",
+        "instant": 1775325540000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-04-04"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_end_04:00_utc10",
+      "in": {
+        "call": "day",
+        "instant": 1775325600000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-04-05"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_end_04:01_utc10",
+      "in": {
+        "call": "day",
+        "instant": 1775325660000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-04-05"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_end_05:00_utc10",
+      "in": {
+        "call": "day",
+        "instant": 1775329200000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-04-05"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_end_12:00_utc10",
+      "in": {
+        "call": "day",
+        "instant": 1775354400000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-04-05"
+      }
+    },
+    {
+      "name": "Australia/Sydney_dst_end_23:59_utc10",
+      "in": {
+        "call": "day",
+        "instant": 1775397540000,
+        "zone": "Australia/Sydney"
+      },
+      "out": {
+        "day": "2026-04-05"
+      }
+    },
+    {
+      "name": "America/New_York_plain_winter_00:00_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1798088400000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-12-23"
+      }
+    },
+    {
+      "name": "America/New_York_plain_winter_00:30_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1798090200000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-12-23"
+      }
+    },
+    {
+      "name": "America/New_York_plain_winter_01:30_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1798093800000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-12-23"
+      }
+    },
+    {
+      "name": "America/New_York_plain_winter_02:30_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1798097400000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-12-23"
+      }
+    },
+    {
+      "name": "America/New_York_plain_winter_03:00_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1798099200000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-12-23"
+      }
+    },
+    {
+      "name": "America/New_York_plain_winter_03:59_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1798102740000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-12-23"
+      }
+    },
+    {
+      "name": "America/New_York_plain_winter_04:00_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1798102800000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-12-24"
+      }
+    },
+    {
+      "name": "America/New_York_plain_winter_04:01_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1798102860000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-12-24"
+      }
+    },
+    {
+      "name": "America/New_York_plain_winter_05:00_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1798106400000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-12-24"
+      }
+    },
+    {
+      "name": "America/New_York_plain_winter_12:00_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1798131600000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-12-24"
+      }
+    },
+    {
+      "name": "America/New_York_plain_winter_23:59_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1798174740000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-12-24"
+      }
+    },
+    {
+      "name": "America/New_York_dst_start_00:00_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1772946000000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-03-07"
+      }
+    },
+    {
+      "name": "America/New_York_dst_start_00:30_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1772947800000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-03-07"
+      }
+    },
+    {
+      "name": "America/New_York_dst_start_01:30_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1772951400000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-03-07"
+      }
+    },
+    {
+      "name": "America/New_York_dst_start_02:30_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1772955000000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-03-07"
+      }
+    },
+    {
+      "name": "America/New_York_dst_start_03:00_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1772956800000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-03-08"
+      }
+    },
+    {
+      "name": "America/New_York_dst_start_03:59_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1772960340000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-03-08"
+      }
+    },
+    {
+      "name": "America/New_York_dst_start_04:00_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1772960400000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-03-08"
+      }
+    },
+    {
+      "name": "America/New_York_dst_start_04:01_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1772960460000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-03-08"
+      }
+    },
+    {
+      "name": "America/New_York_dst_start_05:00_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1772964000000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-03-08"
+      }
+    },
+    {
+      "name": "America/New_York_dst_start_12:00_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1772989200000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-03-08"
+      }
+    },
+    {
+      "name": "America/New_York_dst_start_23:59_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1773032340000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-03-08"
+      }
+    },
+    {
+      "name": "America/New_York_dst_start_00:00_utc-4",
+      "in": {
+        "call": "day",
+        "instant": 1772942400000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-03-07"
+      }
+    },
+    {
+      "name": "America/New_York_dst_start_00:30_utc-4",
+      "in": {
+        "call": "day",
+        "instant": 1772944200000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-03-07"
+      }
+    },
+    {
+      "name": "America/New_York_dst_start_01:30_utc-4",
+      "in": {
+        "call": "day",
+        "instant": 1772947800000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-03-07"
+      }
+    },
+    {
+      "name": "America/New_York_dst_start_02:30_utc-4",
+      "in": {
+        "call": "day",
+        "instant": 1772951400000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-03-07"
+      }
+    },
+    {
+      "name": "America/New_York_dst_start_03:00_utc-4",
+      "in": {
+        "call": "day",
+        "instant": 1772953200000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-03-07"
+      }
+    },
+    {
+      "name": "America/New_York_dst_start_03:59_utc-4",
+      "in": {
+        "call": "day",
+        "instant": 1772956740000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-03-07"
+      }
+    },
+    {
+      "name": "America/New_York_dst_start_04:00_utc-4",
+      "in": {
+        "call": "day",
+        "instant": 1772956800000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-03-08"
+      }
+    },
+    {
+      "name": "America/New_York_dst_start_04:01_utc-4",
+      "in": {
+        "call": "day",
+        "instant": 1772956860000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-03-08"
+      }
+    },
+    {
+      "name": "America/New_York_dst_start_05:00_utc-4",
+      "in": {
+        "call": "day",
+        "instant": 1772960400000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-03-08"
+      }
+    },
+    {
+      "name": "America/New_York_dst_start_12:00_utc-4",
+      "in": {
+        "call": "day",
+        "instant": 1772985600000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-03-08"
+      }
+    },
+    {
+      "name": "America/New_York_dst_start_23:59_utc-4",
+      "in": {
+        "call": "day",
+        "instant": 1773028740000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-03-08"
+      }
+    },
+    {
+      "name": "America/New_York_dst_end_00:00_utc-4",
+      "in": {
+        "call": "day",
+        "instant": 1793505600000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-10-31"
+      }
+    },
+    {
+      "name": "America/New_York_dst_end_00:30_utc-4",
+      "in": {
+        "call": "day",
+        "instant": 1793507400000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-10-31"
+      }
+    },
+    {
+      "name": "America/New_York_dst_end_01:30_utc-4",
+      "in": {
+        "call": "day",
+        "instant": 1793511000000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-10-31"
+      }
+    },
+    {
+      "name": "America/New_York_dst_end_02:30_utc-4",
+      "in": {
+        "call": "day",
+        "instant": 1793514600000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-10-31"
+      }
+    },
+    {
+      "name": "America/New_York_dst_end_03:00_utc-4",
+      "in": {
+        "call": "day",
+        "instant": 1793516400000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-10-31"
+      }
+    },
+    {
+      "name": "America/New_York_dst_end_03:59_utc-4",
+      "in": {
+        "call": "day",
+        "instant": 1793519940000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-10-31"
+      }
+    },
+    {
+      "name": "America/New_York_dst_end_04:00_utc-4",
+      "in": {
+        "call": "day",
+        "instant": 1793520000000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-10-31"
+      }
+    },
+    {
+      "name": "America/New_York_dst_end_04:01_utc-4",
+      "in": {
+        "call": "day",
+        "instant": 1793520060000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-10-31"
+      }
+    },
+    {
+      "name": "America/New_York_dst_end_05:00_utc-4",
+      "in": {
+        "call": "day",
+        "instant": 1793523600000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-11-01"
+      }
+    },
+    {
+      "name": "America/New_York_dst_end_12:00_utc-4",
+      "in": {
+        "call": "day",
+        "instant": 1793548800000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-11-01"
+      }
+    },
+    {
+      "name": "America/New_York_dst_end_23:59_utc-4",
+      "in": {
+        "call": "day",
+        "instant": 1793591940000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-11-01"
+      }
+    },
+    {
+      "name": "America/New_York_dst_end_00:00_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1793509200000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-10-31"
+      }
+    },
+    {
+      "name": "America/New_York_dst_end_00:30_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1793511000000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-10-31"
+      }
+    },
+    {
+      "name": "America/New_York_dst_end_01:30_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1793514600000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-10-31"
+      }
+    },
+    {
+      "name": "America/New_York_dst_end_02:30_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1793518200000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-10-31"
+      }
+    },
+    {
+      "name": "America/New_York_dst_end_03:00_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1793520000000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-10-31"
+      }
+    },
+    {
+      "name": "America/New_York_dst_end_03:59_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1793523540000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-10-31"
+      }
+    },
+    {
+      "name": "America/New_York_dst_end_04:00_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1793523600000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-11-01"
+      }
+    },
+    {
+      "name": "America/New_York_dst_end_04:01_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1793523660000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-11-01"
+      }
+    },
+    {
+      "name": "America/New_York_dst_end_05:00_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1793527200000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-11-01"
+      }
+    },
+    {
+      "name": "America/New_York_dst_end_12:00_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1793552400000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-11-01"
+      }
+    },
+    {
+      "name": "America/New_York_dst_end_23:59_utc-5",
+      "in": {
+        "call": "day",
+        "instant": 1793595540000,
+        "zone": "America/New_York"
+      },
+      "out": {
+        "day": "2026-11-01"
+      }
+    },
+    {
+      "name": "Asia/Kathmandu_plain_00:00_utc5.75",
+      "in": {
+        "call": "day",
+        "instant": 1798049700000,
+        "zone": "Asia/Kathmandu"
+      },
+      "out": {
+        "day": "2026-12-23"
+      }
+    },
+    {
+      "name": "Asia/Kathmandu_plain_00:30_utc5.75",
+      "in": {
+        "call": "day",
+        "instant": 1798051500000,
+        "zone": "Asia/Kathmandu"
+      },
+      "out": {
+        "day": "2026-12-23"
+      }
+    },
+    {
+      "name": "Asia/Kathmandu_plain_01:30_utc5.75",
+      "in": {
+        "call": "day",
+        "instant": 1798055100000,
+        "zone": "Asia/Kathmandu"
+      },
+      "out": {
+        "day": "2026-12-23"
+      }
+    },
+    {
+      "name": "Asia/Kathmandu_plain_02:30_utc5.75",
+      "in": {
+        "call": "day",
+        "instant": 1798058700000,
+        "zone": "Asia/Kathmandu"
+      },
+      "out": {
+        "day": "2026-12-23"
+      }
+    },
+    {
+      "name": "Asia/Kathmandu_plain_03:00_utc5.75",
+      "in": {
+        "call": "day",
+        "instant": 1798060500000,
+        "zone": "Asia/Kathmandu"
+      },
+      "out": {
+        "day": "2026-12-23"
+      }
+    },
+    {
+      "name": "Asia/Kathmandu_plain_03:59_utc5.75",
+      "in": {
+        "call": "day",
+        "instant": 1798064040000,
+        "zone": "Asia/Kathmandu"
+      },
+      "out": {
+        "day": "2026-12-23"
+      }
+    },
+    {
+      "name": "Asia/Kathmandu_plain_04:00_utc5.75",
+      "in": {
+        "call": "day",
+        "instant": 1798064100000,
+        "zone": "Asia/Kathmandu"
+      },
+      "out": {
+        "day": "2026-12-24"
+      }
+    },
+    {
+      "name": "Asia/Kathmandu_plain_04:01_utc5.75",
+      "in": {
+        "call": "day",
+        "instant": 1798064160000,
+        "zone": "Asia/Kathmandu"
+      },
+      "out": {
+        "day": "2026-12-24"
+      }
+    },
+    {
+      "name": "Asia/Kathmandu_plain_05:00_utc5.75",
+      "in": {
+        "call": "day",
+        "instant": 1798067700000,
+        "zone": "Asia/Kathmandu"
+      },
+      "out": {
+        "day": "2026-12-24"
+      }
+    },
+    {
+      "name": "Asia/Kathmandu_plain_12:00_utc5.75",
+      "in": {
+        "call": "day",
+        "instant": 1798092900000,
+        "zone": "Asia/Kathmandu"
+      },
+      "out": {
+        "day": "2026-12-24"
+      }
+    },
+    {
+      "name": "Asia/Kathmandu_plain_23:59_utc5.75",
+      "in": {
+        "call": "day",
+        "instant": 1798136040000,
+        "zone": "Asia/Kathmandu"
+      },
+      "out": {
+        "day": "2026-12-24"
+      }
+    },
+    {
+      "name": "Europe/London_plain_winter_00:00_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1798070400000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-12-23"
+      }
+    },
+    {
+      "name": "Europe/London_plain_winter_00:30_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1798072200000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-12-23"
+      }
+    },
+    {
+      "name": "Europe/London_plain_winter_01:30_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1798075800000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-12-23"
+      }
+    },
+    {
+      "name": "Europe/London_plain_winter_02:30_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1798079400000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-12-23"
+      }
+    },
+    {
+      "name": "Europe/London_plain_winter_03:00_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1798081200000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-12-23"
+      }
+    },
+    {
+      "name": "Europe/London_plain_winter_03:59_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1798084740000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-12-23"
+      }
+    },
+    {
+      "name": "Europe/London_plain_winter_04:00_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1798084800000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-12-24"
+      }
+    },
+    {
+      "name": "Europe/London_plain_winter_04:01_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1798084860000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-12-24"
+      }
+    },
+    {
+      "name": "Europe/London_plain_winter_05:00_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1798088400000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-12-24"
+      }
+    },
+    {
+      "name": "Europe/London_plain_winter_12:00_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1798113600000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-12-24"
+      }
+    },
+    {
+      "name": "Europe/London_plain_winter_23:59_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1798156740000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-12-24"
+      }
+    },
+    {
+      "name": "Europe/London_dst_start_00:00_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1774742400000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-03-28"
+      }
+    },
+    {
+      "name": "Europe/London_dst_start_00:30_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1774744200000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-03-28"
+      }
+    },
+    {
+      "name": "Europe/London_dst_start_01:30_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1774747800000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-03-28"
+      }
+    },
+    {
+      "name": "Europe/London_dst_start_02:30_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1774751400000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-03-28"
+      }
+    },
+    {
+      "name": "Europe/London_dst_start_03:00_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1774753200000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-03-29"
+      }
+    },
+    {
+      "name": "Europe/London_dst_start_03:59_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1774756740000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-03-29"
+      }
+    },
+    {
+      "name": "Europe/London_dst_start_04:00_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1774756800000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-03-29"
+      }
+    },
+    {
+      "name": "Europe/London_dst_start_04:01_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1774756860000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-03-29"
+      }
+    },
+    {
+      "name": "Europe/London_dst_start_05:00_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1774760400000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-03-29"
+      }
+    },
+    {
+      "name": "Europe/London_dst_start_12:00_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1774785600000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-03-29"
+      }
+    },
+    {
+      "name": "Europe/London_dst_start_23:59_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1774828740000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-03-29"
+      }
+    },
+    {
+      "name": "Europe/London_dst_start_00:00_utc1",
+      "in": {
+        "call": "day",
+        "instant": 1774738800000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-03-28"
+      }
+    },
+    {
+      "name": "Europe/London_dst_start_00:30_utc1",
+      "in": {
+        "call": "day",
+        "instant": 1774740600000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-03-28"
+      }
+    },
+    {
+      "name": "Europe/London_dst_start_01:30_utc1",
+      "in": {
+        "call": "day",
+        "instant": 1774744200000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-03-28"
+      }
+    },
+    {
+      "name": "Europe/London_dst_start_02:30_utc1",
+      "in": {
+        "call": "day",
+        "instant": 1774747800000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-03-28"
+      }
+    },
+    {
+      "name": "Europe/London_dst_start_03:00_utc1",
+      "in": {
+        "call": "day",
+        "instant": 1774749600000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-03-28"
+      }
+    },
+    {
+      "name": "Europe/London_dst_start_03:59_utc1",
+      "in": {
+        "call": "day",
+        "instant": 1774753140000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-03-28"
+      }
+    },
+    {
+      "name": "Europe/London_dst_start_04:00_utc1",
+      "in": {
+        "call": "day",
+        "instant": 1774753200000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-03-29"
+      }
+    },
+    {
+      "name": "Europe/London_dst_start_04:01_utc1",
+      "in": {
+        "call": "day",
+        "instant": 1774753260000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-03-29"
+      }
+    },
+    {
+      "name": "Europe/London_dst_start_05:00_utc1",
+      "in": {
+        "call": "day",
+        "instant": 1774756800000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-03-29"
+      }
+    },
+    {
+      "name": "Europe/London_dst_start_12:00_utc1",
+      "in": {
+        "call": "day",
+        "instant": 1774782000000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-03-29"
+      }
+    },
+    {
+      "name": "Europe/London_dst_start_23:59_utc1",
+      "in": {
+        "call": "day",
+        "instant": 1774825140000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-03-29"
+      }
+    },
+    {
+      "name": "Europe/London_dst_end_00:00_utc1",
+      "in": {
+        "call": "day",
+        "instant": 1792882800000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-10-24"
+      }
+    },
+    {
+      "name": "Europe/London_dst_end_00:30_utc1",
+      "in": {
+        "call": "day",
+        "instant": 1792884600000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-10-24"
+      }
+    },
+    {
+      "name": "Europe/London_dst_end_01:30_utc1",
+      "in": {
+        "call": "day",
+        "instant": 1792888200000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-10-24"
+      }
+    },
+    {
+      "name": "Europe/London_dst_end_02:30_utc1",
+      "in": {
+        "call": "day",
+        "instant": 1792891800000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-10-24"
+      }
+    },
+    {
+      "name": "Europe/London_dst_end_03:00_utc1",
+      "in": {
+        "call": "day",
+        "instant": 1792893600000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-10-24"
+      }
+    },
+    {
+      "name": "Europe/London_dst_end_03:59_utc1",
+      "in": {
+        "call": "day",
+        "instant": 1792897140000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-10-24"
+      }
+    },
+    {
+      "name": "Europe/London_dst_end_04:00_utc1",
+      "in": {
+        "call": "day",
+        "instant": 1792897200000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-10-24"
+      }
+    },
+    {
+      "name": "Europe/London_dst_end_04:01_utc1",
+      "in": {
+        "call": "day",
+        "instant": 1792897260000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-10-24"
+      }
+    },
+    {
+      "name": "Europe/London_dst_end_05:00_utc1",
+      "in": {
+        "call": "day",
+        "instant": 1792900800000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-10-25"
+      }
+    },
+    {
+      "name": "Europe/London_dst_end_12:00_utc1",
+      "in": {
+        "call": "day",
+        "instant": 1792926000000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-10-25"
+      }
+    },
+    {
+      "name": "Europe/London_dst_end_23:59_utc1",
+      "in": {
+        "call": "day",
+        "instant": 1792969140000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-10-25"
+      }
+    },
+    {
+      "name": "Europe/London_dst_end_00:00_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1792886400000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-10-24"
+      }
+    },
+    {
+      "name": "Europe/London_dst_end_00:30_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1792888200000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-10-24"
+      }
+    },
+    {
+      "name": "Europe/London_dst_end_01:30_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1792891800000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-10-24"
+      }
+    },
+    {
+      "name": "Europe/London_dst_end_02:30_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1792895400000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-10-24"
+      }
+    },
+    {
+      "name": "Europe/London_dst_end_03:00_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1792897200000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-10-24"
+      }
+    },
+    {
+      "name": "Europe/London_dst_end_03:59_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1792900740000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-10-24"
+      }
+    },
+    {
+      "name": "Europe/London_dst_end_04:00_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1792900800000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-10-25"
+      }
+    },
+    {
+      "name": "Europe/London_dst_end_04:01_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1792900860000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-10-25"
+      }
+    },
+    {
+      "name": "Europe/London_dst_end_05:00_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1792904400000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-10-25"
+      }
+    },
+    {
+      "name": "Europe/London_dst_end_12:00_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1792929600000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-10-25"
+      }
+    },
+    {
+      "name": "Europe/London_dst_end_23:59_utc0",
+      "in": {
+        "call": "day",
+        "instant": 1792972740000,
+        "zone": "Europe/London"
+      },
+      "out": {
+        "day": "2026-10-25"
+      }
+    },
+    {
+      "name": "not_ahead_past",
+      "in": {
+        "call": "not_ahead",
+        "instant": 1000,
+        "now": 5000
+      },
+      "out": {
+        "instant": 1000
+      }
+    },
+    {
+      "name": "not_ahead_same",
+      "in": {
+        "call": "not_ahead",
+        "instant": 5000,
+        "now": 5000
+      },
+      "out": {
+        "instant": 5000
+      }
+    },
+    {
+      "name": "not_ahead_ahead",
+      "in": {
+        "call": "not_ahead",
+        "instant": 9000,
+        "now": 5000
+      },
+      "out": {
+        "instant": 5000
+      }
+    }
+  ]
+}

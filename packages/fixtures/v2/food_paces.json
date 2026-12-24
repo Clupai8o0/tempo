@@ -1,0 +1,4406 @@
+{
+  "fn": "food_paces",
+  "version": 2,
+  "source": "nomnom@062f2f3",
+  "cases": [
+    {
+      "name": "allowed_adult_female_a1",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "female",
+        "age": 30,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle",
+          "steady",
+          "faster"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_under_19_female_a1",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "female",
+        "age": 18,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_underweight_female_a1",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "female",
+        "age": 30,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 1,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_older_lean_female_a1",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "female",
+        "age": 65,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_older_obese_female_a1",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "female",
+        "age": 65,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 1,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_tiny_female_a1",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "female",
+        "age": 64,
+        "height_cm": 120,
+        "weight_kg": 36,
+        "activity": 1,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle",
+          "steady",
+          "faster"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_adult_female_a2",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "female",
+        "age": 30,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 2,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle",
+          "steady",
+          "faster"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_under_19_female_a2",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "female",
+        "age": 18,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 2,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_underweight_female_a2",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "female",
+        "age": 30,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 2,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_older_lean_female_a2",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "female",
+        "age": 65,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 2,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_older_obese_female_a2",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "female",
+        "age": 65,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 2,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_tiny_female_a2",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "female",
+        "age": 64,
+        "height_cm": 120,
+        "weight_kg": 36,
+        "activity": 2,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle",
+          "steady",
+          "faster"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_adult_female_a3",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "female",
+        "age": 30,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 3,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle",
+          "steady",
+          "faster"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_under_19_female_a3",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "female",
+        "age": 18,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 3,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_underweight_female_a3",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "female",
+        "age": 30,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 3,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_older_lean_female_a3",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "female",
+        "age": 65,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 3,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_older_obese_female_a3",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "female",
+        "age": 65,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 3,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_tiny_female_a3",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "female",
+        "age": 64,
+        "height_cm": 120,
+        "weight_kg": 36,
+        "activity": 3,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle",
+          "steady",
+          "faster"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_adult_female_a4",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "female",
+        "age": 30,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle",
+          "steady"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_under_19_female_a4",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "female",
+        "age": 18,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_underweight_female_a4",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "female",
+        "age": 30,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 4,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_older_lean_female_a4",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "female",
+        "age": 65,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_older_obese_female_a4",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "female",
+        "age": 65,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 4,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_tiny_female_a4",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "female",
+        "age": 64,
+        "height_cm": 120,
+        "weight_kg": 36,
+        "activity": 4,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle",
+          "steady"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_adult_male_a1",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "male",
+        "age": 30,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle",
+          "steady",
+          "faster"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_under_19_male_a1",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "male",
+        "age": 18,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_underweight_male_a1",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "male",
+        "age": 30,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 1,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_older_lean_male_a1",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "male",
+        "age": 65,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_older_obese_male_a1",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "male",
+        "age": 65,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 1,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_tiny_male_a1",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "male",
+        "age": 64,
+        "height_cm": 120,
+        "weight_kg": 36,
+        "activity": 1,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_adult_male_a2",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "male",
+        "age": 30,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 2,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle",
+          "steady",
+          "faster"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_under_19_male_a2",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "male",
+        "age": 18,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 2,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_underweight_male_a2",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "male",
+        "age": 30,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 2,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_older_lean_male_a2",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "male",
+        "age": 65,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 2,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_older_obese_male_a2",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "male",
+        "age": 65,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 2,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_tiny_male_a2",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "male",
+        "age": 64,
+        "height_cm": 120,
+        "weight_kg": 36,
+        "activity": 2,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_adult_male_a3",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "male",
+        "age": 30,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 3,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle",
+          "steady",
+          "faster"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_under_19_male_a3",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "male",
+        "age": 18,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 3,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_underweight_male_a3",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "male",
+        "age": 30,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 3,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_older_lean_male_a3",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "male",
+        "age": 65,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 3,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_older_obese_male_a3",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "male",
+        "age": 65,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 3,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_tiny_male_a3",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "male",
+        "age": 64,
+        "height_cm": 120,
+        "weight_kg": 36,
+        "activity": 3,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle",
+          "steady",
+          "faster"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_adult_male_a4",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "male",
+        "age": 30,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle",
+          "steady"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_under_19_male_a4",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "male",
+        "age": 18,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_underweight_male_a4",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "male",
+        "age": 30,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 4,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_older_lean_male_a4",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "male",
+        "age": 65,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_older_obese_male_a4",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "male",
+        "age": 65,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 4,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_tiny_male_a4",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "male",
+        "age": 64,
+        "height_cm": 120,
+        "weight_kg": 36,
+        "activity": 4,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_adult_average_a1",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "average",
+        "age": 30,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle",
+          "steady",
+          "faster"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_under_19_average_a1",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "average",
+        "age": 18,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_underweight_average_a1",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "average",
+        "age": 30,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 1,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_older_lean_average_a1",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "average",
+        "age": 65,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_older_obese_average_a1",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "average",
+        "age": 65,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 1,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_tiny_average_a1",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "average",
+        "age": 64,
+        "height_cm": 120,
+        "weight_kg": 36,
+        "activity": 1,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_adult_average_a2",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "average",
+        "age": 30,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 2,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle",
+          "steady",
+          "faster"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_under_19_average_a2",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "average",
+        "age": 18,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 2,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_underweight_average_a2",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "average",
+        "age": 30,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 2,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_older_lean_average_a2",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "average",
+        "age": 65,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 2,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_older_obese_average_a2",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "average",
+        "age": 65,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 2,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_tiny_average_a2",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "average",
+        "age": 64,
+        "height_cm": 120,
+        "weight_kg": 36,
+        "activity": 2,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle",
+          "steady",
+          "faster"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_adult_average_a3",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "average",
+        "age": 30,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 3,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle",
+          "steady",
+          "faster"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_under_19_average_a3",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "average",
+        "age": 18,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 3,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_underweight_average_a3",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "average",
+        "age": 30,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 3,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_older_lean_average_a3",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "average",
+        "age": 65,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 3,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_older_obese_average_a3",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "average",
+        "age": 65,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 3,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_tiny_average_a3",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "average",
+        "age": 64,
+        "height_cm": 120,
+        "weight_kg": 36,
+        "activity": 3,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle",
+          "steady",
+          "faster"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_adult_average_a4",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "average",
+        "age": 30,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle",
+          "steady"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_under_19_average_a4",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "average",
+        "age": 18,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_underweight_average_a4",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "average",
+        "age": 30,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 4,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_older_lean_average_a4",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "average",
+        "age": 65,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": false
+      }
+    },
+    {
+      "name": "allowed_older_obese_average_a4",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "average",
+        "age": 65,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 4,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "allowed_tiny_average_a4",
+      "in": {
+        "call": "allowed_paces",
+        "sex": "average",
+        "age": 64,
+        "height_cm": 120,
+        "weight_kg": 36,
+        "activity": 4,
+        "goal": "lose",
+        "pace": null,
+        "no_auto_target": false
+      },
+      "out": {
+        "lose": [
+          "gentle",
+          "steady"
+        ],
+        "gain": [
+          "lean",
+          "faster"
+        ],
+        "can_lose": true
+      }
+    },
+    {
+      "name": "resolve_adult_lose_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": null
+      },
+      "out": {
+        "pace": "steady",
+        "suggestion_kcal": 1550
+      }
+    },
+    {
+      "name": "resolve_adult_lose_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": "gentle"
+      },
+      "out": {
+        "pace": "gentle",
+        "suggestion_kcal": 1850
+      }
+    },
+    {
+      "name": "resolve_adult_lose_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": "steady"
+      },
+      "out": {
+        "pace": "steady",
+        "suggestion_kcal": 1550
+      }
+    },
+    {
+      "name": "resolve_adult_lose_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": "faster"
+      },
+      "out": {
+        "pace": "faster",
+        "suggestion_kcal": 1400
+      }
+    },
+    {
+      "name": "resolve_adult_lose_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": "lean"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_adult_keep_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": null
+      },
+      "out": {
+        "pace": null,
+        "suggestion_kcal": 2100
+      }
+    },
+    {
+      "name": "resolve_adult_keep_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": "gentle"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_adult_keep_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": "steady"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_adult_keep_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": "faster"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_adult_keep_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": "lean"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_adult_gain_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": null
+      },
+      "out": {
+        "pace": "lean",
+        "suggestion_kcal": 2350
+      }
+    },
+    {
+      "name": "resolve_adult_gain_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": "gentle"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_adult_gain_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": "steady"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_adult_gain_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": "faster"
+      },
+      "out": {
+        "pace": "faster",
+        "suggestion_kcal": 2600
+      }
+    },
+    {
+      "name": "resolve_adult_gain_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": "lean"
+      },
+      "out": {
+        "pace": "lean",
+        "suggestion_kcal": 2350
+      }
+    },
+    {
+      "name": "resolve_adult_track_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": null
+      },
+      "out": {
+        "pace": null,
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_adult_track_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": "gentle"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_adult_track_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": "steady"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_adult_track_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": "faster"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_adult_track_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": "lean"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_hard_work_lose_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": null
+      },
+      "out": {
+        "pace": "steady",
+        "suggestion_kcal": 2100
+      }
+    },
+    {
+      "name": "resolve_hard_work_lose_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": "gentle"
+      },
+      "out": {
+        "pace": "gentle",
+        "suggestion_kcal": 2350
+      }
+    },
+    {
+      "name": "resolve_hard_work_lose_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": "steady"
+      },
+      "out": {
+        "pace": "steady",
+        "suggestion_kcal": 2100
+      }
+    },
+    {
+      "name": "resolve_hard_work_lose_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": "faster"
+      },
+      "out": {
+        "error": "loss_pace_not_suggested"
+      }
+    },
+    {
+      "name": "resolve_hard_work_lose_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": "lean"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_hard_work_keep_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": null
+      },
+      "out": {
+        "pace": null,
+        "suggestion_kcal": 2600
+      }
+    },
+    {
+      "name": "resolve_hard_work_keep_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": "gentle"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_hard_work_keep_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": "steady"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_hard_work_keep_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": "faster"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_hard_work_keep_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": "lean"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_hard_work_gain_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": null
+      },
+      "out": {
+        "pace": "lean",
+        "suggestion_kcal": 2850
+      }
+    },
+    {
+      "name": "resolve_hard_work_gain_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": "gentle"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_hard_work_gain_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": "steady"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_hard_work_gain_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": "faster"
+      },
+      "out": {
+        "pace": "faster",
+        "suggestion_kcal": 3100
+      }
+    },
+    {
+      "name": "resolve_hard_work_gain_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": "lean"
+      },
+      "out": {
+        "pace": "lean",
+        "suggestion_kcal": 2850
+      }
+    },
+    {
+      "name": "resolve_hard_work_track_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": null
+      },
+      "out": {
+        "pace": null,
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_hard_work_track_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": "gentle"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_hard_work_track_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": "steady"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_hard_work_track_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": "faster"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_hard_work_track_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 4,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": "lean"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_underweight_lose_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": null
+      },
+      "out": {
+        "error": "no_loss_for_body"
+      }
+    },
+    {
+      "name": "resolve_underweight_lose_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": "gentle"
+      },
+      "out": {
+        "error": "no_loss_for_body"
+      }
+    },
+    {
+      "name": "resolve_underweight_lose_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": "steady"
+      },
+      "out": {
+        "error": "no_loss_for_body"
+      }
+    },
+    {
+      "name": "resolve_underweight_lose_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": "faster"
+      },
+      "out": {
+        "error": "no_loss_for_body"
+      }
+    },
+    {
+      "name": "resolve_underweight_lose_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": "lean"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_underweight_keep_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": null
+      },
+      "out": {
+        "pace": null,
+        "suggestion_kcal": 1850
+      }
+    },
+    {
+      "name": "resolve_underweight_keep_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": "gentle"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_underweight_keep_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": "steady"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_underweight_keep_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": "faster"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_underweight_keep_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": "lean"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_underweight_gain_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": null
+      },
+      "out": {
+        "pace": "lean",
+        "suggestion_kcal": 2100
+      }
+    },
+    {
+      "name": "resolve_underweight_gain_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": "gentle"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_underweight_gain_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": "steady"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_underweight_gain_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": "faster"
+      },
+      "out": {
+        "pace": "faster",
+        "suggestion_kcal": 2350
+      }
+    },
+    {
+      "name": "resolve_underweight_gain_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": "lean"
+      },
+      "out": {
+        "pace": "lean",
+        "suggestion_kcal": 2100
+      }
+    },
+    {
+      "name": "resolve_underweight_track_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": null
+      },
+      "out": {
+        "pace": null,
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_underweight_track_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": "gentle"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_underweight_track_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": "steady"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_underweight_track_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": "faster"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_underweight_track_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 45,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": "lean"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_older_lose_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1956,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": null
+      },
+      "out": {
+        "pace": "gentle",
+        "suggestion_kcal": 1900
+      }
+    },
+    {
+      "name": "resolve_older_lose_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1956,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": "gentle"
+      },
+      "out": {
+        "pace": "gentle",
+        "suggestion_kcal": 1900
+      }
+    },
+    {
+      "name": "resolve_older_lose_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1956,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": "steady"
+      },
+      "out": {
+        "error": "loss_pace_not_suggested"
+      }
+    },
+    {
+      "name": "resolve_older_lose_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1956,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": "faster"
+      },
+      "out": {
+        "error": "loss_pace_not_suggested"
+      }
+    },
+    {
+      "name": "resolve_older_lose_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1956,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": "lean"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_older_keep_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1956,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": null
+      },
+      "out": {
+        "pace": null,
+        "suggestion_kcal": 2150
+      }
+    },
+    {
+      "name": "resolve_older_keep_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1956,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": "gentle"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_older_keep_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1956,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": "steady"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_older_keep_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1956,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": "faster"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_older_keep_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1956,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": "lean"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_older_gain_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1956,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": null
+      },
+      "out": {
+        "pace": "lean",
+        "suggestion_kcal": 2400
+      }
+    },
+    {
+      "name": "resolve_older_gain_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1956,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": "gentle"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_older_gain_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1956,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": "steady"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_older_gain_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1956,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": "faster"
+      },
+      "out": {
+        "pace": "faster",
+        "suggestion_kcal": 2650
+      }
+    },
+    {
+      "name": "resolve_older_gain_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1956,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": "lean"
+      },
+      "out": {
+        "pace": "lean",
+        "suggestion_kcal": 2400
+      }
+    },
+    {
+      "name": "resolve_older_track_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1956,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": null
+      },
+      "out": {
+        "pace": null,
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_older_track_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1956,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": "gentle"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_older_track_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1956,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": "steady"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_older_track_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1956,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": "faster"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_older_track_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1956,
+        "height_cm": 165,
+        "weight_kg": 95,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": "lean"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_screened_lose_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": true,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": null
+      },
+      "out": {
+        "pace": null,
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_screened_lose_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": true,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": "gentle"
+      },
+      "out": {
+        "pace": null,
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_screened_lose_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": true,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": "steady"
+      },
+      "out": {
+        "pace": null,
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_screened_lose_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": true,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": "faster"
+      },
+      "out": {
+        "pace": null,
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_screened_lose_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": true,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": "lean"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_screened_keep_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": true,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": null
+      },
+      "out": {
+        "pace": null,
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_screened_keep_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": true,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": "gentle"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_screened_keep_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": true,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": "steady"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_screened_keep_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": true,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": "faster"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_screened_keep_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": true,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": "lean"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_screened_gain_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": true,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": null
+      },
+      "out": {
+        "pace": "lean",
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_screened_gain_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": true,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": "gentle"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_screened_gain_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": true,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": "steady"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_screened_gain_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": true,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": "faster"
+      },
+      "out": {
+        "pace": "faster",
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_screened_gain_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": true,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": "lean"
+      },
+      "out": {
+        "pace": "lean",
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_screened_track_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": true,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": null
+      },
+      "out": {
+        "pace": null,
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_screened_track_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": true,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": "gentle"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_screened_track_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": true,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": "steady"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_screened_track_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": true,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": "faster"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_screened_track_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": true,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": "lean"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_clinician_lose_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": true,
+        "goal": "lose",
+        "pace": null
+      },
+      "out": {
+        "pace": null,
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_clinician_lose_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": true,
+        "goal": "lose",
+        "pace": "gentle"
+      },
+      "out": {
+        "pace": null,
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_clinician_lose_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": true,
+        "goal": "lose",
+        "pace": "steady"
+      },
+      "out": {
+        "pace": null,
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_clinician_lose_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": true,
+        "goal": "lose",
+        "pace": "faster"
+      },
+      "out": {
+        "pace": null,
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_clinician_lose_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": true,
+        "goal": "lose",
+        "pace": "lean"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_clinician_keep_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": true,
+        "goal": "keep",
+        "pace": null
+      },
+      "out": {
+        "pace": null,
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_clinician_keep_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": true,
+        "goal": "keep",
+        "pace": "gentle"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_clinician_keep_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": true,
+        "goal": "keep",
+        "pace": "steady"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_clinician_keep_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": true,
+        "goal": "keep",
+        "pace": "faster"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_clinician_keep_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": true,
+        "goal": "keep",
+        "pace": "lean"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_clinician_gain_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": true,
+        "goal": "gain",
+        "pace": null
+      },
+      "out": {
+        "pace": "lean",
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_clinician_gain_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": true,
+        "goal": "gain",
+        "pace": "gentle"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_clinician_gain_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": true,
+        "goal": "gain",
+        "pace": "steady"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_clinician_gain_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": true,
+        "goal": "gain",
+        "pace": "faster"
+      },
+      "out": {
+        "pace": "faster",
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_clinician_gain_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": true,
+        "goal": "gain",
+        "pace": "lean"
+      },
+      "out": {
+        "pace": "lean",
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_clinician_track_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": true,
+        "goal": "track",
+        "pace": null
+      },
+      "out": {
+        "pace": null,
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_clinician_track_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": true,
+        "goal": "track",
+        "pace": "gentle"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_clinician_track_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": true,
+        "goal": "track",
+        "pace": "steady"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_clinician_track_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": true,
+        "goal": "track",
+        "pace": "faster"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_clinician_track_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 1996,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": true,
+        "goal": "track",
+        "pace": "lean"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_teen_lose_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 2008,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": null
+      },
+      "out": {
+        "pace": null,
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_teen_lose_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 2008,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": "gentle"
+      },
+      "out": {
+        "pace": null,
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_teen_lose_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 2008,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": "steady"
+      },
+      "out": {
+        "pace": null,
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_teen_lose_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 2008,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": "faster"
+      },
+      "out": {
+        "pace": null,
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_teen_lose_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 2008,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "lose",
+        "pace": "lean"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_teen_keep_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 2008,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": null
+      },
+      "out": {
+        "pace": null,
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_teen_keep_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 2008,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": "gentle"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_teen_keep_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 2008,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": "steady"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_teen_keep_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 2008,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": "faster"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_teen_keep_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 2008,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "keep",
+        "pace": "lean"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_teen_gain_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 2008,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": null
+      },
+      "out": {
+        "pace": "lean",
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_teen_gain_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 2008,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": "gentle"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_teen_gain_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 2008,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": "steady"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_teen_gain_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 2008,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": "faster"
+      },
+      "out": {
+        "pace": "faster",
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_teen_gain_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 2008,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "gain",
+        "pace": "lean"
+      },
+      "out": {
+        "pace": "lean",
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_teen_track_default",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 2008,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": null
+      },
+      "out": {
+        "pace": null,
+        "suggestion_kcal": null
+      }
+    },
+    {
+      "name": "resolve_teen_track_gentle",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 2008,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": "gentle"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_teen_track_steady",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 2008,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": "steady"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_teen_track_faster",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 2008,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": "faster"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    },
+    {
+      "name": "resolve_teen_track_lean",
+      "in": {
+        "call": "resolve_pace",
+        "sex": "female",
+        "birth_year": 2008,
+        "height_cm": 165,
+        "weight_kg": 65,
+        "activity": 1,
+        "no_auto_target": false,
+        "today": "2026-12-24",
+        "clinician_target": false,
+        "goal": "track",
+        "pace": "lean"
+      },
+      "out": {
+        "error": "pace_does_not_match_goal"
+      }
+    }
+  ]
+}

@@ -30,6 +30,7 @@ class ErrorKind(StrEnum):
     CONFLICT = "conflict"
     VALIDATION = "validation"
     UNAVAILABLE = "unavailable"
+    RATE_LIMITED = "rate_limited"
 
 
 STATUS_BY_KIND: dict[ErrorKind, int] = {
@@ -39,17 +40,26 @@ STATUS_BY_KIND: dict[ErrorKind, int] = {
     ErrorKind.CONFLICT: 409,
     ErrorKind.VALIDATION: 422,
     ErrorKind.UNAVAILABLE: 503,
+    ErrorKind.RATE_LIMITED: 429,
 }
 
 
 class ServiceError(Exception):
     """A domain error raised inside ``services/``; carries a kind + safe message."""
 
-    def __init__(self, kind: ErrorKind, message: str, *, details: dict[str, Any] | None = None):
+    def __init__(
+        self,
+        kind: ErrorKind,
+        message: str,
+        *,
+        details: dict[str, Any] | None = None,
+        headers: dict[str, str] | None = None,
+    ):
         super().__init__(message)
         self.kind = kind
         self.message = message
         self.details = details
+        self.headers = headers
 
     @property
     def status_code(self) -> int:
@@ -82,6 +92,11 @@ def unavailable(message: str, **details: Any) -> ServiceError:
     return ServiceError(ErrorKind.UNAVAILABLE, message, details=details or None)
 
 
+def rate_limited(message: str, *, retry_after: int) -> ServiceError:
+    """The caller used up an allowance (429); ``Retry-After`` says when a slot frees."""
+    return ServiceError(ErrorKind.RATE_LIMITED, message, headers={"Retry-After": str(retry_after)})
+
+
 def _envelope(kind: str, message: str, details: Any | None = None) -> dict[str, Any]:
     error: dict[str, Any] = {"kind": kind, "message": message}
     if details:
@@ -97,6 +112,7 @@ def install_error_handlers(app: FastAPI) -> None:
         return JSONResponse(
             status_code=exc.status_code,
             content=_envelope(exc.kind.value, exc.message, exc.details),
+            headers=exc.headers,
         )
 
     @app.exception_handler(RequestValidationError)

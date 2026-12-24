@@ -22,6 +22,7 @@ from __future__ import annotations
 from functools import lru_cache
 from urllib.parse import urlsplit
 
+from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Dev sentinels: safe to boot locally, never acceptable in production. Kept as module
@@ -115,6 +116,28 @@ class Settings(BaseSettings):
     # key field and app.images.chroma removes it — the stored asset is still a transparent PNG
     # that can sit on any surface (docs/06). Do not set this to "transparent": the API 400s.
     openai_image_background: str = "opaque"
+
+    # ── Food reads: Anthropic Messages API (docs/23) ──────────────────────────────────
+    # Unset key → the food endpoints answer 503. The limit is photo, text and scale reads
+    # together, per user, per rolling 24 hours.
+    anthropic_api_key: SecretStr | None = None
+    food_ai_model: str = "claude-haiku-5-5"
+    food_ai_daily_limit: int = 60
+
+    @field_validator("food_ai_model", mode="before")
+    @classmethod
+    def _default_food_model(cls, value: object) -> object:
+        return value or "claude-haiku-5-5"
+
+    @field_validator("food_ai_daily_limit", mode="before")
+    @classmethod
+    def _default_food_limit(cls, value: object) -> int:
+        """Empty, unreadable or non-positive values mean the default, never "no reads"."""
+        try:
+            limit = int(str(value).strip())
+        except ValueError:
+            return 60
+        return limit if limit > 0 else 60
 
     @property
     def cors_allow_origins(self) -> list[str]:

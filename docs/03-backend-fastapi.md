@@ -128,6 +128,8 @@ via `?limit=&offset=` (default limit 50, max 100). All list endpoints are user-s
 | `GET /api/skills` | `skills.overview` | All skills + this user's progress |
 | `GET /api/skills/{slug}` | `skills.detail` | |
 | `PUT /api/skills/{slug}/progress` | `skills.upsert_progress` | |
+| `POST /api/food/read-meal` | `food.read_meal` | Photo and/or note to a meal draft (docs/23); stores only the `ai_calls` row; 429 over the daily cap, 503 if the read fails |
+| `POST /api/food/read-scale` | `food.read_scale` | Scale photo to kg; same cap |
 | `GET /api/analytics/volume` | `analytics.volume` | `from`,`to`, optional `exercise_id` |
 | `GET /api/analytics/frequency` | `analytics.frequency` | Sessions per ISO week, last N weeks; skips deleted and plan-only sessions (11N) |
 
