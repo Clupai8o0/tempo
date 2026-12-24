@@ -1,8 +1,7 @@
 import Foundation
 import GRDB
 
-/// The one on-disk database. The schema arrives in Phase 6 (step F) from docs/22;
-/// for now the migrator is empty so the app proves GRDB links, opens and migrates.
+/// The one on-disk database, migrated to the schema in docs/22.
 public final class AppDatabase: Sendable {
     public let writer: any DatabaseWriter
 
@@ -12,11 +11,9 @@ public final class AppDatabase: Sendable {
     }
 
     static var migrator: DatabaseMigrator {
+        // Never erase on a schema change: it could wipe a real log on a test phone.
         var migrator = DatabaseMigrator()
-        #if DEBUG
-        migrator.eraseDatabaseOnSchemaChange = true
-        #endif
-        // Phase 6 registers "v1" here, built from docs/22-data-contract.md.
+        Schema.register(&migrator)
         return migrator
     }
 
