@@ -83,7 +83,7 @@ enum Targets  { static func estimateBurn(...) throws -> Double; static func allo
 struct MealItem: Codable, Sendable, Hashable { var name: String; var kcal: Int }
 struct MealOption, MealQuestion; struct MealAnswer: Codable { var question: Int; var option: Int }
 struct Breakdown: Codable, Sendable, Hashable { items, questions, answers; estimateKcal; totalKcal }
-//  editing one line moves the total by that line's change only; a typed total wins; totals clamp to 0...20000
+//  editing one line moves the total by that line's change only; a typed total wins; a meal clamps to 0...10000
 enum WeighIns { static func dayWeights(_:) -> [LocalDay: Double]     // latest measuredAt then id wins, deleted skipped
     static func trend(...) }                                          // 7-day average line
 enum FoodStats { static func dayTotals(...), leftToday(...), average(...) }  // average skips days with no meals
