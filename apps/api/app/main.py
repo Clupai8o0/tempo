@@ -20,6 +20,7 @@ from app.api.routers import (
     connections,
     corrections,
     exercises,
+    food,
     health,
     me,
     planned_sets,
@@ -54,6 +55,7 @@ _ROUTERS = (
     analytics,
     connections,
     corrections,
+    food,
     auth_routes,
     oauth_metadata,
     oauth_register,
@@ -88,7 +90,7 @@ def create_app() -> FastAPI:
         allow_credentials=True,
         allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
         allow_headers=["Content-Type", "Authorization", CLIENT_HEADER, REQUEST_ID_HEADER],
-        expose_headers=[REQUEST_ID_HEADER],
+        expose_headers=[REQUEST_ID_HEADER, "Retry-After"],
     )
 
     @application.middleware("http")

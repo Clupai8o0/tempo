@@ -9,6 +9,7 @@ the data-model phase could complete independently; they are added by Phase 3 (do
 
 from __future__ import annotations
 
+from app.models.ai_call import AI_CALL_KINDS, AiCall
 from app.models.base import Base
 from app.models.exercise import Exercise, ExerciseSlugAlias
 from app.models.exercise_set import ExerciseSet
@@ -31,6 +32,8 @@ from app.models.user import User
 from app.models.workout_session import WorkoutSession
 
 __all__ = [
+    "AI_CALL_KINDS",
+    "AiCall",
     "Base",
     "Exercise",
     "ExerciseSet",

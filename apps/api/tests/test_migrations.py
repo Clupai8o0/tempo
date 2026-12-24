@@ -21,6 +21,7 @@ EXPECTED_TABLES = {
     "personal_records",
     "skills",
     "skill_progress",
+    "ai_calls",
 }
 EXPECTED_EXTENSIONS = {"pgcrypto", "pg_trgm"}
 _MIGRATION_DB = "tempo_test_migrations"
