@@ -1,8 +1,8 @@
 import Foundation
 import Testing
 
-/// Reads the shared fixtures (packages/fixtures/v1) from the repo. Phase 5 replays each case
-/// through the Swift rules; for now this proves the path and that every file matches the manifest.
+/// Reads the shared fixtures (packages/fixtures/v1) from the repo. The tests in Rules/ replay
+/// every case through the Swift rules.
 enum Fixtures {
     static let v1: URL = URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent()  // TempoCoreTests
