@@ -27,7 +27,7 @@ it is), `created_by` (who wrote it), `created_at`, `updated_at`, `deleted_at` (U
 
 | Table | Key columns | Notes |
 |---|---|---|
-| `person` | `display_name`, `train_goal`, `kit` (JSON list), `unit` (`kg` or `lb`), `theme`, `ask_rpe`, `default_plan_id` | One row in I1. Becomes the account in I2 |
+| `person` | `display_name`, `pronouns`, `figures` (`mixed` or `like-me`), `avatar`, `train_goal`, `kit` (JSON list), `unit` (`kg` or `lb`), `theme`, `ask_rpe`, `default_plan_id` | One row in I1. Becomes the account in I2 |
 | `goal_change` | `local_day`, `week_goal` (1 to 7) | One row per change. The current goal is the newest row |
 | `custom_move` | `slug` (`custom-` + the id, never renamed), `name`, `muscle`, `equipment`, `base_kg`, `reps`, `hold`, `assisted`, `cues` | Owner only (D41) |
 | `move_pref` | `exercise` (slug), `weight_step_kg`, `rest_seconds` | Unique per owner and move |

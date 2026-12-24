@@ -93,22 +93,64 @@ Rewards never read a calorie number. Going over a target is shown in the same co
 ## Workout/ (the live session)
 ```swift
 struct DraftSet: Codable, Sendable, Hashable, Identifiable { let id: String /* becomes the set row id */; var weightKg: Double; var reps: Int /* seconds for holds */
-    var rpe: Double?; var edited = false; var doneSeq: Int?; var doneDay: LocalDay?; var doneAt: Int64?; var records: [RecordKind] = []; var isDone: Bool }
+    var rpe: Double?; var entered: EnteredWeight?; var edited: Bool; var doneSeq: Int?; var doneDay: LocalDay?; var doneAt: Int64?; var records: [RecordKind]; var isDone: Bool }
 struct WorkoutBlock: Codable, Sendable, Hashable, Identifiable { let id: String; var exercise: String; var sets: [DraftSet] }
 struct HoldTimer: Codable, Sendable, Hashable { var block: Int; var set: Int; var targetSeconds: Int; var startedAt: Date }
-struct OpenWorkout: Codable, Sendable, Hashable, Identifiable { let id: String /* session id */; var startedAt: Date; var planId: String?; var planName: String?; var quiet: Bool; var blocks: [WorkoutBlock]; var nextSeq: Int; var hold: HoldTimer? }
-struct WorkoutContext: Sendable { var moves: [String: MoveTraits]; var baseline: [String: LiftRecord] /* earlier non-quiet history, per move in the session */; var prefs: [String: MovePref] }
+struct OpenWorkout: Codable, Sendable, Hashable, Identifiable { let id: String /* session id */; var startedAt: Date; var timeZone: String; var planId: String?; var planName: String?
+    var quiet: Bool; var blocks: [WorkoutBlock]; var nextSeq: Int; var hold: HoldTimer? }
+struct EnteredWeight: Codable, Sendable, Hashable { var value: Double; var unit: WeightUnit }
+enum WeightUnit: String, Codable, Sendable, CaseIterable { case kg, lb
+    func toKg(_ typed: Double) -> Double /* 3 decimals */; func fromKg(_ kg: Double) -> Double /* nearest 0.25 for lb, kg as stored */
+    static func rounded(_ typed: Double) -> Double /* nearest 0.25 */ }
+/// Everything a live session needs to know about one move, read once when the move joins the session.
+struct MoveFacts: Codable, Sendable, Hashable { var move: MoveTraits; var record: LiftRecord /* earlier finished non-quiet sessions */; var lastSets: [SetFact]
+    var bestKg: Double?; var bumpKg: Double?; var bumpWhy: String? /* rpe or easy */; var weightStepKg: Double?; var restSeconds: Int? }
 struct TickResult: Sendable { var records: [RecordKind]; var restSeconds: Int?; var next: SetPosition? }
+struct SetPosition: Codable, Sendable, Hashable { var block: Int; var set: Int }
 ```
-`OpenWorkout` has mutating functions ported from `Workout.kt`: `tick`, `untick`, `adjustWeight(by:)`, `adjustReps(by:)`, `setWeight`,
-`setReps`, `setRpe`, `logShorthand`, `addSet`, `removeSet`, `swap`, `addMove`, `removeMove`, `moveBlock`, `startHold`, `stopHold`. They only touch this value.
+`OpenWorkout` has mutating functions ported from `Workout.kt`. They only touch this value, take `facts: [String: MoveFacts]` where a rule needs them, and
+take the day and the instant as parameters: `tick`, `untick`, `adjustWeight(by:)`, `adjustReps(by:)`, `setWeight`, `setReps`, `setRpe`, `logShorthand`,
+`addSet`, `removeSet`, `swap`, `addMove`, `removeMove`, `moveBlock`, `startHold`, `stopHold`, `finishHoldIfDue`. `records` on every done set is recomputed
+in tick order after an untick, a fix or a removed set. `progress` gives done and total. `SessionSummary.make(...)` builds the finish page from the workout,
+the facts and the earlier session it is compared with.
 
 ## Storage/
-`Store` is a `Sendable` struct over `AppDatabase`. Every call is `async throws` and runs off the main thread. Tables are exactly
-`docs/22` plus the food tables below. Migrations: `v1-training`, `v1-food`, `v1-cache`.
+`Store` is a `Sendable` struct over `AppDatabase` and the bundled `Catalogue`. Every call is `async throws`, runs off the main thread, and takes `now: Date` and
+`zone: TimeZone` when it writes, so tests fix the clock. Tables are exactly `docs/22` plus the food tables below. Migrations: `v1-training`, `v1-food`, `v1-cache`.
+Screens never see rows: they get the plain values here. After any write the app reads `snapshot` again; only the live workout skips that.
+
+```swift
+struct Person: Codable, Sendable, Hashable { let id: String; var displayName: String; var pronouns: String?; var figures: String /* mixed or like-me */; var avatar: String?
+    var trainGoal: String; var kit: [String]; var unit: WeightUnit; var theme: String; var askRpe: Bool; var defaultPlanId: String? }
+struct Plan: Codable, Sendable, Hashable, Identifiable { let id: String; var name: String; var items: [PlanLine] }
+struct PlanLine: Codable, Sendable, Hashable, Identifiable { let id: String; var exercise: String; var sets: Int; var reps: Int?; var weightKg: Double?; var entered: EnteredWeight? }
+struct MovePref: Codable, Sendable, Hashable { var weightStepKg: Double?; var restSeconds: Int? }
+struct DayFlag: Codable, Sendable, Hashable { var easy: Bool; var extraMoves: [String] }
+struct Hurt: Codable, Sendable, Hashable { var area: String; var untilDay: LocalDay }
+struct Snapshot: Sendable { var person: Person?; var weekGoal: Int; var plans: [Plan]; var week: [Int: String] /* ISO weekday to plan id */; var customMoves: [Move]; var prefs: [String: MovePref]
+    var day: DayFlag; var hurt: Hurt?; var breakUntil: LocalDay? /* newest uncleared break, past or not */; var sessions: [SessionRow] /* finished, oldest first */
+    var lifts: [String: LiftRow]; var milestones: [Milestone: LocalDay]; var open: OpenWorkout?; var food: FoodSnapshot }
+struct SessionRow: Sendable, Hashable, Identifiable { let id: String; var localDay: LocalDay; var localHour: Int; var minutes: Int; var weekGoalThen: Int; var planId, planName: String?; var quiet: Bool; var feel: String?
+    var exercises: [String]; var sets: Int; var reps: Int; var volumeKg: Double; var records: Int }
+struct LiftRow: Sendable, Hashable { var record: LiftRecord; var sessions: Int; var lastDay: LocalDay; var lastSets: [SetFact] /* newest non-quiet session */; var bumpKg: Double?; var bumpWhy: String? }
+struct FoodSnapshot: Sendable { var day: LocalDay /* food day */; var target: TargetRow?; var body: BodyProfile?; var meals: [Meal] /* this food day, newest first */
+    var dayTotals: [LocalDay: Int] /* last 60 days */; var weighIns: [WeighIn] /* last 400 days, oldest first */; var repeats: [Meal] /* up to 12 recent, one per title */ }
+```
+| Call | Does |
+|---|---|
+| `snapshot(now:zone:)` | The whole app state in one read transaction. Under 30 ms at 800 sessions |
+| `createPerson`, `updatePerson`, `setWeekGoal`, `savePlan`, `deletePlan`, `setWeekSlot`, `setDayFlag`, `setHurt`, `clearHurt`, `startBreak`, `endBreak`, `saveCustomMove`, `deleteCustomMove`, `setMovePref` | One fact each |
+| `facts(for:day:)` | `[String: MoveFacts]` for the moves of a session |
+| `saveOpen(_:)` | Upserts the open session, its ticked sets and the draft blob in one transaction; removes unticked rows. Under 50 ms |
+| `finishOpen(_:at:)`, `leaveOpen(id:)`, `setFeel(session:feel:)` | Finish drops unticked sets and updates the cache for the moves touched |
+| `session(id:)`, `lift(slug:)` | One session's sets in order with record kinds; one move's sessions, oldest first |
+| `fixSet`, `deleteSet`, `deleteSession` | Edit the past; the cache follows |
+| `rebuildCache()` | Everything derived, again, from facts |
+| `addMeal`, `updateMeal`, `deleteMeal`, `restoreMeal`, `meals(on:)`, `addWeighIn`, `deleteWeighIn`, `restoreWeighIn`, `setTarget`, `clearTarget`, `saveBody` | Food |
+| `exportJSON()`, `importAndroid(_:)`, `deleteEverything()` | Data in and out |
 
 Food tables (all with the synced-row columns): `meal` (`occurred_at`, `time_zone`, `local_day` (food day), `title`, `kcal`, `estimate_kcal`,
 `items` JSON, `questions` JSON, `answers` JSON, `source` = `typed`/`repeat`/`photo`/`described`, `client_request_id` unique per owner, `has_photo`),
 `weigh_in` (`measured_at`, `time_zone`, `local_day` (food day), `weight_kg`, `entered_weight`, `entered_unit`, `source`), `food_target`
-(`effective_from`, `kcal`, `set_by_clinician`; newest row on or before a day wins), `body_profile` (one per person).
+(`effective_from`, `kcal` (null means the target was cleared), `set_by_clinician`; newest row on or before a day wins), `body_profile` (one per person).
 Food tables never feed records, weeks, streaks or milestones, and training never feeds calories.
