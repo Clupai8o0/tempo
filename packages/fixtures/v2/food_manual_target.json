@@ -1,0 +1,3811 @@
+{
+  "fn": "food_manual_target",
+  "version": 2,
+  "source": "nomnom@062f2f3",
+  "cases": [
+    {
+      "name": "check_female_799",
+      "in": {
+        "call": "check_manual",
+        "kcal": 799,
+        "sex": "female",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "out_of_range"
+      }
+    },
+    {
+      "name": "check_female_799_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 799,
+        "sex": "female",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": "out_of_range"
+      }
+    },
+    {
+      "name": "check_female_800",
+      "in": {
+        "call": "check_manual",
+        "kcal": 800,
+        "sex": "female",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "below_floor"
+      }
+    },
+    {
+      "name": "check_female_800_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 800,
+        "sex": "female",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_female_1199",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1199,
+        "sex": "female",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "below_floor"
+      }
+    },
+    {
+      "name": "check_female_1199_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1199,
+        "sex": "female",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_female_1200",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1200,
+        "sex": "female",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_female_1200_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1200,
+        "sex": "female",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_female_1349",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1349,
+        "sex": "female",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_female_1349_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1349,
+        "sex": "female",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_female_1350",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1350,
+        "sex": "female",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_female_1350_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1350,
+        "sex": "female",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_female_1499",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1499,
+        "sex": "female",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_female_1499_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1499,
+        "sex": "female",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_female_1500",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1500,
+        "sex": "female",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_female_1500_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1500,
+        "sex": "female",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_female_6000",
+      "in": {
+        "call": "check_manual",
+        "kcal": 6000,
+        "sex": "female",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_female_6000_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 6000,
+        "sex": "female",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_female_6001",
+      "in": {
+        "call": "check_manual",
+        "kcal": 6001,
+        "sex": "female",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "out_of_range"
+      }
+    },
+    {
+      "name": "check_female_6001_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 6001,
+        "sex": "female",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": "out_of_range"
+      }
+    },
+    {
+      "name": "check_male_799",
+      "in": {
+        "call": "check_manual",
+        "kcal": 799,
+        "sex": "male",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "out_of_range"
+      }
+    },
+    {
+      "name": "check_male_799_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 799,
+        "sex": "male",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": "out_of_range"
+      }
+    },
+    {
+      "name": "check_male_800",
+      "in": {
+        "call": "check_manual",
+        "kcal": 800,
+        "sex": "male",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "below_floor"
+      }
+    },
+    {
+      "name": "check_male_800_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 800,
+        "sex": "male",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_male_1199",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1199,
+        "sex": "male",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "below_floor"
+      }
+    },
+    {
+      "name": "check_male_1199_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1199,
+        "sex": "male",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_male_1200",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1200,
+        "sex": "male",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "below_floor"
+      }
+    },
+    {
+      "name": "check_male_1200_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1200,
+        "sex": "male",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_male_1349",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1349,
+        "sex": "male",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "below_floor"
+      }
+    },
+    {
+      "name": "check_male_1349_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1349,
+        "sex": "male",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_male_1350",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1350,
+        "sex": "male",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "below_floor"
+      }
+    },
+    {
+      "name": "check_male_1350_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1350,
+        "sex": "male",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_male_1499",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1499,
+        "sex": "male",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "below_floor"
+      }
+    },
+    {
+      "name": "check_male_1499_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1499,
+        "sex": "male",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_male_1500",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1500,
+        "sex": "male",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_male_1500_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1500,
+        "sex": "male",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_male_6000",
+      "in": {
+        "call": "check_manual",
+        "kcal": 6000,
+        "sex": "male",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_male_6000_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 6000,
+        "sex": "male",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_male_6001",
+      "in": {
+        "call": "check_manual",
+        "kcal": 6001,
+        "sex": "male",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "out_of_range"
+      }
+    },
+    {
+      "name": "check_male_6001_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 6001,
+        "sex": "male",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": "out_of_range"
+      }
+    },
+    {
+      "name": "check_average_799",
+      "in": {
+        "call": "check_manual",
+        "kcal": 799,
+        "sex": "average",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "out_of_range"
+      }
+    },
+    {
+      "name": "check_average_799_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 799,
+        "sex": "average",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": "out_of_range"
+      }
+    },
+    {
+      "name": "check_average_800",
+      "in": {
+        "call": "check_manual",
+        "kcal": 800,
+        "sex": "average",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "below_floor"
+      }
+    },
+    {
+      "name": "check_average_800_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 800,
+        "sex": "average",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_average_1199",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1199,
+        "sex": "average",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "below_floor"
+      }
+    },
+    {
+      "name": "check_average_1199_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1199,
+        "sex": "average",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_average_1200",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1200,
+        "sex": "average",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "below_floor"
+      }
+    },
+    {
+      "name": "check_average_1200_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1200,
+        "sex": "average",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_average_1349",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1349,
+        "sex": "average",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "below_floor"
+      }
+    },
+    {
+      "name": "check_average_1349_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1349,
+        "sex": "average",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_average_1350",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1350,
+        "sex": "average",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_average_1350_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1350,
+        "sex": "average",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_average_1499",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1499,
+        "sex": "average",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_average_1499_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1499,
+        "sex": "average",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_average_1500",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1500,
+        "sex": "average",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_average_1500_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1500,
+        "sex": "average",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_average_6000",
+      "in": {
+        "call": "check_manual",
+        "kcal": 6000,
+        "sex": "average",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_average_6000_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 6000,
+        "sex": "average",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_average_6001",
+      "in": {
+        "call": "check_manual",
+        "kcal": 6001,
+        "sex": "average",
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "out_of_range"
+      }
+    },
+    {
+      "name": "check_average_6001_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 6001,
+        "sex": "average",
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": "out_of_range"
+      }
+    },
+    {
+      "name": "check_no_sex_799",
+      "in": {
+        "call": "check_manual",
+        "kcal": 799,
+        "sex": null,
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "out_of_range"
+      }
+    },
+    {
+      "name": "check_no_sex_799_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 799,
+        "sex": null,
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": "out_of_range"
+      }
+    },
+    {
+      "name": "check_no_sex_800",
+      "in": {
+        "call": "check_manual",
+        "kcal": 800,
+        "sex": null,
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "below_floor"
+      }
+    },
+    {
+      "name": "check_no_sex_800_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 800,
+        "sex": null,
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_no_sex_1199",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1199,
+        "sex": null,
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "below_floor"
+      }
+    },
+    {
+      "name": "check_no_sex_1199_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1199,
+        "sex": null,
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_no_sex_1200",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1200,
+        "sex": null,
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "below_floor"
+      }
+    },
+    {
+      "name": "check_no_sex_1200_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1200,
+        "sex": null,
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_no_sex_1349",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1349,
+        "sex": null,
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "below_floor"
+      }
+    },
+    {
+      "name": "check_no_sex_1349_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1349,
+        "sex": null,
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_no_sex_1350",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1350,
+        "sex": null,
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_no_sex_1350_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1350,
+        "sex": null,
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_no_sex_1499",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1499,
+        "sex": null,
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_no_sex_1499_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1499,
+        "sex": null,
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_no_sex_1500",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1500,
+        "sex": null,
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_no_sex_1500_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1500,
+        "sex": null,
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_no_sex_6000",
+      "in": {
+        "call": "check_manual",
+        "kcal": 6000,
+        "sex": null,
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_no_sex_6000_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 6000,
+        "sex": null,
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_no_sex_6001",
+      "in": {
+        "call": "check_manual",
+        "kcal": 6001,
+        "sex": null,
+        "age": 30,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "out_of_range"
+      }
+    },
+    {
+      "name": "check_no_sex_6001_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 6001,
+        "sex": null,
+        "age": 30,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": "out_of_range"
+      }
+    },
+    {
+      "name": "check_age_null_1100",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1100,
+        "sex": "female",
+        "age": null,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "below_floor"
+      }
+    },
+    {
+      "name": "check_age_null_1100_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1100,
+        "sex": "female",
+        "age": null,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_age_null_2000",
+      "in": {
+        "call": "check_manual",
+        "kcal": 2000,
+        "sex": "female",
+        "age": null,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_age_null_2000_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 2000,
+        "sex": "female",
+        "age": null,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_age_0_1100",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1100,
+        "sex": "female",
+        "age": 0,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "below_floor"
+      }
+    },
+    {
+      "name": "check_age_0_1100_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1100,
+        "sex": "female",
+        "age": 0,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_age_0_2000",
+      "in": {
+        "call": "check_manual",
+        "kcal": 2000,
+        "sex": "female",
+        "age": 0,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "under_19"
+      }
+    },
+    {
+      "name": "check_age_0_2000_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 2000,
+        "sex": "female",
+        "age": 0,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_age_17_1100",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1100,
+        "sex": "female",
+        "age": 17,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "below_floor"
+      }
+    },
+    {
+      "name": "check_age_17_1100_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1100,
+        "sex": "female",
+        "age": 17,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_age_17_2000",
+      "in": {
+        "call": "check_manual",
+        "kcal": 2000,
+        "sex": "female",
+        "age": 17,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "under_19"
+      }
+    },
+    {
+      "name": "check_age_17_2000_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 2000,
+        "sex": "female",
+        "age": 17,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_age_18_1100",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1100,
+        "sex": "female",
+        "age": 18,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "below_floor"
+      }
+    },
+    {
+      "name": "check_age_18_1100_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1100,
+        "sex": "female",
+        "age": 18,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_age_18_2000",
+      "in": {
+        "call": "check_manual",
+        "kcal": 2000,
+        "sex": "female",
+        "age": 18,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "under_19"
+      }
+    },
+    {
+      "name": "check_age_18_2000_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 2000,
+        "sex": "female",
+        "age": 18,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_age_19_1100",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1100,
+        "sex": "female",
+        "age": 19,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "below_floor"
+      }
+    },
+    {
+      "name": "check_age_19_1100_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1100,
+        "sex": "female",
+        "age": 19,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_age_19_2000",
+      "in": {
+        "call": "check_manual",
+        "kcal": 2000,
+        "sex": "female",
+        "age": 19,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_age_19_2000_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 2000,
+        "sex": "female",
+        "age": 19,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_age_64_1100",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1100,
+        "sex": "female",
+        "age": 64,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "below_floor"
+      }
+    },
+    {
+      "name": "check_age_64_1100_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1100,
+        "sex": "female",
+        "age": 64,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_age_64_2000",
+      "in": {
+        "call": "check_manual",
+        "kcal": 2000,
+        "sex": "female",
+        "age": 64,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_age_64_2000_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 2000,
+        "sex": "female",
+        "age": 64,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_age_65_1100",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1100,
+        "sex": "female",
+        "age": 65,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "below_floor"
+      }
+    },
+    {
+      "name": "check_age_65_1100_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1100,
+        "sex": "female",
+        "age": 65,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_age_65_2000",
+      "in": {
+        "call": "check_manual",
+        "kcal": 2000,
+        "sex": "female",
+        "age": 65,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_age_65_2000_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 2000,
+        "sex": "female",
+        "age": 65,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_age_120_1100",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1100,
+        "sex": "female",
+        "age": 120,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": "below_floor"
+      }
+    },
+    {
+      "name": "check_age_120_1100_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 1100,
+        "sex": "female",
+        "age": 120,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_age_120_2000",
+      "in": {
+        "call": "check_manual",
+        "kcal": 2000,
+        "sex": "female",
+        "age": 120,
+        "set_by_clinician": false
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "check_age_120_2000_clinician",
+      "in": {
+        "call": "check_manual",
+        "kcal": 2000,
+        "sex": "female",
+        "age": 120,
+        "set_by_clinician": true
+      },
+      "out": {
+        "problem": null
+      }
+    },
+    {
+      "name": "live_0",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-21",
+            "kcal": 2300,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-25",
+            "kcal": 2350,
+            "set_by_clinician": true
+          }
+        ],
+        "day": "2026-12-24"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-21",
+          "kcal": 2300,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "apply_0",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-21",
+            "kcal": 2300,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-25",
+            "kcal": 2350,
+            "set_by_clinician": true
+          }
+        ],
+        "today": "2026-12-24",
+        "kcal": 2100
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-24",
+          "kcal": 2100,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_1",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-23",
+            "kcal": 2600,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-11-27",
+            "kcal": 1950,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-01",
+            "kcal": 1600,
+            "set_by_clinician": false
+          }
+        ],
+        "day": "2026-12-14"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-01",
+          "kcal": 1600,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "apply_1",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-23",
+            "kcal": 2600,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-11-27",
+            "kcal": 1950,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-01",
+            "kcal": 1600,
+            "set_by_clinician": false
+          }
+        ],
+        "today": "2026-12-14",
+        "kcal": 1450
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-14",
+          "kcal": 1450,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_2",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-28",
+            "kcal": 1650,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-04",
+            "kcal": 2600,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-11-30",
+            "kcal": 1300,
+            "set_by_clinician": false
+          }
+        ],
+        "day": "2026-12-14"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-04",
+          "kcal": 2600,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "apply_2",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-28",
+            "kcal": 1650,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-04",
+            "kcal": 2600,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-11-30",
+            "kcal": 1300,
+            "set_by_clinician": false
+          }
+        ],
+        "today": "2026-12-14",
+        "kcal": 1350
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-14",
+          "kcal": 1350,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_3",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-13",
+            "kcal": 1750,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-11-24",
+            "kcal": 2300,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-19",
+            "kcal": 1250,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-09",
+            "kcal": 1850,
+            "set_by_clinician": false
+          }
+        ],
+        "day": "2026-12-24"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-19",
+          "kcal": 1250,
+          "set_by_clinician": true
+        }
+      }
+    },
+    {
+      "name": "apply_3",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-13",
+            "kcal": 1750,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-11-24",
+            "kcal": 2300,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-19",
+            "kcal": 1250,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-09",
+            "kcal": 1850,
+            "set_by_clinician": false
+          }
+        ],
+        "today": "2026-12-24",
+        "kcal": 1750
+      },
+      "out": {
+        "row": null
+      }
+    },
+    {
+      "name": "live_4",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-29",
+            "kcal": 1500,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-19",
+            "kcal": 1650,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-27",
+            "kcal": 2750,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-08",
+            "kcal": 1400,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-02",
+            "kcal": 2450,
+            "set_by_clinician": false
+          }
+        ],
+        "day": "2026-12-14"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-08",
+          "kcal": 1400,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "apply_4",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-29",
+            "kcal": 1500,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-19",
+            "kcal": 1650,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-27",
+            "kcal": 2750,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-08",
+            "kcal": 1400,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-02",
+            "kcal": 2450,
+            "set_by_clinician": false
+          }
+        ],
+        "today": "2026-12-14",
+        "kcal": 2900
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-14",
+          "kcal": 2900,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_5",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-11-29",
+            "kcal": 2800,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-11-25",
+            "kcal": 2400,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-02",
+            "kcal": 1650,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-24",
+            "kcal": 2550,
+            "set_by_clinician": true
+          }
+        ],
+        "day": "2026-12-24"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-24",
+          "kcal": 2550,
+          "set_by_clinician": true
+        }
+      }
+    },
+    {
+      "name": "apply_5",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-11-29",
+            "kcal": 2800,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-11-25",
+            "kcal": 2400,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-02",
+            "kcal": 1650,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-24",
+            "kcal": 2550,
+            "set_by_clinician": true
+          }
+        ],
+        "today": "2026-12-24",
+        "kcal": 1950
+      },
+      "out": {
+        "row": null
+      }
+    },
+    {
+      "name": "live_6",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-11-28",
+            "kcal": 1800,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-16",
+            "kcal": 2500,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-26",
+            "kcal": 1200,
+            "set_by_clinician": false
+          }
+        ],
+        "day": "2026-12-24"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-16",
+          "kcal": 2500,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "apply_6",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-11-28",
+            "kcal": 1800,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-16",
+            "kcal": 2500,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-26",
+            "kcal": 1200,
+            "set_by_clinician": false
+          }
+        ],
+        "today": "2026-12-24",
+        "kcal": 2900
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-24",
+          "kcal": 2900,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_7",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-11-24",
+            "kcal": 2300,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-19",
+            "kcal": 2400,
+            "set_by_clinician": false
+          }
+        ],
+        "day": "2026-12-14"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-11-24",
+          "kcal": 2300,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "apply_7",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-11-24",
+            "kcal": 2300,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-19",
+            "kcal": 2400,
+            "set_by_clinician": false
+          }
+        ],
+        "today": "2026-12-14",
+        "kcal": 2000
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-14",
+          "kcal": 2000,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_8",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-04",
+            "kcal": 2100,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-11-25",
+            "kcal": 1750,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-16",
+            "kcal": 1600,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-06",
+            "kcal": 2350,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-23",
+            "kcal": 2200,
+            "set_by_clinician": false
+          }
+        ],
+        "day": "2026-12-24"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-23",
+          "kcal": 2200,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "apply_8",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-04",
+            "kcal": 2100,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-11-25",
+            "kcal": 1750,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-16",
+            "kcal": 1600,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-06",
+            "kcal": 2350,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-23",
+            "kcal": 2200,
+            "set_by_clinician": false
+          }
+        ],
+        "today": "2026-12-24",
+        "kcal": 1750
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-24",
+          "kcal": 1750,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_9",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-25",
+            "kcal": 1700,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-26",
+            "kcal": 2250,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-12",
+            "kcal": 2200,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-14",
+            "kcal": 2300,
+            "set_by_clinician": true
+          }
+        ],
+        "day": "2026-12-24"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-14",
+          "kcal": 2300,
+          "set_by_clinician": true
+        }
+      }
+    },
+    {
+      "name": "apply_9",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-25",
+            "kcal": 1700,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-26",
+            "kcal": 2250,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-12",
+            "kcal": 2200,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-14",
+            "kcal": 2300,
+            "set_by_clinician": true
+          }
+        ],
+        "today": "2026-12-24",
+        "kcal": 1900
+      },
+      "out": {
+        "row": null
+      }
+    },
+    {
+      "name": "live_10",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-18",
+            "kcal": 1450,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-19",
+            "kcal": 1850,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-11-30",
+            "kcal": 2450,
+            "set_by_clinician": false
+          }
+        ],
+        "day": "2026-12-14"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-11-30",
+          "kcal": 2450,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "apply_10",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-18",
+            "kcal": 1450,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-19",
+            "kcal": 1850,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-11-30",
+            "kcal": 2450,
+            "set_by_clinician": false
+          }
+        ],
+        "today": "2026-12-14",
+        "kcal": 1450
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-14",
+          "kcal": 1450,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_11",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-23",
+            "kcal": 1250,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-06",
+            "kcal": 1600,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-16",
+            "kcal": 3000,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-11-30",
+            "kcal": 1600,
+            "set_by_clinician": false
+          }
+        ],
+        "day": "2026-12-24"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-23",
+          "kcal": 1250,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "apply_11",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-23",
+            "kcal": 1250,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-06",
+            "kcal": 1600,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-16",
+            "kcal": 3000,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-11-30",
+            "kcal": 1600,
+            "set_by_clinician": false
+          }
+        ],
+        "today": "2026-12-24",
+        "kcal": 1950
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-24",
+          "kcal": 1950,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_12",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-11",
+            "kcal": 1200,
+            "set_by_clinician": true
+          }
+        ],
+        "day": "2026-12-14"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-11",
+          "kcal": 1200,
+          "set_by_clinician": true
+        }
+      }
+    },
+    {
+      "name": "apply_12",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-11",
+            "kcal": 1200,
+            "set_by_clinician": true
+          }
+        ],
+        "today": "2026-12-14",
+        "kcal": 2300
+      },
+      "out": {
+        "row": null
+      }
+    },
+    {
+      "name": "live_13",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-07",
+            "kcal": 2100,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-27",
+            "kcal": 1650,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-11-27",
+            "kcal": 2100,
+            "set_by_clinician": false
+          }
+        ],
+        "day": "2026-12-24"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-07",
+          "kcal": 2100,
+          "set_by_clinician": true
+        }
+      }
+    },
+    {
+      "name": "apply_13",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-07",
+            "kcal": 2100,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-27",
+            "kcal": 1650,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-11-27",
+            "kcal": 2100,
+            "set_by_clinician": false
+          }
+        ],
+        "today": "2026-12-24",
+        "kcal": 2300
+      },
+      "out": {
+        "row": null
+      }
+    },
+    {
+      "name": "live_14",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-27",
+            "kcal": 2900,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-04",
+            "kcal": 2000,
+            "set_by_clinician": false
+          }
+        ],
+        "day": "2026-12-24"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-04",
+          "kcal": 2000,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "apply_14",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-27",
+            "kcal": 2900,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-04",
+            "kcal": 2000,
+            "set_by_clinician": false
+          }
+        ],
+        "today": "2026-12-24",
+        "kcal": 2550
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-24",
+          "kcal": 2550,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_15",
+      "in": {
+        "call": "live",
+        "rows": [],
+        "day": "2026-12-14"
+      },
+      "out": {
+        "target": null
+      }
+    },
+    {
+      "name": "apply_15",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [],
+        "today": "2026-12-14",
+        "kcal": 2050
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-14",
+          "kcal": 2050,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_16",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-29",
+            "kcal": 1550,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-20",
+            "kcal": 2550,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-21",
+            "kcal": 1750,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-08",
+            "kcal": 2050,
+            "set_by_clinician": false
+          }
+        ],
+        "day": "2026-12-14"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-08",
+          "kcal": 2050,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "apply_16",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-29",
+            "kcal": 1550,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-20",
+            "kcal": 2550,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-21",
+            "kcal": 1750,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-08",
+            "kcal": 2050,
+            "set_by_clinician": false
+          }
+        ],
+        "today": "2026-12-14",
+        "kcal": 2400
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-14",
+          "kcal": 2400,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_17",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-23",
+            "kcal": 2850,
+            "set_by_clinician": false
+          }
+        ],
+        "day": "2026-12-24"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-23",
+          "kcal": 2850,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "apply_17",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-23",
+            "kcal": 2850,
+            "set_by_clinician": false
+          }
+        ],
+        "today": "2026-12-24",
+        "kcal": 2650
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-24",
+          "kcal": 2650,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_18",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-16",
+            "kcal": 2050,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-13",
+            "kcal": 2700,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-04",
+            "kcal": 2850,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-09",
+            "kcal": 1200,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-11-24",
+            "kcal": 2200,
+            "set_by_clinician": false
+          }
+        ],
+        "day": "2026-12-27"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-16",
+          "kcal": 2050,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "apply_18",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-16",
+            "kcal": 2050,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-13",
+            "kcal": 2700,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-04",
+            "kcal": 2850,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-09",
+            "kcal": 1200,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-11-24",
+            "kcal": 2200,
+            "set_by_clinician": false
+          }
+        ],
+        "today": "2026-12-27",
+        "kcal": 1450
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-27",
+          "kcal": 1450,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_19",
+      "in": {
+        "call": "live",
+        "rows": [],
+        "day": "2026-12-24"
+      },
+      "out": {
+        "target": null
+      }
+    },
+    {
+      "name": "apply_19",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [],
+        "today": "2026-12-24",
+        "kcal": 1900
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-24",
+          "kcal": 1900,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_20",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-01",
+            "kcal": 1200,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-25",
+            "kcal": 2800,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-11-29",
+            "kcal": 2200,
+            "set_by_clinician": false
+          }
+        ],
+        "day": "2026-12-24"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-01",
+          "kcal": 1200,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "apply_20",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-01",
+            "kcal": 1200,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-25",
+            "kcal": 2800,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-11-29",
+            "kcal": 2200,
+            "set_by_clinician": false
+          }
+        ],
+        "today": "2026-12-24",
+        "kcal": 2500
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-24",
+          "kcal": 2500,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_21",
+      "in": {
+        "call": "live",
+        "rows": [],
+        "day": "2026-12-27"
+      },
+      "out": {
+        "target": null
+      }
+    },
+    {
+      "name": "apply_21",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [],
+        "today": "2026-12-27",
+        "kcal": 2200
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-27",
+          "kcal": 2200,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_22",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-10",
+            "kcal": 2750,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-02",
+            "kcal": 2550,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-07",
+            "kcal": 2050,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-11-25",
+            "kcal": 2500,
+            "set_by_clinician": false
+          }
+        ],
+        "day": "2026-12-14"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-10",
+          "kcal": 2750,
+          "set_by_clinician": true
+        }
+      }
+    },
+    {
+      "name": "apply_22",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-10",
+            "kcal": 2750,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-02",
+            "kcal": 2550,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-07",
+            "kcal": 2050,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-11-25",
+            "kcal": 2500,
+            "set_by_clinician": false
+          }
+        ],
+        "today": "2026-12-14",
+        "kcal": 2500
+      },
+      "out": {
+        "row": null
+      }
+    },
+    {
+      "name": "live_23",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-05",
+            "kcal": 2450,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-27",
+            "kcal": 3000,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-15",
+            "kcal": 1750,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-08",
+            "kcal": 1550,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-28",
+            "kcal": 1350,
+            "set_by_clinician": true
+          }
+        ],
+        "day": "2026-12-27"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-27",
+          "kcal": 3000,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "apply_23",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-05",
+            "kcal": 2450,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-27",
+            "kcal": 3000,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-15",
+            "kcal": 1750,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-08",
+            "kcal": 1550,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-28",
+            "kcal": 1350,
+            "set_by_clinician": true
+          }
+        ],
+        "today": "2026-12-27",
+        "kcal": 2600
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-27",
+          "kcal": 2600,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_24",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-20",
+            "kcal": 2250,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-11-24",
+            "kcal": 2950,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-11-25",
+            "kcal": 2300,
+            "set_by_clinician": false
+          }
+        ],
+        "day": "2026-12-14"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-11-25",
+          "kcal": 2300,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "apply_24",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-20",
+            "kcal": 2250,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-11-24",
+            "kcal": 2950,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-11-25",
+            "kcal": 2300,
+            "set_by_clinician": false
+          }
+        ],
+        "today": "2026-12-14",
+        "kcal": 1650
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-14",
+          "kcal": 1650,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_25",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-28",
+            "kcal": 2550,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-08",
+            "kcal": 2900,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-11-27",
+            "kcal": 2450,
+            "set_by_clinician": false
+          }
+        ],
+        "day": "2026-12-14"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-08",
+          "kcal": 2900,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "apply_25",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-28",
+            "kcal": 2550,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-08",
+            "kcal": 2900,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-11-27",
+            "kcal": 2450,
+            "set_by_clinician": false
+          }
+        ],
+        "today": "2026-12-14",
+        "kcal": 2800
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-14",
+          "kcal": 2800,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_26",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-11-29",
+            "kcal": 1900,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-26",
+            "kcal": 1500,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-08",
+            "kcal": 1450,
+            "set_by_clinician": false
+          }
+        ],
+        "day": "2026-12-14"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-08",
+          "kcal": 1450,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "apply_26",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-11-29",
+            "kcal": 1900,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-26",
+            "kcal": 1500,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-08",
+            "kcal": 1450,
+            "set_by_clinician": false
+          }
+        ],
+        "today": "2026-12-14",
+        "kcal": 1200
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-14",
+          "kcal": 1200,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_27",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-14",
+            "kcal": 1500,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-11-28",
+            "kcal": 2150,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-23",
+            "kcal": 1500,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-06",
+            "kcal": 2300,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-21",
+            "kcal": 3000,
+            "set_by_clinician": false
+          }
+        ],
+        "day": "2026-12-14"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-14",
+          "kcal": 1500,
+          "set_by_clinician": true
+        }
+      }
+    },
+    {
+      "name": "apply_27",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-14",
+            "kcal": 1500,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-11-28",
+            "kcal": 2150,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-23",
+            "kcal": 1500,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-06",
+            "kcal": 2300,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-21",
+            "kcal": 3000,
+            "set_by_clinician": false
+          }
+        ],
+        "today": "2026-12-14",
+        "kcal": 2900
+      },
+      "out": {
+        "row": null
+      }
+    },
+    {
+      "name": "live_28",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-12",
+            "kcal": 2400,
+            "set_by_clinician": true
+          }
+        ],
+        "day": "2026-12-14"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-12",
+          "kcal": 2400,
+          "set_by_clinician": true
+        }
+      }
+    },
+    {
+      "name": "apply_28",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-12",
+            "kcal": 2400,
+            "set_by_clinician": true
+          }
+        ],
+        "today": "2026-12-14",
+        "kcal": 1250
+      },
+      "out": {
+        "row": null
+      }
+    },
+    {
+      "name": "live_29",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-14",
+            "kcal": 2750,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-13",
+            "kcal": 1400,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-07",
+            "kcal": 1700,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-21",
+            "kcal": 2300,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-23",
+            "kcal": 1400,
+            "set_by_clinician": false
+          }
+        ],
+        "day": "2026-12-27"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-23",
+          "kcal": 1400,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "apply_29",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-14",
+            "kcal": 2750,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-13",
+            "kcal": 1400,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-07",
+            "kcal": 1700,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-21",
+            "kcal": 2300,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-23",
+            "kcal": 1400,
+            "set_by_clinician": false
+          }
+        ],
+        "today": "2026-12-27",
+        "kcal": 1650
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-27",
+          "kcal": 1650,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_30",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-07",
+            "kcal": 1500,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-27",
+            "kcal": 1400,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-13",
+            "kcal": 2950,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-02",
+            "kcal": 2350,
+            "set_by_clinician": false
+          }
+        ],
+        "day": "2026-12-27"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-27",
+          "kcal": 1400,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "apply_30",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-07",
+            "kcal": 1500,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-27",
+            "kcal": 1400,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-13",
+            "kcal": 2950,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-02",
+            "kcal": 2350,
+            "set_by_clinician": false
+          }
+        ],
+        "today": "2026-12-27",
+        "kcal": 2400
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-27",
+          "kcal": 2400,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_31",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-04",
+            "kcal": 1700,
+            "set_by_clinician": false
+          }
+        ],
+        "day": "2026-12-14"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-04",
+          "kcal": 1700,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "apply_31",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-04",
+            "kcal": 1700,
+            "set_by_clinician": false
+          }
+        ],
+        "today": "2026-12-14",
+        "kcal": 2150
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-14",
+          "kcal": 2150,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_32",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-11",
+            "kcal": 2350,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-26",
+            "kcal": 1550,
+            "set_by_clinician": true
+          }
+        ],
+        "day": "2026-12-24"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-11",
+          "kcal": 2350,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "apply_32",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-11",
+            "kcal": 2350,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-26",
+            "kcal": 1550,
+            "set_by_clinician": true
+          }
+        ],
+        "today": "2026-12-24",
+        "kcal": 2600
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-24",
+          "kcal": 2600,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_33",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-06",
+            "kcal": 2750,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-08",
+            "kcal": 2700,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-12",
+            "kcal": 1500,
+            "set_by_clinician": true
+          }
+        ],
+        "day": "2026-12-27"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-12",
+          "kcal": 1500,
+          "set_by_clinician": true
+        }
+      }
+    },
+    {
+      "name": "apply_33",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-06",
+            "kcal": 2750,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-08",
+            "kcal": 2700,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-12",
+            "kcal": 1500,
+            "set_by_clinician": true
+          }
+        ],
+        "today": "2026-12-27",
+        "kcal": 1750
+      },
+      "out": {
+        "row": null
+      }
+    },
+    {
+      "name": "live_34",
+      "in": {
+        "call": "live",
+        "rows": [],
+        "day": "2026-12-27"
+      },
+      "out": {
+        "target": null
+      }
+    },
+    {
+      "name": "apply_34",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [],
+        "today": "2026-12-27",
+        "kcal": 1400
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-27",
+          "kcal": 1400,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_35",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-23",
+            "kcal": 1950,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-20",
+            "kcal": 1750,
+            "set_by_clinician": true
+          }
+        ],
+        "day": "2026-12-24"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-23",
+          "kcal": 1950,
+          "set_by_clinician": true
+        }
+      }
+    },
+    {
+      "name": "apply_35",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-23",
+            "kcal": 1950,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-12-20",
+            "kcal": 1750,
+            "set_by_clinician": true
+          }
+        ],
+        "today": "2026-12-24",
+        "kcal": 2150
+      },
+      "out": {
+        "row": null
+      }
+    },
+    {
+      "name": "live_36",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-11-29",
+            "kcal": 2850,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-29",
+            "kcal": 2500,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-04",
+            "kcal": 1450,
+            "set_by_clinician": true
+          }
+        ],
+        "day": "2026-12-24"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-04",
+          "kcal": 1450,
+          "set_by_clinician": true
+        }
+      }
+    },
+    {
+      "name": "apply_36",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-11-29",
+            "kcal": 2850,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-29",
+            "kcal": 2500,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-04",
+            "kcal": 1450,
+            "set_by_clinician": true
+          }
+        ],
+        "today": "2026-12-24",
+        "kcal": 1550
+      },
+      "out": {
+        "row": null
+      }
+    },
+    {
+      "name": "live_37",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-10",
+            "kcal": 2400,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-22",
+            "kcal": 1300,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-11-26",
+            "kcal": 1250,
+            "set_by_clinician": false
+          }
+        ],
+        "day": "2026-12-24"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-22",
+          "kcal": 1300,
+          "set_by_clinician": true
+        }
+      }
+    },
+    {
+      "name": "apply_37",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-10",
+            "kcal": 2400,
+            "set_by_clinician": false
+          },
+          {
+            "effective_from": "2026-12-22",
+            "kcal": 1300,
+            "set_by_clinician": true
+          },
+          {
+            "effective_from": "2026-11-26",
+            "kcal": 1250,
+            "set_by_clinician": false
+          }
+        ],
+        "today": "2026-12-24",
+        "kcal": 2400
+      },
+      "out": {
+        "row": null
+      }
+    },
+    {
+      "name": "live_38",
+      "in": {
+        "call": "live",
+        "rows": [],
+        "day": "2026-12-24"
+      },
+      "out": {
+        "target": null
+      }
+    },
+    {
+      "name": "apply_38",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [],
+        "today": "2026-12-24",
+        "kcal": 1550
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-24",
+          "kcal": 1550,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "live_39",
+      "in": {
+        "call": "live",
+        "rows": [
+          {
+            "effective_from": "2026-12-24",
+            "kcal": 2300,
+            "set_by_clinician": false
+          }
+        ],
+        "day": "2026-12-27"
+      },
+      "out": {
+        "target": {
+          "effective_from": "2026-12-24",
+          "kcal": 2300,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "apply_39",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [
+          {
+            "effective_from": "2026-12-24",
+            "kcal": 2300,
+            "set_by_clinician": false
+          }
+        ],
+        "today": "2026-12-27",
+        "kcal": 2900
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-27",
+          "kcal": 2900,
+          "set_by_clinician": false
+        }
+      }
+    },
+    {
+      "name": "apply_below_manual_floor",
+      "in": {
+        "call": "apply_suggestion",
+        "rows": [],
+        "today": "2026-12-24",
+        "kcal": 1000
+      },
+      "out": {
+        "row": {
+          "effective_from": "2026-12-24",
+          "kcal": 1000,
+          "set_by_clinician": false
+        }
+      }
+    }
+  ]
+}
