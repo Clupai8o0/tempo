@@ -77,7 +77,8 @@ are deliberately taking a **greenfield database** (old Supabase archived read-on
 ## Non-goals & guardrails (read before scoping any phase)
 
 - **No new domains creep in.** If a phase wants to add nutrition, social, or coaching
-  features, stop and flag it — it is out of scope.
+  features, stop and flag it — it is out of scope. Exception: D44's food module (calories and
+  weigh-ins only, `docs/23`).
 - **No credential hand-rolling.** We hand-roll the OAuth *protocol server*, but **never**
   store passwords; end-user auth is Google OIDC. (See `05-auth-oauth.md`.)
 - **No blocking image generation in request handlers.** Batch generation is offline;

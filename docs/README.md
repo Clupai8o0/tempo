@@ -48,6 +48,7 @@ Do not start coding until you have read both, plus the reference docs your phase
 | 20 | [`20-sharing.md`](./20-sharing.md) | Sharing training between accounts with permission levels (D41) |
 | 21 | [`21-ios-app.md`](./21-ios-app.md) | **iPhone first** (D42): the SwiftUI app roadmap and speed budgets |
 | 22 | [`22-data-contract.md`](./22-data-contract.md) | Data contract (D43): tables, ids, units, canonical rules, fixtures v1 |
+| 23 | [`23-nomnom-merge.md`](./23-nomnom-merge.md) | nomnom joins Tempo as its food module (D44): what moves, phases F0 to F5, open choices |
 
 ---
 

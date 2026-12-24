@@ -54,7 +54,7 @@ and update training over an OAuth connection.
 - **No batch image/seed jobs on Vercel** (300s limit) — they are offline scripts in `scripts/`.
 - **Idempotent** seeds/migrations; correct **pooled vs unpooled** Neon URLs (app vs migrations).
 - **Tokens-only styling** + the motion rulebook on UI (`docs/08`).
-- **No non-goals** (teams, social feeds, nutrition). Invite-only sharing between accounts (D41) is in scope; public profiles, people search, likes, comments and leaderboards are not. Billing is limited to the one Pro plan in D40 / `docs/16`. Flag scope creep and stop.
+- **No non-goals** (teams, social feeds). Food is in scope only as D44's module (calories and weigh-ins; no macros, meal plans or diets; `docs/23`). Invite-only sharing between accounts (D41) is in scope; public profiles, people search, likes, comments and leaderboards are not. Billing is limited to the one Pro plan in D40 / `docs/16`. Flag scope creep and stop.
 - **No secrets in the repo**; keep `.env.example` current.
 
 ## Conventions

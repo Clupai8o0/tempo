@@ -74,7 +74,7 @@ Stop and escalate — never silently decide — when you hit:
 - **Pooled vs unpooled** Neon URLs used correctly (app vs migrations/seed).
 - **Tokens hashed at rest; PKCE mandatory; refresh rotation** — non-negotiable in Phase 3.
 - **Tokens-only styling** and the motion rulebook in UI phases (`08`).
-- **Don't build non-goals** (teams, billing, social, nutrition). Flag and stop.
+- **Don't build non-goals** (teams, billing beyond D40's Pro, social; food only as D44's calorie module). Flag and stop.
 
 ## Parallelization
 

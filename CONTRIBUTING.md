@@ -43,7 +43,7 @@ pnpm exec turbo run build lint typecheck test
 - **No batch image/seed jobs on Vercel** — offline scripts only.
 - **Idempotent** seeds/migrations; correct **pooled vs unpooled** Neon URLs.
 - **No secrets in the repo**; keep `.env.example` current.
-- **No non-goals** (teams, billing, social, nutrition) — flag scope creep and stop.
+- **No non-goals** (teams, billing beyond D40's Pro, social; food only as D44's calorie module) — flag scope creep and stop.
 
 ## Definition of Done
 
