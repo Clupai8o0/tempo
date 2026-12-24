@@ -25,20 +25,28 @@ extension Store {
     /// Records a new weekly goal from today; a second change on one day replaces the first.
     public func setWeekGoal(_ goal: Int, now: Date, zone: TimeZone) async throws {
         let day = LocalDay(now, in: zone).description
+        let catalogue = catalogue
         try await write(now: now) { write in
             let old = try GoalChangeRow.live.filter(Column("local_day") == day).fetchOne(write.db)
             try write.put(GoalChangeRow(id: old?.id ?? write.newId(), localDay: day, weekGoal: goal))
+            // The week goal milestone depends on the goals.
+            try Cache.rebuild(write.db, catalogue)
         }
     }
 
     /// Saves a move the person made and returns it with its permanent slug.
     @discardableResult
     public func saveCustomMove(_ move: Move, now: Date) async throws -> Move {
-        try await write(now: now) { write in
+        let catalogue = catalogue
+        return try await write(now: now) { write in
             let old = try CustomMoveRow.filter(Column("slug") == move.slug).fetchOne(write.db)
             let id = old?.id ?? write.newId()
             let row = CustomMoveRow(id: id, slug: old?.slug ?? "custom-\(id)", move: move)
             try write.put(row)
+            // Past sets of the move are judged by what it is now.
+            if let old, old.value.traits != row.value.traits {
+                try Cache.rebuild(write.db, catalogue)
+            }
             return row.value
         }
     }
@@ -50,16 +58,21 @@ extension Store {
 
     /// Sets a move's weight step and rest time; both nil removes the preference.
     public func setMovePref(_ pref: MovePref, exercise: String, now: Date) async throws {
+        let catalogue = catalogue
         try await write(now: now) { write in
+            let old = try MovePrefRow.live.filter(Column("exercise") == exercise).fetchOne(write.db)
             if pref.weightStepKg == nil && pref.restSeconds == nil {
                 try write.delete(MovePrefRow.self, where: Column("exercise") == exercise)
-                return
+            } else {
+                try write.put(MovePrefRow(
+                    id: old?.id ?? write.newId(), exercise: exercise, weightStepKg: pref.weightStepKg,
+                    restSeconds: pref.restSeconds
+                ))
             }
-            let old = try MovePrefRow.live.filter(Column("exercise") == exercise).fetchOne(write.db)
-            try write.put(MovePrefRow(
-                id: old?.id ?? write.newId(), exercise: exercise, weightStepKg: pref.weightStepKg,
-                restSeconds: pref.restSeconds
-            ))
+            // The next bump is one weight step.
+            if old?.weightStepKg != pref.weightStepKg {
+                try Cache.rebuild(write.db, catalogue)
+            }
         }
     }
 
