@@ -74,6 +74,10 @@ struct FieldLabel: View {
 struct RowTile: View {
     enum Content {
         case icon(String), thumb(String)
+        #if FOOD_AI
+        /// A meal's own photo, or the meal icon when it is gone.
+        case photo(String)
+        #endif
     }
 
     let content: Content
@@ -89,6 +93,10 @@ struct RowTile: View {
             case .thumb(let slug):
                 Thumb(slug: slug)
                     .padding(5)
+            #if FOOD_AI
+            case .photo(let id):
+                MealPhoto(id: id, longest: 160)
+            #endif
             }
         }
         .frame(width: 52, height: 52)

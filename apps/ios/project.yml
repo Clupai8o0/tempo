@@ -23,6 +23,10 @@ settings:
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     DEAD_CODE_STRIPPING: YES
   configs:
+    # FOOD_AI is reading food from a photo or a description. It needs the server and an account, so builds
+    # people get leave it out, with every line that uses the network or the camera, until signing in ships.
+    Debug:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG FOOD_AI
     Release:
       SWIFT_COMPILATION_MODE: wholemodule
       SWIFT_OPTIMIZATION_LEVEL: -O
@@ -51,6 +55,11 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         GENERATE_INFOPLIST_FILE: NO
+      configs:
+        Debug:
+          # Merged into the plist below, so the shipped app never asks for the camera.
+          GENERATE_INFOPLIST_FILE: YES
+          INFOPLIST_KEY_NSCameraUsageDescription: Takes a photo of your meal or your scale, so you do not have to type the number.
     info:
       path: Tempo/Info.plist
       properties:

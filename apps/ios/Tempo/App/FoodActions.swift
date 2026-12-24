@@ -7,13 +7,20 @@ extension AppModel {
     static let mealNameLimit = 120
 
     /// Logs a meal on a food day (today when nil), at this time of day, and offers to take it back.
-    func logMeal(_ title: String, _ breakdown: Breakdown, source: MealSource, on day: LocalDay? = nil) {
+    func logMeal(_ title: String, _ breakdown: Breakdown, source: MealSource, on day: LocalDay? = nil, photo: Data? = nil) {
         let now = Date()
         let back = app.food.day - (day ?? app.food.day)
         let when = Calendar.current.date(byAdding: .day, value: -back, to: now) ?? now
         let name = Self.mealName(title)
         change { [weak self] store in
-            let meal = try await store.addMeal(title: name, breakdown: breakdown, source: source, occurredAt: when, now: now, zone: .current)
+            let meal = try await store.addMeal(
+                title: name, breakdown: breakdown, source: source, occurredAt: when, hasPhoto: photo != nil, now: now, zone: .current
+            )
+            #if FOOD_AI
+            if let photo {
+                MealPhotos.keep(photo, for: meal.id)
+            }
+            #endif
             await self?.logged(meal)
         }
     }

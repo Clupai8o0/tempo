@@ -9,9 +9,11 @@ struct WeighInSheet: View {
     @State private var value: Double?
     @State private var typing = false
     @State private var text = ""
+    /// The scale's display as it was read, to check against.
+    @State private var shownAs: String?
 
     var body: some View {
-        SheetBody("Weigh-in", note: note) {
+        SheetBody("Weigh-in", note: shownAs.map { "Read as \($0). Check it before you save." } ?? note) {
             if let value, !typing {
                 StepCell(
                     value: String(format: "%.1f", value), unit: app.unit.rawValue, label: "Weight",
@@ -53,6 +55,14 @@ struct WeighInSheet: View {
                 .accessibilityIdentifier("save-weight")
                 .padding(.top, 20)
             }
+            #if FOOD_AI
+            ReadScaleSection { kg, shown in
+                value = app.unit.bodyFromKg(kg)
+                shownAs = shown
+                typing = false
+            }
+            .padding(.top, 10)
+            #endif
         }
         .onAppear {
             value = (app.app.food.weighIns.last?.weightKg ?? app.app.food.body?.weightKg).map(app.unit.bodyFromKg)

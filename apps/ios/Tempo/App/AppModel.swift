@@ -87,6 +87,11 @@ final class AppModel {
             if let open = app.open {
                 await resume(open)
             }
+            #if FOOD_AI
+            Task.detached(priority: .background) {
+                await MealPhotos.tidy(opened)
+            }
+            #endif
         } catch {
             LaunchClock.log.error("start failed: \(error.localizedDescription, privacy: .public)")
             store = nil
@@ -189,6 +194,10 @@ final class AppModel {
     func deleteEverything() async {
         await change { try await $0.deleteEverything() }.value
         if app.person == nil {
+            #if FOOD_AI
+            MealPhotos.deleteAll()
+            UserDefaults.standard.removeObject(forKey: ReadConsent.key)
+            #endif
             workout = nil
             train = nil
             paths = [:]

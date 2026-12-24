@@ -27,6 +27,10 @@ enum Sheet: Identifiable, Hashable {
     // Food
     /// On an earlier food day, or today when nil.
     case logMeal(LocalDay?)
+    #if FOOD_AI
+    /// Calories from a photo or a few words.
+    case readMeal(ReadStart, LocalDay?)
+    #endif
     case meal(Meal)
     case weighIn
     case foodTarget
@@ -85,6 +89,10 @@ struct SheetView: View {
             LeaveSheet()
         case .logMeal(let day):
             LogMealSheet(day: day)
+        #if FOOD_AI
+        case .readMeal(let start, let day):
+            ReadMealSheet(start: start, day: day)
+        #endif
         case .meal(let meal):
             MealSheet(meal: meal)
         case .weighIn:

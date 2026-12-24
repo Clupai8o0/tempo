@@ -27,7 +27,7 @@ struct FoodDayScreen: View {
                     Button {
                         app.sheet = .meal(meal)
                     } label: {
-                        Row(tile: .icon("meal"), title: meal.title, note: FoodWords.time(meal.occurredAt)) {
+                        Row(tile: tile(meal), title: meal.title, note: FoodWords.time(meal.occurredAt)) {
                             Text(Copy.grouped(meal.kcal))
                                 .type(.number)
                                 .monospacedDigit()
@@ -63,6 +63,15 @@ struct FoodDayScreen: View {
                 earlier = (try? await app.store?.meals(on: picked)) ?? []
             }
         }
+    }
+
+    private func tile(_ meal: Meal) -> RowTile.Content {
+        #if FOOD_AI
+        if meal.hasPhoto {
+            return .photo(meal.id)
+        }
+        #endif
+        return .icon("meal")
     }
 
     private struct Key: Equatable {

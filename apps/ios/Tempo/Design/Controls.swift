@@ -386,20 +386,27 @@ struct TField: View {
     var keyboard = UIKeyboardType.default
     var unit: String?
     var autofocus = false
+    /// Room for a few sentences.
+    var long = false
     @FocusState private var focused: Bool
     @Environment(\.palette) private var palette
 
-    init(_ placeholder: String, text: Binding<String>, keyboard: UIKeyboardType = .default, unit: String? = nil, autofocus: Bool = false) {
+    init(
+        _ placeholder: String, text: Binding<String>, keyboard: UIKeyboardType = .default, unit: String? = nil,
+        autofocus: Bool = false, long: Bool = false
+    ) {
         self.placeholder = placeholder
         _text = text
         self.keyboard = keyboard
         self.unit = unit
         self.autofocus = autofocus
+        self.long = long
     }
 
     var body: some View {
         HStack(spacing: 8) {
-            TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(palette.muted))
+            TextField("", text: $text, prompt: Text(placeholder).foregroundStyle(palette.muted), axis: long ? .vertical : .horizontal)
+                .lineLimit(long ? 3...6 : 1...1)
                 .font(.custom(FontName.sansMedium, size: 18, relativeTo: .body))
                 .keyboardType(keyboard)
                 .focused($focused)
@@ -411,6 +418,7 @@ struct TField: View {
             }
         }
         .padding(.horizontal, 18)
+        .padding(.vertical, long ? 16 : 0)
         .frame(minHeight: 58)
         .background(palette.surface2, in: .rect(cornerRadius: Metrics.radius))
         .overlay {

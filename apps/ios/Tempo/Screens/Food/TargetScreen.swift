@@ -37,6 +37,10 @@ struct FoodTargetScreen: View {
                 }
             }
             .padding(.top, 28)
+            #if FOOD_AI
+            ReadConsentToggle()
+                .padding(.top, 20)
+            #endif
             Text("Suggestions are estimates for healthy adults, not medical advice.")
                 .type(.small)
                 .foregroundStyle(palette.muted)

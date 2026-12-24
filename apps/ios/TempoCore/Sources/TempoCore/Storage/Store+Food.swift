@@ -51,6 +51,13 @@ extension Store {
         try await write(now: now) { try $0.setDeleted(MealRow.self, id: id, false) }
     }
 
+    /// Meals that still have a photo on this phone, so photos of removed ones can go.
+    public func photoMealIds() async throws -> Set<String> {
+        try await read { db in
+            try String.fetchSet(db, MealRow.live.filter(Column("has_photo") == true).select(Column("id")))
+        }
+    }
+
     /// One food day's meals, newest first.
     public func meals(on day: LocalDay) async throws -> [Meal] {
         try await read { try Self.meals($0, on: day) }

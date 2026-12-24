@@ -18,6 +18,20 @@ struct LogMealSheet: View {
     var body: some View {
         let again = matches
         SheetBody("Log a meal", note: day.map { "On \(Copy.long($0))." }) {
+            #if FOOD_AI
+            HStack(spacing: 10) {
+                TButton("Photo", icon: "camera", kind: .soft, fill: true) {
+                    app.sheet = .readMeal(.photo, chosen)
+                }
+                .accessibilityIdentifier("read-photo")
+                TButton("Describe", icon: "chat", kind: .soft, fill: true) {
+                    app.sheet = .readMeal(.words, chosen)
+                }
+                .accessibilityIdentifier("read-words")
+            }
+            .environment(\.palette, palette.raised)
+            .padding(.top, 20)
+            #endif
             VStack(spacing: 10) {
                 TField("Calories", text: $kcal, keyboard: .numberPad, unit: "kcal", autofocus: app.app.food.repeats.isEmpty)
                     .accessibilityIdentifier("meal-kcal")
@@ -110,6 +124,14 @@ struct MealSheet: View {
 
     var body: some View {
         SheetBody("Fix this meal", note: note) {
+            #if FOOD_AI
+            if meal.hasPhoto {
+                MealPhoto(id: meal.id, longest: 1200)
+                    .frame(height: 180)
+                    .clipShape(.rect(cornerRadius: Metrics.radius))
+                    .padding(.top, 20)
+            }
+            #endif
             VStack(spacing: 10) {
                 TField("Calories", text: $kcal, keyboard: .numberPad, unit: "kcal")
                     .accessibilityIdentifier("meal-kcal")
