@@ -13,7 +13,7 @@ private let isRelease: Bool = {
 
 @Suite("Speed: sessions", .enabled(if: isRelease), .serialized)
 struct SessionBenchTests {
-    /// 800 finished sessions of 25 sets on disk, over 40 moves.
+    /// 800 finished sessions of 25 sets on disk, over 40 moves, beside a year of five meals and a weigh-in a day.
     private static func bigStore(_ folder: URL) async throws -> Store {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let pool = try DatabasePool(path: folder.appendingPathComponent("bench.sqlite").path)
@@ -38,6 +38,24 @@ struct SessionBenchTests {
                 }
             }
         }
+        let lastDay = try Lifts.day(28).epochMilliseconds
+        try await store.write(now: Fixed.now) { write in
+            let items = (0..<4).map { MealItem(name: "Something on the plate \($0)", kcal: 120 + $0 * 40) }
+            for back in 0..<365 {
+                let at = lastDay - Int64(back) * 86_400_000
+                let day = LocalDay(Date(timeIntervalSince1970: Double(at) / 1000), in: .gmt).description
+                for n in 0..<5 {
+                    try write.put(MealRow(
+                        id: "m\(back)-\(n)", occurredAt: at + Int64(n) * 3_600_000, timeZone: "UTC", localDay: day,
+                        title: "Meal \(back * 5 % 37) \(n)", kcal: 720, estimateKcal: 700, items: items, questions: [], answers: [],
+                        source: .typed, clientRequestId: "r\(back)-\(n)", hasPhoto: false
+                    ))
+                }
+                try write.put(WeighInRow(
+                    id: "w\(back)", measuredAt: at, timeZone: "UTC", localDay: day, weightKg: 80 - Double(back % 30) / 10, source: "typed"
+                ))
+            }
+        }
         try await store.rebuildCache()
         return store
     }
@@ -57,12 +75,15 @@ struct SessionBenchTests {
         return samples[samples.count / 2]
     }
 
-    @Test("800 sessions and 20,000 sets stay inside the budgets")
+    @Test("800 sessions, 20,000 sets and a year of food stay inside the budgets")
     func budgets() async throws {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent("tempo-bench-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: folder) }
         let store = try await Self.bigStore(folder)
         #expect(try await Fixed.count(store, "set") == 20_000)
+        #expect(try await Fixed.count(store, "meal") == 1_825)
+        let food = try await Lifts.snapshot(store).food
+        #expect(food.dayTotals.count == 60 && food.weighIns.count == 365)
         let slugs = Lifts.catalogue.moves.prefix(6).map(\.slug)
         let start = try Lifts.day(20)
         let sets = (0..<5).map { _ in Lifts.Set(80, 5, rpe: 7) }

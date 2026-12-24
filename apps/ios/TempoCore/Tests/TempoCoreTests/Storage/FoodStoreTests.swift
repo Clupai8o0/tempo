@@ -33,6 +33,22 @@ struct FoodStoreTests {
         #expect(food.dayTotals == [late.localDay: 200, early.localDay: 300])
     }
 
+    @Test("Photos are kept for live meals only, and an undone delete keeps its photo")
+    func photoMeals() async throws {
+        let store = try await Fixed.store()
+        let zone = try Fixed.melbourne
+        let now = try Fixed.now
+        _ = try await store.addMeal(title: "Toast", breakdown: Fixed.meal(200), source: .typed, occurredAt: now, now: now, zone: zone)
+        let photo = try await store.addMeal(
+            title: "Curry", breakdown: Fixed.meal(600), source: .photo, occurredAt: now, hasPhoto: true, now: now, zone: zone
+        )
+        #expect(try await store.photoMealIds() == [photo.id])
+        try await store.deleteMeal(id: photo.id, now: now)
+        #expect(try await store.photoMealIds().isEmpty)
+        try await store.restoreMeal(id: photo.id, now: now)
+        #expect(try await store.photoMealIds() == [photo.id])
+    }
+
     @Test("Daylight saving nights keep the wall-clock rule", arguments: [
         ("Australia/Melbourne", 2026, 4, 5), ("America/New_York", 2026, 3, 8), ("America/New_York", 2026, 11, 1),
     ])

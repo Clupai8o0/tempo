@@ -1,0 +1,29 @@
+# The second taps of a live workout: a typed weight, sets in one line, a swap, an added move, and leaving it for later.
+appId: com.clupai.tempo
+---
+- launchApp:
+    clearState: true
+    arguments: { demo: "maya", train: "workout" }
+- tapOn: { text: "Swap", index: 0 }
+- assertVisible: "Same muscles, with what you have."
+- takeScreenshot: 54-swap
+- tapOn: "Dumbbell Bench Press.*"
+- assertVisible: "Swapped to Dumbbell Bench Press"
+- takeScreenshot: 54-swapped
+- tapOn: { text: "Set 1 weight.*", index: 0 }
+- takeScreenshot: 50-number
+- tapOn: { id: "number" }
+- inputText: "62.5"
+- tapOn: "Set it"
+- assertVisible: "Set 1 weight.*"
+- tapOn: "More for .*"
+- takeScreenshot: 51-more
+- tapOn: "Type your sets"
+- inputText: "60 3x5"
+- takeScreenshot: 52-shorthand
+- tapOn: "Log 3 sets"
+- takeScreenshot: 53-logged
+- tapOn: "Close the workout"
+- takeScreenshot: 55-leave
+- tapOn: "Keep it for later"
+- takeScreenshot: 56-home-waiting

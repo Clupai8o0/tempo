@@ -85,6 +85,8 @@ struct WorkoutScreen: View {
                 .type(.smallStrong)
                 .monospacedDigit()
                 .foregroundStyle(palette.text2)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
                 .frame(width: 64, alignment: .trailing)
                 .accessibilityLabel("\(progress.done) of \(progress.total) sets done")
         }
@@ -225,7 +227,9 @@ private struct BlockView: View, Equatable {
 
     private var target: String? {
         if let planned {
-            return words.plan(sets: planned.sets, reps: planned.reps, weightKg: planned.weightKg ?? block.sets.first?.weightKg)
+            // What the plan says, whatever the sets have been changed to since.
+            let next = move.flatMap { app.app.prefill(planned, move: $0, on: app.today).first }
+            return words.plan(sets: planned.sets, reps: planned.reps, weightKg: planned.weightKg ?? next?.weightKg)
         }
         guard let first = block.sets.first else {
             return nil

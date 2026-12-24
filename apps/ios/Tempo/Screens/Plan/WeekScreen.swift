@@ -65,6 +65,7 @@ enum PlanWords {
 
 private struct DayRow: View {
     let day: LocalDay
+    @ScaledMetric(relativeTo: .title2) private var dateWidth = 52.0
     @Environment(AppModel.self) private var app
     @Environment(\.palette) private var palette
 
@@ -84,7 +85,7 @@ private struct DayRow: View {
                         .type(.caption)
                         .foregroundStyle(palette.muted)
                 }
-                .frame(width: 52, alignment: .leading)
+                .frame(width: dateWidth, alignment: .leading)
                 Text(plan?.name ?? "Rest")
                     .type(plan == nil ? .body : .bodyStrong)
                     .foregroundStyle(today && plan != nil ? palette.accent : (plan == nil ? palette.muted : palette.text))

@@ -111,7 +111,8 @@ struct SetPosition: Codable, Sendable, Hashable { var block: Int; var set: Int }
 `OpenWorkout` has mutating functions ported from `Workout.kt`. They only touch this value, take `facts: [String: MoveFacts]` where a rule needs them, and
 take the day and the instant as parameters: `tick`, `untick`, `adjustWeight(by:)`, `adjustReps(by:)`, `setWeight`, `setReps`, `setRpe`, `logShorthand`,
 `addSet`, `removeSet`, `swap`, `addMove`, `removeMove`, `moveBlock`, `startHold`, `stopHold`, `finishHoldIfDue`. `records` on every done set is recomputed
-in tick order after an untick, a fix or a removed set. `progress` gives done and total. `SessionSummary.make(...)` builds the finish page from the workout,
+in tick order after an untick, a fix or a removed set. A running hold ends only when its own set is ticked, removed or swapped.
+In the app `WorkoutModel` owns the value: every edit saves, and once finishing or leaving starts nothing may write the session again. `progress` gives done and total. `SessionSummary.make(...)` builds the finish page from the workout,
 the facts and the earlier session it is compared with.
 
 ## Storage/
@@ -153,4 +154,5 @@ Food tables (all with the synced-row columns): `meal` (`occurred_at`, `time_zone
 `items` JSON, `questions` JSON, `answers` JSON, `source` = `typed`/`repeat`/`photo`/`described`, `client_request_id` unique per owner, `has_photo`),
 `weigh_in` (`measured_at`, `time_zone`, `local_day` (food day), `weight_kg`, `entered_weight`, `entered_unit`, `source`), `food_target`
 (`effective_from`, `kcal` (null means the target was cleared), `set_by_clinician`; newest row on or before a day wins), `body_profile` (one per person).
+Meal reading (`Food/FoodReads.swift`, `Screens/Food/Reading/`) compiles into the app only with `FOOD_AI`, set for Debug (D45).
 Food tables never feed records, weeks, streaks or milestones, and training never feeds calories.

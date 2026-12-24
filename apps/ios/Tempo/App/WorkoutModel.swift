@@ -22,6 +22,11 @@ final class WorkoutModel {
     /// The set to bring into view, changed by ticks only.
     private(set) var focusId: String?
     private(set) var finishing = false
+    /// The session is over or thrown away; nothing may write it again.
+    @ObservationIgnored private var ended = false
+
+    /// While the session is being closed, a tap would change what is on screen but not what is saved.
+    private var locked: Bool { finishing || ended }
 
     @ObservationIgnored private unowned let app: AppModel
     @ObservationIgnored private let store: Store
@@ -61,7 +66,7 @@ final class WorkoutModel {
     // MARK: Sets
 
     func tick(_ at: SetPosition) {
-        guard let set = set(at) else {
+        guard !locked, let set = set(at) else {
             return
         }
         if set.isDone {
@@ -79,6 +84,7 @@ final class WorkoutModel {
 
     /// What follows a logged set, however it was logged.
     private func finished(_ result: TickResult, id: String?, quiet: Bool = false) {
+        settleHold()
         if !quiet {
             result.records.isEmpty ? Haptics.done() : Haptics.success()
         }
@@ -89,7 +95,8 @@ final class WorkoutModel {
             }
         }
         focusId = result.next.flatMap { self.set($0)?.id }
-        if let seconds = result.restSeconds {
+        // A countdown that is still running is not rest, and it needs the notice for itself.
+        if let seconds = result.restSeconds, open.hold == nil {
             startRest(seconds)
         } else {
             endRest()
@@ -114,6 +121,9 @@ final class WorkoutModel {
     }
 
     func log(_ sets: [SetFact], block: Int) {
+        guard !locked else {
+            return
+        }
         let result = open.logShorthand(block: block, sets: sets, unit: app.unit, facts: facts, today: today, now: Date(), newId: newId)
         finished(result, id: nil)
     }
@@ -196,6 +206,9 @@ final class WorkoutModel {
     // MARK: Holds
 
     func startHold(_ at: SetPosition) {
+        guard !locked else {
+            return
+        }
         Haptics.done()
         endRest()
         edit { $0.startHold(at, now: Date()) }
@@ -207,13 +220,15 @@ final class WorkoutModel {
     }
 
     func stopHold() {
+        guard !locked else {
+            return
+        }
         let id = open.hold.flatMap { set(SetPosition(block: $0.block, set: $0.set))?.id }
         closeHold()
         finished(open.stopHold(facts: facts, today: today, now: Date()), id: id)
     }
 
     func cancelHold() {
-        closeHold()
         edit { $0.cancelHold() }
     }
 
@@ -233,8 +248,13 @@ final class WorkoutModel {
     }
 
     private func holdDue(at due: Date) {
+        guard !locked else {
+            return
+        }
         let id = open.hold.flatMap { set(SetPosition(block: $0.block, set: $0.set))?.id }
-        guard let result = open.finishHoldIfDue(facts: facts, today: today, now: Date()) else {
+        // The set belongs to the day the countdown ended, not the day the app was opened again.
+        let day = LocalDay(due, in: .current)
+        guard let result = open.finishHoldIfDue(facts: facts, today: day, now: Date()) else {
             return
         }
         closeHold()
@@ -244,6 +264,13 @@ final class WorkoutModel {
             RestNotice.chime(on: app.comfort)
         }
         finished(result, id: id, quiet: true)
+    }
+
+    /// An edit can take the held set away; the countdown, its notice and the lit screen go with it.
+    private func settleHold() {
+        if holdTask != nil, open.hold == nil {
+            closeHold()
+        }
     }
 
     private func closeHold() {
@@ -295,6 +322,8 @@ final class WorkoutModel {
     }
 
     private func restDue(at end: Date) {
+        restTask?.cancel()
+        restTask = nil
         rest = nil
         RestNotice.cancel()
         // Coming back to the app long after the rest ended is not news.
@@ -323,8 +352,11 @@ final class WorkoutModel {
     }
 
     func sceneChanged(active: Bool) {
+        guard !locked else {
+            return
+        }
         if active, let rest, rest.end <= Date() {
-            endRest()
+            restDue(at: rest.end)
         }
         if active, let hold = open.hold {
             let due = hold.startedAt.addingTimeInterval(Double(hold.targetSeconds))
@@ -346,12 +378,16 @@ final class WorkoutModel {
     }
 
     private func edit(_ change: (inout OpenWorkout) -> Void) {
+        guard !locked else {
+            return
+        }
         var next = open
         change(&next)
         guard next != open else {
             return
         }
         open = next
+        settleHold()
         save()
     }
 
@@ -390,43 +426,81 @@ final class WorkoutModel {
     }
 
     func finish() async {
-        guard !finishing else {
+        guard !locked else {
             return
         }
         finishing = true
         defer { finishing = false }
-        closeHold()
-        endRest()
-        open.cancelHold()
-        let ended = Date()
+        let end = Date()
         let earlier = app.app.sessions
         let had = Set(app.app.milestones.keys)
         await flush()
+        // One copy for the store and the summary, so they can never disagree.
+        var final = open
+        final.cancelHold()
         do {
-            try await store.finishOpen(open, at: ended)
-            let summary = SessionSummary.make(open, facts: facts, earlier: earlier, endedAt: ended)
-            try await app.reload()
-            let earned = Milestone.allCases.filter { app.app.milestones[$0] != nil && !had.contains($0) }
-            app.endWorkout(SummaryModel(summary, open: open, facts: facts, earned: earned, before: earlier.last?.localDay, app: app))
-            Haptics.success()
+            try await store.finishOpen(final, at: end)
         } catch {
             LaunchClock.log.error("finish failed: \(error.localizedDescription, privacy: .public)")
             app.show(Toast(icon: "x", title: "The session did not save", note: "Your sets are still here. Try again."))
+            finishing = false
+            watchHold()
+            return
         }
+        ended = true
+        silence()
+        let summary = SessionSummary.make(final, facts: facts, earlier: earlier, endedAt: end)
+        await refresh()
+        let earned = Milestone.allCases.filter { app.app.milestones[$0] != nil && !had.contains($0) }
+        app.endWorkout(SummaryModel(summary, open: final, facts: facts, earned: earned, before: earlier.last?.localDay, app: app))
+        Haptics.success()
     }
 
     /// Drops the session and everything ticked in it.
     func leave() async {
-        closeHold()
-        endRest()
-        await saving?.value
-        dirty = false
+        guard !locked else {
+            return
+        }
+        await standDown()
         do {
             try await store.leaveOpen(id: open.id, now: Date())
-            app.endWorkout(nil)
+        } catch {
+            LaunchClock.log.error("leave failed: \(error.localizedDescription, privacy: .public)")
+            carryOn()
+            app.show(Toast(icon: "x", title: "That did not work", note: "Try again."))
+            return
+        }
+        silence()
+        app.endWorkout(nil)
+        await refresh()
+    }
+
+    /// Stops all writing, and waits for the save that is under way. Called before the session is deleted:
+    /// a tap or a locked phone in between would write it back.
+    func standDown() async {
+        ended = true
+        dirty = false
+        await saving?.value
+    }
+
+    /// The delete did not go through, so the session goes on.
+    func carryOn() {
+        ended = false
+        watchHold()
+    }
+
+    /// No countdown, notice or lit screen may outlive the session.
+    func silence() {
+        closeHold()
+        endRest()
+    }
+
+    /// The session itself is safe by now, so a failed read only leaves the other screens behind until the next one.
+    private func refresh() async {
+        do {
             try await app.reload()
         } catch {
-            app.show(Toast(icon: "x", title: "That did not work", note: "Try again."))
+            LaunchClock.log.error("reload failed: \(error.localizedDescription, privacy: .public)")
         }
     }
 }

@@ -232,7 +232,7 @@ struct PlanLineSheet: View {
 
     @ViewBuilder private var order: some View {
         if let items = app.draft?.plan.items, let index = items.firstIndex(where: { $0.id == line.id }) {
-            HStack(spacing: 8) {
+            SideBySide(spacing: 8) {
                 TButton("Move up", kind: .soft, small: true, fill: true) {
                     app.draft?.move(line, by: -1)
                     app.sheet = nil

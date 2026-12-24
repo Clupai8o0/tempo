@@ -60,7 +60,7 @@ Each line is a fixture or test, ported from nomnom's service tests.
 - New rows, built like every D43 row (UUIDv7 id, `updated_at`, `deleted_at`, `created_by`, UTC time plus local day and time zone):
   `meals` (title, kcal, model estimate, breakdown, answers, source, `client_request_id`), `weigh_ins`, `food_targets`
   (each change is its own row, with the clinician flag), `body_profile` (with the screening answers).
-- On the phone they arrive in 1.1 as an additive GRDB migration. 1.0's schema, fixtures and speed budgets are untouched.
+- On the phone they are in the first build (D45), as their own migration `v1-food` beside `v1-training`. Training fixtures and speed budgets are unchanged.
 - Server tables mirror them in I2, plus `ai_calls` for the usage cap.
 
 ## Moving nomnom people over
@@ -86,7 +86,7 @@ First check: how many nomnom accounts and Plus subscribers exist (nomnom's admin
 | F4 | Import script; first run for iPhone people at 1.1 | `pool:backend` | Opus, owner | Dry run on a Neon branch copy; the owner's own history matches |
 | F5 | Android food screens, then the nomnom cutover | `pool:frontend` | Codex, Grok | Ships with phase 13; matches iOS; final delta pass clean |
 
-F0 can start now. F1 to F4 ship with phase 11 (sign-in and sync). F5 ships with phase 13.
+F0, F1 and the typed half of F3 are in the first iPhone build (D45). F2 and photo reads ship with phase 11 (sign-in and sync). F5 ships with phase 13.
 
 ## Open decisions (owner)
 | # | Question | Recommended | Other option |

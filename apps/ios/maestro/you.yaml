@@ -1,0 +1,28 @@
+# Settings that change the whole app, a sore joint, a break, then deleting everything.
+appId: com.clupai.tempo
+---
+- launchApp:
+    clearState: true
+    arguments: { demo: "maya", sheet: "hurt" }
+- tapOn: "Shoulder"
+- tapOn: "This week"
+- takeScreenshot: 70-hurt
+- tapOn: { id: "adjust-plan" }
+- assertVisible: ".*adjusted"
+- takeScreenshot: 71-adjusted
+- tapOn: "Looks good"
+- takeScreenshot: 72-home-hurt
+- launchApp:
+    arguments: { demo: "maya", route: "settings" }
+- tapOn: "lb"
+- takeScreenshot: 73-settings
+- tapOn: "Back"
+- takeScreenshot: 74-you
+- launchApp:
+    arguments: { demo: "maya", route: "data" }
+- takeScreenshot: 75-data
+- tapOn: { id: "delete-everything" }
+- takeScreenshot: 76-ask
+- tapOn: "Delete everything"
+- assertVisible: "Get started"
+- takeScreenshot: 77-gone

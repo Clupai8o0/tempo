@@ -19,7 +19,7 @@ struct LogMealSheet: View {
         let again = matches
         SheetBody("Log a meal", note: day.map { "On \(Copy.long($0))." }) {
             #if FOOD_AI
-            HStack(spacing: 10) {
+            SideBySide {
                 TButton("Photo", icon: "camera", kind: .soft, fill: true) {
                     app.sheet = .readMeal(.photo, chosen)
                 }

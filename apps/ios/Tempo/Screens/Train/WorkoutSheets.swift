@@ -297,9 +297,9 @@ extension Array {
 }
 
 extension String {
-    /// "Bench press" inside a sentence: "bench press". "TRX row" stays as it is.
+    /// "Pushups" inside a sentence: "pushups". "TRX row" and "Barbell Bench Press" stay as they are.
     var lowercasedFirst: String {
-        guard let first, first.isUppercase, dropFirst().first?.isUppercase != true else {
+        guard let first, first.isUppercase, !dropFirst().contains(where: \.isUppercase) else {
             return self
         }
         return first.lowercased() + dropFirst()

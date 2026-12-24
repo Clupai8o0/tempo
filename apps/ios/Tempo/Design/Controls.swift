@@ -145,6 +145,7 @@ struct Chip: View {
     var body: some View {
         Button {
             Haptics.tick()
+            Keyboard.dismiss()
             action()
         } label: {
             HStack(spacing: 6) {
@@ -380,6 +381,13 @@ struct SettingToggle: View {
 }
 
 /// The rounded text box.
+@MainActor enum Keyboard {
+    /// Number pads have no key of their own for this, and they cover the button at the bottom of a sheet.
+    static func dismiss() {
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+    }
+}
+
 struct TField: View {
     let placeholder: String
     @Binding var text: String

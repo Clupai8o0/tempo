@@ -1,0 +1,38 @@
+# A new plan with two exercises on a Sunday, its numbers set by hand, then deleted and brought back.
+appId: com.clupai.tempo
+---
+- launchApp:
+    clearState: true
+    arguments: { demo: "maya", route: "week" }
+- takeScreenshot: 60-week
+- tapOn: { id: "day-7" }
+- takeScreenshot: 61-day
+- tapOn: "Make a new plan"
+- tapOn: { id: "plan-name" }
+- inputText: "Sunday easy"
+- pressKey: Enter
+- tapOn: { id: "add-exercise" }
+- tapOn: { id: "search-add" }
+- inputText: "goblet"
+- takeScreenshot: 62-add
+- tapOn: "Goblet Squat.*"
+- tapOn: "Goblet Squat.*"
+- tapOn: "Set it myself"
+- takeScreenshot: 63-line
+- tapOn: { id: "save-line" }
+- takeScreenshot: 64-plan
+- tapOn: { id: "save-plan" }
+- assertVisible: { id: "day-7" }
+- scrollUntilVisible:
+    element: "Sunday easy, 1 exercise.*"
+    centerElement: true
+- tapOn: "Sunday easy, 1 exercise.*"
+- scrollUntilVisible:
+    element: "Delete plan"
+    centerElement: true
+- tapOn: "Delete plan"
+- takeScreenshot: 65-deleted
+- tapOn: "Undo"
+- scrollUntilVisible:
+    element: "Sunday easy, 1 exercise.*"
+    centerElement: true

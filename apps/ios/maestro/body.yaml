@@ -1,0 +1,48 @@
+# The questions behind a daily number, the number, a doctor's number, and under 19.
+appId: com.clupai.tempo
+---
+- launchApp:
+    clearState: true
+    arguments: { demo: "maya", sheet: "body" }
+- tapOn: "Lose weight.*"
+- tapOn: { id: "body-next" }
+- takeScreenshot: 40-health
+- tapOn: { id: "health-none" }
+- tapOn: { id: "body-next" }
+- tapOn: { id: "born" }
+- eraseText: 6
+- inputText: "1996"
+- tapOn: { id: "height" }
+- eraseText: 6
+- inputText: "168"
+- takeScreenshot: 41-about
+- tapOn: "Female"
+- tapOn: { id: "body-next" }
+- tapOn: "Some walking.*"
+- takeScreenshot: 42-activity
+- scrollUntilVisible:
+    element: { id: "body-next" }
+- tapOn: { id: "body-next" }
+- assertVisible: { id: "suggested" }
+- takeScreenshot: 43-number
+- tapOn: { id: "use-number" }
+- launchApp:
+    arguments: { demo: "maya", sheet: "body" }
+- tapOn: "Lose weight.*"
+- tapOn: { id: "body-next" }
+- tapOn: { id: "health-none" }
+- tapOn: { id: "body-next" }
+- tapOn: { id: "born" }
+- eraseText: 6
+- inputText: "2010"
+- tapOn: { id: "height" }
+- eraseText: 6
+- inputText: "168"
+- tapOn: "Average"
+- tapOn: { id: "body-next" }
+- tapOn: "Mostly sitting.*"
+- scrollUntilVisible:
+    element: { id: "body-next" }
+- tapOn: { id: "body-next" }
+- assertVisible: "Tempo does not suggest numbers under 19.*"
+- takeScreenshot: 44-under-19

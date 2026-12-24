@@ -78,6 +78,28 @@ struct TrainingStoreTests {
         }
     }
 
+    @Test("Undoing a delete brings the same plan back, lines, days and default")
+    func undoDeletePlan() async throws {
+        let store = try await Fixed.store()
+        let now = try Fixed.now
+        let plan = Plan(id: "p", name: "A", items: [
+            PlanLine(id: "l", exercise: "bench", weightKg: 60, entered: EnteredWeight(value: 60, unit: .kg)), PlanLine(id: "m", exercise: "plank"),
+        ])
+        try await store.savePlan(plan, now: now)
+        try await store.setWeekSlot(weekday: 1, planId: "p", now: now)
+        try await store.deletePlan(id: "p", now: now)
+        // What the Undo button does.
+        try await store.savePlan(plan, now: now)
+        try await store.setWeekSlot(weekday: 1, planId: "p", now: now)
+        var person = Fixed.person()
+        person.defaultPlanId = "p"
+        try await store.updatePerson(person, now: now)
+        #expect(try await store.read(Store.plans) == [plan])
+        #expect(try await store.read(Store.week) == [1: "p"])
+        #expect(try await store.read(Store.person)?.defaultPlanId == "p")
+        #expect(try await Fixed.count(store, "plan") == 1)
+    }
+
     @Test("Day flags, hurt and breaks round-trip and clear")
     func days() async throws {
         let store = try await Fixed.store()

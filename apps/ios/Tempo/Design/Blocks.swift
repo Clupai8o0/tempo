@@ -104,6 +104,20 @@ struct RowTile: View {
     }
 }
 
+/// Two things next to each other, or on top of each other once the text is very large.
+struct SideBySide<Content: View>: View {
+    var spacing: CGFloat = 10
+    @ViewBuilder let content: Content
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        let layout = typeSize < .accessibility1 ? AnyLayout(HStackLayout(spacing: spacing)) : AnyLayout(VStackLayout(spacing: spacing))
+        layout {
+            content
+        }
+    }
+}
+
 /// A list row: tile, title, note and something at the end.
 struct Row<Trailing: View>: View {
     let tile: RowTile.Content?
@@ -112,10 +126,12 @@ struct Row<Trailing: View>: View {
     var strike = false
     @ViewBuilder let trailing: Trailing
     @Environment(\.palette) private var palette
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         HStack(spacing: 14) {
-            if let tile {
+            // At the largest sizes the words need the room more than the picture does.
+            if let tile, typeSize < .accessibility3 {
                 RowTile(content: tile)
             }
             VStack(alignment: .leading, spacing: 2) {
@@ -287,7 +303,7 @@ struct Page<Content: View>: View {
             .padding(.bottom, bottom)
         }
         .scrollIndicators(.hidden)
-        .scrollDismissesKeyboard(.interactively)
+        .scrollDismissesKeyboard(.immediately)
         .background(palette.bg)
     }
 }

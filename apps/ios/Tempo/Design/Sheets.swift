@@ -33,6 +33,8 @@ struct SheetBody<Content: View>: View {
             .padding(.horizontal, Metrics.gutter)
             .padding(.top, 34)
             .padding(.bottom, 20)
+            .contentShape(.rect)
+            .onTapGesture(perform: Keyboard.dismiss)
             .onGeometryChange(for: CGFloat.self) { proxy in
                 proxy.size.height
             } action: { newHeight in
@@ -41,7 +43,7 @@ struct SheetBody<Content: View>: View {
         }
         .scrollIndicators(.hidden)
         .scrollBounceBehavior(.basedOnSize)
-        .scrollDismissesKeyboard(.interactively)
+        .scrollDismissesKeyboard(.immediately)
         .presentationDetents([.height(height)])
         .presentationDragIndicator(.visible)
         .presentationCornerRadius(Metrics.radiusCard)

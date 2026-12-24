@@ -68,4 +68,13 @@ struct WorkoutHoldTests {
         #expect(w.blocks[0].sets[1].reps == 50)
         #expect(result.restSeconds == 45)
     }
+
+    @Test func openingAnEarlierSetAgainLeavesTheRunningHoldAlone() {
+        var w = Lab.start([Lab.line("plank", 3)])
+        w.tickLab(0, 0)
+        w.startHold(Lab.at(0, 1), now: Lab.now)
+        w.untick(Lab.at(0, 0), facts: facts)
+        #expect(!w.blocks[0].sets[0].isDone)
+        #expect(w.hold?.set == 1)
+    }
 }

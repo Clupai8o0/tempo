@@ -179,6 +179,8 @@ private struct Welcome: View {
                         }
                         Spacer(minLength: 220)
                         Heading("Train like yourself.", .welcome)
+                            // Any larger and "yourself" breaks in the middle of the word.
+                            .dynamicTypeSize(...DynamicTypeSize.accessibility3)
                             .accessibilityAddTraits(.isHeader)
                             .rise(1)
                         Text("An illustrated gym log for everyone in the house.")

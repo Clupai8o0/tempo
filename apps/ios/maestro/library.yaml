@@ -1,0 +1,30 @@
+# Find a move, read it, add it to today and take it back, then make one of your own.
+appId: com.clupai.tempo
+---
+- launchApp:
+    clearState: true
+    arguments: { demo: "maya", tab: "library" }
+- takeScreenshot: 80-library
+- tapOn: { id: "search" }
+- inputText: "face pull"
+- takeScreenshot: 81-search
+- pressKey: Enter
+- tapOn: "Face Pull, .*"
+- takeScreenshot: 82-move
+- scrollUntilVisible:
+    element: { id: "add-today" }
+- tapOn: { id: "add-today" }
+- assertVisible: "Face Pull added.*"
+- tapOn: "Undo"
+- tapOn: "Clear search"
+- pressKey: Enter
+- tapOn: { id: "new-move" }
+- tapOn: { id: "move-name" }
+- inputText: "Seated band press"
+- pressKey: Enter
+- tapOn: "Chest"
+- takeScreenshot: 83-new
+- scrollUntilVisible:
+    element: { id: "save-move" }
+- tapOn: { id: "save-move" }
+- takeScreenshot: 84-made

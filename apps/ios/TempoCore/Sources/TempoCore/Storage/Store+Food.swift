@@ -126,13 +126,19 @@ extension Store {
 
     static func foodSnapshot(_ db: Database, now: Date, zone: TimeZone) throws -> FoodSnapshot {
         let today = FoodDay.day(of: now, in: zone)
-        // Meals of the last 60 days, newest first, feed both the totals and the repeats.
-        let recent = try mealsNewestFirst(MealRow.live.filter(Column("local_day") >= (today + -59).description), db)
-        let totals = FoodStats.dayTotals(recent.map { FoodMeal(localDay: $0.localDay, kcal: $0.kcal) })
+        // Totals and repeats need two months of titles and numbers, but only a few meals need their breakdowns decoded.
+        let recent = try Row.fetchAll(
+            db, sql: """
+                SELECT id, local_day, title, kcal FROM meal WHERE deleted_at IS NULL AND local_day >= ?
+                ORDER BY occurred_at DESC, id DESC
+                """, arguments: [(today + -59).description]
+        )
+        let totals = FoodStats.dayTotals(try recent.map { FoodMeal(localDay: try storedDay($0["local_day"]), kcal: $0["kcal"]) })
+        let again = repeats(recent.map { (id: $0["id"], title: $0["title"]) })
         return FoodSnapshot(
             day: today, target: try target(db, on: today), body: try BodyProfileRow.live.fetchOne(db)?.value,
-            meals: recent.filter { $0.localDay == today }, dayTotals: totals,
-            weighIns: try weighIns(db, since: today + -399), repeats: repeats(recent)
+            meals: try meals(db, on: today), dayTotals: totals, weighIns: try weighIns(db, since: today + -399),
+            repeats: try mealsNewestFirst(MealRow.live.filter(again.contains(Column("id"))), db)
         )
     }
 
@@ -150,17 +156,25 @@ extension Store {
     }
 
     private static func weighIns(_ db: Database, since day: LocalDay) throws -> [WeighIn] {
-        let rows = WeighInRow.live.filter(Column("local_day") >= day.description)
-        return try rows.order(Column("measured_at"), Column("id")).fetchAll(db).map { try $0.value() }
+        // Plain rows: a year of weigh-ins through Codable takes most of a screen's time.
+        try Row.fetchAll(
+            db, sql: """
+                SELECT id, measured_at, local_day, weight_kg FROM weigh_in WHERE deleted_at IS NULL AND local_day >= ?
+                ORDER BY measured_at, id
+                """, arguments: [day.description]
+        ).map { WeighIn(id: $0["id"], measuredAt: $0["measured_at"], localDay: try storedDay($0["local_day"]), weightKg: $0["weight_kg"]) }
     }
 
-    /// Up to 12 meals, one per title whatever its case or spacing.
-    private static func repeats(_ newestFirst: [Meal]) -> [Meal] {
+    /// The ids of up to 12 meals, one per title whatever its case or spacing.
+    private static func repeats(_ newestFirst: [(id: String, title: String)]) -> [String] {
         var seen: Set<String> = []
-        let unique = newestFirst.filter { meal in
+        var ids: [String] = []
+        for meal in newestFirst where ids.count < 12 {
             let key = meal.title.lowercased().split(whereSeparator: \.isWhitespace).joined(separator: " ")
-            return seen.insert(key).inserted
+            if seen.insert(key).inserted {
+                ids.append(meal.id)
+            }
         }
-        return Array(unique.prefix(12))
+        return ids
     }
 }

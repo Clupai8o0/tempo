@@ -192,8 +192,10 @@ final class AppModel {
 
     /// Back to a phone that has never seen Tempo.
     func deleteEverything() async {
+        await workout?.standDown()
         await change { try await $0.deleteEverything() }.value
         if app.person == nil {
+            workout?.silence()
             #if FOOD_AI
             MealPhotos.deleteAll()
             UserDefaults.standard.removeObject(forKey: ReadConsent.key)
@@ -203,6 +205,8 @@ final class AppModel {
             paths = [:]
             tab = .home
             phase = .firstRun
+        } else {
+            workout?.carryOn()
         }
     }
 
@@ -277,6 +281,10 @@ final class AppModel {
         let slugs = lines.filter(\.kept).map(\.line.exercise)
         guard let facts = try? await store.facts(for: slugs, day: today) else {
             show(Toast(icon: "x", title: "The session did not open", note: "Try again."))
+            return
+        }
+        // A second tap on Start can get here while the first is still reading.
+        guard workout == nil else {
             return
         }
         let open = OpenWorkout.start(

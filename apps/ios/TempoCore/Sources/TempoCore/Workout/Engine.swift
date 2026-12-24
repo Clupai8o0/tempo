@@ -119,7 +119,7 @@ extension OpenWorkout {
         return TickResult(records: records, restSeconds: rest, next: next)
     }
 
-    /// Opens a done set again, keeping its rating, and judges the others afresh.
+    /// Opens a done set again, keeping its rating, and judges the others afresh. A running hold carries on.
     public mutating func untick(_ at: SetPosition, facts: [String: MoveFacts]) {
         guard exists(at), blocks[at.block].sets[at.set].isDone else {
             return
@@ -128,9 +128,6 @@ extension OpenWorkout {
         blocks[at.block].sets[at.set].doneDay = nil
         blocks[at.block].sets[at.set].doneAt = nil
         blocks[at.block].sets[at.set].records = []
-        if hold?.block == at.block {
-            hold = nil
-        }
         recomputeRecords(facts: facts)
     }
 

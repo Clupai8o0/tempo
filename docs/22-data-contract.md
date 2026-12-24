@@ -53,8 +53,8 @@ sound, reduced motion, text size) live in `UserDefaults`.
 
 **Cache (rebuildable, never synced):** `set_pr` (set id, record kinds), `lift_record` (per move:
 count, heaviest, best e1RM, most reps, most reps with no load, longest hold, best reps at each
-weight), `session_total`, `person_total`, `milestone` (id, day first met in replay), `next_bump`.
-Updated on each tick; `rebuild()` recomputes all of it from facts. A test runs random edits and
+weight), `session_total`, `milestone` (id, day first met in replay), `next_bump`.
+Person totals are summed when read (fast enough at 800 sessions, so no table). Updated on each tick; `rebuild()` recomputes all of it from facts. A test runs random edits and
 checks incremental equals rebuild. Deleting the facts behind a milestone removes it.
 
 ## Field rules
@@ -90,8 +90,8 @@ sessions are skipped when judging records, but their sets count toward totals.
 | Back at it | Any gap of 14 or more days between two sessions | `Weeks.kt` |
 | Streak | Slots from the week plan's days (or the default pattern for the week goal); a slot is kept by any session in it; two missed slots in a row reset the count. The newest uncleared break excuses only empty slots, from the day after the latest session on or before its last day, through its last day. A cleared break excuses nothing (Android `endBreak` drops it) | `Streak.kt` |
 | Milestones | The 8 in `Catalog.kt` `MILESTONES`, met as in `milestoneMet` | `Workout.kt` |
-| Prefill | Per planned set: weight = plan weight, else that set of the latest non-quiet session of the move (or its last set when there are more sets now), else the best, else the start weight; reps the same way, else the move's default reps. Bodyweight moves prefill 0 kg. Add the next bump. Quiet days: weight × 0.9 rounded to 2.5 (assisted: ÷ 0.9, more help) | `Plans.kt` `blockSetsFor`, `previewWeight` |
-| Next bump | From the latest finished session only. A loaded move whose heaviest sets were all rated RPE 7 or lower gets one weight step; "Easy" feel gives the heaviest move 2.5 kg instead. A bump is used up once that move has a ticked set in the open session | `Records.kt` `rpeBumps`, `completeSummary`, `consumeNextBump` |
+| Prefill | Per planned set: weight = plan weight, else that set of the latest non-quiet session of the move (or its last set when there are more sets now), else the best, else the start weight; reps the same way, else the move's default reps. Bodyweight moves prefill 0 kg. Add the next bump. Quiet days: weight × 0.9 rounded to 2.5 (assisted: ÷ 0.9, more help), and left as it was when that rounding would make a light weight heavier or nothing (24 Dec 2026) | `Plans.kt` `blockSetsFor`, `previewWeight` |
+| Next bump | Per move: from the newest finished non-quiet session **that has the move**, so a push day does not wipe the bump a leg day earned (24 Dec 2026; was "the latest finished session only"). A loaded move whose heaviest sets were all rated RPE 7 or lower gets one weight step; "Easy" feel gives the heaviest move 2.5 kg instead. A bump is used up once that move has a ticked set in the open session | `Records.kt` `rpeBumps`, `completeSummary`, `consumeNextBump` |
 | Weight step and rest | Per-move override, else by equipment (dumbbell 2, kettlebell 4, machine 5, other 2.5 kg; rest 45 s holds, 60 bodyweight and kettlebell, 150 heavy barbell, 120 barbell, 90 other) | `Plans.kt` |
 | Quick entry | `parseShorthand` (`22.5 8-8-7 @9`), including RPE, in the display unit | `Shorthand.kt` |
 | Catalogue and picks | 873 moves, each with every field (muscle, equipment, pattern, start weight, reps, hold, assisted, cues, loads, seated, kit). Starter plans, swaps and "Something hurts" pick by those attributes, not fixed id lists | **Contract** (`packages/catalog`, step C) |
@@ -106,6 +106,29 @@ sessions are skipped when judging records, but their sets count toward totals.
 | Changing the goal rewrites this week's stored sessions | Goal changes are their own rows |
 | Bests, totals, milestones and bumps are stored and patched | Rebuilt from facts |
 | 12 moves; starter plans, swaps and hurt areas are fixed id lists (`GOAL_ORDER`, `SEATED_IDS`, `AREA_LOADS`) | 873 moves; picks by attribute (`packages/catalog/README.md`) |
+
+## Food rows (contract v2, D44)
+Added 24 Dec 2026 with the first iPhone build. Same row rules as above. Food never changes a training
+number, and no reward reads a calorie.
+
+| Table | Key columns | Notes |
+|---|---|---|
+| `meal` | `occurred_at`, `time_zone`, `local_day` (food day), `title`, `kcal` (0 to 10,000), `estimate_kcal`, `items`, `questions`, `answers` (JSON), `source` (`typed`, `repeat`, `photo`, `described`), `client_request_id`, `has_photo` | `kcal` is saved once and never worked out again later. `client_request_id` is unique per owner, deleted rows included, so a retry neither doubles a meal nor brings a deleted one back |
+| `weigh_in` | `measured_at`, `time_zone`, `local_day` (food day), `weight_kg` (20 to 400), `entered_weight`, `entered_unit`, `source` | |
+| `food_target` | `effective_from`, `kcal`, `set_by_clinician` | One row per change; the newest row on or before a day counts. Empty `kcal` = target removed |
+| `body_profile` | `sex` (`female`, `male`, `average`), `birth_year`, `height_cm`, `weight_kg`, `activity` (1 to 4), `goal`, `pace`, `no_auto_target` | One per person. Never shared (D41) |
+
+| Rule | Definition |
+|---|---|
+| Food day | Starts at 4 am on the local clock: a 1:30 am snack belongs to the night before. Training keeps "the day it started" |
+| A meal's total | Changing one line moves the total by that line's change only. A typed total wins. Each follow-up answer carries its own calorie change |
+| Average | Mean of the days that have a meal; empty days are skipped |
+| Day's weight | The weigh-in with the latest `measured_at`, then id. Trend = mean of the day weights in the 7 days ending that day |
+| Body weight precision | To the tenth of the unit typed (72.4 kg, 159.6 lb). Lifted weights stay at the nearest 0.25 |
+| No suggested number | Under 19 (birth year alone leaves the age unsure by one, so the younger age counts), any screening answer but "none", "just track", or a live clinician target |
+| No loss offered | BMI under 18.5; 65 or older with BMI under 30; or a body that already burns no more than the floor |
+| Lowest target | 1,200 (female), 1,500 (male), 1,350 (average) kcal. A typed target may go lower (down to 800), or be set at all under 19, only when a clinician gave it |
+| Photos | Stay on the phone, filed by meal id, never in a row or an export |
 
 ## Import from Android (step F)
 - Ids: UUIDv5 from the export's profile id and the session's position, so importing twice changes nothing.
@@ -160,7 +183,11 @@ means new fixtures and a decision log row.
 one number (reps, or seconds for holds) for every move type. Screens show only the fields that fit
 the move (for example no e1RM on a hold).
 
-**Fixtures v2 candidates** (pinned as Android does today; decide before I4):
+**Fixtures v2** (`packages/fixtures/v2/`, food, 1,631 cases): `food_day`, `food_meal`, `food_targets`,
+`food_paces`, `food_manual_target` and `food_weigh` are answers from nomnom's own code (`nomnom@062f2f3`);
+`food_average` is `contract`. Same format as v1; `README.md` there says how to regenerate them.
+
+**Training rules to pin next** (pinned as Android does today; decide before I4):
 | Case | Today |
 |---|---|
 | Bodyweight prefill | 0 kg, even when the person logged added load last time |
