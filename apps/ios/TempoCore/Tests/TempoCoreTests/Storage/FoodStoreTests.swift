@@ -5,6 +5,13 @@ import Testing
 
 @Suite("Store: food")
 struct FoodStoreTests {
+    @Test func bodyWeightKeepsItsTenth() {
+        #expect(EnteredWeight(body: 66.4, unit: .kg).kg == 66.4)
+        let pounds = EnteredWeight(body: 146.3, unit: .lb)
+        #expect(pounds.value == 146.3)
+        #expect(WeightUnit.lb.bodyFromKg(pounds.kg) == 146.3)
+    }
+
     @Test("A 3:59 am meal belongs to the night before; 4:00 am starts the day")
     func rollover() async throws {
         let store = try await Fixed.store()

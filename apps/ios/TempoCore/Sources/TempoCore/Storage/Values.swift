@@ -273,13 +273,14 @@ public struct Snapshot: Sendable, Hashable {
     public var lifts: [String: LiftRow]
     public var milestones: [Milestone: LocalDay]
     public var open: OpenWorkout?
+    public var progress: ProgressFacts
     public var food: FoodSnapshot
 
     public init(
         person: Person? = nil, weekGoal: Int = 3, plans: [Plan] = [], week: [Int: String] = [:], customMoves: [Move] = [],
         prefs: [String: MovePref] = [:], day: DayFlag = DayFlag(), hurt: Hurt? = nil, breakUntil: LocalDay? = nil,
         sessions: [SessionRow] = [], lifts: [String: LiftRow] = [:], milestones: [Milestone: LocalDay] = [:],
-        open: OpenWorkout? = nil, food: FoodSnapshot
+        open: OpenWorkout? = nil, progress: ProgressFacts = ProgressFacts(), food: FoodSnapshot
     ) {
         self.person = person
         self.weekGoal = weekGoal
@@ -294,6 +295,7 @@ public struct Snapshot: Sendable, Hashable {
         self.lifts = lifts
         self.milestones = milestones
         self.open = open
+        self.progress = progress
         self.food = food
     }
 }

@@ -4,7 +4,8 @@ import GRDB
 extension Store {
     /// The whole app state the screens read, from one database read.
     public func snapshot(now: Date, zone: TimeZone) async throws -> Snapshot {
-        try await read { db in
+        let catalogue = catalogue
+        return try await read { db in
             let today = LocalDay(now, in: zone)
             return Snapshot(
                 person: try Self.person(db), weekGoal: try Self.weekGoal(db), plans: try Self.plans(db),
@@ -12,7 +13,7 @@ extension Store {
                 day: try Self.dayFlag(db, today: today), hurt: try Self.hurt(db, today: today),
                 breakUntil: try Self.breakUntil(db), sessions: try Self.sessionRows(db), lifts: try Self.lifts(db),
                 milestones: try Self.milestones(db), open: try Self.openWorkout(db),
-                food: try Self.foodSnapshot(db, now: now, zone: zone)
+                progress: try Self.progress(db, today: today, catalogue), food: try Self.foodSnapshot(db, now: now, zone: zone)
             )
         }
     }

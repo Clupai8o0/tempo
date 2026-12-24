@@ -18,6 +18,11 @@ public enum WeightUnit: String, Codable, Sendable, CaseIterable {
         }
     }
 
+    /// A person's own weight in this unit, to the tenth.
+    public func bodyFromKg(_ kg: Double) -> Double {
+        ((self == .kg ? kg : kg / 0.45359237) * 10).rounded() / 10
+    }
+
     /// Typed weights land on the nearest 0.25 of their own unit.
     public static func rounded(_ typed: Double) -> Double {
         (typed * 4).rounded() / 4
@@ -32,6 +37,12 @@ public struct EnteredWeight: Codable, Sendable, Hashable {
     /// Rounds the value to the nearest 0.25 of its unit.
     public init(value: Double, unit: WeightUnit) {
         self.value = WeightUnit.rounded(value)
+        self.unit = unit
+    }
+
+    /// A person's own weight, to the tenth a scale shows.
+    public init(body value: Double, unit: WeightUnit) {
+        self.value = (value * 10).rounded() / 10
         self.unit = unit
     }
 

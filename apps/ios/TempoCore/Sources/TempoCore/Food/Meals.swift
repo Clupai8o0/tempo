@@ -251,6 +251,11 @@ public struct Breakdown: Codable, Sendable, Hashable {
         self.totalKcal = Meals.clamp(totalKcal)
     }
 
+    /// A number the person typed, with nothing behind it.
+    public static func typed(_ kcal: Int, items: [MealItem] = []) -> Breakdown {
+        Breakdown(items: items, questions: [], answers: [], estimateKcal: Meals.clamp(kcal), totalKcal: kcal)
+    }
+
     /// A draft as logged: `choices[i]` answers `draft.questions[i]`.
     public init(draft: MealDraft, choices: [Int], override: Int? = nil, items: [MealItem]? = nil) throws {
         totalKcal = try Meals.loggedKcal(draft, choices: choices, override: override, items: items)
