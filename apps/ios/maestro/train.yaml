@@ -1,0 +1,32 @@
+# Home to a finished session: tick sets, change a number, add a move, finish, and see it in Progress.
+appId: com.clupai.tempo
+---
+- launchApp:
+    arguments: { demo: "maya" }
+- tapOn: { id: "start-workout" }
+- takeScreenshot: 10-preview
+- tapOn: { id: "begin" }
+- tapOn: { id: "next-tick" }
+- assertVisible: { id: "rest" }
+- takeScreenshot: 11-rest
+- tapOn: { id: "next-tick" }
+- tapOn: { id: "next-tick" }
+- takeScreenshot: 12-ticked
+- scrollUntilVisible:
+    element: { id: "finish" }
+    direction: DOWN
+- takeScreenshot: 13-bottom
+- tapOn: { id: "finish" }
+- takeScreenshot: 14-finish
+- tapOn: { id: "finish-now" }
+- assertVisible: { id: "summary-done" }
+- takeScreenshot: 15-summary
+- tapOn: { id: "summary-done" }
+- tapOn: { id: "tab-progress" }
+- takeScreenshot: 16-progress
+- swipe: { start: "50%, 72%", end: "50%, 16%" }
+- takeScreenshot: 17-progress-2
+- swipe: { start: "50%, 72%", end: "50%, 16%" }
+- takeScreenshot: 18-progress-3
+- swipe: { start: "50%, 72%", end: "50%, 16%" }
+- takeScreenshot: 19-progress-4

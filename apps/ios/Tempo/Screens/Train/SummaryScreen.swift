@@ -22,11 +22,11 @@ struct SummaryScreen: View {
                     .monospacedDigit()
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
-                    .padding(.top, 104)
+                    .padding(.top, 92)
                 Text(big.line)
                     .type(.body)
                     .foregroundStyle(palette.text2)
-                    .padding(.top, 8)
+                    .padding(.top, 22)
                 stats
                     .padding(.top, 36)
                 if let comparison {

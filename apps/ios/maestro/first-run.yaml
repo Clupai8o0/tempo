@@ -1,0 +1,21 @@
+# A new phone: welcome, three steps, Home, then everything deleted again.
+appId: com.clupai.tempo
+---
+- launchApp:
+    arguments: { demo: "new", demo-theme: "ember" }
+- tapOn: "Get started"
+- tapOn: { id: "name" }
+- inputText: "Ada"
+- pressKey: Enter
+- takeScreenshot: 01-about
+- tapOn: "Continue"
+- tapOn: "Learn a skill"
+- takeScreenshot: 02-goal
+- tapOn: "Continue"
+- takeScreenshot: 03-theme
+- tapOn: "Start"
+- assertVisible: ".*Ada"
+- takeScreenshot: 04-home
+- tapOn: { id: "tab-you" }
+- assertVisible: "Ada"
+- takeScreenshot: 05-you

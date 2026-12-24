@@ -1,0 +1,23 @@
+# Reading a meal and a scale from a photo (debug builds). Needs one picture in the simulator's library.
+appId: com.clupai.tempo
+---
+- launchApp:
+    clearState: true
+    arguments: { demo: "maya", sheet: "logMeal" }
+- tapOn: { id: "read-photo" }
+- tapOn: { id: "reads-yes" }
+- takeScreenshot: 33-photo
+- tapOn: { id: "pick-photo" }
+- tapOn:
+    text: "Photo, .*|.*(January|February|March|April|May|June|July|August|September|October|November|December).*"
+    index: 0
+- assertVisible: "Does this look right?"
+- takeScreenshot: 34-photo-draft
+- scrollUntilVisible:
+    element: { id: "save-meal" }
+- tapOn: { id: "save-meal" }
+- assertVisible: "Chicken rice bowl, 620 kcal.*"
+- launchApp:
+    arguments: { demo: "maya", sheet: "weighIn" }
+- tapOn: { id: "read-scale" }
+- takeScreenshot: 35-scale

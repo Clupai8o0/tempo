@@ -1,0 +1,37 @@
+# Typed food: log, undo, log again, fix, delete, then a weigh-in and a typed target.
+appId: com.clupai.tempo
+---
+- launchApp:
+    arguments: { demo: "maya" }
+- scrollUntilVisible:
+    element: { id: "log-meal" }
+    centerElement: true
+- tapOn: { id: "log-meal" }
+- tapOn: { id: "meal-kcal" }
+- inputText: "450"
+- tapOn: { id: "meal-name" }
+- inputText: "Two eggs"
+- tapOn: { id: "save-meal" }
+- assertVisible: "Two eggs, 450 kcal.*"
+- tapOn: "Undo"
+- assertVisible: "940 of 1,950 kcal.*"
+- tapOn: { id: "log-meal" }
+- tapOn: "Greek yoghurt.*"
+- assertVisible: "Greek yoghurt, .*"
+- takeScreenshot: 20-home-food
+- tapOn: "Greek yoghurt, .*"
+- launchApp:
+    arguments: { demo: "maya", route: "foodDay" }
+- tapOn: "Chicken wrap.*"
+- tapOn: { id: "meal-kcal" }
+- eraseText: 5
+- inputText: "600"
+- tapOn: { id: "save-meal" }
+- assertVisible: "980"
+- tapOn: "Chicken wrap.*"
+- tapOn: { id: "delete-meal" }
+- assertVisible: "Chicken wrap deleted.*"
+- assertVisible: "380"
+- takeScreenshot: 21-deleted
+- tapOn: "Undo"
+- assertVisible: "980"

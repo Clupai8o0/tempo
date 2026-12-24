@@ -1,0 +1,23 @@
+# Reading food (debug builds): the question first, then a few words. Answers are canned.
+appId: com.clupai.tempo
+---
+- launchApp:
+    clearState: true
+    arguments: { demo: "maya", sheet: "logMeal" }
+- tapOn: { id: "read-words" }
+- assertVisible: "Claude reads your food"
+- takeScreenshot: 30-consent
+- tapOn: { id: "reads-no" }
+- assertVisible: "Log a meal"
+- tapOn: { id: "read-words" }
+- tapOn: { id: "reads-yes" }
+- tapOn: { id: "read-note" }
+- inputText: "chicken and rice"
+- takeScreenshot: 31-words
+- tapOn: { id: "read-it" }
+- assertVisible: "Does this look right?"
+- takeScreenshot: 32-draft
+- tapOn: "Half"
+- assertVisible: "310"
+- tapOn: { id: "save-meal" }
+- assertVisible: "Chicken rice bowl, 310 kcal.*"

@@ -27,6 +27,5 @@ struct TrainFlow: View {
             }
         }
         .animation(Motion.pick(Motion.base, calm: calm), value: stage)
-        .accessibilityAddTraits(.isModal)
     }
 }
