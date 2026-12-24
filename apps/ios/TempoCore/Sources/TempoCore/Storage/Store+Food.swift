@@ -1,0 +1,159 @@
+import Foundation
+import GRDB
+
+extension Store {
+    /// Logs a meal. A time ahead of now becomes now, and a repeated request id returns the first meal.
+    @discardableResult
+    public func addMeal(
+        title: String, breakdown: Breakdown, source: MealSource, occurredAt: Date, hasPhoto: Bool = false,
+        clientRequestId: String? = nil, now: Date, zone: TimeZone
+    ) async throws -> Meal {
+        let instant = FoodDay.notAhead(occurredAt, now: now)
+        return try await write(now: now) { write in
+            if let clientRequestId,
+               let old = try MealRow.filter(Column("client_request_id") == clientRequestId).fetchOne(write.db) {
+                return try old.value()
+            }
+            let id = write.newId()
+            let meal = Meal(
+                id: id, occurredAt: instant.epochMilliseconds, localDay: FoodDay.day(of: instant, in: zone),
+                title: title, breakdown: breakdown, source: source, hasPhoto: hasPhoto
+            )
+            var row = MealRow(
+                id: id, occurredAt: meal.occurredAt, timeZone: zone.identifier, localDay: meal.localDay.description,
+                title: "", kcal: 0, estimateKcal: 0, items: [], questions: [], answers: [], source: source,
+                clientRequestId: clientRequestId ?? id, hasPhoto: false
+            )
+            row.apply(meal)
+            try write.put(row)
+            return meal
+        }
+    }
+
+    /// Changes a meal's title, lines and number; when it happened stays.
+    public func updateMeal(_ meal: Meal, now: Date) async throws {
+        try await write(now: now) { write in
+            guard var row = try MealRow.live.filter(Column("id") == meal.id).fetchOne(write.db) else {
+                throw StoreError.notFound
+            }
+            row.apply(meal)
+            try write.put(row)
+        }
+    }
+
+    /// Removes a meal.
+    public func deleteMeal(id: String, now: Date) async throws {
+        try await write(now: now) { try $0.setDeleted(MealRow.self, id: id, true) }
+    }
+
+    /// Undoes a removal.
+    public func restoreMeal(id: String, now: Date) async throws {
+        try await write(now: now) { try $0.setDeleted(MealRow.self, id: id, false) }
+    }
+
+    /// One food day's meals, newest first.
+    public func meals(on day: LocalDay) async throws -> [Meal] {
+        try await read { try Self.meals($0, on: day) }
+    }
+
+    /// Logs a weight, keeping it exactly as typed.
+    @discardableResult
+    public func addWeighIn(value: EnteredWeight, at: Date, now: Date, zone: TimeZone) async throws -> WeighIn {
+        guard WeighIns.validKg.contains(value.kg) else {
+            throw StoreError.weightOutOfRange
+        }
+        let instant = FoodDay.notAhead(at, now: now)
+        return try await write(now: now) { write in
+            let row = WeighInRow(
+                id: write.newId(), measuredAt: instant.epochMilliseconds, timeZone: zone.identifier,
+                localDay: FoodDay.day(of: instant, in: zone).description, weightKg: value.kg,
+                enteredWeight: value.value, enteredUnit: value.unit, source: "typed"
+            )
+            try write.put(row)
+            return try row.value()
+        }
+    }
+
+    /// Removes a weigh-in.
+    public func deleteWeighIn(id: String, now: Date) async throws {
+        try await write(now: now) { try $0.setDeleted(WeighInRow.self, id: id, true) }
+    }
+
+    /// Undoes a removal.
+    public func restoreWeighIn(id: String, now: Date) async throws {
+        try await write(now: now) { try $0.setDeleted(WeighInRow.self, id: id, false) }
+    }
+
+    /// The daily calorie number from this food day on.
+    public func setTarget(kcal: Int, byClinician: Bool, now: Date, zone: TimeZone) async throws {
+        try await saveTarget(kcal: kcal, byClinician: byClinician, now: now, zone: zone)
+    }
+
+    /// No calorie number from this food day on; earlier days keep theirs.
+    public func clearTarget(now: Date, zone: TimeZone) async throws {
+        try await saveTarget(kcal: nil, byClinician: false, now: now, zone: zone)
+    }
+
+    private func saveTarget(kcal: Int?, byClinician: Bool, now: Date, zone: TimeZone) async throws {
+        let day = FoodDay.day(of: now, in: zone).description
+        try await write(now: now) { write in
+            let old = try FoodTargetRow.live.filter(Column("effective_from") == day).fetchOne(write.db)
+            try write.put(FoodTargetRow(
+                id: old?.id ?? write.newId(), effectiveFrom: day, kcal: kcal, setByClinician: byClinician
+            ))
+        }
+    }
+
+    /// Saves the body answers.
+    public func saveBody(_ body: BodyProfile, now: Date) async throws {
+        try await write(now: now) { write in
+            let old = try BodyProfileRow.live.fetchOne(write.db)
+            try write.put(BodyProfileRow(id: old?.id ?? write.newId(), body: body))
+        }
+    }
+
+    /// Everything the food screens show.
+    public func foodSnapshot(now: Date, zone: TimeZone) async throws -> FoodSnapshot {
+        try await read { try Self.foodSnapshot($0, now: now, zone: zone) }
+    }
+
+    static func foodSnapshot(_ db: Database, now: Date, zone: TimeZone) throws -> FoodSnapshot {
+        let today = FoodDay.day(of: now, in: zone)
+        // Meals of the last 60 days, newest first, feed both the totals and the repeats.
+        let recent = try mealsNewestFirst(MealRow.live.filter(Column("local_day") >= (today + -59).description), db)
+        let totals = FoodStats.dayTotals(recent.map { FoodMeal(localDay: $0.localDay, kcal: $0.kcal) })
+        return FoodSnapshot(
+            day: today, target: try target(db, on: today), body: try BodyProfileRow.live.fetchOne(db)?.value,
+            meals: recent.filter { $0.localDay == today }, dayTotals: totals,
+            weighIns: try weighIns(db, since: today + -399), repeats: repeats(recent)
+        )
+    }
+
+    private static func meals(_ db: Database, on day: LocalDay) throws -> [Meal] {
+        try mealsNewestFirst(MealRow.live.filter(Column("local_day") == day.description), db)
+    }
+
+    private static func mealsNewestFirst(_ request: QueryInterfaceRequest<MealRow>, _ db: Database) throws -> [Meal] {
+        try request.order(Column("occurred_at").desc, Column("id").desc).fetchAll(db).map { try $0.value() }
+    }
+
+    private static func target(_ db: Database, on day: LocalDay) throws -> TargetRow? {
+        let rows = FoodTargetRow.live.filter(Column("effective_from") <= day.description)
+        return try rows.order(Column("effective_from").desc).fetchOne(db)?.value()
+    }
+
+    private static func weighIns(_ db: Database, since day: LocalDay) throws -> [WeighIn] {
+        let rows = WeighInRow.live.filter(Column("local_day") >= day.description)
+        return try rows.order(Column("measured_at"), Column("id")).fetchAll(db).map { try $0.value() }
+    }
+
+    /// Up to 12 meals, one per title whatever its case or spacing.
+    private static func repeats(_ newestFirst: [Meal]) -> [Meal] {
+        var seen: Set<String> = []
+        let unique = newestFirst.filter { meal in
+            let key = meal.title.lowercased().split(whereSeparator: \.isWhitespace).joined(separator: " ")
+            return seen.insert(key).inserted
+        }
+        return Array(unique.prefix(12))
+    }
+}
