@@ -67,7 +67,7 @@ struct Catalogue: Sendable { let moves: [Move]                       // staples 
     static let androidIds: [String: String] }
 enum Picks { static func starterPlan(goal: String, kit: [String], in: Catalogue) -> (name: String, items: [PickItem])
     static func swaps(for: String, kit: [String], exclude: [String], area: String?, limit: Int, in: Catalogue) -> [String]
-    static func hurt(items: [PickItem], area: String, kit: [String], in: Catalogue) -> [PickItem] }   // as hurt.json "out"
+    static func hurt(items: [PickItem], area: String, kit: [String], in: Catalogue) -> HurtResult }   // items + changes, as hurt.json "out"
 struct PickItem: Sendable, Hashable, Codable { var slug: String; var sets: Int }
 ```
 

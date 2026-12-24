@@ -12,8 +12,17 @@ struct TempoApp: App {
 
     var body: some Scene {
         WindowGroup {
+            #if DEBUG
+            if let theme = UserDefaults.standard.string(forKey: "gallery") {
+                Gallery(theme: theme)
+            } else {
+                RootView()
+                    .environment(launch)
+            }
+            #else
             RootView()
                 .environment(launch)
+            #endif
         }
     }
 }

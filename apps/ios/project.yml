@@ -33,6 +33,10 @@ targets:
     platform: iOS
     sources:
       - path: Tempo
+      # The 873 move pictograms, shipped as they are in the catalogue package.
+      - path: ../../packages/catalog/v1/thumbs
+        type: folder
+        buildPhase: resources
     dependencies:
       - package: TempoCore
     settings:
@@ -54,6 +58,13 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSRequiresIPhoneOS: true
+        UIAppFonts:
+          - ClashDisplay-Medium.ttf
+          - ClashDisplay-Semibold.ttf
+          - Geist-Regular.ttf
+          - Geist-Medium.ttf
+          - Geist-SemiBold.ttf
+          - GeistMono-Medium.ttf
         # Export compliance: the app uses no encryption beyond what iOS provides (no network in 1.0).
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen:
@@ -65,6 +76,8 @@ targets:
         UIRequiredDeviceCapabilities:
           - arm64
         UIStatusBarStyle: UIStatusBarStyleDefault
+        # Each theme decides light or dark itself.
+        UIViewControllerBasedStatusBarAppearance: true
 
   TempoUITests:
     type: bundle.ui-testing
