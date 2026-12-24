@@ -117,12 +117,12 @@ def install_error_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(RequestValidationError)
     async def _validation_error(_request: Request, exc: RequestValidationError) -> JSONResponse:
-        # Pydantic/FastAPI input validation → the same envelope as domain validation.
+        # Pydantic/FastAPI input validation → the same envelope as domain validation. What was sent
+        # is left out: it can be a photo or a private note, and the sender already has it.
+        details = [{k: v for k, v in e.items() if k != "input"} for e in exc.errors()]
         return JSONResponse(
             status_code=STATUS_BY_KIND[ErrorKind.VALIDATION],
-            content=_envelope(
-                ErrorKind.VALIDATION.value, "Request validation failed", exc.errors()
-            ),
+            content=_envelope(ErrorKind.VALIDATION.value, "Request validation failed", details),
         )
 
     @app.exception_handler(StarletteHTTPException)

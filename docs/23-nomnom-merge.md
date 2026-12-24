@@ -51,7 +51,7 @@ Each line is a fixture or test, ported from nomnom's service tests.
 | Rule | nomnom source |
 |---|---|
 | Targets: `noAutoTarget` screening, birth-year eligibility, no manual target under 19, no loss target when underweight or older, pace caps, floor with clinician exception, a suggestion never replaces a clinician target | `lib/services/profile.ts`, `targets.ts`, `recommend.ts` |
-| AI cap: photo, text and scale reads share one 60-per-rolling-24-hours count; a failed read still counts; reservations are atomic; admins exempt; limit configurable | `lib/services/usage.ts` |
+| AI cap: photo, text and scale reads share one 60-per-rolling-24-hours count; a failed read still counts; reservations are atomic; admins exempt (not built yet: the admin list is on the billing branch); limit configurable | `lib/services/usage.ts` |
 | Consent: nothing leaves the phone before AI consent; every entry point (camera, describe, scale, share sheet, Lock Screen) checks it; typing a number still works without it | `ios/nomnom/Core/Router.swift`, `Screens/ConsentView.swift` |
 | Retries and edits: a retried log saves once; a retry after delete does not bring the meal back; concurrent breakdown edits never lose a change; calories clamp to range | `lib/services/meals.ts`, `AGENTS.md` |
 | Deletion: deleting an account removes food rows too, waits on billing, then revokes Apple tokens | `lib/services/account.ts` |

@@ -85,9 +85,11 @@ def normalize_meal_draft(raw: food_ai.RawMeal) -> MealDraftOut:
 
 def scale_to_kg(reading: food_ai.RawScale) -> WeightReadingOut:
     value, unit = reading.value, reading.unit
-    if value is None or unit is None or not math.isfinite(value) or value <= 0:
+    # Scaling can overflow a finite number, so the check comes after it.
+    tenths = value * _KG_PER_UNIT[unit] * 10 if value is not None and unit is not None else 0.0
+    if not math.isfinite(tenths) or tenths <= 0:
         return WeightReadingOut(kg=None, shown_as=reading.shown_as)
-    kg = _round_half_up(value * _KG_PER_UNIT[unit] * 10) / 10
+    kg = _round_half_up(tenths) / 10
     return WeightReadingOut(kg=kg if kg > 0 else None, shown_as=reading.shown_as)
 
 

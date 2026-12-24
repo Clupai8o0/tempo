@@ -120,6 +120,7 @@ def test_empties_every_field_when_there_is_no_food() -> None:
         (0, "kg", None),
         (-5, "lb", None),
         (float("inf"), "kg", None),
+        (1e308, "kg", None),
         (0.01, "kg", None),
     ],
 )

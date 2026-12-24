@@ -258,7 +258,10 @@ async def _ask[T: BaseModel](
 
 
 async def _post(body: dict[str, Any], headers: dict[str, str]) -> dict[str, Any]:
-    """POST once, retry once; both attempts and the pause fit inside the overall deadline."""
+    """POST once, and once more after a quick failure, all inside the overall deadline.
+
+    A timed-out attempt is not repeated: it used up the time a second one would need.
+    """
     import httpx
 
     async with asyncio.timeout(OVERALL_TIMEOUT_SECONDS):
@@ -284,4 +287,4 @@ def _retryable(exc: Exception) -> bool:
     if isinstance(exc, httpx.HTTPStatusError):
         status = exc.response.status_code
         return status in _RETRY_STATUSES or status >= 500
-    return True
+    return not isinstance(exc, TimeoutError | httpx.TimeoutException)

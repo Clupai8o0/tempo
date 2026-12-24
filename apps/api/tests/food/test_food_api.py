@@ -79,6 +79,13 @@ async def test_read_meal_and_scale_responses(
     assert await _kinds(db_session) == ["meal_photo", "meal_text", "scale"]
 
 
+async def test_a_rejected_photo_is_not_sent_back(app_client: AsyncClient, model: FakeModel) -> None:
+    response = await app_client.post("/api/food/read-meal", json={"image_base64": ["secret photo"]})
+    assert response.status_code == 422
+    assert "secret photo" not in response.text
+    assert response.json()["error"]["details"][0]["loc"] == ["body", "image_base64"]
+
+
 @pytest.mark.parametrize(
     "body",
     [

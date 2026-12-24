@@ -122,6 +122,13 @@ async def test_transport_error_retries_once_and_logs_nothing_private(
         assert private not in logged
 
 
+async def test_a_timed_out_attempt_is_not_repeated(model: FakeModel) -> None:
+    model.error = httpx.ReadTimeout("slow")
+    with pytest.raises(ServiceError):
+        await food_ai.read_scale(PHOTO)
+    assert len(model.requests) == 1
+
+
 async def test_overall_deadline(model: FakeModel, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(food_ai, "OVERALL_TIMEOUT_SECONDS", 0.05)
     model.before_reply = lambda: asyncio.sleep(5)
