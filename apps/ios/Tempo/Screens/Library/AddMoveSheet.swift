@@ -30,7 +30,7 @@ struct AddMoveSheet: View {
                     .accessibilityIdentifier("search-add")
                     .padding(.top, 22)
                 if text.isEmpty {
-                    let before = done.filter { !taken.contains($0.slug) }
+                    let before = done(without: taken)
                     if !before.isEmpty {
                         FieldLabel("You've done before")
                         rows(before)
@@ -67,10 +67,10 @@ struct AddMoveSheet: View {
         return forPlan ? "It goes at the end of the plan." : "Off plan is fine. It logs like any other."
     }
 
-    /// The six moves trained most lately.
-    private var done: [Move] {
+    /// The six moves trained most lately that are not in there already.
+    private func done(without taken: Set<String>) -> [Move] {
         app.app.lifts.sorted { ($0.value.lastDay, $0.value.sessions, $0.key) > ($1.value.lastDay, $1.value.sessions, $1.key) }
-            .lazy.compactMap { app.catalogue.listed($0.key) }.prefix(6).map(\.self)
+            .lazy.filter { !taken.contains($0.key) }.compactMap { app.catalogue.listed($0.key) }.prefix(6).map(\.self)
     }
 
     private func rows(_ moves: [Move]) -> some View {
