@@ -210,7 +210,7 @@ uv run --project scripts --with pytest pytest scripts/test_ios_thumbnails.py -q
 A full run resumes: masters that exist are skipped, failures are listed and a rerun retries them.
 
 ### One-colour pictures (D46)
-The 78 staples have a realistic figure instead of the pictogram: `v1/thumbs/<slug>.solid.png` is the whole
+276 of the 873 moves (26 Dec), the 78 staples among them, have a realistic figure instead of the pictogram: `v1/thumbs/<slug>.solid.png` is the whole
 person (black on light themes, near-white on dark ones), `<slug>.kit.png` the equipment (muted colour) and
 `<slug>.muscle.png` the main working muscle, drawn on top in the theme's accent (white in Chalk, whose accent is black).
 They replace `<slug>.png`. The app colours the masks live, so a new theme or colour needs no new files.
@@ -225,6 +225,6 @@ They replace `<slug>.png`. The app colours the masks live, so a new theme or col
 
 A full `ios_thumbnails.py` run rebuilds the folder from pictograms only, so run `--install` again after it, then `ios_pictogram_muscles.py`.
 
-The other 795 moves keep the pictogram `<slug>.png`. Its muscle is a grey fill, and `scripts/ios_pictogram_muscles.py`
+The other 597 moves keep the pictogram `<slug>.png` until their muscle is drawn. Its muscle is a grey fill, and `scripts/ios_pictogram_muscles.py`
 (offline, free) cuts that fill out as `<slug>.muscle.png`, so every move shows its muscle in the theme's colour.
 Where a picture has equipment or a gap in the same grey, `scripts/ios_pictogram_equipment.json` boxes it out.

@@ -18,18 +18,28 @@ migrated or uploaded.
   Neon pass on `b1d1cbe` found nothing. Codex was out, so its review is still owed (below).
 
 ## Left, in order
-1. Exercise pictures: the owner approved the one-colour realistic person (25 Dec). The 78 staples are drawn and in the app
-   (page: `docs/previews/exercise-solid.html`). The other 795 still have the old white pictogram, so lists mix both looks.
-   Doing the rest costs about $9 plus redos and needs the owner's OK. Each move needs a written pose in
-   `scripts/ios_solid_poses.json`, then `scripts/ios_solid_pictures.py --draw --install` (see `packages/catalog/README.md`).
-   Look at every picture: about 1 in 20 had a wrong pose. Masters are git-ignored, so keep this worktree until they are copied.
+1. Exercise pictures: the owner OK'd redrawing the other 795 like the 78 staples ("about $42 plus some redos", 26 Dec).
+   - Done: all 873 poses and muscle texts written, all 873 people drawn and looked at, 276 muscles drawn, looked at and in the app.
+   - Left: 597 muscles, about $24.80. All sessions share a $20 daily image limit that resets at midnight, and the owner has
+     not asked to raise it, so about 450 on 27 Dec and the rest on 28 Dec. Spent on this request so far: about $18.20.
+   - Each portion, from the worktree root, with `P="uv run -q --project scripts --with numpy python scripts/ios_solid_pictures.py"`:
+     `$P --muscles --limit 450`; look at every new one (wrong side, thin strip, or refused for a different outline); reword the bad
+     ones in `scripts/ios_solid_muscles.json` with body landmarks; `$P --muscles --redo a,b`; `$P --install`; picture tests; commit.
+     Leave about $1 of the day's limit for redos (`media-gen doctor` shows the spend).
+   - When all are in: make `test_ios_solid_pictures.py` require `.solid.png` for every move and no `.png`, retire the
+     pictogram scripts, update `packages/catalog/README.md` and `docs/plan.md` row 4, rebuild the preview page
+     (each picture is embedded twice, so 873 needs that fixed), then build, release check, library and train journeys, review.
+   - Wrong muscle in the source data for 8 moves (picture is right, catalogue is not): `anterior-tibialis-smr`, `foot-smr`,
+     `intermediate-groin-stretch`, `lower-back-curl`, `rear-leg-raises`, `upper-back-leg-grab`,
+     `smith-machine-reverse-calf-raises`, `cable-hip-adduction`.
+   - Masters are git-ignored, so keep this worktree until they are copied.
    - Not quite right: `seated-leg-curl` (the ankle roller is in front of the shin; it belongs behind).
    - Muscles: done on all 78 (owner's pick, 25 Dec: black body on light themes, white on dark, main working muscle in the
      theme's primary colour). About $3.58. Small patches: `pushups`, `barbell-curl`, `ez-bar-curl`, `arnold-dumbbell-press`,
      `triceps-pushdown`, `single-leg-glute-bridge` (2 to 3% of the person). Grove's lime is faint on the near-white body.
      To redo some: `scripts/ios_solid_pictures.py --muscles --redo a,b`, look, `--install`, tests, `solid_page.py`.
-     The other 795 keep the old pictogram but now show their muscle in the theme's colour too: the grey fill is cut out by
-     `scripts/ios_pictogram_muscles.py` (free). Redrawing them realistically with a drawn muscle would add about $33.
+     Moves not redrawn yet keep the old pictogram and show their muscle in the theme's colour too: the grey fill is cut out by
+     `scripts/ios_pictogram_muscles.py` (free).
      Grey equipment is boxed out in `scripts/ios_pictogram_equipment.json`; a few thin muscle tails stay grey
      (`side-to-side-chins`, `svend-press`). Run the script again after any new pictogram.
      Review: Codex and Gemini were out on 26 Dec, so Opus (high) reviewed these commits twice; all findings fixed.
