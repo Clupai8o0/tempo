@@ -212,8 +212,8 @@ def main() -> int:
     if args.muscles:
         # Never pay to paint a drawing that is missing or about to be replaced.
         ready = [s for s in poses if s not in problems and (SOLID / f"{s}.png").exists()]
-        if skipped := sorted((redo or set(poses)) - set(ready)):
-            print(f"no muscle drawn, the person is missing: {', '.join(skipped)}", file=sys.stderr)
+        for slug in sorted((redo or set(poses)) - set(ready) - set(problems)):
+            problems[slug] = f"{slug}: no muscle drawn, the person is missing"
         batch(
             ready,
             BLUE,

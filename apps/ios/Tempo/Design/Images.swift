@@ -40,7 +40,7 @@ struct Art: View {
 }
 
 /// A move's picture as tintable masks: the person, and the equipment and working muscle when they are separate.
-/// The older pictograms are one mask with the muscle as a lighter fill.
+/// The older pictograms hold person and equipment in one mask.
 struct MovePicture: Sendable {
     let figure: UIImage
     let kit: UIImage?
@@ -86,7 +86,9 @@ final class ThumbStore {
                     muscle: Self.mask(folder.appending(path: "\(slug).muscle.png"))
                 )
             }
-            return Self.mask(folder.appending(path: "\(slug).png")).map { MovePicture(figure: $0, kit: nil, muscle: nil) }
+            return Self.mask(folder.appending(path: "\(slug).png")).map { figure in
+                MovePicture(figure: figure, kit: nil, muscle: Self.mask(folder.appending(path: "\(slug).muscle.png")))
+            }
         }.value
         if let picture {
             cache.setObject(Entry(picture), forKey: slug as NSString)

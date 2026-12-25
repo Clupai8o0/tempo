@@ -67,9 +67,9 @@ def test_every_staple_has_a_solid_picture_and_every_move_has_one_picture():
         == set(poses)
         == set(json.loads(MUSCLES.read_text()))
     )
-    assert {p.name.removesuffix(".muscle.png") for p in THUMBS.glob("*.muscle.png")} == set(poses)
     for move in load_moves():
         slug = move["slug"]
+        assert (THUMBS / f"{slug}.muscle.png").exists(), slug
         assert (THUMBS / f"{slug}.solid.png").exists() == (slug in poses)
         assert (THUMBS / f"{slug}.png").exists() == (slug not in poses)
     assert {p.stem for p in THUMBS.glob("*.png")} == set(manifest["files"])
@@ -139,7 +139,7 @@ def test_no_muscle_is_paid_for_when_its_person_failed(studio):
 def test_no_muscle_is_paid_for_without_a_person(studio):
     slugs, paid, run = studio
     (solid.SOLID / f"{slugs[1]}.png").touch()
-    run("--muscles")
+    assert run("--muscles") == 1
     assert paid == [("blue", slugs[1])]
 
 
