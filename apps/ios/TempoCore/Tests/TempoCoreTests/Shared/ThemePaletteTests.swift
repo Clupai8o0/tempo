@@ -25,6 +25,13 @@ struct ThemePaletteTests {
         #expect(ThemePalette.named("chalk").id == "chalk")
     }
 
+    @Test("The working muscle is the accent and never the colour of the body", arguments: ThemePalette.all)
+    func muscle(_ p: ThemePalette) {
+        #expect(p.muscle != p.ink)
+        #expect(p.muscle == (p.id == "chalk" ? 0xffffff : p.accent))
+        #expect(Self.contrast(p.ink, p.surface) >= 7, "\(p.id): the body on its tile")
+    }
+
     /// WCAG AA: 4.5 to 1 for text, 3 to 1 for icons, controls and large type.
     @Test("Every theme keeps its text readable", arguments: ThemePalette.all)
     func readable(_ p: ThemePalette) {

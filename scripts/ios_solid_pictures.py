@@ -1,13 +1,15 @@
-"""One-colour exercise pictures for the iPhone app: a realistic figure and its equipment as two masks.
-**Offline only; drawing costs money** (about $0.011 a picture, counted by ``media-gen``).
+"""One-colour exercise pictures for the iPhone app: a realistic figure, its equipment and the working muscle as masks.
+**Offline only; drawing costs money** (about $0.011 a picture and $0.041 a muscle, counted by ``media-gen``).
 
 Each move with a pose in ``ios_solid_poses.json`` gets one master in
-``packages/catalog/art/masters/solid/`` (git-ignored) and two alpha-only PNGs in ``v1/thumbs``:
-``<slug>.solid.png`` is the person and ``<slug>.kit.png`` the equipment (left out when there is none).
-The app tints them separately. They replace the old ``<slug>.png``. Moves without a pose keep their old pictogram.
+``packages/catalog/art/masters/solid/`` (git-ignored), a copy of it with the muscle in
+``ios_solid_muscles.json`` painted blue (``masters/solid-muscle/``), and alpha-only PNGs in ``v1/thumbs``:
+``<slug>.solid.png`` is the whole person, ``<slug>.kit.png`` the equipment (left out when there is none) and
+``<slug>.muscle.png`` the muscle, which goes on top of the person. The app tints each one. They replace the old ``<slug>.png``. Moves without a pose keep their old pictogram.
 
     uv run --project scripts --with numpy python scripts/ios_solid_pictures.py --draw            # missing ones
     uv run --project scripts --with numpy python scripts/ios_solid_pictures.py --draw --redo a,b # again
+    uv run --project scripts --with numpy python scripts/ios_solid_pictures.py --muscles         # missing ones, also --redo
     uv run --project scripts --with numpy python scripts/ios_solid_pictures.py --install         # into v1/thumbs
 """
 
@@ -18,6 +20,7 @@ import hashlib
 import json
 import subprocess
 import sys
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -26,11 +29,15 @@ from ios_thumbnails import MASTERS, THUMBS, encode_thumb, load_moves
 from PIL import Image
 
 POSES = Path(__file__).with_name("ios_solid_poses.json")
+MUSCLES = Path(__file__).with_name("ios_solid_muscles.json")
 SOLID = MASTERS / "solid"
+BLUE = MASTERS / "solid-muscle"
 STYLE = "ios-6-solid"
 PX = 192
 MARGIN = 0.06
 KIT_MIN = 0.002  # less equipment than this share of the picture is noise
+SAME_OUTLINE = 0.93  # the muscle copy has to be the same drawing, or the muscle lands beside the body
+MUSCLE_MIN = 0.01  # of the person; less than this cannot be seen in a list
 
 PROMPT = (
     "Flat two-colour illustration of one adult athlete, {pose}. The ENTIRE person is one single flat "
@@ -45,15 +52,26 @@ PROMPT = (
     "even space around."
 )
 
+MUSCLE_PROMPT = (
+    "Exactly the same picture as the reference: same pose, outline, size, position, equipment, colours, "
+    "background and thin cream gap lines. Change one thing only: colour the working muscle, {muscle}, as one "
+    "flat solid pure blue #2456FF area on the body. It has the true anatomical shape of that muscle, as in an "
+    "anatomy chart, large enough to see at a glance, with crisp smooth edges, drawn over the clothing as if the "
+    "clothing were not there, fully inside the body outline. Everything else on the person stays one flat coral "
+    "#F4604C. No other blue, no shading, no gradients, no outlines, no text."
+)
 
-def draw(slug: str, pose: str) -> str | None:
+
+def draw(slug: str, prompt: str, folder: Path, ref: Path | None = None) -> str | None:
     """Draws one master. Returns what went wrong, or None."""
-    SOLID.mkdir(parents=True, exist_ok=True)
-    target = SOLID / f"{slug}.png"
-    fresh = SOLID / f"{slug}.new.png"
+    folder.mkdir(parents=True, exist_ok=True)
+    target = folder / f"{slug}.png"
+    fresh = folder / f"{slug}.new.png"
     fresh.unlink(missing_ok=True)
-    command = ["media-gen", "image", PROMPT.format(pose=pose), "--provider", "gpt"]
+    command = ["media-gen", "image", prompt, "--provider", "gpt"]
     command += ["--quality", "low", "--aspect", "1:1", "--out", str(fresh)]
+    if ref:
+        command += ["--ref", str(ref)]
     done = subprocess.run(command, capture_output=True, text=True, stdin=subprocess.DEVNULL)
     if done.returncode or not fresh.exists():
         return f"{slug}: {(done.stdout or done.stderr)[-300:]}"
@@ -77,9 +95,32 @@ def split(image: Image.Image) -> tuple[np.ndarray, np.ndarray]:
     return share[..., 0], share[..., 1] if dark.mean() > KIT_MIN else np.zeros(red.shape)
 
 
-def masks(image: Image.Image) -> tuple[Image.Image, Image.Image | None]:
-    """Person and equipment, cropped to the same square around both."""
+def muscle_share(painted: Image.Image, person: np.ndarray, kit: np.ndarray) -> np.ndarray:
+    """How much of each pixel of ``person`` is the blue muscle in the painted copy, 0 to 1."""
+    a = np.asarray(painted.convert("RGB")).astype(float)
+    red = a[..., 0] - a[..., 2] > 120
+    lit = a[..., 2] - a[..., 0] > 100
+    if not red.any() or not lit.any():
+        raise ValueError("no blue muscle on a coral person")
+    paper = np.median(np.concatenate([a[:24].reshape(-1, 3), a[-24:].reshape(-1, 3)]), 0)
+    then, now = person + kit > 0.5, np.abs(a - paper).sum(2) > 120
+    same = (then & now).sum() / (then | now).sum()
+    if same < SAME_OUTLINE:
+        raise ValueError(f"the muscle copy is a different drawing, outline match {same:.2f}")
+    coral, blue = np.median(a[red], 0), np.median(a[lit], 0)
+    way = blue - coral
+    share = np.clip((((a - coral) @ way) / (way @ way) - 0.25) / 0.5, 0, 1)
+    # Paper and equipment also lie towards blue from coral, so keep only what is clearly blue itself.
+    share *= np.clip((a[..., 2] - a[..., 0] - 20) / 60, 0, 1) * person
+    if share.sum() < MUSCLE_MIN * person.sum():
+        raise ValueError(f"the muscle is only {share.sum() / person.sum():.1%} of the person")
+    return share
+
+
+def masks(image: Image.Image, painted: Image.Image | None = None) -> list[Image.Image | None]:
+    """Person, equipment and muscle, cropped to the same square around the first two."""
     person, kit = split(image)
+    muscle = None if painted is None else muscle_share(painted, person, kit)
     ys, xs = np.where(person + kit > 0.3)
     side = round(max(np.ptp(ys), np.ptp(xs)) * (1 + 2 * MARGIN))
     top = (ys.min() + ys.max()) // 2 - side // 2
@@ -90,7 +131,7 @@ def masks(image: Image.Image) -> tuple[Image.Image, Image.Image | None]:
         square = whole.crop((left, top, left + side, top + side))
         return square.resize((PX, PX), Image.LANCZOS)
 
-    return cut(person), cut(kit) if kit.any() else None
+    return [cut(person), cut(kit) if kit.any() else None, None if muscle is None else cut(muscle)]
 
 
 def install(slugs: list[str]) -> int:
@@ -104,8 +145,13 @@ def install(slugs: list[str]) -> int:
     fresh: dict[str, bytes] = {}
     gone: list[str] = []
     for slug in slugs:
-        person, kit = masks(Image.open(SOLID / f"{slug}.png"))
-        for name, mask in ((slug, None), (f"{slug}.solid", person), (f"{slug}.kit", kit)):
+        painted = BLUE / f"{slug}.png"
+        try:
+            made = masks(Image.open(SOLID / f"{slug}.png"), Image.open(painted) if painted.exists() else None)
+        except ValueError as fault:
+            raise ValueError(f"{slug}: {fault}") from fault
+        names = (slug, f"{slug}.solid", f"{slug}.kit", f"{slug}.muscle")
+        for name, mask in zip(names, [None, *made], strict=True):
             if mask is None:
                 gone.append(name)
                 files.pop(name, None)
@@ -131,6 +177,7 @@ def install(slugs: list[str]) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--draw", action="store_true")
+    parser.add_argument("--muscles", action="store_true")
     parser.add_argument("--redo", default="", help="slugs to draw again, with commas between")
     parser.add_argument("--install", action="store_true")
     args = parser.parse_args()
@@ -142,11 +189,19 @@ def main() -> int:
     if redo - set(poses):
         parser.error(f"no pose for: {', '.join(sorted(redo - set(poses)))}")
     problems = []
-    if args.draw:
-        todo = [s for s in poses if s in redo or not (redo or (SOLID / f"{s}.png").exists())]
-        print(f"drawing {len(todo)}, about ${len(todo) * 0.0115:.2f}")
+
+    def batch(folder: Path, price: float, one: Callable[[str], str | None]) -> None:
+        todo = [s for s in poses if s in redo or not (redo or (folder / f"{s}.png").exists())]
+        print(f"drawing {len(todo)}, about ${len(todo) * price:.2f}")
         with ThreadPoolExecutor(8) as pool:
-            problems = [p for p in pool.map(lambda s: draw(s, poses[s]), todo) if p]
+            problems.extend(p for p in pool.map(one, todo) if p)
+
+    if args.draw:
+        batch(SOLID, 0.0115, lambda s: draw(s, PROMPT.format(pose=poses[s]), SOLID))
+    if args.muscles:
+        where = json.loads(MUSCLES.read_text())
+        batch(BLUE, 0.0415, lambda s: draw(s, MUSCLE_PROMPT.format(muscle=where[s]), BLUE, SOLID / f"{s}.png"))
+    if problems:
         print("\n".join(problems), file=sys.stderr)
     if args.install:
         return install([s for s in poses if (SOLID / f"{s}.png").exists()]) or bool(problems)

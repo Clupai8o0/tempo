@@ -26,10 +26,13 @@ def layer(path, kind):
 
 def themes():
     """Name, canvas, tile, text, muted and accent of each theme, from the app's own list."""
-    found = re.findall(r'\b(?:dark|light)\("\w+", "(\w+)", "[^"]+", ([^)]+)\)', THEMES.read_text())
-    for name, codes in found:
+    found = re.findall(r'\b(dark|light)\("\w+", "(\w+)", "[^"]+", ([^)]+)\)', THEMES.read_text())
+    for kind, name, codes in found:
         code = [c.strip().replace("0x", "#") for c in codes.split(",")]
-        yield name, dict(zip(("canvas", "tile", "text", "muted", "accent"), (code[i] for i in (0, 1, 4, 6, 7)), strict=True))
+        t = dict(zip(("canvas", "tile", "text", "muted", "accent"), (code[i] for i in (0, 1, 4, 6, 7)), strict=True))
+        t["ink"] = t["text"] if kind == "dark" else "#141413"
+        t["muscle"] = "#ffffff" if t["accent"] == t["ink"] else t["accent"]
+        yield name, t
 
 
 def main():
@@ -39,6 +42,7 @@ def main():
         person = CATALOG / "thumbs" / f"{move['slug']}.solid.png"
         if person.exists():
             art = layer(person.with_name(f"{move['slug']}.kit.png"), "kit") + layer(person, "person")
+            art += layer(person.with_name(f"{move['slug']}.muscle.png"), "muscle")
             name = html.escape(move["short"] or move["name"])
             groups.setdefault(move["muscle"], []).append(
                 f"<figure><div>{art}</div><figcaption>{name}</figcaption></figure>"
@@ -74,7 +78,8 @@ input { position: absolute; opacity: 0; }
 section { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px 12px; }
 figure div { position: relative; aspect-ratio: 1; border-radius: 18px; background: var(--tile); }
 i { position: absolute; inset: 8%; -webkit-mask-size: contain; mask-size: contain; }
-.person { background: var(--accent); }
+.person { background: var(--ink); }
+.muscle { background: var(--muscle); }
 .kit { background: var(--muted); }
 figcaption { margin-top: 6px; font-size: 14px; line-height: 1.3; }
 </style>

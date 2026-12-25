@@ -36,6 +36,8 @@ def main():
             css += f".{slug} i:nth-child({n}){{-webkit-mask-image:url({url});mask-image:url({url})}}\n"
     for n, (name, colour) in enumerate(primaries()):
         css += f"body:has(#c{n}:checked){{--p:{colour}}}\n"
+        if colour == "#ffffff":  # on the white body of the last look its own black shows, and white would not
+            css += f"body:has(#c{n}:checked) .l{len(LOOKS)}{{--p:#141413}}\n"
         picks += f'<label><input type="radio" name="c" id="c{n}"{" checked" * (not n)}><b style="background:{colour}"></b>{name}</label>'
         pair = "".join(tile(s, 1) for s in ("barbell-full-squat", "pullups"))
         every += f'<div style="--p:{colour}"><div class="pair">{pair}</div><p>{name}</p></div>'

@@ -13,6 +13,10 @@ public struct ThemePalette: Sendable, Hashable, Identifiable {
     /// Line art is black ink; on a dark canvas it is drawn in the text colour instead.
     public var ink: UInt32 { isDark ? text : 0x141413 }
 
+    /// The working muscle on an exercise picture, on top of a body in `ink`. It is the accent, except where
+    /// the accent is the ink itself (Chalk) and would disappear.
+    public var muscle: UInt32 { accent == ink ? 0xffffff : accent }
+
     /// All seven themes, in the order the pickers show them.
     public static let all: [ThemePalette] = [
         dark("sunset", "Sunset", "Tempo classic", 0x0c0b0a, 0x171513, 0x211e1b, 0x2e2a26, 0xf6f2ec, 0xcfc8bf, 0x968e84, 0xff7a17, 0xffc285, 0x160b02),

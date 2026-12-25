@@ -39,12 +39,12 @@ struct Art: View {
     }
 }
 
-/// A move's picture as tintable masks: the person, and the equipment when it is a separate colour.
+/// A move's picture as tintable masks: the person, and the equipment and working muscle when they are separate.
+/// The older pictograms are one mask with the muscle as a lighter fill.
 struct MovePicture: Sendable {
     let figure: UIImage
     let kit: UIImage?
-    /// Drawn as a realistic one-colour person. The older pictograms are one mask in the ink colour.
-    let isSolid: Bool
+    let muscle: UIImage?
 }
 
 /// Decoded move pictures. They are tiny alpha masks, so the whole catalogue fits in a few megabytes.
@@ -80,9 +80,13 @@ final class ThumbStore {
         }
         let picture = await Task.detached(priority: .userInitiated) { () -> MovePicture? in
             if let figure = Self.mask(folder.appending(path: "\(slug).solid.png")) {
-                return MovePicture(figure: figure, kit: Self.mask(folder.appending(path: "\(slug).kit.png")), isSolid: true)
+                return MovePicture(
+                    figure: figure,
+                    kit: Self.mask(folder.appending(path: "\(slug).kit.png")),
+                    muscle: Self.mask(folder.appending(path: "\(slug).muscle.png"))
+                )
             }
-            return Self.mask(folder.appending(path: "\(slug).png")).map { MovePicture(figure: $0, kit: nil, isSolid: false) }
+            return Self.mask(folder.appending(path: "\(slug).png")).map { MovePicture(figure: $0, kit: nil, muscle: nil) }
         }.value
         if let picture {
             cache.setObject(Entry(picture), forKey: slug as NSString)
@@ -111,15 +115,12 @@ struct Thumb: View {
         ZStack {
             if let shown = picture ?? ThumbStore.shared.cached(slug) {
                 if let kit = shown.kit {
-                    Image(uiImage: kit)
-                        .resizable()
-                        .scaledToFit()
-                        .foregroundStyle(palette.muted)
+                    layer(kit, palette.muted)
                 }
-                Image(uiImage: shown.figure)
-                    .resizable()
-                    .scaledToFit()
-                    .foregroundStyle(shown.isSolid ? palette.accent : palette.ink)
+                layer(shown.figure, palette.ink)
+                if let muscle = shown.muscle {
+                    layer(muscle, palette.muscle)
+                }
             } else if missing {
                 Icon("dumbbell", size: 22)
                     .foregroundStyle(palette.muted)
@@ -130,6 +131,13 @@ struct Thumb: View {
             picture = await ThumbStore.shared.load(slug)
             missing = picture == nil
         }
+    }
+
+    private func layer(_ mask: UIImage, _ colour: Color) -> some View {
+        Image(uiImage: mask)
+            .resizable()
+            .scaledToFit()
+            .foregroundStyle(colour)
     }
 }
 

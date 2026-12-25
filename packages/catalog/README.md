@@ -210,14 +210,17 @@ uv run --project scripts --with pytest pytest scripts/test_ios_thumbnails.py -q
 A full run resumes: masters that exist are skipped, failures are listed and a rerun retries them.
 
 ### One-colour pictures (D46)
-The 78 staples have a realistic figure instead of the pictogram: `v1/thumbs/<slug>.solid.png` is the person (tinted
-with the theme's accent) and `<slug>.kit.png` the equipment (muted colour). They replace `<slug>.png`.
+The 78 staples have a realistic figure instead of the pictogram: `v1/thumbs/<slug>.solid.png` is the whole
+person (black on light themes, near-white on dark ones), `<slug>.kit.png` the equipment (muted colour) and
+`<slug>.muscle.png` the main working muscle, drawn on top in the theme's accent (white in Chalk, whose accent is black).
+They replace `<slug>.png`. The app colours the masks live, so a new theme or colour needs no new files.
 
 | | |
 |---|---|
-| Script | `scripts/ios_solid_pictures.py` (offline only, `--draw`, `--redo a,b`, `--install`) |
+| Script | `scripts/ios_solid_pictures.py` (offline only, `--draw`, `--muscles`, `--redo a,b`, `--install`) |
 | Poses | `scripts/ios_solid_poses.json`, one written pose and camera view per move. Add a line to give a move the new look |
-| Cost | about $0.011 a picture |
+| Muscles | `scripts/ios_solid_muscles.json`, where the muscle is in that picture. `--muscles` paints it blue on a copy of the master |
+| Cost | about $0.011 a picture, $0.041 a muscle |
 | Page | `packages/catalog/tools/solid_page.py` builds `docs/previews/exercise-solid.html` |
 
 A full `ios_thumbnails.py` run rebuilds the folder from pictograms only, so run `--install` again after it.

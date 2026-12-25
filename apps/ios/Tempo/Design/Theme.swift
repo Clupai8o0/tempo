@@ -9,7 +9,7 @@ struct Palette: Equatable {
     let surface2, surface3: Color
     let text, text2, muted: Color
     let accent, accent2, onAccent: Color
-    let success, danger, ink: Color
+    let success, danger, ink, muscle: Color
     let isDark: Bool
 
     init(_ p: ThemePalette) {
@@ -27,6 +27,7 @@ struct Palette: Equatable {
         success = Color(hex: p.success)
         danger = Color(hex: p.danger)
         ink = Color(hex: p.ink)
+        muscle = Color(hex: p.muscle)
         isDark = p.isDark
     }
 
