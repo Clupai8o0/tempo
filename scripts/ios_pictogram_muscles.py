@@ -1,7 +1,8 @@
 """Working-muscle masks for the older pictograms, so the app can tint them too. Offline and free.
 
 An older pictogram is one alpha mask where the muscle is a grey fill (``MUSCLE_ALPHA``) inside an opaque body.
-Some equipment is grey too; ``ios_pictogram_equipment.json`` has a box around each such place, in picture pixels.
+Some equipment and a few gaps between body parts are grey too; ``ios_pictogram_equipment.json`` boxes them out,
+in picture pixels.
 This finds that fill and writes it as ``<slug>.muscle.png`` next to ``<slug>.png``, the same file the one-colour
 pictures have. The pictogram itself does not change. Run it again after ``ios_thumbnails.py`` draws a new one.
 

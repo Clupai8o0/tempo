@@ -4,7 +4,7 @@
  "px": 192,
  "muscle_alpha": 0.42,
  "count": 1815,
- "total_bytes": 3195171,
+ "total_bytes": 3194619,
  "budget_bytes": 6291456,
  "files": {
   "3-4-sit-up": {
@@ -768,8 +768,8 @@
    "sha256": "435f31d72a60d010f5609bfc9537dbf0a728010b38a5d8531d70f3ce70637d29"
   },
   "bench-press-with-chains.muscle": {
-   "bytes": 689,
-   "sha256": "5e870149c120c63f47d6ac6ef949da5b8737b193170a882983ec5ed18b3983ef",
+   "bytes": 562,
+   "sha256": "d22dc5f2f41ee7123b3a473ff55773198d2153fb018cda3a15bb4e536bc551b0",
    "style": "ios-pictogram-muscle"
   },
   "bench-sprint": {
@@ -1157,8 +1157,8 @@
    "sha256": "470db4769ca09793f347d72da9039ff139deec57e40861b97f332f3bdac691a2"
   },
   "cable-hammer-curls-rope-attachment.muscle": {
-   "bytes": 652,
-   "sha256": "21a1ebcf2262eb9dd555b05af2041f4752f3d90ab5484117b8ae378f0705b6d9",
+   "bytes": 554,
+   "sha256": "5acfd450edb399da9407ba8873ee4bf7d39a79304370c4c5c0cf1e900cfbfe9e",
    "style": "ios-pictogram-muscle"
   },
   "cable-hip-adduction": {
@@ -4486,8 +4486,8 @@
    "sha256": "ad344172d66c77e94482a319f9d2cbaa45d76668d28bcf47324a8f1582ed1f14"
   },
   "medicine-ball-scoop-throw.muscle": {
-   "bytes": 571,
-   "sha256": "231e1b6e9f42c662e93bffe2ff8460899bf9dce17c915f10d32effaa75265849",
+   "bytes": 442,
+   "sha256": "a8e499c71827b481696f9f3c7fa4beefa324f9501884c3c0e024865370a00a58",
    "style": "ios-pictogram-muscle"
   },
   "middle-back-shrug": {
@@ -5511,8 +5511,8 @@
    "sha256": "7540a97ff6165527987433ec21f2dc6aea1d9695cab31a82046f0a5b16db83e9"
   },
   "rack-delivery.muscle": {
-   "bytes": 686,
-   "sha256": "472fffc7c4e06db3b6594e5b8b34f16b7ceda187b96113d6a8cfd5a69207cbba",
+   "bytes": 570,
+   "sha256": "e1074078539617c0a5ee11244f9f7fa30eaf76517e8e198fee5180ba2289e6c6",
    "style": "ios-pictogram-muscle"
   },
   "rack-pull-with-bands": {
@@ -6449,8 +6449,8 @@
    "sha256": "2d10a8c2d7aebc47f800a174231efcee19cee36d4baa1bb31be0b437e6d1c8ba"
   },
   "single-arm-cable-crossover.muscle": {
-   "bytes": 673,
-   "sha256": "4a6e25bcfada031ca04784af41a843bbdcf45e3dee4f5fa2c60f3dedbf61172d",
+   "bytes": 591,
+   "sha256": "66b49242fd7b96d321afebb0a8cc924c6c5099b5894fae3495516a5b91404e84",
    "style": "ios-pictogram-muscle"
   },
   "single-arm-linear-jammer": {
