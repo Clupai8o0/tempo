@@ -44,7 +44,8 @@ struct FoodDayScreen: View {
             }
             .accessibilityIdentifier("add-meal")
             .padding(.top, 22)
-            if !food.dayTotals.isEmpty {
+            // On an earlier day the bars are also the way back to today.
+            if !food.dayTotals.isEmpty || !isToday {
                 SectionHead("Last 14 days", trailing: "kcal")
                 FoodBars(highlight: day) { id in
                     Haptics.tick()

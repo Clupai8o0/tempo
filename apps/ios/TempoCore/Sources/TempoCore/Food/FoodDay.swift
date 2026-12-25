@@ -13,6 +13,22 @@ public enum FoodDay {
         return hour < rolloverHour ? day + -1 : day
     }
 
+    /// The same time of day on another food day, for adding to an earlier one.
+    public static func instant(on day: LocalDay, now: Date, in zone: TimeZone) -> Date {
+        let today = self.day(of: now, in: zone)
+        guard day != today else {
+            return now
+        }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = zone
+        if let moved = calendar.date(byAdding: .day, value: day - today, to: now), self.day(of: moved, in: zone) == day {
+            return moved
+        }
+        // Daylight saving can push a time close to the rollover into the next food day; noon is always safe.
+        let (year, month, dayOfMonth) = day.ymd
+        return calendar.date(from: DateComponents(year: year, month: month, day: dayOfMonth, hour: 12)) ?? now
+    }
+
     /// A future phone time becomes now, so clock drift cannot cross the rollover.
     public static func notAhead(_ instant: Date, now: Date) -> Date {
         min(instant, now)

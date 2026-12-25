@@ -401,7 +401,9 @@ private struct BodyResult: View {
             .accessibilityIdentifier("use-number")
             .padding(.top, 24)
             TButton("I'll set my own", kind: .ghost, fill: true) {
-                let saved = profile
+                var answered = profile
+                answered.pace = option.pace
+                let saved = answered
                 Task {
                     if await app.change({ try await $0.saveBody(saved, now: Date()) }).value {
                         app.sheet = .foodTarget

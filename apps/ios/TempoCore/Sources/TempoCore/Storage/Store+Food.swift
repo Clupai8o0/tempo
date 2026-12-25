@@ -121,6 +121,11 @@ extension Store {
         }
     }
 
+    /// Forgets the body answers.
+    public func clearBody(now: Date) async throws {
+        try await write(now: now) { try $0.delete(BodyProfileRow.self, where: Column("deleted_at") == nil) }
+    }
+
     /// Everything the food screens show.
     public func foodSnapshot(now: Date, zone: TimeZone) async throws -> FoodSnapshot {
         try await read { try Self.foodSnapshot($0, now: now, zone: zone) }

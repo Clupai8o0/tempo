@@ -217,7 +217,7 @@ public enum Meals {
         min(max(kcal, kcalRange.lowerBound), kcalRange.upperBound)
     }
 
-    private static func sum(_ items: [MealItem]) -> Int {
+    fileprivate static func sum(_ items: [MealItem]) -> Int {
         items.reduce(0) { $0 + $1.kcal }
     }
 
@@ -286,5 +286,23 @@ public struct Breakdown: Codable, Sendable, Hashable {
     /// A typed total wins; it is clamped to 0...10000.
     public mutating func setTotal(_ kcal: Int) {
         totalKcal = Meals.clamp(kcal)
+    }
+}
+
+/// A meal's total while its lines and answers change. Only the number shown is held to the limits, so a line that
+/// passes through 0 or a huge number on its way to the right one leaves nothing behind.
+public struct RunningTotal: Sendable, Hashable {
+    private let kcal: Int
+    private let parts: Int
+
+    /// Starts from a stored or typed total and what it is made of right now.
+    public init(_ kcal: Int, parts items: [MealItem], answers: Int = 0) {
+        self.kcal = kcal
+        parts = Meals.sum(items) + answers
+    }
+
+    /// The total for these parts: the start, moved by what has changed since.
+    public func kcal(parts items: [MealItem], answers: Int = 0) -> Int {
+        Meals.clamp(kcal + Meals.sum(items) + answers - parts)
     }
 }

@@ -107,12 +107,14 @@ struct MealSheet: View {
     @State private var name: String
     @State private var kcal: String
     @State private var breakdown: Breakdown
+    @State private var total: RunningTotal
 
     init(meal: Meal) {
         self.meal = meal
         _name = State(initialValue: meal.title)
         _kcal = State(initialValue: String(meal.kcal))
         _breakdown = State(initialValue: meal.breakdown)
+        _total = State(initialValue: RunningTotal(meal.kcal, parts: meal.breakdown.items))
     }
 
     private var edited: Meal {
@@ -141,7 +143,7 @@ struct MealSheet: View {
             .padding(.top, 20)
             if !breakdown.items.isEmpty {
                 FieldLabel("What is in it")
-                MealLines(breakdown: $breakdown)
+                MealLines(items: lines)
             }
             if !breakdown.answers.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
@@ -175,12 +177,22 @@ struct MealSheet: View {
             kcal = KcalText.clean(kcal)
             if let value = KcalText.meal(kcal), value != breakdown.totalKcal {
                 breakdown.setTotal(value)
+                total = RunningTotal(value, parts: breakdown.items)
             }
         }
         .onChange(of: breakdown.totalKcal) {
             if KcalText.meal(kcal) != breakdown.totalKcal {
                 kcal = String(breakdown.totalKcal)
             }
+        }
+    }
+
+    private var lines: Binding<[MealItem]> {
+        Binding {
+            breakdown.items
+        } set: { items in
+            breakdown.setItems(items)
+            breakdown.setTotal(total.kcal(parts: items))
         }
     }
 
@@ -198,12 +210,12 @@ struct MealSheet: View {
 
 /// A meal's lines, each with its own calories to change or drop.
 struct MealLines: View {
-    @Binding var breakdown: Breakdown
+    @Binding var items: [MealItem]
     @Environment(\.palette) private var palette
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            ForEach(Array(breakdown.items.enumerated()), id: \.offset) { index, item in
+            ForEach(Array(items.enumerated()), id: \.offset) { index, item in
                 HStack(spacing: 10) {
                     Text(item.name)
                         .type(.body)
@@ -217,9 +229,10 @@ struct MealLines: View {
                         .background(palette.surface2, in: .rect(cornerRadius: Metrics.radiusSmall))
                         .accessibilityLabel("\(item.name), calories")
                     Button {
-                        var items = breakdown.items
-                        items.remove(at: index)
-                        breakdown.setItems(items)
+                        // A second tap can land before the row is gone.
+                        if items.indices.contains(index) {
+                            items.remove(at: index)
+                        }
                     } label: {
                         Icon("x", size: 18)
                             .foregroundStyle(palette.muted)
@@ -234,14 +247,12 @@ struct MealLines: View {
 
     private func number(_ index: Int) -> Binding<String> {
         Binding {
-            breakdown.items[safe: index].map { String($0.kcal) } ?? ""
+            items[safe: index].map { String($0.kcal) } ?? ""
         } set: { text in
-            var items = breakdown.items
             guard items.indices.contains(index) else {
                 return
             }
             items[index].kcal = min(Int(KcalText.clean(text)) ?? 0, 5000)
-            breakdown.setItems(items)
         }
     }
 }

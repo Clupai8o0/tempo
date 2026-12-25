@@ -9,8 +9,7 @@ extension AppModel {
     /// Logs a meal on a food day (today when nil), at this time of day, and offers to take it back.
     func logMeal(_ title: String, _ breakdown: Breakdown, source: MealSource, on day: LocalDay? = nil, photo: Data? = nil) {
         let now = Date()
-        let back = app.food.day - (day ?? app.food.day)
-        let when = Calendar.current.date(byAdding: .day, value: -back, to: now) ?? now
+        let when = day.map { FoodDay.instant(on: $0, now: now, in: .current) } ?? now
         let name = Self.mealName(title)
         change { [weak self] store in
             let meal = try await store.addMeal(
@@ -102,6 +101,8 @@ extension AppModel {
                 let now = Date()
                 if let body = old.body {
                     try await store.saveBody(body, now: now)
+                } else {
+                    try await store.clearBody(now: now)
                 }
                 try await store.setTarget(kcal: target.kcal, byClinician: target.setByClinician, now: now, zone: .current)
             }

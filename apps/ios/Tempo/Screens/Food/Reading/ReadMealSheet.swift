@@ -18,6 +18,8 @@ struct ReadMealSheet: View {
     @State private var phase = Phase.ask
     @State private var note = ""
     @State private var photo: Data?
+    /// The same photo to look at, made once instead of at every key press.
+    @State private var picture: UIImage?
     @State private var request: Request?
 
     private enum Phase: Equatable {
@@ -41,11 +43,11 @@ struct ReadMealSheet: View {
         SheetBody(title) {
             if allowed {
                 Group {
-                    if let photo, let image = UIImage(data: photo) {
+                    if let picture {
                         Color.clear
                             .frame(height: 180)
                             .overlay {
-                                Image(uiImage: image)
+                                Image(uiImage: picture)
                                     .resizable()
                                     .scaledToFill()
                             }
@@ -106,6 +108,7 @@ struct ReadMealSheet: View {
                     .padding(.top, 14)
                 PhotoChoice { jpeg in
                     photo = jpeg
+                    picture = UIImage(data: jpeg)
                     begin()
                 }
                 .padding(.top, 20)
@@ -170,6 +173,11 @@ struct ReadMealSheet: View {
     private var again: some View {
         TButton(start == .photo ? "Another photo" : "Change what I wrote", fill: true) {
             photo = nil
+            picture = nil
+            // What was written about the last photo is not about the next one.
+            if start == .photo {
+                note = ""
+            }
             phase = .ask
         }
         .padding(.top, 20)
@@ -217,7 +225,7 @@ private struct DraftEditor: View {
     @State private var choices: [Int]
     @State private var items: [MealItem]
     /// A number typed over the sum. Later changes to answers and lines move it by their difference.
-    @State private var typed: Int?
+    @State private var typed: RunningTotal?
 
     init(draft: MealDraft, log: @escaping (String, Breakdown) -> Void) {
         self.draft = draft
@@ -234,7 +242,7 @@ private struct DraftEditor: View {
     }
 
     private var total: Int {
-        typed ?? Self.sum(draft, choices, items)
+        typed?.kcal(parts: items, answers: answers) ?? Self.sum(draft, choices, items)
     }
 
     var body: some View {
@@ -251,15 +259,15 @@ private struct DraftEditor: View {
                 ChipFlow(options: question.options.enumerated().map { ($0.offset, $0.element.label) }) { option in
                     choices[index] == option
                 } pick: { option in
-                    move { choices[index] = option }
+                    choices[index] = option
                 }
             }
             if !items.isEmpty {
                 FieldLabel("What is in it")
-                MealLines(breakdown: lines)
+                MealLines(items: $items)
             }
             TButton("Log it", fill: true) {
-                if let breakdown = try? Breakdown(draft: draft, choices: choices, override: typed, items: items) {
+                if let breakdown = try? Breakdown(draft: draft, choices: choices, override: typed == nil ? nil : total, items: items) {
                     log(name, breakdown)
                 }
             }
@@ -270,7 +278,7 @@ private struct DraftEditor: View {
         .onChange(of: kcal) {
             kcal = KcalText.clean(kcal)
             if let value = KcalText.meal(kcal), value != total {
-                typed = value
+                typed = RunningTotal(value, parts: items, answers: answers)
             }
         }
         .onChange(of: total) {
@@ -280,26 +288,9 @@ private struct DraftEditor: View {
         }
     }
 
-    private var lines: Binding<Breakdown> {
-        Binding {
-            .typed(total, items: items)
-        } set: { edited in
-            move { items = edited.items }
-        }
-    }
-
-    /// What the answers and the lines add up to, before the total is held to its limits.
-    private var added: Int {
-        zip(choices, draft.questions).reduce(0) { $0 + $1.1.options[$1.0].kcalDelta } + items.reduce(0) { $0 + $1.kcal }
-    }
-
-    private func move(_ change: () -> Void) {
-        let before = added
-        change()
-        if let typed {
-            let range = Meals.kcalRange
-            self.typed = min(max(typed + added - before, range.lowerBound), range.upperBound)
-        }
+    /// What the picked answers add.
+    private var answers: Int {
+        zip(choices, draft.questions).reduce(0) { $0 + $1.1.options[$1.0].kcalDelta }
     }
 }
 #endif

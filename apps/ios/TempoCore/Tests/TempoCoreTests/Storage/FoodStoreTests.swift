@@ -165,5 +165,9 @@ struct FoodStoreTests {
         try await store.saveBody(body, now: tuesday)
         #expect(try await store.foodSnapshot(now: tuesday, zone: zone).body == body)
         #expect(try await Fixed.count(store, "body_profile") == 1)
+        try await store.clearBody(now: tuesday)
+        #expect(try await store.foodSnapshot(now: tuesday, zone: zone).body == nil)
+        try await store.saveBody(body, now: tuesday)
+        #expect(try await store.foodSnapshot(now: tuesday, zone: zone).body == body)
     }
 }
