@@ -1,9 +1,7 @@
 #if FOOD_AI
 import Foundation
-import ImageIO
 import TempoCore
 import UIKit
-import UniformTypeIdentifiers
 
 /// Photos of meals. They stay on this phone, filed under the meal's id; only a small copy is sent to be read.
 enum MealPhotos {
@@ -25,33 +23,7 @@ enum MealPhotos {
 
     /// The upright photo as a JPEG at most `width` wide, without its place, time or camera details.
     static func shrink(_ data: Data) -> Data? {
-        guard let source = CGImageSourceCreateWithData(data as CFData, nil),
-              let about = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
-              let across = about[kCGImagePropertyPixelWidth] as? Double, let down = about[kCGImagePropertyPixelHeight] as? Double,
-              across > 0, down > 0 else {
-            return nil
-        }
-        // Orientations 5 to 8 are quarter turns, so the stored sides are swapped.
-        let turned = (about[kCGImagePropertyOrientation] as? Int ?? 1) >= 5
-        let scale = min(1, Double(width) / (turned ? down : across))
-        guard let image = thumbnail(source, longest: max(across, down) * scale) else {
-            return nil
-        }
-        let out = NSMutableData()
-        guard let writer = CGImageDestinationCreateWithData(out, UTType.jpeg.identifier as CFString, 1, nil) else {
-            return nil
-        }
-        CGImageDestinationAddImage(writer, image, [kCGImageDestinationLossyCompressionQuality: 0.6] as CFDictionary)
-        return CGImageDestinationFinalize(writer) ? out as Data : nil
-    }
-
-    private static func thumbnail(_ source: CGImageSource, longest: Double) -> CGImage? {
-        CGImageSourceCreateThumbnailAtIndex(source, 0, [
-            kCGImageSourceCreateThumbnailFromImageAlways: true,
-            kCGImageSourceCreateThumbnailWithTransform: true,
-            kCGImageSourceShouldCacheImmediately: true,
-            kCGImageSourceThumbnailMaxPixelSize: max(1, longest.rounded()),
-        ] as CFDictionary)
+        PhotoFile.shrink(data, width: width, quality: 0.6)
     }
 
     /// A lost photo is only a missing picture, so failing to keep one never stops a meal.
@@ -68,7 +40,7 @@ enum MealPhotos {
     /// The meal's photo, decoded at about the size it is shown.
     static func image(_ id: String, longest: Double) async -> UIImage? {
         await Task.detached(priority: .userInitiated) {
-            CGImageSourceCreateWithURL(file(id) as CFURL, nil).flatMap { thumbnail($0, longest: longest) }.map { UIImage(cgImage: $0) }
+            PhotoFile.image(at: file(id), longest: longest).map { UIImage(cgImage: $0) }
         }.value
     }
 
