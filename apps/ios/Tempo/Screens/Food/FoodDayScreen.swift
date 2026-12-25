@@ -7,13 +7,14 @@ struct FoodDayScreen: View {
     @Environment(\.palette) private var palette
     /// The day picked on the chart; today until one is tapped.
     @State private var picked: LocalDay?
-    @State private var earlier: [Meal] = []
+    /// An earlier day's meals, kept with their day so they never show under another one.
+    @State private var earlier: (day: LocalDay, meals: [Meal])?
 
     var body: some View {
         let food = app.app.food
         let day = picked ?? food.day
         let isToday = day == food.day
-        let meals = isToday ? food.meals : earlier
+        let meals = isToday ? food.meals : (earlier?.day == day ? earlier?.meals ?? [] : [])
         let eaten = food.dayTotals[day] ?? 0
         Page {
             BackBar {
@@ -59,8 +60,8 @@ struct FoodDayScreen: View {
             .buttonStyle(.press)
         }
         .task(id: Key(version: app.version, day: picked)) {
-            if let picked, picked != app.app.food.day {
-                earlier = (try? await app.store?.meals(on: picked)) ?? []
+            if let picked, picked != app.app.food.day, let meals = try? await app.store?.meals(on: picked), !Task.isCancelled {
+                earlier = (picked, meals)
             }
         }
     }

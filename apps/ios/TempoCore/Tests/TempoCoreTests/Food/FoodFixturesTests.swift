@@ -446,4 +446,13 @@ struct FoodFixturesTests {
         meal.setItems([])
         #expect(meal.totalKcal == 0)
     }
+
+    @Test("A long name is cut by the server's count, never through a character")
+    func cutNames() {
+        #expect(Meals.cut("Rice", to: 60) == "Rice")
+        #expect(Meals.cut(String(repeating: "a", count: 61), to: 60).count == 60)
+        // The emoji takes two units, so only half of it would fit.
+        #expect(Meals.cut(String(repeating: "a", count: 59) + "\u{1F35C}", to: 60) == String(repeating: "a", count: 59))
+        #expect(Meals.cut("\u{1F35C}\u{1F35C}", to: 4) == "\u{1F35C}\u{1F35C}")
+    }
 }

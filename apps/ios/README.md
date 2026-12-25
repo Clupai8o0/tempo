@@ -23,7 +23,7 @@ progress and food (D44, D45) for one person, all on the phone. `ARCHITECTURE.md`
 | Make the Xcode project | `scripts/gen.sh` |
 | CI check: TempoCore tests and benchmarks, simulator build | `scripts/test.sh` |
 | Every journey on a booted simulator with a Debug build | `scripts/journeys.sh <udid>` |
-| Release build has no network, camera or photo code | `scripts/check-release.sh` |
+| Release build has no network code, and cannot read the camera or photos | `scripts/check-release.sh` |
 | Launch check, simulator (numbers not judged) | `scripts/perf.sh` |
 | Launch check, real iPhone (gates every TestFlight build) | `TEMPO_IOS_TEAM=… scripts/perf.sh <udid>` |
 | Upload to internal TestFlight (owner OKs each upload) | `TEMPO_IOS_TEAM=… scripts/testflight.sh --yes` |

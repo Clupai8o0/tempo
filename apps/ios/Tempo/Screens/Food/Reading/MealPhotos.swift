@@ -56,7 +56,12 @@ enum MealPhotos {
 
     /// A lost photo is only a missing picture, so failing to keep one never stops a meal.
     static func keep(_ jpeg: Data, for id: String) {
+        var folder = folder
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        // They never leave the phone, so not in its backups either.
+        var here = URLResourceValues()
+        here.isExcludedFromBackup = true
+        try? folder.setResourceValues(here)
         try? jpeg.write(to: file(id), options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
     }
 

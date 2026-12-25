@@ -144,7 +144,7 @@ public enum Meals {
             }
             return MealQuestion(id: "q\(index + 1)", text: trimmed(question.text), options: options, defaultIndex: defaultIndex)
         }
-        let title = String(decoding: trimmed(raw.title).utf16.prefix(60), as: UTF16.self)
+        let title = cut(trimmed(raw.title), to: 60)
         // A zero line is the model padding the list, never food worth showing.
         let items = raw.items.prefix(6)
             .map { MealItem(name: trimmed($0.name), kcal: integer($0.kcal, 0...5000)) }
@@ -219,6 +219,15 @@ public enum Meals {
 
     private static func sum(_ items: [MealItem]) -> Int {
         items.reduce(0) { $0 + $1.kcal }
+    }
+
+    /// The first `limit` UTF-16 units, which is how the server counts, never ending in half a character.
+    public static func cut(_ text: String, to limit: Int) -> String {
+        var units = 0
+        return String(String.UnicodeScalarView(text.unicodeScalars.prefix { scalar in
+            units += UTF16.width(scalar)
+            return units <= limit
+        }))
     }
 
     private static func trimmed(_ text: String) -> String {

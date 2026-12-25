@@ -19,7 +19,7 @@ struct PhotoChoice: View {
     /// A camera photo on its way to being made small.
     private struct Shot: Equatable {
         let id = UUID()
-        let data: Data
+        let image: UIImage
 
         static func == (a: Shot, b: Shot) -> Bool {
             a.id == b.id
@@ -64,30 +64,33 @@ struct PhotoChoice: View {
             }
         }
         .fullScreenCover(isPresented: $camera) {
-            Camera { data in
+            Camera { image in
                 camera = false
-                shot = data.map(Shot.init(data:))
+                shot = image.map(Shot.init(image:))
             }
             .ignoresSafeArea()
         }
         .photosPicker(isPresented: $library, selection: $picked, matching: .images)
         .task(id: picked) {
             if let picked {
-                await use(try? await picked.loadTransferable(type: Data.self))
+                let data = try? await picked.loadTransferable(type: Data.self)
+                await use { data }
                 self.picked = nil
             }
         }
         .task(id: shot) {
             if let shot {
-                await use(shot.data)
+                let image = shot.image
+                await use { image.jpegData(compressionQuality: 0.9) }
             }
         }
     }
 
     /// Leaving the sheet cancels this, so a slow photo is not read behind the person's back.
-    private func use(_ data: Data?) async {
+    /// A camera photo takes a moment to encode, so `photo` runs off the main thread too.
+    private func use(_ photo: @escaping @Sendable () -> Data?) async {
         let small = await Task.detached(priority: .userInitiated) {
-            data.flatMap(MealPhotos.shrink)
+            photo().flatMap(MealPhotos.shrink)
         }.value
         guard !Task.isCancelled else {
             return
@@ -103,7 +106,7 @@ struct PhotoChoice: View {
 
 /// The system camera: tap to focus, pinch to zoom and a light, all as people know them.
 private struct Camera: UIViewControllerRepresentable {
-    let done: (Data?) -> Void
+    let done: (UIImage?) -> Void
 
     func makeUIViewController(context: Context) -> UIImagePickerController {
         let picker = UIImagePickerController()
@@ -119,14 +122,14 @@ private struct Camera: UIViewControllerRepresentable {
     }
 
     final class Coordinator: NSObject, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
-        let done: (Data?) -> Void
+        let done: (UIImage?) -> Void
 
-        init(done: @escaping (Data?) -> Void) {
+        init(done: @escaping (UIImage?) -> Void) {
             self.done = done
         }
 
         func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
-            done((info[.originalImage] as? UIImage)?.jpegData(compressionQuality: 0.9))
+            done(info[.originalImage] as? UIImage)
         }
 
         func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {

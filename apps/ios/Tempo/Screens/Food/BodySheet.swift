@@ -178,10 +178,10 @@ struct BodyAnswers {
         if unit == .kg {
             return Copy.parse(height)
         }
-        guard let feet = Int(feet), feet < 10 else {
+        guard let feet = Int(feet), feet < 10, let extra = inches.isEmpty ? 0 : Int(inches), (0..<12).contains(extra) else {
             return nil
         }
-        let total = feet * 12 + min(Int(inches) ?? 0, 11)
+        let total = feet * 12 + extra
         return (Double(total) * 2.54 * 10).rounded() / 10
     }
 
@@ -201,6 +201,9 @@ struct BodyAnswers {
         let year = today.ymd.year
         guard let born = Int(born), (year - 120...year).contains(born) else {
             return "Your birth year should be between \(year - 120) and \(year)."
+        }
+        if unit == .lb, let extra = Int(inches), extra > 11 {
+            return "Inches go up to 11. After that it is one more foot."
         }
         guard let heightCm, (100.0...250).contains(heightCm) else {
             return unit == .kg ? "Your height should be between 100 and 250 cm." : "Your height should be between 3 ft 4 in and 8 ft 2 in."

@@ -288,12 +288,17 @@ private struct DraftEditor: View {
         }
     }
 
+    /// What the answers and the lines add up to, before the total is held to its limits.
+    private var added: Int {
+        zip(choices, draft.questions).reduce(0) { $0 + $1.1.options[$1.0].kcalDelta } + items.reduce(0) { $0 + $1.kcal }
+    }
+
     private func move(_ change: () -> Void) {
-        let before = Self.sum(draft, choices, items)
+        let before = added
         change()
         if let typed {
             let range = Meals.kcalRange
-            self.typed = min(max(typed + Self.sum(draft, choices, items) - before, range.lowerBound), range.upperBound)
+            self.typed = min(max(typed + added - before, range.lowerBound), range.upperBound)
         }
     }
 }

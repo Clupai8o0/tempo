@@ -111,7 +111,7 @@ extension AppModel {
     /// An untitled meal is stored as "Meal", as the server does.
     static func mealName(_ text: String) -> String {
         let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        return clean.isEmpty ? "Meal" : String(decoding: clean.utf16.prefix(mealNameLimit), as: UTF16.self)
+        return clean.isEmpty ? "Meal" : Meals.cut(clean, to: mealNameLimit)
     }
 }
 
