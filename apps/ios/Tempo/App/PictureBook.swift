@@ -116,8 +116,12 @@ extension AppModel {
         }
         Haptics.done()
         show(Toast(icon: "camera", title: "\(pose.title) picture saved", note: Copy.listed(day, today: today), actionTitle: "Undo")) { [weak self] in
+            // It may have been moved to another day or side since.
+            guard let kept = self?.pictures.all.first(where: { $0.id == photo.id }) else {
+                return
+            }
             Task {
-                _ = try? await self?.pictures.delete(photo)
+                _ = try? await self?.pictures.delete(kept)
             }
         }
         return true
@@ -145,7 +149,11 @@ extension AppModel {
                         return
                     }
                     Task {
-                        try? await self?.pictures.keep(old, as: photo)
+                        do {
+                            try await self?.pictures.keep(old, as: photo)
+                        } catch {
+                            self?.show(Toast(icon: "x", title: "The picture could not be put back"))
+                        }
                     }
                 }
             } catch {
