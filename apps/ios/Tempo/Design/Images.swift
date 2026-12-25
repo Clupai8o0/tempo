@@ -47,7 +47,7 @@ struct MovePicture: Sendable {
     let muscle: UIImage?
 }
 
-/// Decoded move pictures. They are tiny alpha masks, so the whole catalogue fits in a few megabytes.
+/// Decoded move pictures. Each mask takes about 74 KB, so the cache keeps recent ones and drops the rest.
 @MainActor
 final class ThumbStore {
     static let shared = ThumbStore()
@@ -63,7 +63,7 @@ final class ThumbStore {
     private let folder = Bundle.main.url(forResource: "thumbs", withExtension: nil)
 
     init() {
-        cache.countLimit = 400
+        cache.totalCostLimit = 32 * 1024 * 1024
     }
 
     func cached(_ slug: String) -> MovePicture? {
@@ -91,7 +91,8 @@ final class ThumbStore {
             }
         }.value
         if let picture {
-            cache.setObject(Entry(picture), forKey: slug as NSString)
+            let bytes = [picture.figure, picture.kit, picture.muscle].compactMap { $0?.cgImage }.reduce(0) { $0 + $1.bytesPerRow * $1.height }
+            cache.setObject(Entry(picture), forKey: slug as NSString, cost: bytes)
         }
         return picture
     }

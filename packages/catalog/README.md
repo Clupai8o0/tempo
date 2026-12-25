@@ -227,3 +227,4 @@ A full `ios_thumbnails.py` run rebuilds the folder from pictograms only, so run 
 
 The other 795 moves keep the pictogram `<slug>.png`. Its muscle is a grey fill, and `scripts/ios_pictogram_muscles.py`
 (offline, free) cuts that fill out as `<slug>.muscle.png`, so every move shows its muscle in the theme's colour.
+Where a picture has equipment in the same grey, `scripts/ios_pictogram_equipment.json` boxes it out.

@@ -1,0 +1,23 @@
+{
+  "cable-hip-adduction": [[62, 152, 71, 160]],
+  "cable-lying-triceps-extension": [[153, 105, 161, 153]],
+  "cable-shrugs": [[134, 148, 144, 160]],
+  "crucifix": [[16, 44, 24, 63]],
+  "dumbbell-bench-press-with-neutral-grip": [[131, 36, 140, 49]],
+  "external-rotation-with-band": [[34, 72, 78, 81]],
+  "internal-rotation-with-band": [[70, 74, 102, 85]],
+  "knee-hip-raise-on-parallel-bars": [[64, 53, 75, 63]],
+  "lying-rear-delt-raise": [[11, 69, 19, 83]],
+  "monster-walk": [[70, 118, 91, 127], [92, 111, 116, 127], [62, 155, 124, 167]],
+  "overhead-cable-curl": [[19, 28, 27, 112], [164, 28, 172, 112]],
+  "overhead-slam": [[89, 27, 97, 41]],
+  "palms-down-dumbbell-wrist-curl-over-a-bench": [[17, 95, 53, 122], [108, 99, 160, 121]],
+  "palms-down-wrist-curl-over-a-bench": [[127, 94, 139, 115], [72, 106, 120, 117], [56, 95, 74, 104], [94, 94, 108, 104]],
+  "sled-reverse-flye": [[148, 131, 164, 143]],
+  "speed-band-overhead-triceps": [[76, 88, 87, 120]],
+  "squats-with-bands": [[116, 121, 125, 139]],
+  "standing-cable-chest-press": [[104, 73, 139, 83], [20, 103, 34, 135]],
+  "svend-press": [[133, 43, 141, 60]],
+  "upright-row-with-bands": [[96, 155, 105, 169]],
+  "weighted-squat": [[88, 86, 103, 132]]
+}
