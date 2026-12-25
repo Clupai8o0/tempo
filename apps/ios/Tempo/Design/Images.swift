@@ -39,58 +39,87 @@ struct Art: View {
     }
 }
 
+/// A move's picture as tintable masks: the person, and the equipment when it is a separate colour.
+struct MovePicture: Sendable {
+    let figure: UIImage
+    let kit: UIImage?
+    /// Drawn as a realistic one-colour person. The older pictograms are one mask in the ink colour.
+    let isSolid: Bool
+}
+
 /// Decoded move pictures. They are tiny alpha masks, so the whole catalogue fits in a few megabytes.
 @MainActor
 final class ThumbStore {
     static let shared = ThumbStore()
-    private let cache = NSCache<NSString, UIImage>()
+    private final class Entry {
+        let picture: MovePicture
+
+        init(_ picture: MovePicture) {
+            self.picture = picture
+        }
+    }
+
+    private let cache = NSCache<NSString, Entry>()
     private let folder = Bundle.main.url(forResource: "thumbs", withExtension: nil)
 
     init() {
         cache.countLimit = 400
     }
 
-    func cached(_ slug: String) -> UIImage? {
-        cache.object(forKey: slug as NSString)
+    func cached(_ slug: String) -> MovePicture? {
+        cache.object(forKey: slug as NSString)?.picture
     }
 
     /// Reads and decodes off the main thread, then keeps the result.
-    func load(_ slug: String) async -> UIImage? {
+    func load(_ slug: String) async -> MovePicture? {
         if let hit = cached(slug) {
             return hit
         }
-        guard let url = folder?.appending(path: "\(slug).png") else {
+        guard let folder else {
             return nil
         }
-        let image = await Task.detached(priority: .userInitiated) { () -> UIImage? in
-            let options = [kCGImageSourceShouldCacheImmediately: true] as CFDictionary
-            guard let source = CGImageSourceCreateWithURL(url as CFURL, nil),
-                  let decoded = CGImageSourceCreateImageAtIndex(source, 0, options) else {
-                return nil
+        let picture = await Task.detached(priority: .userInitiated) { () -> MovePicture? in
+            if let figure = Self.mask(folder.appending(path: "\(slug).solid.png")) {
+                return MovePicture(figure: figure, kit: Self.mask(folder.appending(path: "\(slug).kit.png")), isSolid: true)
             }
-            return UIImage(cgImage: decoded).withRenderingMode(.alwaysTemplate)
+            return Self.mask(folder.appending(path: "\(slug).png")).map { MovePicture(figure: $0, kit: nil, isSolid: false) }
         }.value
-        if let image {
-            cache.setObject(image, forKey: slug as NSString)
+        if let picture {
+            cache.setObject(Entry(picture), forKey: slug as NSString)
         }
-        return image
+        return picture
+    }
+
+    private nonisolated static func mask(_ url: URL) -> UIImage? {
+        let options = [kCGImageSourceShouldCacheImmediately: true] as CFDictionary
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil),
+              let decoded = CGImageSourceCreateImageAtIndex(source, 0, options) else {
+            return nil
+        }
+        return UIImage(cgImage: decoded).withRenderingMode(.alwaysTemplate)
     }
 }
 
-/// A move's pictogram. Shows a dumbbell for moves without one, such as a person's own.
+/// A move's picture. Shows a dumbbell for moves without one, such as a person's own.
 struct Thumb: View {
     let slug: String
     @Environment(\.palette) private var palette
-    @State private var image: UIImage?
+    @State private var picture: MovePicture?
     @State private var missing = false
 
     var body: some View {
         ZStack {
-            if let shown = image ?? ThumbStore.shared.cached(slug) {
-                Image(uiImage: shown)
+            if let shown = picture ?? ThumbStore.shared.cached(slug) {
+                if let kit = shown.kit {
+                    Image(uiImage: kit)
+                        .resizable()
+                        .scaledToFit()
+                        .foregroundStyle(palette.muted)
+                }
+                Image(uiImage: shown.figure)
                     .resizable()
                     .scaledToFit()
-                    .foregroundStyle(palette.ink)
+                    .foregroundStyle(shown.isSolid ? palette.accent : palette.ink)
             } else if missing {
                 Icon("dumbbell", size: 22)
                     .foregroundStyle(palette.muted)
@@ -98,8 +127,8 @@ struct Thumb: View {
         }
         .accessibilityHidden(true)
         .task(id: slug) {
-            image = await ThumbStore.shared.load(slug)
-            missing = image == nil
+            picture = await ThumbStore.shared.load(slug)
+            missing = picture == nil
         }
     }
 }

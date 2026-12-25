@@ -208,3 +208,16 @@ uv run --project scripts python scripts/ios_thumbnails.py --source gpt --thumbs-
 uv run --project scripts --with pytest pytest scripts/test_ios_thumbnails.py -q
 ```
 A full run resumes: masters that exist are skipped, failures are listed and a rerun retries them.
+
+### One-colour pictures (D46)
+The 78 staples have a realistic figure instead of the pictogram: `v1/thumbs/<slug>.solid.png` is the person (tinted
+with the theme's accent) and `<slug>.kit.png` the equipment (muted colour). They replace `<slug>.png`.
+
+| | |
+|---|---|
+| Script | `scripts/ios_solid_pictures.py` (offline only, `--draw`, `--redo a,b`, `--install`) |
+| Poses | `scripts/ios_solid_poses.json`, one written pose and camera view per move. Add a line to give a move the new look |
+| Cost | about $0.011 a picture |
+| Page | `packages/catalog/tools/solid_page.py` builds `docs/previews/exercise-solid.html` |
+
+A full `ios_thumbnails.py` run rebuilds the folder from pictograms only, so run `--install` again after it.
