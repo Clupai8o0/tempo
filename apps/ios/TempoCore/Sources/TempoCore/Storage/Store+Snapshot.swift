@@ -7,13 +7,18 @@ extension Store {
         let catalogue = catalogue
         return try await read { db in
             let today = LocalDay(now, in: zone)
+            let person = try Self.person(db)
+            let sessions = try Self.sessionRows(db)
+            let food = try Self.foodSnapshot(db, now: now, zone: zone)
             return Snapshot(
-                person: try Self.person(db), weekGoal: try Self.weekGoal(db), plans: try Self.plans(db),
+                person: person, weekGoal: try Self.weekGoal(db), plans: try Self.plans(db),
                 week: try Self.week(db), customMoves: try Self.customMoves(db), retiredMoves: try Self.retiredMoves(db),
                 prefs: try Self.prefs(db), day: try Self.dayFlag(db, today: today), hurt: try Self.hurt(db, today: today),
-                breakUntil: try Self.breakUntil(db), sessions: try Self.sessionRows(db), lifts: try Self.lifts(db),
-                milestones: try Self.milestones(db), open: try Self.openWorkout(db),
-                progress: try Self.progress(db, today: today, catalogue), food: try Self.foodSnapshot(db, now: now, zone: zone)
+                breakUntil: try Self.breakUntil(db), sessions: sessions, lifts: try Self.lifts(db),
+                milestones: try Self.milestones(db),
+                medals: try Self.medals(db, person: person, sessions: sessions, food: food, today: today),
+                open: try Self.openWorkout(db),
+                progress: try Self.progress(db, today: today, catalogue), food: food
             )
         }
     }
