@@ -60,7 +60,8 @@ MUSCLE_PROMPT = (
     "Exactly the same picture as the reference: same pose, outline, size, position, equipment, colours, "
     "background and thin cream gap lines. Change one thing only: colour the working muscle, {muscle}, as one "
     "flat solid pure blue #2456FF area on the body. It has the true anatomical shape of that muscle, as in an "
-    "anatomy chart, large enough to see at a glance, with crisp smooth edges, drawn over the clothing as if the "
+    "anatomy chart, large enough to see at a glance and never a thin strip: about half as wide as the body part it "
+    "lies on, or wider. It has crisp smooth edges and is drawn over the clothing as if the "
     "clothing were not there, fully inside the body outline. Everything else on the person stays one flat coral "
     "#F4604C. No other blue, no shading, no gradients, no outlines, no text."
 )

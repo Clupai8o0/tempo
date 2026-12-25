@@ -59,19 +59,15 @@ def test_a_bad_muscle_copy_is_refused(painted, why):
         masks(picture(True), painted)
 
 
-def test_every_staple_has_a_solid_picture_and_every_move_has_one_picture():
+def test_every_move_has_one_picture_and_a_way_to_draw_it():
     manifest = json.loads((THUMBS / "manifest.json").read_text())
-    poses = json.loads(POSES.read_text())
-    assert (
-        {m["slug"] for m in load_moves() if m["staple"]}
-        == set(poses)
-        == set(json.loads(MUSCLES.read_text()))
-    )
-    for move in load_moves():
-        slug = move["slug"]
+    moves = {m["slug"]: m for m in load_moves()}
+    assert set(moves) == set(json.loads(POSES.read_text())) == set(json.loads(MUSCLES.read_text()))
+    for slug, move in moves.items():
+        done = (THUMBS / f"{slug}.solid.png").exists()
         assert (THUMBS / f"{slug}.muscle.png").exists(), slug
-        assert (THUMBS / f"{slug}.solid.png").exists() == (slug in poses)
-        assert (THUMBS / f"{slug}.png").exists() == (slug not in poses)
+        assert (THUMBS / f"{slug}.png").exists() != done, slug
+        assert done or not move["staple"], slug
     assert {p.stem for p in THUMBS.glob("*.png")} == set(manifest["files"])
     assert manifest["count"] == len(manifest["files"])
     assert manifest["total_bytes"] <= manifest["budget_bytes"]
