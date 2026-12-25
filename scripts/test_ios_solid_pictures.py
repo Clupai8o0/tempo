@@ -62,8 +62,12 @@ def test_a_bad_muscle_copy_is_refused(painted, why):
 def test_every_staple_has_a_solid_picture_and_every_move_has_one_picture():
     manifest = json.loads((THUMBS / "manifest.json").read_text())
     poses = json.loads(POSES.read_text())
-    assert {m["slug"] for m in load_moves() if m["staple"]} == set(poses) == set(json.loads(MUSCLES.read_text()))
-    assert {p.name.removesuffix(".muscle.png") for p in THUMBS.glob("*.muscle.png")} <= set(poses)
+    assert (
+        {m["slug"] for m in load_moves() if m["staple"]}
+        == set(poses)
+        == set(json.loads(MUSCLES.read_text()))
+    )
+    assert {p.name.removesuffix(".muscle.png") for p in THUMBS.glob("*.muscle.png")} == set(poses)
     for move in load_moves():
         slug = move["slug"]
         assert (THUMBS / f"{slug}.solid.png").exists() == (slug in poses)
@@ -95,3 +99,53 @@ def test_a_failed_install_changes_nothing(tmp_path, monkeypatch, fault):
     assert (thumbs / "a.png").read_bytes() == b"old"
     assert sorted(p.name for p in thumbs.iterdir()) == ["a.png", "manifest.json"]
     assert json.loads((thumbs / "manifest.json").read_text()) == manifest
+
+
+@pytest.fixture
+def studio(tmp_path, monkeypatch):
+    """Two moves and no real drawing: returns what would have been paid for."""
+    slugs = [m["slug"] for m in load_moves()][:2]
+    paid = []
+
+    def draw(slug, prompt, folder, ref=None):
+        paid.append((folder.name, slug))
+        return f"{slug}: refused" if folder.name == "solid" and slug == slugs[0] else None
+
+    for name in ("SOLID", "BLUE"):
+        folder = tmp_path / name.lower()
+        folder.mkdir()
+        monkeypatch.setattr(solid, name, folder)
+    for name in ("POSES", "MUSCLES"):
+        file = tmp_path / f"{name}.json"
+        file.write_text(json.dumps(dict.fromkeys(slugs, "x")))
+        monkeypatch.setattr(solid, name, file)
+    monkeypatch.setattr(solid, "draw", draw)
+
+    def run(*args):
+        monkeypatch.setattr("sys.argv", ["x", *args])
+        return solid.main()
+
+    return slugs, paid, run
+
+
+def test_no_muscle_is_paid_for_when_its_person_failed(studio):
+    slugs, paid, run = studio
+    for slug in slugs:
+        (solid.SOLID / f"{slug}.png").touch()
+    assert run("--draw", "--muscles", "--redo", ",".join(slugs)) == 1
+    assert sorted(paid) == sorted([("solid", slugs[0]), ("solid", slugs[1]), ("blue", slugs[1])])
+
+
+def test_no_muscle_is_paid_for_without_a_person(studio):
+    slugs, paid, run = studio
+    (solid.SOLID / f"{slugs[1]}.png").touch()
+    run("--muscles")
+    assert paid == [("blue", slugs[1])]
+
+
+def test_a_move_without_a_named_muscle_stops_before_paying(studio):
+    slugs, paid, run = studio
+    solid.MUSCLES.write_text(json.dumps({slugs[0]: "x"}))
+    with pytest.raises(SystemExit):
+        run("--muscles")
+    assert paid == []

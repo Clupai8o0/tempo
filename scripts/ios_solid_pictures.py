@@ -36,7 +36,9 @@ STYLE = "ios-6-solid"
 PX = 192
 MARGIN = 0.06
 KIT_MIN = 0.002  # less equipment than this share of the picture is noise
-SAME_OUTLINE = 0.93  # the muscle copy has to be the same drawing, or the muscle lands beside the body
+SAME_OUTLINE = (
+    0.93  # the muscle copy has to be the same drawing, or the muscle lands beside the body
+)
 MUSCLE_MIN = 0.01  # of the person; less than this cannot be seen in a list
 
 PROMPT = (
@@ -147,7 +149,9 @@ def install(slugs: list[str]) -> int:
     for slug in slugs:
         painted = BLUE / f"{slug}.png"
         try:
-            made = masks(Image.open(SOLID / f"{slug}.png"), Image.open(painted) if painted.exists() else None)
+            made = masks(
+                Image.open(SOLID / f"{slug}.png"), Image.open(painted) if painted.exists() else None
+            )
         except ValueError as fault:
             raise ValueError(f"{slug}: {fault}") from fault
         names = (slug, f"{slug}.solid", f"{slug}.kit", f"{slug}.muscle")
@@ -163,7 +167,9 @@ def install(slugs: list[str]) -> int:
     manifest["count"] = len(files)
     manifest["total_bytes"] = sum(f["bytes"] for f in files.values())
     if manifest["total_bytes"] > manifest["budget_bytes"]:
-        print(f"over budget at {manifest['total_bytes'] // 1024} KB, nothing changed", file=sys.stderr)
+        print(
+            f"over budget at {manifest['total_bytes'] // 1024} KB, nothing changed", file=sys.stderr
+        )
         return 1
     for name, data in fresh.items():
         (THUMBS / f"{name}.png").write_bytes(data)
@@ -188,21 +194,34 @@ def main() -> int:
     redo = {s for s in args.redo.split(",") if s}
     if redo - set(poses):
         parser.error(f"no pose for: {', '.join(sorted(redo - set(poses)))}")
-    problems = []
+    where = json.loads(MUSCLES.read_text())
+    if args.muscles and set(poses) - set(where):
+        parser.error(f"no muscle for: {', '.join(sorted(set(poses) - set(where)))}")
+    problems: dict[str, str] = {}
 
-    def batch(folder: Path, price: float, one: Callable[[str], str | None]) -> None:
-        todo = [s for s in poses if s in redo or not (redo or (folder / f"{s}.png").exists())]
+    def batch(
+        slugs: list[str], folder: Path, price: float, one: Callable[[str], str | None]
+    ) -> None:
+        todo = [s for s in slugs if s in redo or not (redo or (folder / f"{s}.png").exists())]
         print(f"drawing {len(todo)}, about ${len(todo) * price:.2f}")
         with ThreadPoolExecutor(8) as pool:
-            problems.extend(p for p in pool.map(one, todo) if p)
+            problems.update((s, p) for s, p in zip(todo, pool.map(one, todo), strict=True) if p)
 
     if args.draw:
-        batch(SOLID, 0.0115, lambda s: draw(s, PROMPT.format(pose=poses[s]), SOLID))
+        batch(list(poses), SOLID, 0.0115, lambda s: draw(s, PROMPT.format(pose=poses[s]), SOLID))
     if args.muscles:
-        where = json.loads(MUSCLES.read_text())
-        batch(BLUE, 0.0415, lambda s: draw(s, MUSCLE_PROMPT.format(muscle=where[s]), BLUE, SOLID / f"{s}.png"))
+        # Never pay to paint a drawing that is missing or about to be replaced.
+        ready = [s for s in poses if s not in problems and (SOLID / f"{s}.png").exists()]
+        if skipped := sorted((redo or set(poses)) - set(ready)):
+            print(f"no muscle drawn, the person is missing: {', '.join(skipped)}", file=sys.stderr)
+        batch(
+            ready,
+            BLUE,
+            0.0415,
+            lambda s: draw(s, MUSCLE_PROMPT.format(muscle=where[s]), BLUE, SOLID / f"{s}.png"),
+        )
     if problems:
-        print("\n".join(problems), file=sys.stderr)
+        print("\n".join(problems.values()), file=sys.stderr)
     if args.install:
         return install([s for s in poses if (SOLID / f"{s}.png").exists()]) or bool(problems)
     return 1 if problems else 0
