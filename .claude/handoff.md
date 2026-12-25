@@ -18,9 +18,14 @@ migrated or uploaded.
   Neon pass on `b1d1cbe` found nothing. Codex was out, so its review is still owed (below).
 
 ## Left, in order
-1. Owner picks look A, B or C for the exercise pictures, or none. Then redo the 78 staples first (about $5 to $7), look
-   at them together, then the rest (about $51 to $79 in total, several days at the $20 daily limit). A colour picture
-   replaces the tinted mask: `Design/Images.swift` (`ThumbStore`, `Thumb`) and `scripts/ios_thumbnails.py`.
+1. Exercise pictures: the owner picked the solid colour drawing with the whole person in one colour (25 Dec). 8 samples:
+   `docs/previews/exercise-solid.html`. Waiting on their OK, and on "follows the theme" or "same colours everywhere".
+   Then the 78 staples (about $1), look at them together, then the rest (about $10 in total, plus redos).
+   - How: GPT Image 2, `--quality low`, no reference picture, about $0.011 each. The four from the first round used a
+     reference at medium ($0.089), which is not needed. The prompt is under "Picture prompt" below.
+   - App: each picture splits into two masks, person and equipment (`split` in `packages/catalog/tools/solid_page.py`).
+     `Thumb` in `Design/Images.swift` tints one mask today, so it needs a second, and `scripts/ios_thumbnails.py` a new style.
+   - The working muscle is no longer marked in the picture. The old pictograms had it as a lighter fill.
 2. Codex review, owed on the whole branch. Main login is back about 27 Dec 11:00; `codex-plus` refuses the GPT-6 models.
    Review by folder with inline packets, not the whole diff in one go. D46 work alone: `--base 7ebc0ca`.
 3. Owner: two test iPhones, the app icon (a plain "T" now), the App Store record, the privacy page.
@@ -28,6 +33,9 @@ migrated or uploaded.
 5. Merge to `main`. A push to `main` deploys web and api, so read the `tempo-ship` skill first. Migration
    `0009_ai_calls` runs on production before the push. Photo reads also need `ANTHROPIC_API_KEY` there.
 6. Then phase 11 (sign-in and sync). It turns photo reads on, and needs a human security sign-off.
+
+## Picture prompt
+> Flat two-colour illustration of one adult athlete, MOVE AND CAMERA VIEW. The ENTIRE person is one single flat solid colour: coral red #F4604C. Head, hair, face, neck, arms, hands, t-shirt, knee-length shorts, legs and shoes are all exactly the same coral, like a cut paper figure traced from a photograph. No skin tone, no separate clothing colours, no facial features, no shading, no gradients, no texture, no outlines. Realistic adult body proportions, natural outline, short hair, hands and shoes readable from the shape alone. Two arms, two legs. Only where one body part overlaps another, separate them with a thin clean gap line in the background colour, as few lines as possible. All equipment is one flat dark charcoal #3A3F44. Background is one perfectly flat cream #FDF1E1, no shadow, no floor, no text. Whole body and all equipment in frame, centred, with even space around.
 
 ## Open risks
 - Never tried against the live Claude API: the meal and scale reads are tested with a stand-in client only.
