@@ -112,7 +112,7 @@ final class PictureBook {
                 era = max(era, started)
             }
             let result = Result {
-                guard started >= era else {
+                guard closing || started >= era else {
                     throw Closed()
                 }
                 return try work(folder)
@@ -132,7 +132,7 @@ extension AppModel {
 
     /// False when the phone could not keep it, so the sheet can stay open.
     func addPicture(_ jpeg: Data, day: LocalDay, pose: PhotoPose) async -> Bool {
-        guard let store else {
+        guard let store, app.person != nil else {
             return false
         }
         let photo = ProgressPhoto(id: store.newId(now: Date()), day: day, pose: pose)
@@ -156,22 +156,27 @@ extension AppModel {
     }
 
     func movePicture(_ photo: ProgressPhoto, day: LocalDay, pose: PhotoPose) {
+        let era = pictures.era
         Task {
             do {
                 try await pictures.change(photo, day: day, pose: pose)
             } catch {
+                // Deleted along with everything else: nothing to say about it.
+                guard era == pictures.era else {
+                    return
+                }
                 show(Toast(icon: "x", title: "That did not save", note: "The picture is still where it was."))
             }
         }
     }
 
     func deletePicture(_ photo: ProgressPhoto) {
+        let era = pictures.era
         Task { [weak self] in
             guard let self else {
                 return
             }
             do {
-                let era = pictures.era
                 guard let gone = try await pictures.delete(photo), era == pictures.era else {
                     return
                 }
@@ -183,11 +188,17 @@ extension AppModel {
                         do {
                             try await self?.pictures.keep(jpeg, as: gone.photo, era: era)
                         } catch {
+                            guard era == self?.pictures.era else {
+                                return
+                            }
                             self?.show(Toast(icon: "x", title: "The picture could not be put back"))
                         }
                     }
                 }
             } catch {
+                guard era == pictures.era else {
+                    return
+                }
                 show(Toast(icon: "x", title: "That did not work", note: "The picture is still there. Try again."))
             }
         }

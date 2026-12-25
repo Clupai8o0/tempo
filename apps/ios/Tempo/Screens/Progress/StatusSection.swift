@@ -97,6 +97,7 @@ private struct StatusRow: View {
                     }
                 }
                 .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 RowChevron()
             }
             .frame(minHeight: 60)
