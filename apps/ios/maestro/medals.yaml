@@ -31,6 +31,9 @@ appId: com.clupai.tempo
     direction: DOWN
 - tapOn: { id: "finish" }
 - tapOn: { id: "finish-now" }
-- assertVisible: { id: "summary-done" }
-- takeScreenshot: 84-summary
 - assertVisible: "Medal: .*"
+- takeScreenshot: 84-summary
+- scrollUntilVisible:
+    element: { id: "summary-done" }
+    direction: DOWN
+- tapOn: { id: "summary-done" }
