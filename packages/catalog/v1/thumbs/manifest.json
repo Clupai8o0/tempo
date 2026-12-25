@@ -3,8 +3,8 @@
  "source": "gpt",
  "px": 192,
  "muscle_alpha": 0.42,
- "count": 950,
- "total_bytes": 2685759,
+ "count": 1020,
+ "total_bytes": 2723822,
  "budget_bytes": 6291456,
  "files": {
   "3-4-sit-up": {
@@ -22,6 +22,11 @@
   "ab-roller.kit": {
    "bytes": 503,
    "sha256": "aa6c3735d4e628b32975cb0271d40ea56e06b0e976a8d0854ee6202dd3a32d40",
+   "style": "ios-6-solid"
+  },
+  "ab-roller.muscle": {
+   "bytes": 434,
+   "sha256": "b1970c654bf7cfe596534b0c30702dda45ce981877a90164c1fdba237a0eb5f0",
    "style": "ios-6-solid"
   },
   "ab-roller.solid": {
@@ -90,6 +95,11 @@
    "sha256": "a8ae33da0fc61310d1a03e8c1e1242ed2fc97eb0aa8d4fc9ac455379a60b60e3",
    "style": "ios-6-solid"
   },
+  "alternating-kettlebell-row.muscle": {
+   "bytes": 479,
+   "sha256": "25207fa4798fa04131347045eea657b5ed0c2a1dec3ba3e82337330ef49786f4",
+   "style": "ios-6-solid"
+  },
   "alternating-kettlebell-row.solid": {
    "bytes": 3394,
    "sha256": "4e408837a42735807befab5bc7bb4a142a36ac49f83ba78c954b7d44cc73c2da",
@@ -122,6 +132,11 @@
   "arnold-dumbbell-press.kit": {
    "bytes": 2148,
    "sha256": "6bbbdf2fa90391c4a0007a336886f41f93e95fa2192eb35183bfdc66f4fefe1b",
+   "style": "ios-6-solid"
+  },
+  "arnold-dumbbell-press.muscle": {
+   "bytes": 482,
+   "sha256": "5c33d43605d6ab40354e9b9652da2c45190dfe1861dff25efc2b85185eece8e3",
    "style": "ios-6-solid"
   },
   "arnold-dumbbell-press.solid": {
@@ -170,6 +185,11 @@
    "sha256": "d2d6b06aecdafe5fafea9a78ae5e8157ca1385d91177ade3c83f419f1a39dd4f",
    "style": "ios-6-solid"
   },
+  "band-assisted-pull-up.muscle": {
+   "bytes": 482,
+   "sha256": "7864ef9523be92b50ec56a4ec3692e36a779e402ee29cd4c0ef786bf1c8385ca",
+   "style": "ios-6-solid"
+  },
   "band-assisted-pull-up.solid": {
    "bytes": 2190,
    "sha256": "af3596984a1fe03c8a721eb8e8ade919da1a9416d71839f0d98a625618589ac7",
@@ -184,6 +204,11 @@
    "sha256": "fdd491eeeb94b0f4061f5bbba762e429e05c6f2fc1c55ebe6308352560dfb61a",
    "style": "ios-6-solid"
   },
+  "band-good-morning.muscle": {
+   "bytes": 659,
+   "sha256": "ba670e9c5d85297b1b6acbd8bbca4539ef42a75ca92aeed95986c4f0e2afeb89",
+   "style": "ios-6-solid"
+  },
   "band-good-morning.solid": {
    "bytes": 2656,
    "sha256": "1dc6d8ea21217435bd9ab520008d841b4a99201b9e85750937e94903dca7fa7f",
@@ -196,6 +221,11 @@
   "band-pull-apart.kit": {
    "bytes": 256,
    "sha256": "2e24bfe7b2e92caf2dbc8a96af599001a4e0d2e3c13d62b40a9044ce677d2efc",
+   "style": "ios-6-solid"
+  },
+  "band-pull-apart.muscle": {
+   "bytes": 406,
+   "sha256": "60de7cea8dbb247726e76c4fc04a6e20780873995e40f59a73a6b1c97c5ea22d",
    "style": "ios-6-solid"
   },
   "band-pull-apart.solid": {
@@ -254,6 +284,11 @@
    "sha256": "6c379bc47faa5c6ac810ccb3874d176f2dc702050ecd18fe92f4dc75fe0ad377",
    "style": "ios-6-solid"
   },
+  "barbell-deadlift.muscle": {
+   "bytes": 392,
+   "sha256": "47bd068fe335b8eec13b80d0a2c694046c6f09f48d2fe03d0119f52f400803f1",
+   "style": "ios-6-solid"
+  },
   "barbell-deadlift.solid": {
    "bytes": 2699,
    "sha256": "e52edad5f9e0acc7283f2c104b6e4dfa9d8753260040837a2ad81cdc4ec79a1f",
@@ -279,6 +314,11 @@
    "sha256": "b1876196046cd041fd6962ce89bf3f1afbf3ca75cd8fd5cb135a1676959ccf41",
    "style": "ios-6-solid"
   },
+  "barbell-glute-bridge.muscle": {
+   "bytes": 383,
+   "sha256": "87e24dc056274966461ce5d56ea63cc484cab3b692d2ec290215bdc80d5eb0b0",
+   "style": "ios-6-solid"
+  },
   "barbell-glute-bridge.solid": {
    "bytes": 2065,
    "sha256": "554dd8e453a544e8847d3ea57aad5d3c6e332ec1fd2a788fe734473f4f675b97",
@@ -297,6 +337,11 @@
    "sha256": "c683231510414c6c99add39a3225e1fcef3dce0d6777ddb313cc8958d19f46e9",
    "style": "ios-6-solid"
   },
+  "barbell-hip-thrust.muscle": {
+   "bytes": 446,
+   "sha256": "a9911adecad40ed3d1b99e1ddcbcae65c7565856f88f556b9c1eed0f11f96491",
+   "style": "ios-6-solid"
+  },
   "barbell-hip-thrust.solid": {
    "bytes": 2609,
    "sha256": "e93c8b1c8e1d7b4cee12464492ca421304c6417527eb3d38ee88c19eb5b9de16",
@@ -313,6 +358,11 @@
   "barbell-lunge.kit": {
    "bytes": 1059,
    "sha256": "86f7ee422b24d37ef92ed201793f9ec7051c3576f0193676ffeb0faaba30d3bb",
+   "style": "ios-6-solid"
+  },
+  "barbell-lunge.muscle": {
+   "bytes": 870,
+   "sha256": "cb7bb1b1c15e67d8bbb5e12e155da1b4f8dd1e0eaf8de0dd72721b5b438dad07",
    "style": "ios-6-solid"
   },
   "barbell-lunge.solid": {
@@ -343,6 +393,11 @@
   "barbell-shrug.kit": {
    "bytes": 861,
    "sha256": "cc9c0aeb91e69b804edddef7a6acb9182243fa5291eb7fd2a71fefaa8041fc8c",
+   "style": "ios-6-solid"
+  },
+  "barbell-shrug.muscle": {
+   "bytes": 553,
+   "sha256": "68084c81ec9130f5c1d181f28d07f7574298258965f649d3c478174f395f28e0",
    "style": "ios-6-solid"
   },
   "barbell-shrug.solid": {
@@ -391,6 +446,11 @@
    "sha256": "3018e46ce53974c32dbd29f0f35cf1ef44d82fcb021ccf7abe9b4f86090a27da",
    "style": "ios-6-solid"
   },
+  "bench-dips.muscle": {
+   "bytes": 371,
+   "sha256": "9069e9175c57256692f3394e71968366e6f04ffb0e696c692b1ff2b4ac2aae0e",
+   "style": "ios-6-solid"
+  },
   "bench-dips.solid": {
    "bytes": 1841,
    "sha256": "9f7e592143d349c1be79751ec1c1552be5f67c8148fd3e81fbd50d00a6a46ac0",
@@ -433,6 +493,11 @@
    "sha256": "bb98c37441c794da3a4f3bf6600929e0c0be9d36cff6bab9ef3640e439fd642f",
    "style": "ios-6-solid"
   },
+  "bent-over-barbell-row.muscle": {
+   "bytes": 478,
+   "sha256": "99fe10a4b2219516f0ee7c87786823af5e4799e0438023679cc523e6cc9ad71e",
+   "style": "ios-6-solid"
+  },
   "bent-over-barbell-row.solid": {
    "bytes": 2924,
    "sha256": "241f01dec7814a5a96ad84daff10cf009238d50bf3d515d82410a86002cbed22",
@@ -461,6 +526,11 @@
   "bent-over-two-dumbbell-row.kit": {
    "bytes": 745,
    "sha256": "cd950f7438fac5151919e0449ee65384c489c1501ceccada79dc2605452ace8f",
+   "style": "ios-6-solid"
+  },
+  "bent-over-two-dumbbell-row.muscle": {
+   "bytes": 484,
+   "sha256": "802148beb823cd3d7c73ec5906b6b3df6d3ff8dc72b97f1b2d46f42b8aa524d8",
    "style": "ios-6-solid"
   },
   "bent-over-two-dumbbell-row.solid": {
@@ -500,9 +570,19 @@
    "bytes": 3333,
    "sha256": "ca21f460d0b7b41e2cec4f8326438854f8f20e96eaea65953bc820bb7af402be"
   },
+  "bodyweight-squat.muscle": {
+   "bytes": 512,
+   "sha256": "8a6416b3136de156cd6e4e4c416c7284d98f39efe8371f09e4dbe4697df9b055",
+   "style": "ios-6-solid"
+  },
   "bodyweight-squat.solid": {
    "bytes": 2516,
    "sha256": "8ed8226bfcc2f31d12db8f39545ff0e5e18db9e0a1d434bf7010f43864c19d8a",
+   "style": "ios-6-solid"
+  },
+  "bodyweight-walking-lunge.muscle": {
+   "bytes": 467,
+   "sha256": "91a76e0287209cef991c0085ba9117945535c90506264465c700acfafa618803",
    "style": "ios-6-solid"
   },
   "bodyweight-walking-lunge.solid": {
@@ -555,6 +635,11 @@
    "sha256": "13811d30b43cc80b5e13eeb98e570a2427425c44d803525b0d60c2e72fc0ec9f",
    "style": "ios-6-solid"
   },
+  "butt-lift-bridge.muscle": {
+   "bytes": 404,
+   "sha256": "c162569ddaf9477aa99f1bb91edbe03cf043779b0f2bbe9e7ed89ba45939ef12",
+   "style": "ios-6-solid"
+  },
   "butt-lift-bridge.solid": {
    "bytes": 1818,
    "sha256": "e59875e4be47a91244b2bfb6ba6aaa388cade31c82af5839029051a5d5d0a661",
@@ -567,6 +652,11 @@
   "butterfly.kit": {
    "bytes": 3642,
    "sha256": "48dab974add15e352641f7335aa86390553651762f37f849d38f91acecce6646",
+   "style": "ios-6-solid"
+  },
+  "butterfly.muscle": {
+   "bytes": 427,
+   "sha256": "75605a05b7067a151d33c25da1341955a05cac5d1a0e5933e2b9887e4b441391",
    "style": "ios-6-solid"
   },
   "butterfly.solid": {
@@ -583,6 +673,11 @@
    "sha256": "1a10e480dfea38b30dba199b67911c395ca9db0b586d193789f7e05e5498d88a",
    "style": "ios-6-solid"
   },
+  "cable-crossover.muscle": {
+   "bytes": 496,
+   "sha256": "5ffd1e69e73a65932ffe91435aa027ccc1c9102d6ce50dba1bcd50fef8a87562",
+   "style": "ios-6-solid"
+  },
   "cable-crossover.solid": {
    "bytes": 2232,
    "sha256": "2735e3792f21006e14a9a3ca192ee637820d06f5dab8d802f3b274e532ca34c6",
@@ -591,6 +686,11 @@
   "cable-crunch.kit": {
    "bytes": 1809,
    "sha256": "e1da09f853f0f68fcf10bc84bfdc89472e222024c29e6c5f72319927d11f8362",
+   "style": "ios-6-solid"
+  },
+  "cable-crunch.muscle": {
+   "bytes": 380,
+   "sha256": "e47e6021e04c41b19220c82531d6c6987054221b7ad6ee693789f723dd1f5706",
    "style": "ios-6-solid"
   },
   "cable-crunch.solid": {
@@ -703,6 +803,11 @@
    "sha256": "70d1b3968145b30f6f3ee07330b9d5e934fbd7af44d803556be1f743195ec9cf",
    "style": "ios-6-solid"
   },
+  "calf-raises-with-bands.muscle": {
+   "bytes": 697,
+   "sha256": "b28d66bfb8f4784905b3b541d062b4095acdae7ea35c8c4c130c70b7060a86f4",
+   "style": "ios-6-solid"
+  },
   "calf-raises-with-bands.solid": {
    "bytes": 2362,
    "sha256": "dfb409a08163e7b539487bf9aba2835e761948e404129a4b970a0c81ae8f98cf",
@@ -801,6 +906,11 @@
    "sha256": "6dde4b81c746a8a7b7a0d37658b43b00e36fa7fccb312bfe57427526b0d9fcbd",
    "style": "ios-6-solid"
   },
+  "chin-up.muscle": {
+   "bytes": 585,
+   "sha256": "5f4310b1be5c5cd3bc580a2a86dbe59df149b3600665fd8ea82228d2584126c5",
+   "style": "ios-6-solid"
+  },
   "chin-up.solid": {
    "bytes": 2120,
    "sha256": "ce40fd21b7d578805682f83d391efb591431ee614caa5404aa5fb59bc77de8fb",
@@ -865,6 +975,11 @@
   "close-grip-front-lat-pulldown.kit": {
    "bytes": 2154,
    "sha256": "d3b18b7c5f4cc472ebde440f951aae549fb8e47d795c3af14e4123863bf79ac3",
+   "style": "ios-6-solid"
+  },
+  "close-grip-front-lat-pulldown.muscle": {
+   "bytes": 530,
+   "sha256": "ade94ec8fb6c5bd5e8610a8bbb3845114e68a64488f64ce82d193733fa130498",
    "style": "ios-6-solid"
   },
   "close-grip-front-lat-pulldown.solid": {
@@ -937,6 +1052,11 @@
   "dancer-s-stretch": {
    "bytes": 2687,
    "sha256": "7fb60ca21d466807335343490cd0088007764490c873dd8dc0f684e439ecf65f"
+  },
+  "dead-bug.muscle": {
+   "bytes": 453,
+   "sha256": "d55abf1db9bf77d7185ef1afc4483ca0abce4998409f0f07a873cb022da3bdc8",
+   "style": "ios-6-solid"
   },
   "dead-bug.solid": {
    "bytes": 1783,
@@ -1012,6 +1132,11 @@
    "sha256": "29b1844cde405be07a14f38d4765ece649f41464407e0eb2456d28ccd1b901f8",
    "style": "ios-6-solid"
   },
+  "dips-chest-version.muscle": {
+   "bytes": 486,
+   "sha256": "9ea747d974e7d6b4b2a0e4030c3c83e264149e3ac038dc0f7c6a5d991c627c7d",
+   "style": "ios-6-solid"
+  },
   "dips-chest-version.solid": {
    "bytes": 2426,
    "sha256": "4682ba6a6c65a34e5ac51b1bac8ff4d5c8bb98bf7e8fd833254ec0f3ef079f58",
@@ -1074,6 +1199,11 @@
    "sha256": "7ffdb13fc828820e89e110596bc24d4cac68b6aa61212747ab2f9b7ef51581ed",
    "style": "ios-6-solid"
   },
+  "dumbbell-bench-press.muscle": {
+   "bytes": 507,
+   "sha256": "558cc3cb620079af7c8a1a7575835d5b1e2ed16acc777ceb3691838d33dfec84",
+   "style": "ios-6-solid"
+  },
   "dumbbell-bench-press.solid": {
    "bytes": 3134,
    "sha256": "29b48af0c04fa5aa2313d0170a4363ce67f418b76e1f5a5b3dcf9ffc9292fc5f",
@@ -1082,6 +1212,11 @@
   "dumbbell-bicep-curl.kit": {
    "bytes": 660,
    "sha256": "b42c954aa4a318c0b9eb747bfb98eb2d995d1d735b73f439eceea99547f0b7eb",
+   "style": "ios-6-solid"
+  },
+  "dumbbell-bicep-curl.muscle": {
+   "bytes": 477,
+   "sha256": "de6f0ae58f58e2db03cddae4d321d4960a94a358526ba861fff4268c31aad34f",
    "style": "ios-6-solid"
   },
   "dumbbell-bicep-curl.solid": {
@@ -1102,6 +1237,11 @@
    "sha256": "bdaae65a9f2a34974e32cf8f62cd6198cd68f526641f6aa7378b4391f13acdfe",
    "style": "ios-6-solid"
   },
+  "dumbbell-flyes.muscle": {
+   "bytes": 434,
+   "sha256": "dd077a1c7ffe494584163114b87820f0e65b1ecb2e7f989dafe54cb6c7c248e8",
+   "style": "ios-6-solid"
+  },
   "dumbbell-flyes.solid": {
    "bytes": 2447,
    "sha256": "383d802fa248d04e24c1e1fcfada51333740ed19dac3f3967c2a943575513a15",
@@ -1118,6 +1258,11 @@
   "dumbbell-lunges.kit": {
    "bytes": 462,
    "sha256": "83c902dda5e8c0320d305e1a3895bcab8f1984c16185470f07f7f938f0338c07",
+   "style": "ios-6-solid"
+  },
+  "dumbbell-lunges.muscle": {
+   "bytes": 582,
+   "sha256": "12058766d7d2d163d975fbc87cf81480c69b88d334a82ddc6e052ad131740453",
    "style": "ios-6-solid"
   },
   "dumbbell-lunges.solid": {
@@ -1198,6 +1343,11 @@
    "sha256": "dfcc567cdaf6abd335d774317f90a154aa9c2e31640ade90c7d44d2534cee39e",
    "style": "ios-6-solid"
   },
+  "dumbbell-squat.muscle": {
+   "bytes": 730,
+   "sha256": "a023e1323a7819f580dfda92f4fa9460bb5d0f02a12e112390974cc19352486a",
+   "style": "ios-6-solid"
+  },
   "dumbbell-squat.solid": {
    "bytes": 2824,
    "sha256": "da9f52205d6f25f77bc276d814d67768cd9441f4b4de10c3231b2a0e3e319689",
@@ -1206,6 +1356,11 @@
   "dumbbell-step-ups.kit": {
    "bytes": 497,
    "sha256": "f46526ec2a4acb06fe04b73a7ed0ce80839f0efcf6f49fafb990ac04b0e735bd",
+   "style": "ios-6-solid"
+  },
+  "dumbbell-step-ups.muscle": {
+   "bytes": 435,
+   "sha256": "da030948aa0651e26626d90a482b91c43bccff04460292d157c461c364edc269",
    "style": "ios-6-solid"
   },
   "dumbbell-step-ups.solid": {
@@ -1278,6 +1433,11 @@
    "sha256": "aad41e45313b73aef31a9bb25c96bb163b5d9f66daa6749a7f91307fdef51472",
    "style": "ios-6-solid"
   },
+  "ez-bar-curl.muscle": {
+   "bytes": 450,
+   "sha256": "3ef4187f4f17b5868caf5ae837d9d56dd71052c277df19087ddc245a04147d3b",
+   "style": "ios-6-solid"
+  },
   "ez-bar-curl.solid": {
    "bytes": 2325,
    "sha256": "c7d0f8068993a1b138e14505a1fccba7c3f62a68d26d536753908b4c770e7a58",
@@ -1286,6 +1446,11 @@
   "ez-bar-skullcrusher.kit": {
    "bytes": 1912,
    "sha256": "b3c7a112241cbcb635e8e8c18c9a32c67ebfb6e9a32499fc4736be280b2764e5",
+   "style": "ios-6-solid"
+  },
+  "ez-bar-skullcrusher.muscle": {
+   "bytes": 460,
+   "sha256": "c43de565add6ad26a8c0bf75f78ebaee2aa51a007f88c1f38e9b4cb3006b178e",
    "style": "ios-6-solid"
   },
   "ez-bar-skullcrusher.solid": {
@@ -1298,6 +1463,11 @@
    "sha256": "99b31a2b17edbe2af2aa5c32e023c43f627c0d2e6b2e96ac48cfd903a4f2e494",
    "style": "ios-6-solid"
   },
+  "face-pull.muscle": {
+   "bytes": 421,
+   "sha256": "e82fdc776b3db5254f9c496be4f1c363655ea44528841db51914eda08a25876c",
+   "style": "ios-6-solid"
+  },
   "face-pull.solid": {
    "bytes": 2087,
    "sha256": "fac09a5acbbe89f550e42d7826efea250142fdf6c7a00bd880151749332b1d44",
@@ -1306,6 +1476,11 @@
   "farmer-s-walk.kit": {
    "bytes": 906,
    "sha256": "5931763557ea8b28b09deca308fd74c2b38c5c3e5c6e87556e2c61b233ef7749",
+   "style": "ios-6-solid"
+  },
+  "farmer-s-walk.muscle": {
+   "bytes": 634,
+   "sha256": "cc3ea7008453d2944643d8124add8f2dc4a5a1e8845582248db61add1e9bcbe3",
    "style": "ios-6-solid"
   },
   "farmer-s-walk.solid": {
@@ -1386,6 +1561,11 @@
    "sha256": "eb014211aea29b61f2c7bcdc551575e8836eda2aa373b0717d8457688f254982",
    "style": "ios-6-solid"
   },
+  "front-barbell-squat.muscle": {
+   "bytes": 958,
+   "sha256": "f7d37940d30d18d9072a189ce295dce357405b9525475d54a20f669c47479fb1",
+   "style": "ios-6-solid"
+  },
   "front-barbell-squat.solid": {
    "bytes": 2780,
    "sha256": "1d35e291a9807adf53a82923175dd47371ecf03c3d5d92352b5efa2862a4feee",
@@ -1432,6 +1612,11 @@
    "sha256": "2e3ebb0e71ae45771c4a475bbe2d3bf279994f91f36b3ba2be121a44da7aec7e",
    "style": "ios-6-solid"
   },
+  "front-squats-with-two-kettlebells.muscle": {
+   "bytes": 968,
+   "sha256": "444131a5d86e6426c47b43aa61e15f850e2daaa7c36394f2d5973b55fa83e3fb",
+   "style": "ios-6-solid"
+  },
   "front-squats-with-two-kettlebells.solid": {
    "bytes": 3488,
    "sha256": "cdd8dca3de47803c126c88300b42b426e2ea77e929e24fe407645b1cd4723709",
@@ -1462,6 +1647,11 @@
    "sha256": "5d6ed1d8a9118bad9ad08dc0db04cea8c900d0b49d508add36eae740962808b9",
    "style": "ios-6-solid"
   },
+  "goblet-squat.muscle": {
+   "bytes": 856,
+   "sha256": "0abc73ed5999d2dbcb7b11b381a123fea1454acfa08b24fcaaf836ae1b8781c0",
+   "style": "ios-6-solid"
+  },
   "goblet-squat.solid": {
    "bytes": 3378,
    "sha256": "81f987e6cb5d3a9b0fa7df597f419ff66475db6624c557e09e0c02d7483838c7",
@@ -1474,6 +1664,11 @@
   "good-morning.kit": {
    "bytes": 1121,
    "sha256": "fd8e8d9cb872ebed3c5e1201a036fbeade85fb9ad9b7444a0f68c07ffd0684de",
+   "style": "ios-6-solid"
+  },
+  "good-morning.muscle": {
+   "bytes": 630,
+   "sha256": "7a6a6a57f247ab38c5272e167021c51738e0ff2118eb5e5b9be4ca4dc6d14ba4",
    "style": "ios-6-solid"
   },
   "good-morning.solid": {
@@ -1498,6 +1693,11 @@
    "sha256": "4fbd8cbc267e1092619f43985cd30adade58246239db9aa0a9c4236eba7f6afe",
    "style": "ios-6-solid"
   },
+  "hack-squat.muscle": {
+   "bytes": 456,
+   "sha256": "94a86f59f46ef60264601ca0ad28d2b43e9b940a228a6ef2c006d409518f580f",
+   "style": "ios-6-solid"
+  },
   "hack-squat.solid": {
    "bytes": 2256,
    "sha256": "62134a593b5a1fbe42f6070cddbbed31baa6551e5085bc717c66007df0c4de4d",
@@ -1506,6 +1706,11 @@
   "hammer-curls.kit": {
    "bytes": 615,
    "sha256": "aa93851dddffacf6ffd7ea17ca0f4fb2f702d84ddd5a17b879dbb4991b85eb83",
+   "style": "ios-6-solid"
+  },
+  "hammer-curls.muscle": {
+   "bytes": 478,
+   "sha256": "488e743a09ec073f6e28c24a9baa90e175374a235134a04fe718a39047e06da4",
    "style": "ios-6-solid"
   },
   "hammer-curls.solid": {
@@ -1552,6 +1757,11 @@
   "hanging-leg-raise.kit": {
    "bytes": 706,
    "sha256": "1cd1b56d1c9ee81fe4726dc5f96fdbc823e0f32285d0e65b8b67a19925a51c5e",
+   "style": "ios-6-solid"
+  },
+  "hanging-leg-raise.muscle": {
+   "bytes": 381,
+   "sha256": "a1a0c493a90c87b2fd2d1d9a60ba895a6d3efa7030a7aadc24ebc59bcbd833e9",
    "style": "ios-6-solid"
   },
   "hanging-leg-raise.solid": {
@@ -1608,6 +1818,11 @@
    "sha256": "cde2c4839a139c547f2108358b5118147645e83e0426c02a0ab902123251eb0c",
    "style": "ios-6-solid"
   },
+  "hyperextensions-back-extensions.muscle": {
+   "bytes": 481,
+   "sha256": "d14a5dbd975bd8fbb5abd67d9182c67c9a3b7191845a62dfaba9963f777c6c19",
+   "style": "ios-6-solid"
+  },
   "hyperextensions-back-extensions.solid": {
    "bytes": 2020,
    "sha256": "8f216f3894e57ad68dae0c1a1680a2c9c3647652a548c281bfb15ad636795f29",
@@ -1662,6 +1877,11 @@
    "sha256": "859193f2b10982e678105341950be09a7d64868a8856c7c8e500df37c6dd236d",
    "style": "ios-6-solid"
   },
+  "incline-dumbbell-press.muscle": {
+   "bytes": 485,
+   "sha256": "59b2653cdb7002ef15e4c3acf75d8f288e50969ace79a5705f733f65229c57d5",
+   "style": "ios-6-solid"
+  },
   "incline-dumbbell-press.solid": {
    "bytes": 2745,
    "sha256": "ea8ec118b152d344f388acc22824c6727297105addb062333a9cf6edab40c318",
@@ -1700,6 +1920,11 @@
    "sha256": "a0e775c65fd9046dfce764735233b7b915af3137697605cd495d06ab871c7656",
    "style": "ios-6-solid"
   },
+  "incline-push-up.muscle": {
+   "bytes": 364,
+   "sha256": "7c4742683edba421f96b7fc89317ba354c435aa67c98192428c0abffc873f21f",
+   "style": "ios-6-solid"
+  },
   "incline-push-up.solid": {
    "bytes": 1673,
    "sha256": "b023288a13000611ccfc86883ac0d9c89dc159068fd8594665bbfc896c768676",
@@ -1724,6 +1949,11 @@
   "inverted-row.kit": {
    "bytes": 1016,
    "sha256": "8c336cfe574f80a5989ba98ee93909dc3d5a80bcc6ab47f31679fc3f159b27c0",
+   "style": "ios-6-solid"
+  },
+  "inverted-row.muscle": {
+   "bytes": 481,
+   "sha256": "73355bb174c5a14b9b12c6f0bf6a27138ee4755c7ccbe2ef1811feee2d1a057d",
    "style": "ios-6-solid"
   },
   "inverted-row.solid": {
@@ -1794,6 +2024,11 @@
   "kettlebell-arnold-press.kit": {
    "bytes": 442,
    "sha256": "6019d4a88ed33658e5797881d5acc6e9d0df18a3b71c4a28095c88e2e0a2fe06",
+   "style": "ios-6-solid"
+  },
+  "kettlebell-arnold-press.muscle": {
+   "bytes": 396,
+   "sha256": "08b4d31034a15fa20c42636867db2a8910c60ba7b1feb990d26dc9fbdf15bd6b",
    "style": "ios-6-solid"
   },
   "kettlebell-arnold-press.solid": {
@@ -1946,6 +2181,11 @@
    "sha256": "2bc91eae72fbebf65016f42ed4dfa51cb4bdeec95b853e8bf0ed194cdb6479ad",
    "style": "ios-6-solid"
   },
+  "leg-extensions.muscle": {
+   "bytes": 522,
+   "sha256": "8681c9f6844f73e9e06958a217e705e6a2ef84981db15bfd38a681899851dd97",
+   "style": "ios-6-solid"
+  },
   "leg-extensions.solid": {
    "bytes": 2534,
    "sha256": "b60064caaa1a81f385744fbb0c5944c8108ead0dc830fe13fc7b6619778e9401",
@@ -1962,6 +2202,11 @@
   "leg-press.kit": {
    "bytes": 3674,
    "sha256": "010d8b98892eba3fed773ec7c2046289307a0c8eaf63bdbc09d7271a77ad77be",
+   "style": "ios-6-solid"
+  },
+  "leg-press.muscle": {
+   "bytes": 568,
+   "sha256": "ba62caf9c85760cc1d0d7471c55dfa88f2b9cc4296e7650a197d966c2034f883",
    "style": "ios-6-solid"
   },
   "leg-press.solid": {
@@ -2118,6 +2363,11 @@
    "sha256": "d0c798276bbe19160af4366bdc7deb35191007c45ecefc88468275f1695c8049",
    "style": "ios-6-solid"
   },
+  "lying-leg-curls.muscle": {
+   "bytes": 628,
+   "sha256": "decce62b86fb489d5943bf36ef1f6223d11eb685a0d66f284ec3578c4d9ed547",
+   "style": "ios-6-solid"
+  },
   "lying-leg-curls.solid": {
    "bytes": 2053,
    "sha256": "b3fb2b84e90971abe317e1f4f0e53152cce3aff10efa09fccbb7b99aea8d79e9",
@@ -2156,6 +2406,11 @@
    "sha256": "2a3d5f3b43c007883af615fa5df64d81d863b0631c3e669776e9809030417061",
    "style": "ios-6-solid"
   },
+  "machine-bench-press.muscle": {
+   "bytes": 491,
+   "sha256": "1286d2e72bbda0b4dea5a95785415c6627a2a1412e83515e9cdece66c149e74e",
+   "style": "ios-6-solid"
+  },
   "machine-bench-press.solid": {
    "bytes": 2688,
    "sha256": "e4da2386ba0012e4ebae528f95876fc138b95ea092f052f7b851937dab35064f",
@@ -2172,6 +2427,11 @@
   "machine-shoulder-military-press.kit": {
    "bytes": 2967,
    "sha256": "b76158531c982b7b3ecb87444750013851e8ceef6d5e52d7c98de4b65df77fa3",
+   "style": "ios-6-solid"
+  },
+  "machine-shoulder-military-press.muscle": {
+   "bytes": 440,
+   "sha256": "eb443fccea20c6708c28353bab33d6329025d8f6dd8b09ba13da40e1faed78e3",
    "style": "ios-6-solid"
   },
   "machine-shoulder-military-press.solid": {
@@ -2210,6 +2470,11 @@
   "monster-walk": {
    "bytes": 2823,
    "sha256": "c2627143ade35b41a8b1dba695961a87f40b6264e7dc1d234e36b2c5f6d7e5af"
+  },
+  "mountain-climbers.muscle": {
+   "bytes": 434,
+   "sha256": "0852e2491dda23ed1ffdc1fcf7571d81167a601a7b7b86c8bc7851f20bc21633",
+   "style": "ios-6-solid"
   },
   "mountain-climbers.solid": {
    "bytes": 2097,
@@ -2293,6 +2558,11 @@
    "sha256": "aece74aaa6281202b35ec6042580daacb668363f4b3dbe61e6689f469b585e86",
    "style": "ios-6-solid"
   },
+  "one-arm-dumbbell-row.muscle": {
+   "bytes": 408,
+   "sha256": "a4a122663d3c436d92674ce4305617da14a45f63e749393e34f26b8af14e1783",
+   "style": "ios-6-solid"
+  },
   "one-arm-dumbbell-row.solid": {
    "bytes": 3194,
    "sha256": "e7595b03b5819c0d3180527df50de50f1236ae363f9f54e34add0cc4976984b1",
@@ -2361,6 +2631,11 @@
   "one-arm-kettlebell-swings.kit": {
    "bytes": 396,
    "sha256": "64ce02e028231e512caec0dd09c42d60915faaf6bfb774742f7ce4d3921f9e94",
+   "style": "ios-6-solid"
+  },
+  "one-arm-kettlebell-swings.muscle": {
+   "bytes": 463,
+   "sha256": "e0caf607c86d57cf986c15b89897e192e194bdf4ae1fb5656dac969b3ad5a35a",
    "style": "ios-6-solid"
   },
   "one-arm-kettlebell-swings.solid": {
@@ -2508,6 +2783,11 @@
    "bytes": 2665,
    "sha256": "a8f209306afbb11a0ed91bf9453ef5b98299e92003e73bf302866e46d088281f"
   },
+  "plank.muscle": {
+   "bytes": 406,
+   "sha256": "aa952f8b37579577d2ed37517552e92f72f84b513c2c6d45d71d949b554bf0c4",
+   "style": "ios-6-solid"
+  },
   "plank.solid": {
    "bytes": 1778,
    "sha256": "c63b5641d13ce598f0b84087e33c16707a715fab0aaab6e75860aeb3c9228170",
@@ -2643,6 +2923,11 @@
   "pushups.kit": {
    "bytes": 605,
    "sha256": "52520256cf57b70d5ec028f9c102899a09ed32f7fe20ad63acff403e0a44800e",
+   "style": "ios-6-solid"
+  },
+  "pushups.muscle": {
+   "bytes": 308,
+   "sha256": "98adb9a818d493e4d37f4736cc10a2ad22a6d97e006a4390a7682905e5a86b66",
    "style": "ios-6-solid"
   },
   "pushups.solid": {
@@ -2837,6 +3122,11 @@
    "bytes": 3285,
    "sha256": "37e8d5025db77e024d52cbbffd6c734032ca849a0526212a94c137b69d6614e2"
   },
+  "russian-twist.muscle": {
+   "bytes": 829,
+   "sha256": "f38ed339f37af9134033b4d04e7954c156c5b23683ee3570925f6830c5ecb913",
+   "style": "ios-6-solid"
+  },
   "russian-twist.solid": {
    "bytes": 3277,
    "sha256": "3c339bdf00c6e1ce0c9546adf53de6af5c6a657887b77fa84ad1a362b81ab83b",
@@ -2887,13 +3177,18 @@
    "sha256": "7069823789be847977ccba431e8bbbfe0611f3f340849a445bb91a4778bc99f2"
   },
   "seated-cable-rows.kit": {
-   "bytes": 1899,
-   "sha256": "557b4ff4891a56772941c403dc56a24f46ce698460d1c6f9dfabaad2b2cb072f",
+   "bytes": 2904,
+   "sha256": "b438b3ecfe643260d7ed3b7ecf663fd2834734df5314bed6ee455996888d2cf7",
+   "style": "ios-6-solid"
+  },
+  "seated-cable-rows.muscle": {
+   "bytes": 548,
+   "sha256": "f5fa5622d118236e04be78934c551dec097b35412d7b873d6ec6a2f83a4178e9",
    "style": "ios-6-solid"
   },
   "seated-cable-rows.solid": {
-   "bytes": 1866,
-   "sha256": "c11f6c13cf5a513c8551d22794fbdc0d7633bd532a602355366e188cce0f212e",
+   "bytes": 2790,
+   "sha256": "f70ec6c371891737ebc5a957fd82b0b8ab333499c6634b817f4abc04a4b7418f",
    "style": "ios-6-solid"
   },
   "seated-cable-shoulder-press": {
@@ -2903,6 +3198,11 @@
   "seated-calf-raise.kit": {
    "bytes": 2021,
    "sha256": "47553a0c53af5371452a22f8c83ba650807238f86e655a45ce730fb552775a9c",
+   "style": "ios-6-solid"
+  },
+  "seated-calf-raise.muscle": {
+   "bytes": 446,
+   "sha256": "ec875d4c0799305f62c29bb2a53c2fa3813a611f6edce195e538fe7e128c9ac0",
    "style": "ios-6-solid"
   },
   "seated-calf-raise.solid": {
@@ -2937,6 +3237,11 @@
   "seated-dumbbell-press.kit": {
    "bytes": 1895,
    "sha256": "e3f6956155f1d1b30653648db6e467a1c77a348642e8e5bec85b0c858e43aeb1",
+   "style": "ios-6-solid"
+  },
+  "seated-dumbbell-press.muscle": {
+   "bytes": 421,
+   "sha256": "fe4e53fbae64ad103a9a201fea7be950ad286f185903212c3db54929a2cdbafc",
    "style": "ios-6-solid"
   },
   "seated-dumbbell-press.solid": {
@@ -2979,6 +3284,11 @@
   "seated-leg-curl.kit": {
    "bytes": 4467,
    "sha256": "b1ed2b65e2672313c30db553d43837c1701d0dfeaea1b1954f90ad7bcd9cc023",
+   "style": "ios-6-solid"
+  },
+  "seated-leg-curl.muscle": {
+   "bytes": 466,
+   "sha256": "96addbe7b09fc3678fc3dc05a946945a3dcd75d289ae60396e5e2727b3edade0",
    "style": "ios-6-solid"
   },
   "seated-leg-curl.solid": {
@@ -3049,6 +3359,11 @@
   "shoulder-stretch": {
    "bytes": 2332,
    "sha256": "9f2439f57000cbd763aa50cf6eaf935e05767493735707e57617aa0a66767a9d"
+  },
+  "side-bridge.muscle": {
+   "bytes": 643,
+   "sha256": "1b622dc5568585f7e5e6ab5e01f9d115f558701e8df928c45b39bce61d1eef6c",
+   "style": "ios-6-solid"
   },
   "side-bridge.solid": {
    "bytes": 2252,
@@ -3137,6 +3452,11 @@
   "single-leg-butt-kick": {
    "bytes": 2695,
    "sha256": "6f4fc12f928cd49468831550ca8cd6d9c1c0f892f7fe47d523e583bb4ddf5070"
+  },
+  "single-leg-glute-bridge.muscle": {
+   "bytes": 333,
+   "sha256": "1089bfdbc57b34c79e4e1f3cd2f2af183359bc806100cd2319b16a64e6f81336",
+   "style": "ios-6-solid"
   },
   "single-leg-glute-bridge.solid": {
    "bytes": 2003,
@@ -3272,6 +3592,11 @@
    "sha256": "3ce31710500361f862b2d082282ce108a4a705401652b8e514a4bb8a91d2582a",
    "style": "ios-6-solid"
   },
+  "smith-machine-squat.muscle": {
+   "bytes": 646,
+   "sha256": "d98571efc7719fe6f2cabdc68b1773c4de4e797fa4f8102b895d6ffc1346a134",
+   "style": "ios-6-solid"
+  },
   "smith-machine-squat.solid": {
    "bytes": 2128,
    "sha256": "16b25af78542791027819380d35d2494233364e09397788b3906e2f95339dc49",
@@ -3362,6 +3687,11 @@
    "sha256": "fa166c7877d3fd5b09bf4b0246f27d92befd33f380684a050784526d7008b823",
    "style": "ios-6-solid"
   },
+  "split-squat-with-dumbbells.muscle": {
+   "bytes": 549,
+   "sha256": "b9dbdcef43ca2ca941fd20ddf35ab9a9cfc4b48db7e65961a374418cc2f9aee2",
+   "style": "ios-6-solid"
+  },
   "split-squat-with-dumbbells.solid": {
    "bytes": 3114,
    "sha256": "a6999b36da59906e74fc7396f53c9f3b859e9c9b3e5a0675a2f1df1118a14ac4",
@@ -3442,6 +3772,11 @@
   "standing-calf-raises.kit": {
    "bytes": 2016,
    "sha256": "b064a3d78c82cdbe0eceb3fbf094f4f1cfeebb80bb72107be5f4521ec122d7be",
+   "style": "ios-6-solid"
+  },
+  "standing-calf-raises.muscle": {
+   "bytes": 526,
+   "sha256": "6cbf094e0cef1b9e3f75e3d46cbeafb14fa8c39d65dfef1237488239283b8989",
    "style": "ios-6-solid"
   },
   "standing-calf-raises.solid": {
@@ -3530,6 +3865,11 @@
    "sha256": "e2b41dff61fa0c718fe831531df53ee0ca1d6122955305c39c5a220e6913fee5",
    "style": "ios-6-solid"
   },
+  "standing-military-press.muscle": {
+   "bytes": 447,
+   "sha256": "bcd8b62b34aa88ee9f26642a913ccd13489a907268dd393f274343a22e5b75f8",
+   "style": "ios-6-solid"
+  },
   "standing-military-press.solid": {
    "bytes": 2408,
    "sha256": "a97d5db072d9e9fed165576d230035c5d768be401870b532fdd985c25d8ddfcb",
@@ -3614,6 +3954,11 @@
   "stiff-legged-dumbbell-deadlift.kit": {
    "bytes": 808,
    "sha256": "9fc39372c098c95a2165b5c21730b2050e047accd71237424fe7827e20687e5a",
+   "style": "ios-6-solid"
+  },
+  "stiff-legged-dumbbell-deadlift.muscle": {
+   "bytes": 617,
+   "sha256": "066482563653e3203b0138ab6ab82d14c497de77d182a5617103f1320c4a7f40",
    "style": "ios-6-solid"
   },
   "stiff-legged-dumbbell-deadlift.solid": {
@@ -3895,6 +4240,11 @@
   "wide-grip-lat-pulldown.kit": {
    "bytes": 3216,
    "sha256": "7d87e1365c8bdd67a8d5892d2e60e79985bf2d092d7c8222933f763d657652fb",
+   "style": "ios-6-solid"
+  },
+  "wide-grip-lat-pulldown.muscle": {
+   "bytes": 575,
+   "sha256": "831e37ab2874c748e18e54b5455d81c657fb866628c6cf1db727d80185dedaa3",
    "style": "ios-6-solid"
   },
   "wide-grip-lat-pulldown.solid": {

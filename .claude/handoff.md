@@ -24,14 +24,13 @@ migrated or uploaded.
    `scripts/ios_solid_poses.json`, then `scripts/ios_solid_pictures.py --draw --install` (see `packages/catalog/README.md`).
    Look at every picture: about 1 in 20 had a wrong pose. Masters are git-ignored, so keep this worktree until they are copied.
    - Not quite right: `seated-leg-curl` (the ankle roller is in front of the shin; it belongs behind).
-   - Muscles: the owner chose (25 Dec) a black body on light themes, a white one on dark themes, and the main working muscle in
-     the theme's primary colour, and OK'd about $3 for the 70 staples still without one. The script, the app and the 8 drawn
-     muscles are in. The 70 are NOT drawn: on 25 Dec the OpenAI key answered "invalidated", the Gemini key "not valid" and
-     OpenRouter had no credits (nothing was charged). With a working key:
-     `uv run --project scripts --with numpy python scripts/ios_solid_pictures.py --muscles` (about $2.91), look at every one,
-     `--redo a,b` the bad ones, `--install`, tests, `solid_page.py`, then check the app. `--install` refuses a copy whose
-     outline moved or whose muscle is too small and names it. Where each muscle goes: `scripts/ios_solid_muscles.json`.
-     Weakest theme is Grove: lime on a near-white body is faint.
+   - Muscles: done on all 78 (owner's pick, 25 Dec: black body on light themes, white on dark, main working muscle in the
+     theme's primary colour). About $3.58. Small patches: `pushups`, `barbell-curl`, `ez-bar-curl`, `arnold-dumbbell-press`,
+     `triceps-pushdown`, `single-leg-glute-bridge` (2 to 3% of the person). Grove's lime is faint on the near-white body.
+     To redo some: `scripts/ios_solid_pictures.py --muscles --redo a,b`, look, `--install`, tests, `solid_page.py`.
+     Doing muscles on the other 795 the same way adds about $33, so try a cheaper way on a few first.
+   - Keys: the OpenAI key was replaced on 25 Dec and works. The Gemini image key ("not valid") and OpenRouter (no credits)
+     were still broken that evening.
 2. Codex review, owed on the whole branch. Main login is back about 27 Dec 11:00; `codex-plus` refuses the GPT-6 models.
    Review by folder with inline packets, not the whole diff in one go. D46 work alone: `--base 7ebc0ca`.
 3. Owner: two test iPhones, the app icon (a plain "T" now), the App Store record, the privacy page.
