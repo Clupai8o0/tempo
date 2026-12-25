@@ -211,7 +211,7 @@ struct DataScreen: View {
                 }
             }
         } message: {
-            Text("This removes it all from this phone and can't be undone. Export first if you want a copy.")
+            Text("This removes it all from this phone and can't be undone. Export first if you want a copy.\(app.pictures.all.isEmpty ? "" : " An export does not include your pictures.")")
         }
         .fileImporter(isPresented: $picksFile, allowedContentTypes: [.json, .plainText, .data]) { result in
             if case .success(let url) = result {

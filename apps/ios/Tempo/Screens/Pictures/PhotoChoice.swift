@@ -18,6 +18,7 @@ struct PhotoChoice: View {
     let onPhoto: (ChosenPhoto) -> Void
     @Environment(\.palette) private var palette
     @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var scenePhase
     @State private var camera = false
     @State private var library = false
     @State private var picked: PhotosPickerItem?
@@ -77,6 +78,7 @@ struct PhotoChoice: View {
                 camera = false
                 shot = image.map(Shot.init(image:))
             }
+            .overlay(scenePhase == .active ? .clear : .black)
             .ignoresSafeArea()
         }
         .photosPicker(isPresented: $library, selection: $picked, matching: .images)

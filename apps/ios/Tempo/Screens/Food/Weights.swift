@@ -164,8 +164,8 @@ struct WeightsScreen: View {
 
     private func list(_ rows: [WeighIn]) -> some View {
         let newest = Array(rows.reversed())
-        // The day's own picture, beside its last weigh-in only.
-        let pictures = Dictionary(app.pictures.all.map { ($0.day, $0) }) { first, _ in first }
+        // The day's newest picture, beside its last weigh-in only.
+        let pictures = Dictionary(app.pictures.all.map { ($0.day, $0) }) { $1 }
         let lastOfDay = Set(Dictionary(rows.map { ($0.localDay, $0.id) }) { $1 }.values)
         return VStack(alignment: .leading, spacing: 4) {
             ForEach(showsAll ? newest : Array(newest.prefix(Self.shortList))) { row in

@@ -239,19 +239,21 @@ final class AppModel {
 
     /// Back to a phone that has never seen Tempo.
     func deleteEverything() async {
+        // An Undo still on screen would bring back something that was just asked to be gone.
+        hideToast()
+        // Pictures first: once the profile is gone, nothing would lead back to a picture left behind.
+        do {
+            try await pictures.deleteAll()
+        } catch {
+            LaunchClock.log.error("pictures not deleted: \(error.localizedDescription, privacy: .public)")
+            show(Toast(icon: "x", title: "Some pictures are still here", note: "Nothing else was deleted. Try again."))
+            return
+        }
         await workout?.standDown()
         _ = await change { try await $0.deleteEverything() }.value
         if app.person == nil {
-            // An Undo still on screen would bring back something that was just asked to be gone.
-            hideToast()
             workout?.silence()
             ExportFile.clean()
-            do {
-                try await pictures.deleteAll()
-            } catch {
-                LaunchClock.log.error("pictures not deleted: \(error.localizedDescription, privacy: .public)")
-                show(Toast(icon: "x", title: "Some pictures are still here", note: "Delete everything once more, or remove the app."))
-            }
             #if FOOD_AI
             MealPhotos.deleteAll()
             UserDefaults.standard.removeObject(forKey: ReadConsent.key)

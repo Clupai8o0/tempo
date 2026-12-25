@@ -45,7 +45,7 @@ enum PictureWords {
         case 98..<730:
             return "\(Copy.count(Int((Double(days) / 30.44).rounded()), "month")) apart"
         default:
-            return "\(Copy.count(Int((Double(days) / 365.25).rounded(.down)), "year")) apart"
+            return "\(Copy.count(Int((Double(days + 1) / 365.25).rounded(.down)), "year")) apart"
         }
     }
 

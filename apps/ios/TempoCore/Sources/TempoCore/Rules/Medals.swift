@@ -135,7 +135,7 @@ public enum Medals {
         guard let body else {
             return true
         }
-        if body.noAutoTarget || Targets.age(birthYear: body.birthYear, today: today) < 19 {
+        if body.noAutoTarget || body.goal == .track || Targets.age(birthYear: body.birthYear, today: today) < 19 {
             return false
         }
         let metres = body.heightCm / 100

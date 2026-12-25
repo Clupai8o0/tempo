@@ -193,7 +193,7 @@ struct MedalsTests {
         #expect(all.share == 1)
     }
 
-    @Test("countsCheckIns respects missing profile, clinician target, noAutoTarget, age under 19 and BMI")
+    @Test("countsCheckIns respects missing profile, clinician target, noAutoTarget, just track, age under 19 and BMI")
     func countsCheckInsRule() {
         let today = Self.day("2026-03-10")
         let adult = BodyProfile(sex: .average, birthYear: 1995, heightCm: 180, weightKg: 75, activity: 2)
@@ -206,6 +206,10 @@ struct MedalsTests {
         var screened = adult
         screened.noAutoTarget = true
         #expect(!Medals.countsCheckIns(body: screened, latestKg: nil, clinicianTarget: false, today: today))
+
+        var tracking = adult
+        tracking.goal = .track
+        #expect(!Medals.countsCheckIns(body: tracking, latestKg: nil, clinicianTarget: false, today: today))
 
         // Born 2007 in 2026: youngest possible age is 18, so excluded. Born 2006: youngest is 19, allowed.
         var teen = adult
