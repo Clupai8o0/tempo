@@ -264,9 +264,10 @@ final class WorkoutModel {
         let id = open.hold.flatMap { set(SetPosition(block: $0.block, set: $0.set))?.id }
         // The set belongs to the day the countdown ended, not the day the app was opened again.
         let day = LocalDay(due, in: .current)
-        guard let result = open.finishHoldIfDue(facts: facts, today: day, now: Date()) else {
+        let now = Date()
+        guard let result = open.finishHoldIfDue(facts: facts, today: day, now: now) else {
             // The clock was set back while it ran, so there is more of it to wait for.
-            if due > Date() {
+            if due > now {
                 watchHold()
                 noticeHold()
             }

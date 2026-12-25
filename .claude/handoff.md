@@ -8,7 +8,9 @@ migrated or uploaded.
 - Food in the first build (D45): typed calories, repeat meals, weigh-ins, daily number, trends. No account, no network.
 - Photo, "describe it" and scale reads: built, in Debug builds only (`FOOD_AI`). Server half in `apps/api`, 60 reads a day.
 - Defaults taken without the owner are in D45 (`docs/01-architecture.md`). They can overrule any of them.
-- Checks: `apps/ios/README.md` lists the commands. Outside reviews so far are Grok and Gemini.
+- Checks on the last code (25 Dec): 193 core tests, 11 Maestro journeys, 422 API tests, `check-release.sh` (no network,
+  camera or photo library in a Release build). `apps/ios/README.md` lists the commands.
+- Outside reviews so far: Grok and Gemini over the whole app, then Gemini over the fixes. Finds are folded in.
 - Claude wrote nearly all the code, because Codex, DeepSeek (paused) and Antigravity were out of quota on 24 Dec.
 
 ## Left, in order
@@ -23,6 +25,9 @@ migrated or uploaded.
 ## Open risks
 - Never tried against the live Claude API: the meal and scale reads are tested with a stand-in client only.
 - Never run on a real phone: launch time, haptics, camera and rest notifications are simulator-checked at best.
+- Catalogue names read clumsily on screen ("Barbell Bench Press - Medium Grip"). A display name per move would fix it.
+- A sore shoulder takes 4 of the 5 moves out of a typical upper day. The rule is shared and fixture-tested, so changing
+  it means new fixtures for every platform.
 - `mc/api-billing-admin` has its own `0009` and `0010` on top of `0008`. Whichever branch merges second must renumber its
   migrations and point them at the first, or Alembic finds two heads and stops.
 - The local `main` is stale and holds half-built web planning screens. Do not push it.

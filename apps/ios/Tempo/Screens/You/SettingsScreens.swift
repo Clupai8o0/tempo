@@ -229,9 +229,19 @@ struct DataScreen: View {
 
     private func bringIn(_ url: URL) {
         let app = app
+        // Read at once: leave to open a picked file is not promised to last while other saves finish.
+        let open = url.startAccessingSecurityScopedResource()
+        let backup = Task.detached {
+            defer {
+                if open {
+                    url.stopAccessingSecurityScopedResource()
+                }
+            }
+            return try Self.read(url)
+        }
         app.change { store in
             do {
-                let count = try await store.importAndroid(try Self.read(url), now: Date(), zone: .current)
+                let count = try await store.importAndroid(try await backup.value, now: Date(), zone: .current)
                 await app.show(Toast(title: count == 0 ? "Nothing new in that file" : "\(Copy.count(count, "session")) added"))
             } catch {
                 await app.show(Toast(icon: "x", title: "That file did not open", note: "Pick the backup Tempo for Android exports."))
@@ -241,16 +251,16 @@ struct DataScreen: View {
 
     /// Any file can be picked, so one far too big to be a backup is refused before it fills the memory.
     private nonisolated static func read(_ url: URL) throws -> Data {
-        let open = url.startAccessingSecurityScopedResource()
+        let most = 50_000_000
+        let file = try FileHandle(forReadingFrom: url)
         defer {
-            if open {
-                url.stopAccessingSecurityScopedResource()
-            }
+            try? file.close()
         }
-        guard try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0 <= 50_000_000 else {
+        let data = try file.read(upToCount: most + 1) ?? Data()
+        guard data.count <= most else {
             throw CocoaError(.fileReadTooLarge)
         }
-        return try Data(contentsOf: url)
+        return data
     }
 }
 
