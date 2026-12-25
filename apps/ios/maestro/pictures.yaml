@@ -1,0 +1,44 @@
+# Progress pictures: after a weigh-in, from the library, moved to another side, compared, deleted and brought back.
+# Needs one picture in the simulator's photo library (scripts/journeys.sh says how).
+appId: com.clupai.tempo
+---
+- launchApp:
+    clearState: true
+    arguments: { demo: "maya", sheet: "weighIn" }
+- tapOn: { id: "save-weight-picture" }
+- assertVisible: "Add a picture"
+- takeScreenshot: 90-add
+- tapOn: { id: "pick-photo" }
+- tapOn:
+    text: "Photo, .*|.*(January|February|March|April|May|June|July|August|September|October|November|December).*"
+    index: 0
+- assertVisible: "Which side?"
+- tapOn: "Side"
+- takeScreenshot: 91-details
+- scrollUntilVisible:
+    element: { id: "save-picture" }
+- tapOn: { id: "save-picture" }
+- assertVisible: "Side picture saved.*"
+- launchApp:
+    arguments: { demo: "maya", route: "pictures" }
+- assertVisible: "13 weeks apart."
+- tapOn: "Side"
+- takeScreenshot: 92-side
+- launchApp:
+    arguments: { demo: "maya", sheet: "picture" }
+- takeScreenshot: 93-picture
+- scrollUntilVisible:
+    element: { id: "delete-picture" }
+- takeScreenshot: 94-picture-end
+- tapOn: { id: "delete-picture" }
+- assertVisible: "Picture deleted.*"
+- tapOn: "Undo"
+- launchApp:
+    arguments: { demo: "maya", route: "weights" }
+- assertVisible: { id: "add-weight" }
+- takeScreenshot: 95-weights
+- scrollUntilVisible:
+    element: { id: "open-pictures" }
+    centerElement: true
+- tapOn: { id: "open-pictures" }
+- assertVisible: "Every picture"

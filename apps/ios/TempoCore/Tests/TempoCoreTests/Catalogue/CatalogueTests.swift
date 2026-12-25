@@ -49,6 +49,22 @@ struct CatalogueTests {
         #expect(custom.moves.count == 874)
     }
 
+    @Test("A short name is what is shown, listed and sorted by; the full one is still found")
+    func shortNames() throws {
+        let long = Move(slug: "l", name: "Lying Cable Row - Wide Grip", short: "Cable Row", muscle: "Back", equipment: "Cable", reps: 8, baseKg: 5)
+        let catalog = Catalogue(moves: [Self.move("d", "Dip"), long, Self.move("b", "Bird Dog"), Self.move("w", "Wide Lying Hold")])
+        #expect(long.name == "Cable Row")
+        #expect(catalog.moves.map(\.slug) == ["b", "l", "d", "w"])
+        #expect(catalog.search("cable row", muscle: nil, kit: []).map(\.slug) == ["l"])
+        #expect(catalog.search("wide grip", muscle: nil, kit: []).map(\.slug) == ["l"])
+        #expect(catalog.search("lying", muscle: nil, kit: []).map(\.slug) == ["l", "w"])
+        // A word may not match across the two names.
+        #expect(catalog.search("rowlying", muscle: nil, kit: []).isEmpty)
+        let bundled = try Catalogue.bundled()
+        #expect(bundled.moves.allSatisfy { $0.name.count <= 26 })
+        #expect(bundled["barbell-bench-press-medium-grip"]?.name == "Bench Press")
+    }
+
     @Test("A deleted exercise keeps its name and is not offered again")
     func retired() throws {
         let gone = Self.move("custom-1", "Sled")

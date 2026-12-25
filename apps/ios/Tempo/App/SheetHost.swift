@@ -10,6 +10,7 @@ enum Sheet: Identifiable, Hashable {
     case adjusted
     case rest
     case milestone(Milestone)
+    case medal(MedalTrack)
     case receipt(LocalDay)
     case session(SessionRow)
     case fixSet(LoggedSet)
@@ -37,6 +38,9 @@ enum Sheet: Identifiable, Hashable {
     case foodTarget
     /// The questions behind a suggested calorie number.
     case body
+    // Progress pictures
+    case addPicture
+    case picture(ProgressPhoto)
 
     var id: Self { self }
 }
@@ -64,6 +68,8 @@ struct SheetView: View {
             BreakSheet()
         case .milestone(let milestone):
             MilestoneSheet(milestone: milestone)
+        case .medal(let track):
+            MedalSheet(track: track)
         case .receipt(let week):
             ReceiptSheet(week: week)
         case .session(let session):
@@ -102,6 +108,10 @@ struct SheetView: View {
             TargetSheet()
         case .body:
             BodySheet()
+        case .addPicture:
+            AddPictureSheet()
+        case .picture(let photo):
+            PictureSheet(photo: photo)
         }
     }
 }

@@ -38,7 +38,7 @@ struct ReadScaleSection: View {
                     .type(.small)
                     .foregroundStyle(palette.muted)
                     .padding(.top, 14)
-                PhotoChoice { photo = $0 }
+                PhotoChoice(width: MealPhotos.width, quality: MealPhotos.quality) { photo = $0.jpeg }
             }
         }
         .task(id: photo) {

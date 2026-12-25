@@ -1,0 +1,36 @@
+# Medals: the newest on You, every ladder with its dates, the milestones below, and one earned at the end of a workout.
+appId: com.clupai.tempo
+---
+- launchApp:
+    clearState: true
+    arguments: { demo: "maya", tab: "you" }
+- assertVisible: "Squat 100 kg"
+- tapOn: "See all, medals"
+- takeScreenshot: 80-medals
+- tapOn: { id: "medal-squat" }
+- assertVisible: "Your heaviest set on any barbell squat."
+- assertVisible: "17.5 kg to go for 120 kg"
+- takeScreenshot: 81-medal
+- tapOn: "Done"
+- scrollUntilVisible:
+    element: "First session"
+    centerElement: true
+- takeScreenshot: 82-milestones
+- launchApp:
+    arguments: { demo: "maya", tab: "progress" }
+- tapOn: { id: "status-medals" }
+- assertVisible: { id: "medal-squat" }
+# The first workout with a barbell squat in it earns a medal on the spot.
+- launchApp:
+    arguments: { demo: "fresh", train: "workout" }
+- tapOn: { id: "next-tick" }
+- tapOn: { id: "next-tick" }
+- takeScreenshot: 83-workout
+- scrollUntilVisible:
+    element: { id: "finish" }
+    direction: DOWN
+- tapOn: { id: "finish" }
+- tapOn: { id: "finish-now" }
+- assertVisible: { id: "summary-done" }
+- takeScreenshot: 84-summary
+- assertVisible: "Medal: .*"

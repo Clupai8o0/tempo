@@ -162,6 +162,13 @@ extension Store {
         return try rows.order(Column("effective_from").desc).fetchOne(db)?.value()
     }
 
+    /// The day weight of every day with a weigh-in, all the way back: a picture can be older than what the snapshot holds.
+    public func dayWeights() async throws -> [LocalDay: Double] {
+        try await read { db in
+            WeighIns.dayWeights(try Self.weighIns(db, since: LocalDay(year: 1900, month: 1, day: 1)))
+        }
+    }
+
     private static func weighIns(_ db: Database, since day: LocalDay) throws -> [WeighIn] {
         // Plain rows: a year of weigh-ins through Codable takes most of a screen's time.
         try Row.fetchAll(

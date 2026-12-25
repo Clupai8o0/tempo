@@ -8,6 +8,7 @@ import TempoCore
 final class SummaryModel {
     let summary: SessionSummary
     let earned: [Milestone]
+    let medals: [MedalGain]
     /// The first session ever.
     let isFirst: Bool
     /// Days since the session before, when that was two weeks or more.
@@ -19,11 +20,12 @@ final class SummaryModel {
     @ObservationIgnored private let facts: [String: MoveFacts]
     @ObservationIgnored private unowned let app: AppModel
 
-    init(_ summary: SessionSummary, open: OpenWorkout, facts: [String: MoveFacts], earned: [Milestone], before: LocalDay?, app: AppModel) {
+    init(_ summary: SessionSummary, open: OpenWorkout, facts: [String: MoveFacts], earned: [Milestone], medals: [MedalGain], before: LocalDay?, app: AppModel) {
         self.summary = summary
         self.open = open
         self.facts = facts
         self.earned = earned
+        self.medals = medals
         self.app = app
         isFirst = before == nil
         gap = before.map { LocalDay(summary.startedAt, in: .current) - $0 }.flatMap { $0 >= 14 ? $0 : nil }

@@ -139,6 +139,21 @@ struct FoodStoreTests {
         }
     }
 
+    @Test("Day weights go further back than the snapshot, and the last weigh-in of a day is the one that counts")
+    func dayWeights() async throws {
+        let store = try await Fixed.store()
+        let zone = try Fixed.melbourne
+        let now = try Fixed.now
+        let old = now.addingTimeInterval(-900 * 86_400)
+        for (kg, at) in [(70.0, old), (66.0, now.addingTimeInterval(-3600)), (65.5, now)] {
+            try await store.addWeighIn(value: EnteredWeight(body: kg, unit: .kg), at: at, now: now, zone: zone)
+        }
+        let gone = try await store.addWeighIn(value: EnteredWeight(body: 60, unit: .kg), at: now.addingTimeInterval(-5 * 86_400), now: now, zone: zone)
+        try await store.deleteWeighIn(id: gone.id, now: now)
+        #expect(try await store.foodSnapshot(now: now, zone: zone).weighIns.count == 2)
+        #expect(try await store.dayWeights() == [FoodDay.day(of: old, in: zone): 70, FoodDay.day(of: now, in: zone): 65.5])
+    }
+
     @Test("Targets replace within a day, clear from a day on, and the body upserts")
     func targets() async throws {
         let store = try await Fixed.store()

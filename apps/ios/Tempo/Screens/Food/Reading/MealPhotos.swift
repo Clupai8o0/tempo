@@ -7,6 +7,7 @@ import UIKit
 enum MealPhotos {
     /// Wide enough for a plate or a scale to be read, small enough to send quickly.
     static let width = 768
+    static let quality = 0.6
 
     private static var folder: URL {
         #if DEBUG
@@ -19,11 +20,6 @@ enum MealPhotos {
 
     private static func file(_ id: String) -> URL {
         folder.appending(path: "\(id).jpg")
-    }
-
-    /// The upright photo as a JPEG at most `width` wide, without its place, time or camera details.
-    static func shrink(_ data: Data) -> Data? {
-        PhotoFile.shrink(data, width: width, quality: 0.6)
     }
 
     /// A lost photo is only a missing picture, so failing to keep one never stops a meal.

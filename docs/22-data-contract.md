@@ -90,11 +90,12 @@ sessions are skipped when judging records, but their sets count toward totals.
 | Back at it | Any gap of 14 or more days between two sessions | `Weeks.kt` |
 | Streak | Slots from the week plan's days (or the default pattern for the week goal); a slot is kept by any session in it; two missed slots in a row reset the count. The newest uncleared break excuses only empty slots, from the day after the latest session on or before its last day, through its last day. A cleared break excuses nothing (Android `endBreak` drops it) | `Streak.kt` |
 | Milestones | The 8 in `Catalog.kt` `MILESTONES`, met as in `milestoneMet`. For the week goal, each session counts the lower of the goal on its day and its week's goal, so raising a goal takes nothing back (25 Dec 2026) | `Workout.kt` |
+| Medals (D46, 25 Dec 2026) | Seven ladders, worked out from the facts and never stored: squat, bench, deadlift and press (heaviest set of the named barbell moves in a finished, non-quiet session), total lifted (sum of session volume), new bests, and weeks with a weigh-in. Steps are in the person's own unit, kg and lb each with their own, so changing the unit can change which are earned. A step's day is the first that reached it. Weigh-in weeks are left out for anyone with no suggested number (below), a BMI under 18.5 or a clinician's target. Steps and moves: `Rules/Medals.swift` | **Contract** |
 | Prefill | Per planned set: weight = plan weight, else that set of the latest non-quiet session of the move (or its last set when there are more sets now), else the best, else the start weight; reps the same way, else the move's default reps. Bodyweight moves prefill 0 kg. Add the next bump. Quiet days: weight × 0.9 rounded to 2.5 (assisted: ÷ 0.9, more help), and left as it was when that rounding would make a light weight heavier or nothing (24 Dec 2026) | `Plans.kt` `blockSetsFor`, `previewWeight` |
 | Next bump | Per move: from the newest finished non-quiet session **that has the move**, so a push day does not wipe the bump a leg day earned (24 Dec 2026; was "the latest finished session only"). A loaded move whose heaviest sets were all rated RPE 7 or lower gets one weight step; "Easy" feel gives the heaviest move 2.5 kg instead. A bump is used up once that move has a ticked set in the open session, and an easy day that had the move uses it up too without earning a new one | `Records.kt` `rpeBumps`, `completeSummary`, `consumeNextBump` |
 | Weight step and rest | Per-move override, else by equipment (dumbbell 2, kettlebell 4, machine 5, other 2.5 kg; rest 45 s holds, 60 bodyweight and kettlebell, 150 heavy barbell, 120 barbell, 90 other) | `Plans.kt` |
 | Quick entry | `parseShorthand` (`22.5 8-8-7 @9`), including RPE, in the display unit | `Shorthand.kt` |
-| Catalogue and picks | 873 moves, each with every field (muscle, equipment, pattern, start weight, reps, hold, assisted, cues, loads, seated, kit). Starter plans, swaps and "Something hurts" pick by those attributes, not fixed id lists | **Contract** (`packages/catalog`, step C) |
+| Catalogue and picks | 873 moves, each with every field (name, `short` name to show when there is one, muscle, equipment, pattern, start weight, reps, hold, assisted, cues, loads, seated, kit). Starter plans, swaps and "Something hurts" pick by those attributes, not fixed id lists | **Contract** (`packages/catalog`, step C) |
 
 **Android differences the contract fixes (Android adopts them in I4)**
 | Android today | Contract |
@@ -128,7 +129,8 @@ number, and no reward reads a calorie.
 | No suggested number | Under 19 (birth year alone leaves the age unsure by one, so the younger age counts), any screening answer but "none", "just track", or a live clinician target |
 | No loss offered | BMI under 18.5; 65 or older with BMI under 30; or a body that already burns no more than the floor |
 | Lowest target | 1,200 (female), 1,500 (male), 1,350 (average) kcal. A typed target may go lower (down to 800), or be set at all under 19, only when a clinician gave it |
-| Photos | Stay on the phone, filed by meal id, never in a row or an export |
+| Meal photos | Stay on the phone, filed by meal id, never in a row or an export |
+| Progress pictures (D46) | Files on the phone are the only record: `<day>_<pose>_<id>.jpg`, pose `front`, `side` or `back`, day by the food day. No table, never in an export, a sync or a share. Removed by "Delete everything" |
 
 ## Import from Android (step F)
 - Ids: UUIDv5 from the export's profile id and the session's position, so importing twice changes nothing.

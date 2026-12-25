@@ -31,7 +31,10 @@ public struct MoveTraits: Sendable, Hashable, Codable {
 /// One catalogue move (`packages/catalog/v1/moves.json`) or one the person made.
 public struct Move: Sendable, Hashable, Codable, Identifiable {
     public var slug: String
-    public var name: String
+    /// The catalogue's own name, which can be too long for a row on a phone.
+    public var fullName: String
+    /// What to call it on screen, for the moves whose own name is too long.
+    public var short: String?
     public var muscle: String
     public var primary: [String]
     public var secondary: [String]
@@ -50,19 +53,20 @@ public struct Move: Sendable, Hashable, Codable, Identifiable {
     public var staple: Bool
 
     enum CodingKeys: String, CodingKey {
-        case slug, name, muscle, primary, secondary, equipment, kind, pattern, level, hold, reps
+        case slug, fullName = "name", short, muscle, primary, secondary, equipment, kind, pattern, level, hold, reps
         case baseKg = "base_kg"
         case assisted, cues, loads, seated, kit, staple
     }
 
     public init(
-        slug: String, name: String, muscle: String, primary: [String] = [], secondary: [String] = [],
+        slug: String, name: String, short: String? = nil, muscle: String, primary: [String] = [], secondary: [String] = [],
         equipment: String, kind: String = "strength", pattern: String = "", level: String = "beginner",
         hold: Bool = false, reps: Int, baseKg: Double, assisted: Bool = false, cues: [String] = [],
         loads: [String] = [], seated: Bool = false, kit: [String] = [], staple: Bool = false
     ) {
         self.slug = slug
-        self.name = name
+        fullName = name
+        self.short = short
         self.muscle = muscle
         self.primary = primary
         self.secondary = secondary
@@ -82,6 +86,8 @@ public struct Move: Sendable, Hashable, Codable, Identifiable {
     }
 
     public var id: String { slug }
+    /// The name on screen.
+    public var name: String { short ?? fullName }
     public var isCustom: Bool { slug.hasPrefix("custom-") }
 
     public var traits: MoveTraits {

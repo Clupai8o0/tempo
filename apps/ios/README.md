@@ -9,6 +9,8 @@ progress and food (D44, D45) for one person, all on the phone. `ARCHITECTURE.md`
 | App state and the live workout | `Tempo/App` (`AppModel`, `WorkoutModel`) |
 | Design system: 7 themes, type, motion, controls | `Tempo/Design` |
 | Screens | `Tempo/Screens/<area>` |
+| Progress pictures (files on the phone, D46) | `Tempo/App/PictureBook.swift`, `Tempo/Screens/Pictures`, `TempoCore/Photos` |
+| Medals (worked out, never stored, D46) | `TempoCore/Rules/Medals.swift`, `Tempo/App/MedalWords.swift`, `Tempo/Screens/You/Medals.swift` |
 | Reading food from a photo or words | `Tempo/Screens/Food/Reading`, only in builds with `FOOD_AI` (below) |
 | Journeys on the simulator | `maestro/` |
 | Rules and storage | `TempoCore/` Swift package; GRDB is the only dependency |
@@ -23,7 +25,7 @@ progress and food (D44, D45) for one person, all on the phone. `ARCHITECTURE.md`
 | Make the Xcode project | `scripts/gen.sh` |
 | CI check: TempoCore tests and benchmarks, simulator build | `scripts/test.sh` |
 | Every journey on a booted simulator with a Debug build | `scripts/journeys.sh <udid>` |
-| Release build has no network code, and cannot read the camera or photos | `scripts/check-release.sh` |
+| Release build has no network code, asks only for the camera, and cannot read the photo library | `scripts/check-release.sh` |
 | Launch check, simulator (numbers not judged) | `scripts/perf.sh` |
 | Launch check, real iPhone (gates every TestFlight build) | `TEMPO_IOS_TEAM=… scripts/perf.sh <udid>` |
 | Upload to internal TestFlight (owner OKs each upload) | `TEMPO_IOS_TEAM=… scripts/testflight.sh --yes` |
@@ -32,13 +34,18 @@ progress and food (D44, D45) for one person, all on the phone. `ARCHITECTURE.md`
 
 ## Photo reads are off in builds people get (`FOOD_AI`)
 Reading a meal or a scale needs the server and an account, which come with sync (phase 11). Until then the
-code compiles only in Debug (`project.yml`), so a Release build has no network, camera or photo code and
-keeps the "Data not collected" label. To ship it: sign-in, migration `0009_ai_calls` and
-`ANTHROPIC_API_KEY` in production, camera text in the shipped `Info.plist`, and a new privacy label.
+code compiles only in Debug (`project.yml`), so a Release build has no network code and keeps the "Data not
+collected" label. To ship it: sign-in, migration `0009_ai_calls` and `ANTHROPIC_API_KEY` in production, new
+camera text (today's says the picture stays on the phone), and a new privacy label.
+
+## Progress pictures
+The camera and Apple's photo picker are in every build, for progress pictures only. The picker hands over the one
+picture chosen, so the app never asks for the photo library. Pictures are shrunk, stripped of place and camera
+details, and kept as locked files in the app's folder. They are in the phone's own backup, not in Tempo's export.
 
 ## Demo data (Debug only)
 Launch with `-demo new|fresh|maya|big`, plus any of `-demo-theme <id>`, `-demo-unit kg|lb`,
-`-tab home|library|progress|you`, `-route week|settings|foodDay|...`, `-sheet logMeal|weighIn|...`,
+`-tab home|library|progress|you`, `-route week|settings|medals|pictures|foodDay|...`, `-sheet logMeal|weighIn|...`,
 `-train preview|workout`. `Demo.swift` has the full lists. The demo lives in memory and never touches the real database.
 
 ## Launch time

@@ -24,6 +24,8 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Takes a progress picture when you ask for one. It stays on this phone.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Saves your weekly receipt to your photos.</string>
 	<key>UIAppFonts</key>

@@ -1,6 +1,7 @@
 #if DEBUG
 import Foundation
 import TempoCore
+import UIKit
 
 /// Made-up people for screenshots and tests, kept in memory only.
 /// `-demo fresh|maya|big`, then optionally `-tab progress`, `-route week`, `-sheet logMeal`.
@@ -116,6 +117,34 @@ enum Demo {
             try await store.addWeighIn(value: EnteredWeight(body: kg, unit: .kg), at: at, now: now, zone: zone)
         }
     }
+
+    /// Drawn stand-ins for progress pictures, in a folder that every launch starts again.
+    @MainActor
+    static func pictures(_ book: PictureBook, today: LocalDay) async {
+        try? await book.deleteAll()
+        guard name == "maya" || name == "big" else {
+            return
+        }
+        let takes: [(back: Int, pose: PhotoPose, art: String, tone: Double)] = [
+            (96, .front, "avatar_woman", 0.62), (54, .front, "avatar_woman", 0.7), (54, .side, "squat_woman", 0.7), (24, .front, "avatar_woman", 0.78),
+            (3, .front, "avatar_woman", 0.86), (3, .side, "squat_woman", 0.86), (3, .back, "pullup_woman", 0.86),
+        ]
+        for (index, take) in takes.enumerated() {
+            let size = CGSize(width: 900, height: 1200)
+            let format = UIGraphicsImageRendererFormat()
+            format.scale = 1
+            let jpeg = UIGraphicsImageRenderer(size: size, format: format).jpegData(withCompressionQuality: 0.8) { context in
+                UIColor(hue: 0.07, saturation: 0.28, brightness: take.tone, alpha: 1).setFill()
+                context.fill(CGRect(origin: .zero, size: size))
+                if let art = UIImage(named: "Art/\(take.art)")?.withTintColor(.black, renderingMode: .alwaysOriginal) {
+                    let scale = min(780 / art.size.width, 1000 / art.size.height)
+                    let drawn = CGSize(width: art.size.width * scale, height: art.size.height * scale)
+                    art.draw(in: CGRect(x: (900 - drawn.width) / 2, y: 1200 - drawn.height, width: drawn.width, height: drawn.height))
+                }
+            }
+            try? await book.keep(jpeg, as: ProgressPhoto(id: "demo-\(index)", day: today - take.back, pose: take.pose))
+        }
+    }
 }
 
 extension AppModel {
@@ -126,7 +155,7 @@ extension AppModel {
             self.tab = tab
         }
         let routes: [String: Route] = [
-            "week": .week, "newPlan": .newPlan(weekday: 2), "receipts": .receipts, "milestones": .milestones, "settings": .settings,
+            "week": .week, "newPlan": .newPlan(weekday: 2), "receipts": .receipts, "medals": .medals, "pictures": .pictures, "settings": .settings,
             "profile": .profile, "data": .data, "foodDay": .foodDay, "foodTarget": .foodTarget, "weights": .weights,
             "lift": .lift("barbell-bench-press-medium-grip"), "plan": .plan(app.plans.first?.id ?? ""),
         ]
@@ -136,7 +165,7 @@ extension AppModel {
         let sheets: [String: Sheet] = [
             "move": .move("barbell-bench-press-medium-grip", .library), "newMove": .newMove, "addMove": .addMove(), "weekGoal": .weekGoal,
             "hurt": .hurt, "rest": .rest, "logMeal": .logMeal(nil), "body": .body, "weighIn": .weighIn, "foodTarget": .foodTarget, "pickPlan": .pickPlan(weekday: 2),
-            "milestone": .milestone(.first), "receipt": .receipt(today.weekStart + -7),
+            "milestone": .milestone(.first), "medal": .medal(.squat), "addPicture": .addPicture, "receipt": .receipt(today.weekStart + -7),
         ]
         if let sheet = settings.string(forKey: "sheet").flatMap({ sheets[$0] }) {
             self.sheet = sheet
@@ -146,6 +175,8 @@ extension AppModel {
             Task {
                 sheet = try? await store?.session(id: last.id).first.map { .fixSet($0) }
             }
+        } else if settings.string(forKey: "sheet") == "picture", let last = pictures.all.first(where: { $0.pose == .front }) {
+            sheet = .picture(last)
         } else if settings.string(forKey: "sheet") == "meal", let last = app.food.meals.first {
             sheet = .meal(last)
         }

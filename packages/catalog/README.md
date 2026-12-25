@@ -15,6 +15,7 @@ selection fixtures (step E).
 | `tools/rules.py` | Raw record to move (pure) |
 | `tools/selection.py` | Reference selection rules (pure) |
 | `tools/build.py` | CLI that writes `v1/` |
+| `tools/short_names.json`, `tools/test_short_names.py` | The short names and their rules |
 | `tools/test_catalog.py` | Checks every move and every rule |
 
 Rebuild (offline, deterministic; the same input gives byte-identical files):
@@ -29,6 +30,7 @@ Slugs come from `apps/api/app/catalog/dataset.py` `parse_dataset`, so they equal
 | Field | Values | Rule |
 |---|---|---|
 | `slug`, `name`, `source_id` | strings | From `parse_dataset` |
+| `short` | string at most 26 chars, or null | The name on screen when `name` is too long for a phone row, from `tools/short_names.json`. Written by hand; search still finds the long one |
 | `muscle` | Legs, Back, Chest, Shoulders, Glutes, Core, Arms | From the first primary muscle (table below) |
 | `primary`, `secondary` | dataset muscle names | Copied |
 | `equipment` | Barbell, Dumbbell, Kettlebell, Cable, Machine, Bands, Bodyweight, Other | Table below |

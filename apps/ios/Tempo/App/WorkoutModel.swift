@@ -459,6 +459,7 @@ final class WorkoutModel {
         let end = Date()
         let earlier = app.app.sessions
         let had = Set(app.app.milestones.keys)
+        let hadMedals = app.app.medals
         await flush()
         // One copy for the store and the summary, so they can never disagree.
         var final = open
@@ -477,7 +478,7 @@ final class WorkoutModel {
         let summary = SessionSummary.make(final, facts: facts, earlier: earlier, endedAt: end)
         await refresh()
         let earned = Milestone.allCases.filter { app.app.milestones[$0] != nil && !had.contains($0) }
-        app.endWorkout(SummaryModel(summary, open: final, facts: facts, earned: earned, before: earlier.last?.localDay, app: app))
+        app.endWorkout(SummaryModel(summary, open: final, facts: facts, earned: earned, medals: MedalGain.between(hadMedals, app.app.medals), before: earlier.last?.localDay, app: app))
         Haptics.success()
     }
 

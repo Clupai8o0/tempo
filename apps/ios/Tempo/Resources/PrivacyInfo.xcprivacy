@@ -2,8 +2,9 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
   Tempo 1.0 collects no data and makes no network calls (docs/21: "Data not collected").
-  Add a required-reason entry here the day the app first calls one of Apple's listed APIs
-  (UserDefaults: CA92.1, file timestamps: C617.1, system boot time: 35F9.1, disk space: E174.1).
+  UserDefaults holds this phone's own settings (theme, comfort), read by this app only: CA92.1.
+  Add an entry here the day the app first calls another of Apple's listed APIs
+  (file timestamps: C617.1, system boot time: 35F9.1, disk space: E174.1).
   GRDB ships its own manifest inside its package.
 -->
 <plist version="1.0">
@@ -15,6 +16,15 @@
 	<key>NSPrivacyCollectedDataTypes</key>
 	<array/>
 	<key>NSPrivacyAccessedAPITypes</key>
-	<array/>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>CA92.1</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

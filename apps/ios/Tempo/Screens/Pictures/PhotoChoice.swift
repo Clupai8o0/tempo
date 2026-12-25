@@ -1,12 +1,21 @@
-#if FOOD_AI
 import AVFoundation
 import PhotosUI
 import SwiftUI
+import TempoCore
 import UIKit
 
-/// Take a photo or pick one. Hands over the small copy that is sent and kept.
+/// A photo that was taken or picked, already small and without its place, time or camera details.
+struct ChosenPhoto: Sendable {
+    let jpeg: Data
+    /// When an older photo was taken, if it says so.
+    let takenAt: Date?
+}
+
+/// Take a photo or pick one. Hands over the small copy that is kept; the original is not held on to.
 struct PhotoChoice: View {
-    let onPhoto: (Data) -> Void
+    let width: Int
+    let quality: Double
+    let onPhoto: (ChosenPhoto) -> Void
     @Environment(\.palette) private var palette
     @Environment(\.openURL) private var openURL
     @State private var camera = false
@@ -89,8 +98,12 @@ struct PhotoChoice: View {
     /// Leaving the sheet cancels this, so a slow photo is not read behind the person's back.
     /// A camera photo takes a moment to encode, so `photo` runs off the main thread too.
     private func use(_ photo: @escaping @Sendable () -> Data?) async {
-        let small = await Task.detached(priority: .userInitiated) {
-            photo().flatMap(MealPhotos.shrink)
+        let (width, quality) = (width, quality)
+        let small = await Task.detached(priority: .userInitiated) { () -> ChosenPhoto? in
+            guard let data = photo(), let jpeg = PhotoFile.shrink(data, width: width, quality: quality) else {
+                return nil
+            }
+            return ChosenPhoto(jpeg: jpeg, takenAt: PhotoFile.takenAt(data, zone: .current))
         }.value
         guard !Task.isCancelled else {
             return
@@ -137,32 +150,3 @@ private struct Camera: UIViewControllerRepresentable {
         }
     }
 }
-
-/// A logged meal's photo, or the meal icon while it loads and when it is gone.
-struct MealPhoto: View {
-    let id: String
-    /// The longer side it is decoded at, in pixels.
-    let longest: Double
-    @State private var image: UIImage?
-    @Environment(\.palette) private var palette
-
-    var body: some View {
-        Color.clear
-            .overlay {
-                if let image {
-                    Image(uiImage: image)
-                        .resizable()
-                        .scaledToFill()
-                } else {
-                    Icon("meal", size: 22)
-                }
-            }
-            .background(palette.surface2)
-            .clipShape(.rect(cornerRadius: 14))
-            .accessibilityHidden(true)
-            .task(id: id) {
-                image = await MealPhotos.image(id, longest: longest)
-            }
-    }
-}
-#endif

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs the Maestro journeys one after another on a booted simulator that has a Debug build installed.
 # Usage: scripts/journeys.sh <simulator udid> [journey ...]   (default: all of them)
-# food-photo needs one picture in the simulator's photo library: xcrun simctl addmedia <udid> <file>
+# food-photo and pictures need one picture in the simulator's photo library: xcrun simctl addmedia <udid> <file>
 set -uo pipefail
 source "$(dirname "$0")/env.sh"
 UDID="${1:?simulator udid}"

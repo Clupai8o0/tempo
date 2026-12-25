@@ -21,8 +21,8 @@ struct YouScreen: View {
             }
             .buttonStyle(.press)
             .accessibilityHint("Changes your week goal")
-            SectionLink("Milestones", action: "See all") {
-                app.open(.milestones)
+            SectionLink("Medals", action: "See all") {
+                app.open(.medals)
             }
             MedalRow()
             SectionHead("Training")
@@ -34,13 +34,16 @@ struct YouScreen: View {
                     app.open(.receipts)
                 }
             }
-            SectionHead("Food")
+            SectionHead("Food and body")
             VStack(alignment: .leading, spacing: 10) {
                 row("target", "Calorie target", targetNote) {
                     app.open(.foodTarget)
                 }
                 row("scale", "Weight", weightNote) {
                     app.open(.weights)
+                }
+                row("camera", "Progress pictures", PictureWords.note(app)) {
+                    app.open(.pictures)
                 }
             }
             SectionHead("App")
@@ -198,86 +201,5 @@ struct SectionLink: View {
         }
         .padding(.top, 32)
         .padding(.bottom, 6)
-    }
-}
-
-/// The three newest milestones; the next ones to earn fill the gaps.
-private struct MedalRow: View {
-    @Environment(AppModel.self) private var app
-    @Environment(\.palette) private var palette
-
-    var body: some View {
-        let earned = app.app.milestones.sorted { ($0.value, $0.key.rawValue) > ($1.value, $1.key.rawValue) }.map(\.key)
-        let next = Milestone.allCases.filter { app.app.milestones[$0] == nil }
-        let shown = Array((earned.prefix(3) + next).prefix(3))
-        HStack(alignment: .top, spacing: 12) {
-            ForEach(shown, id: \.self) { milestone in
-                Button {
-                    app.sheet = .milestone(milestone)
-                } label: {
-                    VStack(spacing: 10) {
-                        Medal(icon: milestone.icon, earned: app.app.milestones[milestone] != nil, size: 72)
-                        Text(milestone.title)
-                            .type(.caption)
-                            .foregroundStyle(app.app.milestones[milestone] != nil ? palette.text : palette.muted)
-                            .multilineTextAlignment(.center)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .contentShape(.rect)
-                }
-                .buttonStyle(.press)
-                .accessibilityLabel(milestone.title)
-                .accessibilityValue(app.app.milestones[milestone] != nil ? "Earned" : "Not yet")
-            }
-        }
-    }
-}
-
-struct MilestonesScreen: View {
-    @Environment(AppModel.self) private var app
-    @Environment(\.palette) private var palette
-    @Environment(\.dynamicTypeSize) private var typeSize
-
-    var body: some View {
-        let earned = app.app.milestones
-        let all = Milestone.allCases.sorted { a, b in
-            switch (earned[a], earned[b]) {
-            case (let x?, let y?):
-                return x < y
-            case (_?, nil):
-                return true
-            default:
-                return false
-            }
-        }
-        Page(bottom: 40) {
-            BackBar {
-                app.back()
-            }
-            ScreenTitle("Milestones", note: "Firsts and keeping at it. No points.")
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14, alignment: .top), count: typeSize < .accessibility1 ? 2 : 1), spacing: 28) {
-                ForEach(all, id: \.self) { milestone in
-                    Button {
-                        app.sheet = .milestone(milestone)
-                    } label: {
-                        VStack(spacing: 10) {
-                            Medal(icon: milestone.icon, earned: earned[milestone] != nil)
-                            VStack(spacing: 3) {
-                                Text(milestone.title)
-                                    .type(.smallStrong)
-                                Text(earned[milestone].map { Copy.listed($0, today: app.today) } ?? milestone.left(in: app.app))
-                                    .type(.caption)
-                                    .foregroundStyle(palette.muted)
-                            }
-                            .multilineTextAlignment(.center)
-                        }
-                        .frame(maxWidth: .infinity)
-                        .contentShape(.rect)
-                    }
-                    .buttonStyle(.press)
-                }
-            }
-            .padding(.top, 32)
-        }
     }
 }

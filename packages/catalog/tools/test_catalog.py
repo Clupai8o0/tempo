@@ -31,6 +31,7 @@ LEVELS = {"beginner", "intermediate", "expert"}
 MOVE_FIELDS = (
     "slug",
     "name",
+    "short",
     "source_id",
     "muscle",
     "primary",

@@ -64,6 +64,8 @@ Each line is a fixture or test, ported from nomnom's service tests.
 - Server tables mirror them in I2, plus `ai_calls` for the usage cap.
 
 ## Moving nomnom people over
+**Not happening (owner, 25 Dec 2026).** nomnom shut on 21 Dec with 3 accounts and 13 meals, so everyone starts fresh in Tempo. The steps below are kept as a record only.
+
 1. An offline script, `scripts/import_nomnom.py`, reads nomnom's Neon read-only and writes Tempo's Neon. Re-runnable.
 2. Ids: each Tempo id is derived from the nomnom id (UUIDv5), so re-runs never duplicate. Soft deletes and retry keys come along.
 3. Days: nomnom's stored local day is kept as is; the time zone is saved as unknown, never guessed.
@@ -83,7 +85,7 @@ First check: how many nomnom accounts and Plus subscribers exist (nomnom's admin
 | F1 | Food tables as an additive 1.1 migration on the phone | Sol | Opus (high), Grok | Big-history test still in budget with a year of meals; 1.0 fixtures unchanged |
 | F2 | Server: meal read, scale read, targets, usage cap; REST and MCP in lockstep | `pool:backend` | Opus (high), Codex | Checklist cases pass in pytest; contract test green |
 | F3 | iPhone food screens: Home card, Snap, describe, breakdown edit, weigh-in, Progress food, You settings, consent | `pool:frontend` | Codex, Grok; Maestro | Journeys pass on device inside the speed budgets |
-| F4 | Import script; first run for iPhone people at 1.1 | `pool:backend` | Opus, owner | Dry run on a Neon branch copy; the owner's own history matches |
+| F4 | Import script | nobody | nobody | Dropped (owner, 25 Dec 2026): start fresh |
 | F5 | Android food screens, then the nomnom cutover | `pool:frontend` | Codex, Grok | Ships with phase 13; matches iOS; final delta pass clean |
 
 F0, F1 and the typed half of F3 are in the first iPhone build (D45). F2 and photo reads ship with phase 11 (sign-in and sync). F5 ships with phase 13.

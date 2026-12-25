@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 CUES_PATH = Path(__file__).with_name("cues.json")
+SHORT_NAMES_PATH = Path(__file__).with_name("short_names.json")
 
 
 @cache
@@ -17,6 +18,13 @@ def written_cues() -> dict[str, list[str]]:
     if not CUES_PATH.exists():
         return {}
     data: dict[str, list[str]] = json.loads(CUES_PATH.read_text(encoding="utf-8"))
+    return data
+
+
+@cache
+def short_names() -> dict[str, str]:
+    """Hand-written names for a phone row by slug (tools/short_names.json)."""
+    data: dict[str, str] = json.loads(SHORT_NAMES_PATH.read_text(encoding="utf-8"))
     return data
 
 
@@ -1036,6 +1044,7 @@ def to_move(rec: Any, overrides: dict[str, dict[str, Any]] | None = None) -> dic
     return {
         "slug": slug,
         "name": name,
+        "short": short_names().get(slug),
         "source_id": fields["source_id"],
         "muscle": muscle,
         "primary": primary,

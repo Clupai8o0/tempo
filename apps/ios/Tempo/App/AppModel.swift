@@ -41,6 +41,8 @@ final class AppModel {
         didSet { comfort.save() }
     }
 
+    let pictures = PictureBook()
+
     @ObservationIgnored private(set) var store: Store?
     @ObservationIgnored private var bundled = Catalogue(moves: [])
     @ObservationIgnored private var writes: Task<Bool, Never>?
@@ -88,10 +90,14 @@ final class AppModel {
             phase = app.person == nil ? .firstRun : .ready
             #if DEBUG
             if Demo.name != nil {
+                await Demo.pictures(pictures, today: today)
                 RestNotice.enabled = false
                 openDemoPlace()
             }
             #endif
+            Task {
+                await pictures.load()
+            }
             Task.detached(priority: .background) {
                 ExportFile.clean()
                 #if FOOD_AI
@@ -238,6 +244,12 @@ final class AppModel {
         if app.person == nil {
             workout?.silence()
             ExportFile.clean()
+            do {
+                try await pictures.deleteAll()
+            } catch {
+                LaunchClock.log.error("pictures not deleted: \(error.localizedDescription, privacy: .public)")
+                show(Toast(icon: "x", title: "Some pictures are still here", note: "Delete everything once more, or remove the app."))
+            }
             #if FOOD_AI
             MealPhotos.deleteAll()
             UserDefaults.standard.removeObject(forKey: ReadConsent.key)
@@ -388,13 +400,14 @@ enum Route: Hashable {
     case plan(String)
     case newPlan(weekday: Int?)
     case receipts
-    case milestones
+    case medals
     case settings
     case profile
     case data
     case foodDay
     case foodTarget
     case weights
+    case pictures
 }
 
 /// Settings that belong to this phone, not to the training log.

@@ -24,7 +24,7 @@ settings:
     DEAD_CODE_STRIPPING: YES
   configs:
     # FOOD_AI is reading food from a photo or a description. It needs the server and an account, so builds
-    # people get leave it out, with every line that uses the network or the camera, until signing in ships.
+    # people get leave it out, with every line that uses the network, until signing in ships.
     Debug:
       SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG FOOD_AI
     Release:
@@ -55,11 +55,6 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         GENERATE_INFOPLIST_FILE: NO
-      configs:
-        Debug:
-          # Merged into the plist below, so the shipped app never asks for the camera.
-          GENERATE_INFOPLIST_FILE: YES
-          INFOPLIST_KEY_NSCameraUsageDescription: Takes a photo of your meal or your scale, so you do not have to type the number.
     info:
       path: Tempo/Info.plist
       properties:
@@ -78,6 +73,9 @@ targets:
         ITSAppUsesNonExemptEncryption: false
         # "Save Image" in the share sheet of a weekly receipt.
         NSPhotoLibraryAddUsageDescription: Saves your weekly receipt to your photos.
+        # Asked only when someone taps "Take a photo". Picking one needs no permission: iOS shows the library itself.
+        # Reading food from a photo (FOOD_AI) sends that photo, so the words must change before it ships.
+        NSCameraUsageDescription: Takes a progress picture when you ask for one. It stays on this phone.
         UILaunchScreen:
           UIColorName: LaunchBackground
         UIApplicationSceneManifest:

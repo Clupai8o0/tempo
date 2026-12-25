@@ -12,6 +12,7 @@ public struct Catalogue: Sendable {
 
     private struct Haystack: Sendable {
         let name: [UInt8]
+        let fullName: [UInt8]
         let all: [UInt8]
     }
 
@@ -68,8 +69,9 @@ public struct Catalogue: Sendable {
         self.moves = sorted.map(\.move)
         haystacks = sorted.map { entry in
             // Newlines keep a search word from matching across two fields.
-            let all = "\(entry.name)\n\(Catalogue.fold(entry.move.muscle))\n\(Catalogue.fold(entry.move.equipment))"
-            return Haystack(name: Array(entry.name.utf8), all: Array(all.utf8))
+            let full = entry.move.short == nil ? entry.name : Catalogue.fold(entry.move.fullName)
+            let all = "\(entry.name)\n\(full)\n\(Catalogue.fold(entry.move.muscle))\n\(Catalogue.fold(entry.move.equipment))"
+            return Haystack(name: Array(entry.name.utf8), fullName: Array(full.utf8), all: Array(all.utf8))
         }
         var index: [String: Int] = [:]
         index.reserveCapacity(sorted.count)
@@ -96,7 +98,7 @@ public struct Catalogue: Sendable {
         index[slug].map { moves[$0] }
     }
 
-    /// Moves matching every word and both filters; names starting with the text come first.
+    /// Moves matching every word and both filters; names starting with the text come first. Full names count too.
     /// A nil muscle or an empty kit means that filter is off.
     public func search(_ text: String, muscle: String?, kit: [String]) -> [Move] {
         let words = Catalogue.fold(text).split(whereSeparator: \.isWhitespace)
@@ -114,7 +116,7 @@ public struct Catalogue: Sendable {
             if !needles.allSatisfy({ Catalogue.contains(haystack.all, $0) }) {
                 continue
             }
-            if !phrase.isEmpty && haystack.name.starts(with: phrase) {
+            if !phrase.isEmpty && (haystack.name.starts(with: phrase) || haystack.fullName.starts(with: phrase)) {
                 leading.append(move)
             } else {
                 others.append(move)

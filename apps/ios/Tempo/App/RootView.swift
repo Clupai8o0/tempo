@@ -167,8 +167,8 @@ private struct RouteView: View {
             PlanScreen(planId: nil, weekday: weekday)
         case .receipts:
             ReceiptsScreen()
-        case .milestones:
-            MilestonesScreen()
+        case .medals:
+            MedalsScreen()
         case .settings:
             SettingsScreen()
         case .profile:
@@ -181,6 +181,8 @@ private struct RouteView: View {
             FoodTargetScreen()
         case .weights:
             WeightsScreen()
+        case .pictures:
+            PicturesScreen()
         }
     }
 }

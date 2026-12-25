@@ -55,6 +55,15 @@ struct WeighInSheet: View {
                 .accessibilityIdentifier("save-weight")
                 .padding(.top, 20)
             }
+            TButton("Save and add a picture", icon: "camera", kind: .ghost, fill: true) {
+                if let now = typing || value == nil ? Copy.parse(text) : value, valid(now) {
+                    app.logWeight(EnteredWeight(body: now, unit: app.unit))
+                    app.sheet = .addPicture
+                }
+            }
+            .disabled(!((typing || value == nil ? Copy.parse(text) : value).map(valid) ?? false))
+            .accessibilityIdentifier("save-weight-picture")
+            .padding(.top, 10)
             #if FOOD_AI
             ReadScaleSection { kg, shown in
                 value = app.unit.bodyFromKg(kg)
@@ -138,6 +147,14 @@ struct WeightsScreen: View {
             }
             .accessibilityIdentifier("add-weight")
             .padding(.top, 24)
+            Button {
+                app.open(.pictures)
+            } label: {
+                Row(tile: .icon("camera"), title: "Progress pictures", note: PictureWords.note(app))
+            }
+            .buttonStyle(.press)
+            .accessibilityIdentifier("open-pictures")
+            .padding(.top, 20)
             if !rows.isEmpty {
                 SectionHead("Every weigh-in")
                 list(rows)
@@ -147,9 +164,22 @@ struct WeightsScreen: View {
 
     private func list(_ rows: [WeighIn]) -> some View {
         let newest = Array(rows.reversed())
+        // The day's own picture, beside its last weigh-in only.
+        let pictures = Dictionary(app.pictures.all.map { ($0.day, $0) }) { first, _ in first }
+        let lastOfDay = Set(Dictionary(rows.map { ($0.localDay, $0.id) }) { $1 }.values)
         return VStack(alignment: .leading, spacing: 4) {
             ForEach(showsAll ? newest : Array(newest.prefix(Self.shortList))) { row in
                 Row(tile: nil, title: BodyWords.full(row.weightKg, app.unit), note: "\(Copy.listed(row.localDay, today: app.app.food.day)), \(FoodWords.time(row.measuredAt))") {
+                    if let picture = pictures[row.localDay], lastOfDay.contains(row.id) {
+                        Button {
+                            app.sheet = .picture(picture)
+                        } label: {
+                            Picture(photo: picture, longest: 180, radius: 10)
+                                .frame(width: 44, height: 52)
+                        }
+                        .buttonStyle(.press)
+                        .accessibilityLabel("Picture from \(Copy.date(row.localDay))")
+                    }
                     Button {
                         app.deleteWeight(row)
                     } label: {

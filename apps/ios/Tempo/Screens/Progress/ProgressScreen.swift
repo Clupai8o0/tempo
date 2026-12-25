@@ -17,6 +17,7 @@ struct ProgressScreen: View {
                 app.pick(.you)
             }
             Statement(ProgressWords.opening(app))
+            StatusSection()
             if app.day.volume.contains(where: { $0.sessions > 0 }) {
                 weeks
             }

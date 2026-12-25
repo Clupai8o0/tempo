@@ -36,6 +36,9 @@ struct SummaryScreen: View {
                         .padding(.top, 14)
                 }
                 VStack(alignment: .leading, spacing: 20) {
+                    ForEach(model.medals, id: \.self) { medal in
+                        Unlock(mark: medal.track.mark(medal.step), title: "Medal: \(medal.track.medal(medal.step, app.unit))", note: note(medal))
+                    }
                     ForEach(model.earned, id: \.self) { milestone in
                         Unlock(icon: milestone.icon, title: "Milestone: \(milestone.title)", note: milestone.how)
                     }
@@ -110,6 +113,10 @@ struct SummaryScreen: View {
         case .seconds(let seconds):
             return (Copy.clock(seconds), "held in total")
         }
+    }
+
+    private func note(_ medal: MedalGain) -> String {
+        medal.next.map { "The next one is at \(medal.track.amount($0, app.unit))" } ?? "That was the last one. Every medal earned."
     }
 
     private var week: (title: String, note: String) {
@@ -241,14 +248,20 @@ struct Stat: View {
 }
 
 private struct Unlock: View {
-    let icon: String
+    var icon = "star"
+    /// The number on a medal, in place of the icon.
+    var mark: String?
     let title: String
     let note: String
     @Environment(\.palette) private var palette
 
     var body: some View {
         HStack(spacing: 14) {
-            Medal(icon: icon, size: 52)
+            if let mark {
+                StepMedal(text: mark, size: 52)
+            } else {
+                Medal(icon: icon, size: 52)
+            }
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .type(.bodyStrong)

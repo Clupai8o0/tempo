@@ -137,7 +137,7 @@ struct TrainingStoreTests {
         var saved = try await store.saveCustomMove(draft, now: now)
         #expect(saved.slug.hasPrefix("custom-"))
         #expect(saved.kit.contains("No equipment") && !saved.kit.contains("Seated setup"))
-        saved.name = "Sled push"
+        saved.fullName = "Sled push"
         let again = try await store.saveCustomMove(saved, now: now)
         #expect(again == saved)
         #expect(try await store.read(Store.customMoves) == [saved])

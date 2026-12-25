@@ -186,7 +186,7 @@ struct DataScreen: View {
                             Text("Delete everything")
                                 .type(.bodyStrong)
                                 .foregroundStyle(palette.danger)
-                            Text("Workouts, plans, meals and weights")
+                            Text("Workouts, plans, meals, weights and pictures")
                                 .type(.small)
                                 .foregroundStyle(palette.muted)
                         }
@@ -222,9 +222,14 @@ struct DataScreen: View {
 
     private var exportNote: String {
         guard let first = app.app.sessions.first?.localDay else {
-            return "One JSON file"
+            return "One JSON file" + without
         }
-        return "One JSON file, every set since \(Copy.month(first)) \(first.ymd.year)"
+        return "One JSON file, every set since \(Copy.month(first)) \(first.ymd.year)" + without
+    }
+
+    /// Said only to someone who has pictures: they are private, so they are never put in a file to share.
+    private var without: String {
+        app.pictures.all.isEmpty ? "" : ". Progress pictures are not in it."
     }
 
     private func bringIn(_ url: URL) {

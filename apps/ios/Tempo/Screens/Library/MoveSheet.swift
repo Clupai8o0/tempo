@@ -24,6 +24,12 @@ struct MoveSheet: View {
                 Heading(move.name, .title)
                     .accessibilityAddTraits(.isHeader)
                     .padding(.top, 24)
+                if move.short != nil {
+                    Text("In full: \(move.fullName)")
+                        .type(.small)
+                        .foregroundStyle(palette.text2)
+                        .padding(.top, 8)
+                }
                 Text(about(move))
                     .type(.small)
                     .foregroundStyle(palette.muted)

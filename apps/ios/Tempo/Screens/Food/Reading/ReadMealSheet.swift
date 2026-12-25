@@ -106,9 +106,9 @@ struct ReadMealSheet: View {
                     .type(.body)
                     .foregroundStyle(palette.text2)
                     .padding(.top, 14)
-                PhotoChoice { jpeg in
-                    photo = jpeg
-                    picture = UIImage(data: jpeg)
+                PhotoChoice(width: MealPhotos.width, quality: MealPhotos.quality) { chosen in
+                    photo = chosen.jpeg
+                    picture = UIImage(data: chosen.jpeg)
                     begin()
                 }
                 .padding(.top, 20)
