@@ -3,8 +3,8 @@
  "source": "gpt",
  "px": 192,
  "muscle_alpha": 0.42,
- "count": 942,
- "total_bytes": 2680984,
+ "count": 950,
+ "total_bytes": 2685759,
  "budget_bytes": 6291456,
  "files": {
   "3-4-sit-up": {
@@ -220,6 +220,11 @@
    "sha256": "4c06b3e93021b64db637f802442bd4f6aba37bfd98bd71f3b6f764b164c4908a",
    "style": "ios-6-solid"
   },
+  "barbell-bench-press-medium-grip.muscle": {
+   "bytes": 436,
+   "sha256": "6ec7b88001e2b3d50554c439d01863f3b60aa8ec2753254b9127ced915b4fe1b",
+   "style": "ios-6-solid"
+  },
   "barbell-bench-press-medium-grip.solid": {
    "bytes": 2482,
    "sha256": "828f1159fd43e7872fb8f5d080f6b133d1f5b9dc4a3139658109951eccb27580",
@@ -228,6 +233,11 @@
   "barbell-curl.kit": {
    "bytes": 854,
    "sha256": "af907fbbef0f5f9441c3d3de4c968078d402fe67158a5e9011fbe302f92f8420",
+   "style": "ios-6-solid"
+  },
+  "barbell-curl.muscle": {
+   "bytes": 470,
+   "sha256": "045c437f8c437db7ddcddcb1a25cc5c8ed82384bc85f739750c08be7ffa9fa79",
    "style": "ios-6-solid"
   },
   "barbell-curl.solid": {
@@ -252,6 +262,11 @@
   "barbell-full-squat.kit": {
    "bytes": 1168,
    "sha256": "7c12b0fa513c876c93a6c272a646c55e4567083d5807e090844f033bab7f9aef",
+   "style": "ios-6-solid"
+  },
+  "barbell-full-squat.muscle": {
+   "bytes": 773,
+   "sha256": "73dba783b82024d0e28847fabc6846a002dadbb8bdcea47972164e81e01ec4b9",
    "style": "ios-6-solid"
   },
   "barbell-full-squat.solid": {
@@ -904,6 +919,11 @@
   "crunch-legs-on-exercise-ball": {
    "bytes": 2060,
    "sha256": "bda2964d704efbf3be48eb53e6c826683b845adadd4269fe018d48812398fe0d"
+  },
+  "crunches.muscle": {
+   "bytes": 660,
+   "sha256": "50daa22e6a2223b0af6e6d4dda20792d82531f656260d131ce31538589d26150",
+   "style": "ios-6-solid"
   },
   "crunches.solid": {
    "bytes": 2538,
@@ -2578,6 +2598,11 @@
    "sha256": "87ff20c6807a2aa9639d4fb7544d46f8e7fa0ca55a61c1415d17b471bdfe0b2c",
    "style": "ios-6-solid"
   },
+  "pullups.muscle": {
+   "bytes": 662,
+   "sha256": "dd69b392d3c50a9f76da6ee879cb6f3020bcc28c4d169241eec3436bc56548d6",
+   "style": "ios-6-solid"
+  },
   "pullups.solid": {
    "bytes": 2121,
    "sha256": "0f07613ad30f0518e7e20534a3c4395d32a381712c09ccec0d21fa687cae47e2",
@@ -2768,6 +2793,11 @@
   "romanian-deadlift.kit": {
    "bytes": 1335,
    "sha256": "0dccfa89a50bc4c6ed873fa0173ec5f3d99de4b52c00e14ac7c06248bb6565e0",
+   "style": "ios-6-solid"
+  },
+  "romanian-deadlift.muscle": {
+   "bytes": 945,
+   "sha256": "c14240182499c1a103bef1a81ec322466c1d8f810442873f4b43f233b6a64dc3",
    "style": "ios-6-solid"
   },
   "romanian-deadlift.solid": {
@@ -3036,6 +3066,11 @@
   "side-lateral-raise.kit": {
    "bytes": 584,
    "sha256": "dafe18adc0b2ed62bd359d0042e22831cae7967b752500a9802567a2cbc0bf96",
+   "style": "ios-6-solid"
+  },
+  "side-lateral-raise.muscle": {
+   "bytes": 426,
+   "sha256": "5c956943684599c18614fa1d9554f381736417672bfaedcd0240bcd8ff4f50b9",
    "style": "ios-6-solid"
   },
   "side-lateral-raise.solid": {
@@ -3725,6 +3760,11 @@
   "triceps-pushdown.kit": {
    "bytes": 914,
    "sha256": "5c34bdfda8abaff04a9897910d6f436370da73aa921b769a00d1664a021c1abd",
+   "style": "ios-6-solid"
+  },
+  "triceps-pushdown.muscle": {
+   "bytes": 403,
+   "sha256": "a4728c4bc31b4fc08bf87df54972c6366cea098b949a0aa96e339ecde2372938",
    "style": "ios-6-solid"
   },
   "triceps-pushdown.solid": {
