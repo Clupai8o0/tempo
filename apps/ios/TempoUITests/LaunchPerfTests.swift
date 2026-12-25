@@ -41,6 +41,8 @@ final class LaunchPerfTests: XCTestCase {
     /// Launches the app and returns its first-frame time and this phone's budget, both in ms.
     @MainActor
     private func readLaunch(_ app: XCUIApplication) -> (Double, Double) {
+        // The app shows its launch time only when asked to.
+        app.launchArguments = ["-readout", "YES"]
         app.launch()
         let readout = app.staticTexts["launch-ms"]
         XCTAssertTrue(readout.waitForExistence(timeout: 10), "launch readout missing")

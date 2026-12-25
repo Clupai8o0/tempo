@@ -47,7 +47,8 @@ Launch with `-demo new|fresh|maya|big`, plus any of `-demo-theme <id>`, `-demo-u
 - The budget follows the screen: 400 ms on a 120 Hz iPhone, 700 ms otherwise.
 - The database opens after the first frame, off the main thread, so it never delays launch.
 - `LaunchPerfTests` fails on a device over budget and records Apple's launch metric (5 runs).
-- The simulator is not a phone. On a loaded Mac it read 488 to 1,577 ms; judge only device runs.
+- The simulator is not a phone, so judge only device runs. On 25 Dec 2026 a Release build opened there in about
+  320 ms with a plain launch, and 1,900 ms under the UI test, which adds its own start-up time.
 
 ## Benchmarks
 `Bench.median` in `TempoCoreTests/PerfBudgetTests.swift` times a block and the test fails over its
