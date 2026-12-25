@@ -149,3 +149,21 @@ def test_a_move_without_a_named_muscle_stops_before_paying(studio):
     with pytest.raises(SystemExit):
         run("--muscles")
     assert paid == []
+
+
+def test_a_limit_caps_what_is_paid_for(studio):
+    slugs, paid, run = studio
+    for slug in slugs:
+        (solid.SOLID / f"{slug}.png").touch()
+    assert run("--muscles", "--limit", "1") == 0
+    assert paid == [("blue", slugs[0])]
+
+
+def test_a_move_is_installed_only_with_its_muscle(studio, monkeypatch):
+    slugs, _, run = studio
+    for folder, slug in ((solid.SOLID, slugs[0]), (solid.SOLID, slugs[1]), (solid.BLUE, slugs[1])):
+        (folder / f"{slug}.png").touch()
+    given = []
+    monkeypatch.setattr(solid, "install", lambda ready: given.extend(ready) or 0)
+    assert run("--install") == 0
+    assert given == [slugs[1]]

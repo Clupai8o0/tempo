@@ -11,6 +11,8 @@ Each move with a pose in ``ios_solid_poses.json`` gets one master in
     uv run --project scripts --with numpy python scripts/ios_solid_pictures.py --draw --redo a,b # again
     uv run --project scripts --with numpy python scripts/ios_solid_pictures.py --muscles         # missing ones, also --redo
     uv run --project scripts --with numpy python scripts/ios_solid_pictures.py --install         # into v1/thumbs
+
+``--limit N`` draws at most N pictures of each kind, for a day's portion under the spending limit.
 """
 
 from __future__ import annotations
@@ -146,14 +148,19 @@ def install(slugs: list[str]) -> int:
     files = manifest["files"]
     fresh: dict[str, bytes] = {}
     gone: list[str] = []
-    for slug in slugs:
+
+    def cut(slug: str) -> list[Image.Image | None]:
         painted = BLUE / f"{slug}.png"
         try:
-            made = masks(
+            return masks(
                 Image.open(SOLID / f"{slug}.png"), Image.open(painted) if painted.exists() else None
             )
         except ValueError as fault:
             raise ValueError(f"{slug}: {fault}") from fault
+
+    with ThreadPoolExecutor(4) as pool:
+        cuts = list(pool.map(cut, slugs))
+    for slug, made in zip(slugs, cuts, strict=True):
         names = (slug, f"{slug}.solid", f"{slug}.kit", f"{slug}.muscle")
         for name, mask in zip(names, [None, *made], strict=True):
             if mask is None:
@@ -185,6 +192,7 @@ def main() -> int:
     parser.add_argument("--draw", action="store_true")
     parser.add_argument("--muscles", action="store_true")
     parser.add_argument("--redo", default="", help="slugs to draw again, with commas between")
+    parser.add_argument("--limit", type=int, help="draw at most this many of each kind")
     parser.add_argument("--install", action="store_true")
     args = parser.parse_args()
     poses = json.loads(POSES.read_text())
@@ -203,6 +211,7 @@ def main() -> int:
         slugs: list[str], folder: Path, price: float, one: Callable[[str], str | None]
     ) -> None:
         todo = [s for s in slugs if s in redo or not (redo or (folder / f"{s}.png").exists())]
+        todo = todo[: args.limit]
         print(f"drawing {len(todo)}, about ${len(todo) * price:.2f}")
         with ThreadPoolExecutor(8) as pool:
             problems.update((s, p) for s, p in zip(todo, pool.map(one, todo), strict=True) if p)
@@ -223,7 +232,9 @@ def main() -> int:
     if problems:
         print("\n".join(problems.values()), file=sys.stderr)
     if args.install:
-        return install([s for s in poses if (SOLID / f"{s}.png").exists()]) or bool(problems)
+        # A move waits for its muscle, or it would swap a coloured pictogram for a plain figure.
+        both = [s for s in poses if all((f / f"{s}.png").exists() for f in (SOLID, BLUE))]
+        return install(both) or bool(problems)
     return 1 if problems else 0
 
 
