@@ -24,12 +24,13 @@ migrated or uploaded.
    `scripts/ios_solid_poses.json`, then `scripts/ios_solid_pictures.py --draw --install` (see `packages/catalog/README.md`).
    Look at every picture: about 1 in 20 had a wrong pose. Masters are git-ignored, so keep this worktree until they are copied.
    - Not quite right: `seated-leg-curl` (the ankle roller is in front of the shin; it belongs behind).
-   - The working muscle is not marked in the app yet. Samples with it coloured, in 8 colour sets and in every theme, are in
-     `docs/previews/exercise-colours.html` (builder `packages/catalog/tools/colour_page.py`). The owner has to pick a colour
-     set (or "follow the theme", A or B) first. Then: draw the muscle in flat blue on the other 70 staples with the approved
-     master as `--ref` (about $0.041 each, about $3), add a third mask (`<slug>.muscle.png`) to the script and to
-     `Images.swift`, test, look at each one. The 8 blue drawings are in `packages/catalog/art/samples/muscles` (git-ignored).
-     Weak ones to redo: `barbell-curl` and `triceps-pushdown` (the coloured patch is too small).
+   - The working muscle is not marked in the app yet. The owner chose (25 Dec) a black body with the muscle in the selected
+     primary colour. Six backgrounds for it are in `docs/previews/exercise-black.html` (builder
+     `packages/catalog/tools/black_page.py`); the owner has to pick one. `exercise-colours.html` is the earlier round.
+     Then: draw the muscle in flat blue on the other 70 staples with the approved master as `--ref` (about $0.041 each,
+     about $3, needs the owner's OK), add a third mask (`<slug>.muscle.png`) to the script and to `Images.swift`, test,
+     look at each one. Chalk's primary is black, so its muscle needs another colour (white in the samples).
+     The 8 blue drawings are in `packages/catalog/art/samples/muscles` (git-ignored).
 2. Codex review, owed on the whole branch. Main login is back about 27 Dec 11:00; `codex-plus` refuses the GPT-6 models.
    Review by folder with inline packets, not the whole diff in one go. D46 work alone: `--base 7ebc0ca`.
 3. Owner: two test iPhones, the app icon (a plain "T" now), the App Store record, the privacy page.
