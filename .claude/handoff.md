@@ -28,7 +28,8 @@ migrated or uploaded.
      theme's primary colour). About $3.58. Small patches: `pushups`, `barbell-curl`, `ez-bar-curl`, `arnold-dumbbell-press`,
      `triceps-pushdown`, `single-leg-glute-bridge` (2 to 3% of the person). Grove's lime is faint on the near-white body.
      To redo some: `scripts/ios_solid_pictures.py --muscles --redo a,b`, look, `--install`, tests, `solid_page.py`.
-     Doing muscles on the other 795 the same way adds about $33, so try a cheaper way on a few first.
+     The other 795 keep the old pictogram but now show their muscle in the theme's colour too: the grey fill is cut out by
+     `scripts/ios_pictogram_muscles.py` (free). Redrawing them realistically with a drawn muscle would add about $33.
    - Keys: the OpenAI key was replaced on 25 Dec and works. The Gemini image key ("not valid") and OpenRouter (no credits)
      were still broken that evening.
 2. Codex review, owed on the whole branch. Main login is back about 27 Dec 11:00; `codex-plus` refuses the GPT-6 models.

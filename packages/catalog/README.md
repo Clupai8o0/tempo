@@ -223,4 +223,7 @@ They replace `<slug>.png`. The app colours the masks live, so a new theme or col
 | Cost | about $0.011 a picture, $0.041 a muscle |
 | Page | `packages/catalog/tools/solid_page.py` builds `docs/previews/exercise-solid.html` |
 
-A full `ios_thumbnails.py` run rebuilds the folder from pictograms only, so run `--install` again after it.
+A full `ios_thumbnails.py` run rebuilds the folder from pictograms only, so run `--install` again after it, then `ios_pictogram_muscles.py`.
+
+The other 795 moves keep the pictogram `<slug>.png`. Its muscle is a grey fill, and `scripts/ios_pictogram_muscles.py`
+(offline, free) cuts that fill out as `<slug>.muscle.png`, so every move shows its muscle in the theme's colour.
