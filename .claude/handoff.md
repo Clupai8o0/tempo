@@ -30,6 +30,9 @@ migrated or uploaded.
      To redo some: `scripts/ios_solid_pictures.py --muscles --redo a,b`, look, `--install`, tests, `solid_page.py`.
      The other 795 keep the old pictogram but now show their muscle in the theme's colour too: the grey fill is cut out by
      `scripts/ios_pictogram_muscles.py` (free). Redrawing them realistically with a drawn muscle would add about $33.
+     Grey equipment is boxed out in `scripts/ios_pictogram_equipment.json`; a few thin muscle tails stay grey
+     (`side-to-side-chins`, `svend-press`). Run the script again after any new pictogram.
+     Review: Codex and Gemini were out on 26 Dec, so Opus (high) reviewed these commits twice; all findings fixed.
    - Keys: the OpenAI key was replaced on 25 Dec and works. The Gemini image key ("not valid") and OpenRouter (no credits)
      were still broken that evening.
 2. Codex review, owed on the whole branch. Main login is back about 27 Dec 11:00; `codex-plus` refuses the GPT-6 models.
