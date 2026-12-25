@@ -4,7 +4,7 @@
  "px": 192,
  "muscle_alpha": 0.42,
  "count": 1815,
- "total_bytes": 3194037,
+ "total_bytes": 3195171,
  "budget_bytes": 6291456,
  "files": {
   "3-4-sit-up": {
@@ -231,8 +231,8 @@
    "sha256": "86599438de83962ca1e589baa5ec75c7d6f494d547be6ca36f96240a5b4f9bae"
   },
   "anti-gravity-press.muscle": {
-   "bytes": 417,
-   "sha256": "c0cd7b7c542c24da883d00cebb1f129b6e010ee517f839c3526f009b88eaa245",
+   "bytes": 536,
+   "sha256": "755acb8fefa256d086405d1c66cab59520f402f83d4b254456b7e3ea919e94b9",
    "style": "ios-pictogram-muscle"
   },
   "arm-circles": {
@@ -768,8 +768,8 @@
    "sha256": "435f31d72a60d010f5609bfc9537dbf0a728010b38a5d8531d70f3ce70637d29"
   },
   "bench-press-with-chains.muscle": {
-   "bytes": 562,
-   "sha256": "d22dc5f2f41ee7123b3a473ff55773198d2153fb018cda3a15bb4e536bc551b0",
+   "bytes": 689,
+   "sha256": "5e870149c120c63f47d6ac6ef949da5b8737b193170a882983ec5ed18b3983ef",
    "style": "ios-pictogram-muscle"
   },
   "bench-sprint": {
@@ -1157,8 +1157,8 @@
    "sha256": "470db4769ca09793f347d72da9039ff139deec57e40861b97f332f3bdac691a2"
   },
   "cable-hammer-curls-rope-attachment.muscle": {
-   "bytes": 554,
-   "sha256": "5acfd450edb399da9407ba8873ee4bf7d39a79304370c4c5c0cf1e900cfbfe9e",
+   "bytes": 652,
+   "sha256": "21a1ebcf2262eb9dd555b05af2041f4752f3d90ab5484117b8ae378f0705b6d9",
    "style": "ios-pictogram-muscle"
   },
   "cable-hip-adduction": {
@@ -2074,8 +2074,8 @@
    "sha256": "358091bd5928858878089d0cb0869a18d82cdb763a3fed94ff0f215e5406c80b"
   },
   "double-kettlebell-jerk.muscle": {
-   "bytes": 443,
-   "sha256": "1f94c2c4dfb2e5f416285fb6e984d5fa9857346dc388a278994cf203c83d73b3",
+   "bytes": 561,
+   "sha256": "ce723e56e935f528c77fcfd4b1b44a3d2fea4c77b3f634fc32e39762621baf52",
    "style": "ios-pictogram-muscle"
   },
   "double-kettlebell-push-press": {
@@ -2155,8 +2155,8 @@
    "sha256": "6d249e1d4ae068b074b28f4cc8eba207bd016046521fbac3d2195034cae1b996"
   },
   "dumbbell-bench-press-with-neutral-grip.muscle": {
-   "bytes": 530,
-   "sha256": "4653c96bd4f99e13f6305786e03466fb1934c4783428e81239a938f7a67b07ca",
+   "bytes": 633,
+   "sha256": "37d153b93f22765b2c95cc650306a3cd44ebdac19f14099c5ea7214cbd772fba",
    "style": "ios-pictogram-muscle"
   },
   "dumbbell-bench-press.kit": {
@@ -2710,8 +2710,8 @@
    "style": "ios-pictogram-muscle"
   },
   "floor-press.muscle": {
-   "bytes": 368,
-   "sha256": "a503d898fba379f288386758047764f13b2252def0df059dce40dd4b6e33eb38",
+   "bytes": 597,
+   "sha256": "08dc561a87150e45621f9888476bb829217d5ba9b5c588387436dee8af5a1c92",
    "style": "ios-pictogram-muscle"
   },
   "flutter-kicks": {
@@ -2842,8 +2842,8 @@
    "sha256": "909b34bc85462e5b0534c1abea4af251c0652af651578942a2d84aac4c5c5c01"
   },
   "front-incline-dumbbell-raise.muscle": {
-   "bytes": 551,
-   "sha256": "8278bc8de08b36475f3c714b1de7618dceb8bbdd9b50158415a8faa535c7944b",
+   "bytes": 693,
+   "sha256": "1c4555de714b2a18501bcf61db9851b7355314d13fff93b9825bebfcba7d6edd",
    "style": "ios-pictogram-muscle"
   },
   "front-leg-raises": {
@@ -3115,8 +3115,8 @@
    "sha256": "a6e61937e2cdb2be7efe4e21d397f77624ce1be730cbdab77223c49783773698"
   },
   "hanging-bar-good-morning.muscle": {
-   "bytes": 711,
-   "sha256": "e6ddb0d8993e7c8b266f14102c97cba9002819848398973910c776a127c11853",
+   "bytes": 461,
+   "sha256": "63dc9b93aed38bc59a4921479933a93cb2f685225dff82355a7fe084870c97a4",
    "style": "ios-pictogram-muscle"
   },
   "hanging-leg-raise.kit": {
@@ -3463,8 +3463,8 @@
    "sha256": "b9ad424965d8b752bd53b2d46670b0926c89b681c015f6d791b275f2875dbf35"
   },
   "internal-rotation-with-band.muscle": {
-   "bytes": 847,
-   "sha256": "1ab80f651ac9a1f0bc67ace5f5ce48b0ce05a3264384ebd10480455575cbce47",
+   "bytes": 607,
+   "sha256": "3f46ed61785e550b32b9bdd0f6c14dc9d84625ebfe1f7cb7a50ed825ff6a5589",
    "style": "ios-pictogram-muscle"
   },
   "inverted-row-with-straps": {
@@ -3586,8 +3586,8 @@
    "sha256": "126d6726783dd4030b0bee48ef69723c440ff6893f04f4f6f085160d2a104069"
   },
   "jerk-balance.muscle": {
-   "bytes": 391,
-   "sha256": "1918236733e7b60b439a5e02c329b61547f58e906349274978d43e7411b405ba",
+   "bytes": 574,
+   "sha256": "404cbf8ea7d2bfaf0033957eb0e1c9a3882bcf362417ccc456caf48132ac1370",
    "style": "ios-pictogram-muscle"
   },
   "jerk-dip-squat": {
@@ -3790,8 +3790,8 @@
    "sha256": "0e245f9f1118c336cb49f2f608c12777b9e6d50326dffcee9e49cddeeb55775f"
   },
   "knee-circles.muscle": {
-   "bytes": 397,
-   "sha256": "ae50e24a2e57493691a4b826b80c64e8620a51e8ac9ed7776cf62c38e17347d1",
+   "bytes": 600,
+   "sha256": "d26bba6fda3bc18c9c97a0f85d32fa796a284e7f70f7d5ae8cfdafe8985270c6",
    "style": "ios-pictogram-muscle"
   },
   "knee-hip-raise-on-parallel-bars": {
@@ -4063,8 +4063,8 @@
    "sha256": "2408e7742dced334eaaf4a00e62456caac756431512406de494d4a7e81a6671d"
   },
   "leverage-incline-chest-press.muscle": {
-   "bytes": 510,
-   "sha256": "d2102c9d795f76b6f21c814643dccc554be3178ba08d7f24b398e595c10a9fa5",
+   "bytes": 629,
+   "sha256": "8c853c04545973616728cc990f1c09a0d07aecb868e3b2b67a063270c6ff7703",
    "style": "ios-pictogram-muscle"
   },
   "leverage-iso-row": {
@@ -4261,8 +4261,8 @@
    "sha256": "bb5a866f4557dee26f03e667d026f2cb7bb1d2c68c3b86e59216de0789e1f188"
   },
   "lying-close-grip-barbell-triceps-press-to-chin.muscle": {
-   "bytes": 631,
-   "sha256": "484997c47b38e3e5e1d9ab59862171f52e304120a66d4d8aa78894fc9e9f5a9f",
+   "bytes": 541,
+   "sha256": "b86d347db3f1cda5b4ee908cbd12aaeae7ebcba076bdce0bfc7dc8abfbfe7396",
    "style": "ios-pictogram-muscle"
   },
   "lying-crossover": {
@@ -4324,8 +4324,8 @@
    "sha256": "823675f03a32daa519679e7242933edba81dbc87680449b84042e3ed16538977"
   },
   "lying-high-bench-barbell-curl.muscle": {
-   "bytes": 543,
-   "sha256": "e585884878b97d4f4aa06ec85ae5ab2ac7c833da029cfedfa7d5547379206142",
+   "bytes": 701,
+   "sha256": "734eb2a2f42624c2d6d5b32a2d76a0a30c1dc24b5bc07719b31abfcea38be3e5",
    "style": "ios-pictogram-muscle"
   },
   "lying-leg-curls.kit": {
@@ -4486,8 +4486,8 @@
    "sha256": "ad344172d66c77e94482a319f9d2cbaa45d76668d28bcf47324a8f1582ed1f14"
   },
   "medicine-ball-scoop-throw.muscle": {
-   "bytes": 442,
-   "sha256": "a8e499c71827b481696f9f3c7fa4beefa324f9501884c3c0e024865370a00a58",
+   "bytes": 571,
+   "sha256": "231e1b6e9f42c662e93bffe2ff8460899bf9dce17c915f10d32effaa75265849",
    "style": "ios-pictogram-muscle"
   },
   "middle-back-shrug": {
@@ -4522,8 +4522,8 @@
    "sha256": "c2627143ade35b41a8b1dba695961a87f40b6264e7dc1d234e36b2c5f6d7e5af"
   },
   "monster-walk.muscle": {
-   "bytes": 1367,
-   "sha256": "753aa07f8d0ed5d69c716e817397c45d547b1c42500f3bf376f8641ebbe3ecb6",
+   "bytes": 887,
+   "sha256": "42b979d78f41818bea7c3a81d1ad5f0869dc85c25baa8660735cb621352e9e43",
    "style": "ios-pictogram-muscle"
   },
   "mountain-climbers.muscle": {
@@ -4613,8 +4613,8 @@
    "sha256": "fde815e305ba85ce25ef22ef86ce5e8d45f4ec1299756aabdb263bd249276812"
   },
   "neck-smr.muscle": {
-   "bytes": 414,
-   "sha256": "09c2811fcb792849ffe0812eafeb15f745cba74d9ad9dadbb82ffa9f5f03d186",
+   "bytes": 328,
+   "sha256": "1ad54160b319df8f1b7989c5c005257efd6f92815e3885bdd74e1154693dd267",
    "style": "ios-pictogram-muscle"
   },
   "oblique-crunches": {
@@ -5084,8 +5084,8 @@
    "sha256": "152b332901db7b726b5ce5bb167fd49d67898d6b357d3356f358c53b20e400c1"
   },
   "palms-down-dumbbell-wrist-curl-over-a-bench.muscle": {
-   "bytes": 2138,
-   "sha256": "549923e15d85c7221c5ba5efbd5abde1975032362f5865ec17ea47a711bea025",
+   "bytes": 1305,
+   "sha256": "afdf63e116aff860bdc73835e6bbeb6a516ca395e3184051068085caa85fd3cd",
    "style": "ios-pictogram-muscle"
   },
   "palms-down-wrist-curl-over-a-bench": {
@@ -5093,8 +5093,8 @@
    "sha256": "5e945cc8d638726f0a9cccd64067d7cabf7acbbdd360e86ccb67d0653af99bf8"
   },
   "palms-down-wrist-curl-over-a-bench.muscle": {
-   "bytes": 1252,
-   "sha256": "79ac4fb178a00522c5425a22303808e5a42dfd21bc01f09c6f6a343af80dda33",
+   "bytes": 955,
+   "sha256": "114c9b7ca44682124df86b9939200794a6ac7f46e8bb10707cffa28f341f4286",
    "style": "ios-pictogram-muscle"
   },
   "palms-up-barbell-wrist-curl-over-a-bench": {
@@ -5283,8 +5283,8 @@
    "sha256": "31bf2571bd036da1910bb4bab7513ec76bf0c4179bee89a6bbf40a0737002fc1"
   },
   "power-partials.muscle": {
-   "bytes": 465,
-   "sha256": "b08d8dc58724e8c0aba646e29baa4615eb5fd740a1f4a734d7068839f5db1004",
+   "bytes": 578,
+   "sha256": "de588a761da2acd583575f235a4107a0720a9ae8a7d4523fbacc7324d863de67",
    "style": "ios-pictogram-muscle"
   },
   "power-snatch": {
@@ -5511,8 +5511,8 @@
    "sha256": "7540a97ff6165527987433ec21f2dc6aea1d9695cab31a82046f0a5b16db83e9"
   },
   "rack-delivery.muscle": {
-   "bytes": 570,
-   "sha256": "e1074078539617c0a5ee11244f9f7fa30eaf76517e8e198fee5180ba2289e6c6",
+   "bytes": 686,
+   "sha256": "472fffc7c4e06db3b6594e5b8b34f16b7ceda187b96113d6a8cfd5a69207cbba",
    "style": "ios-pictogram-muscle"
   },
   "rack-pull-with-bands": {
@@ -5565,8 +5565,8 @@
    "sha256": "0466a9624516da5d2b18047cd40aee3b5acbe4da3116b90967c5df8983d4e803"
   },
   "reverse-band-bench-press.muscle": {
-   "bytes": 323,
-   "sha256": "53c57c7faf8d8176176cde54f2f17613654191adfc0a6dc1b046d44505bf4daa",
+   "bytes": 466,
+   "sha256": "cea05c103dbcaca1690b4ef82599f8e02192ab00fdf760c2a88faf40cdd5dc21",
    "style": "ios-pictogram-muscle"
   },
   "reverse-band-box-squat": {
@@ -5601,8 +5601,8 @@
    "sha256": "3ef929317465b6e149b6559d927d86f16a8453b7c5acbca8280a1e85a61c4a4f"
   },
   "reverse-band-sumo-deadlift.muscle": {
-   "bytes": 436,
-   "sha256": "581491d209b289f0dd46498c86d7bbd4b9bc3d6348edb5d6c91e8476004626c7",
+   "bytes": 780,
+   "sha256": "adb48ab60c05a42aa6656a5243c0810840aeedfc41948e4af0f425c064fc4e35",
    "style": "ios-pictogram-muscle"
   },
   "reverse-barbell-curl": {
@@ -5772,8 +5772,8 @@
    "sha256": "3c569885303704707fd6e854e43416cb54ffc755e1ae975b96cd31195667ac05"
   },
   "rocky-pull-ups-pulldowns.muscle": {
-   "bytes": 611,
-   "sha256": "10eecac805daa51f8efa430599e450066ef3bbfd3876fd7f1920147594d2ae93",
+   "bytes": 961,
+   "sha256": "1f88fe3373667a27455191b8ae7f5be8243f728b860fa044de6c1705f178be33",
    "style": "ios-pictogram-muscle"
   },
   "romanian-deadlift-from-deficit": {
@@ -6494,8 +6494,8 @@
    "sha256": "6f4fc12f928cd49468831550ca8cd6d9c1c0f892f7fe47d523e583bb4ddf5070"
   },
   "single-leg-butt-kick.muscle": {
-   "bytes": 729,
-   "sha256": "290267e20c76cbbf5fb8a187fff72366a7419d65004b49ab7912ce34f16b483f",
+   "bytes": 996,
+   "sha256": "a8570b5a1e7e5cbce48e70a9d43edd5279670e00e38491e80987e0e204f0fff4",
    "style": "ios-pictogram-muscle"
   },
   "single-leg-glute-bridge.muscle": {
@@ -6630,8 +6630,8 @@
    "sha256": "1a8e178f7622890df9791fc0293645d60a0846553083fea51ce28f4a26c07f9f"
   },
   "sled-reverse-flye.muscle": {
-   "bytes": 301,
-   "sha256": "592722bfff13f2329909908915bfb02c8548c048afbd04d2c70b74ec1ac88f9a",
+   "bytes": 394,
+   "sha256": "b40c1244e501d7580b5b2bb3b305920d8cd1c85413fbda2167a5d9288d555746",
    "style": "ios-pictogram-muscle"
   },
   "sled-row": {
@@ -6888,8 +6888,8 @@
    "sha256": "fe9e1f32af2149c7d8fcf0cb0baa9ba11d22651072ff2bae872b79dab2a99c20"
   },
   "speed-band-overhead-triceps.muscle": {
-   "bytes": 513,
-   "sha256": "e623f082e677e6e87704592763ccc1e4f34eb8ff2bc09058c51039ead07c34a6",
+   "bytes": 422,
+   "sha256": "93b655672f24a583f238e39bb8c314d727ace0356b60fcd2afadbc11fa655c3b",
    "style": "ios-pictogram-muscle"
   },
   "speed-box-squat": {
@@ -7047,8 +7047,8 @@
    "sha256": "deacd5affec50f9d49c49862ae453df3e072e9aa9a0e36089b411cb5e88a7680"
   },
   "squats-with-bands.muscle": {
-   "bytes": 848,
-   "sha256": "540fa6d2309a1232ee0f11b9a46a91be70baf8b3a0e58ea59f2427245c75a8bb",
+   "bytes": 733,
+   "sha256": "975e35a65aa89d386284a943a4e5d4a2f922190023eb6dcc6c1f7467716ce5e2",
    "style": "ios-pictogram-muscle"
   },
   "stairmaster": {
@@ -7713,8 +7713,8 @@
    "sha256": "4e0dd3c415c7c866abcd53789ed13e3b96cc4634252f206ca4f6c114e3d1e1fb"
   },
   "svend-press.muscle": {
-   "bytes": 411,
-   "sha256": "1eb58bbdbdb1b6cb8898e8023b00762bbaf774417cc288d82623b43052898a32",
+   "bytes": 619,
+   "sha256": "ea63d3ea7804282f9f4eca25e0829c17e21ef984a19a20fd37f63207ca74f68b",
    "style": "ios-pictogram-muscle"
   },
   "t-bar-row-with-handle": {
@@ -7926,8 +7926,8 @@
    "sha256": "b2dd3dc4238dc1a993cf530834c1dc004c4b1eec0616f865c21b97cfd2c1d3fa"
   },
   "two-arm-kettlebell-row.muscle": {
-   "bytes": 431,
-   "sha256": "04e4353972c71a8e171aca73cf7246cd74ee579398d601ba8ac9b77aa96011b4",
+   "bytes": 546,
+   "sha256": "0439707a060848acb2e630a543a93ab0f42c3f79e25ce527f3bcd1956b599c1e",
    "style": "ios-pictogram-muscle"
   },
   "underhand-cable-pulldowns": {
@@ -7971,8 +7971,8 @@
    "sha256": "1d1d919c958e01d5c1551275b3bfc84e5b3b6c1f341104c9bb2dbb78c4b6a53d"
   },
   "upright-cable-row.muscle": {
-   "bytes": 297,
-   "sha256": "eb8e412f88c8f1419b40ab25c1bef0cde558adaa7869d14b8a716d3babe89edb",
+   "bytes": 468,
+   "sha256": "3bb34bf6e55956510b58fcec5363672a8b072029ca724cf2b3f7a28d4a9e3bff",
    "style": "ios-pictogram-muscle"
   },
   "upright-row-with-bands": {
@@ -7980,8 +7980,8 @@
    "sha256": "ccd2727a2f29d85b316ef8c97b08ec3b093a1e41b0f79892aeba29103570e143"
   },
   "upright-row-with-bands.muscle": {
-   "bytes": 599,
-   "sha256": "934f90c520d2031a38383d1336478c7c441f09abe8fa9034b375907222773dc2",
+   "bytes": 384,
+   "sha256": "f44c8b34f98588b0ed61a39de0c2bcbd15f2d5b6c77ef7853cf4aaafe0805c78",
    "style": "ios-pictogram-muscle"
   },
   "upward-stretch": {
@@ -8106,8 +8106,8 @@
    "sha256": "3a7c050fbf01189a93e03567150435b61a7537aa79dff53cd1b42275026c37f0"
   },
   "weighted-squat.muscle": {
-   "bytes": 851,
-   "sha256": "db78e99bb1849d67bb0f6b5447bb4857a93c30b4bc3199ca89ef291b30f58193",
+   "bytes": 793,
+   "sha256": "0d89042ec0989ed77a7c9df108536dc0a8459f33c0387f2b0342cbd898a99b68",
    "style": "ios-pictogram-muscle"
   },
   "wide-grip-barbell-bench-press": {
@@ -8211,8 +8211,8 @@
    "sha256": "1301e686061ea023e15b387997bf2180e0f9b7397337a398539efd84912ba500"
   },
   "windmills.muscle": {
-   "bytes": 541,
-   "sha256": "e7c563331dd1d570e52ab57c39981c88c2374b12ea8e015f2c95a824f43957ef",
+   "bytes": 782,
+   "sha256": "10eb2078a04e14ea8dbc5d5e65cb04a5c4a545acb19387d1157bc2a940f14aca",
    "style": "ios-pictogram-muscle"
   },
   "world-s-greatest-stretch": {
