@@ -142,7 +142,8 @@ private struct AndroidImport {
     private mutating func add(_ session: AndroidBackup.Session, id sessionId: String, position: Int, day: LocalDay) throws {
         let hour = min(max(session.hour ?? 12, 0), 23)
         let started = try start(of: day, hour: hour)
-        let lifts = (session.lifts ?? [:]).filter { !$0.value.isEmpty }
+        // A set with no reps was never done, and would only skew what comes after it.
+        let lifts = (session.lifts ?? [:]).mapValues { $0.filter { ($0.r ?? 0) > 0 } }.filter { !$0.value.isEmpty }
         try write.put(SessionRecord(
             id: sessionId, startedAt: started, endedAt: started + Int64(Self.held(session.mins, to: 24 * 60)) * 60_000,
             timeZone: zone.identifier, localDay: day.description, localHour: hour, quiet: session.quiet ?? false,

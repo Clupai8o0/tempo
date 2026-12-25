@@ -5,6 +5,8 @@ public struct Catalogue: Sendable {
     /// Staples first, then by name.
     public let moves: [Move]
     private let index: [String: Int]
+    /// Found by slug, never listed: deleted moves that sets and plans still name.
+    private var retired: [String: Move] = [:]
     // Folded once at init so a keystroke only compares bytes.
     private let haystacks: [Haystack]
 
@@ -77,14 +79,16 @@ public struct Catalogue: Sendable {
         self.index = index
     }
 
-    /// This catalogue with the person's own moves added.
-    public func adding(custom: [Move]) -> Catalogue {
-        Catalogue(moves: moves + custom)
+    /// This catalogue with the person's own moves added. Retired ones are only found by slug.
+    public func adding(custom: [Move], retired: [Move] = []) -> Catalogue {
+        var merged = Catalogue(moves: moves + custom)
+        merged.retired = Dictionary(retired.map { ($0.slug, $0) }, uniquingKeysWith: { _, new in new })
+        return merged
     }
 
     /// The move with this slug, if there is one.
     public subscript(slug: String) -> Move? {
-        index[slug].map { moves[$0] }
+        index[slug].map { moves[$0] } ?? retired[slug]
     }
 
     /// Moves matching every word and both filters; names starting with the text come first.

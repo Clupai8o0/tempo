@@ -3,6 +3,8 @@ import TempoCore
 
 /// Picks an exercise for the live workout, or for the plan being edited.
 struct AddMoveSheet: View {
+    /// The workout's move this one takes the place of, or nil to add one at the end.
+    let replacing: Int?
     @Environment(AppModel.self) private var app
     @Environment(\.palette) private var palette
     @State private var text = ""
@@ -17,10 +19,10 @@ struct AddMoveSheet: View {
         let taken = Set(forPlan ? app.draft?.plan.items.map(\.exercise) ?? [] : app.workout?.open.slugs ?? [])
         NavigationStack {
             Page(bottom: 24) {
-                Heading("Add an exercise", .title)
+                Heading(replacing == nil ? "Add an exercise" : "Swap the exercise", .title)
                     .accessibilityAddTraits(.isHeader)
                     .padding(.top, 26)
-                Text(forPlan ? "It goes at the end of the plan." : "Off plan is fine. It logs like any other.")
+                Text(note)
                     .type(.small)
                     .foregroundStyle(palette.muted)
                     .padding(.top, 10)
@@ -56,6 +58,13 @@ struct AddMoveSheet: View {
         .onChange(of: text) {
             search()
         }
+    }
+
+    private var note: String {
+        if replacing != nil {
+            return "It takes the same place in this workout."
+        }
+        return forPlan ? "It goes at the end of the plan." : "Off plan is fine. It logs like any other."
     }
 
     /// The six moves trained most lately.
@@ -101,7 +110,12 @@ struct AddMoveSheet: View {
         }
         adding = true
         Task {
-            if await app.workout?.add(move.slug) == true {
+            if let replacing {
+                if await app.workout?.swap(block: replacing, to: move.slug) == true {
+                    app.sheet = nil
+                    app.show(Toast(icon: "swap", title: "Swapped to \(move.name.lowercasedFirst)"))
+                }
+            } else if await app.workout?.add(move.slug) == true {
                 app.sheet = nil
                 app.show(Toast(icon: "plus", title: "\(move.name) added"))
             }

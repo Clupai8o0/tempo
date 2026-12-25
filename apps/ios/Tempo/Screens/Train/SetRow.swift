@@ -67,7 +67,7 @@ struct SetRow: View, Equatable {
         } plus: {
             model.stepWeight(at, by: 1)
         } edit: {
-            app.sheet = .number(at, .weight)
+            type(.weight)
         }
     }
 
@@ -80,7 +80,16 @@ struct SetRow: View, Equatable {
         } plus: {
             model.stepReps(at, by: 1)
         } edit: {
-            app.sheet = .number(at, .reps)
+            type(.reps)
+        }
+    }
+
+    /// A logged set opens again from its check, and a running hold is left alone.
+    private func type(_ field: SetField) {
+        if set.isDone {
+            app.show(Toast(title: "This set is logged", note: "Tap its check to change it."))
+        } else if !running {
+            app.sheet = .number(at, field)
         }
     }
 
@@ -174,6 +183,7 @@ struct HoldRing: View {
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityLabel("Hold running")
+                .accessibilityValue(Text(timerInterval: timer.startedAt...end, countsDown: true))
             Text("Hold steady. Your phone tells you when to stop.")
                 .type(.small)
                 .foregroundStyle(palette.muted)

@@ -26,7 +26,7 @@ struct DataStoreTests {
         try await store.savePlan(Plan(id: "p", name: "Push", items: [line, PlanLine(id: "l2", exercise: "plank")]), now: now)
         try await store.savePlan(Plan(id: "p", name: "Push", items: [line]), now: now)
         try await store.setWeekSlot(weekday: 1, planId: "p", now: now)
-        try await store.setDayFlag(DayFlag(easy: true), now: now, zone: zone)
+        try await store.updateDayFlag(now: now, zone: zone) { $0.easy = true }
         try await store.setHurt(Hurt(area: "knee", untilDay: LocalDay(now, in: zone)), now: now)
         try await store.startBreak(until: LocalDay(now, in: zone), now: now)
         let move = Move(slug: "", name: "Sled", muscle: "legs", equipment: "machine", reps: 10, baseKg: 0)

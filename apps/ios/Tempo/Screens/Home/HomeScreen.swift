@@ -241,11 +241,8 @@ private struct WelcomeBackCard: View {
                     .foregroundStyle(palette.text2)
                     .padding(.top, 8)
                 TButton("Ease back in, lighter loads", fill: true) {
-                    var flag = app.app.day
-                    flag.easy = true
-                    let saved = flag
                     Task {
-                        if await app.change({ try await $0.setDayFlag(saved, now: Date(), zone: .current) }).value {
+                        if await app.setEasyDay(true).value {
                             app.openTraining()
                         }
                     }
@@ -334,11 +331,11 @@ private struct EasyDayLine: View {
 }
 
 extension AppModel {
-    func setEasyDay(_ easy: Bool) {
-        var flag = app.day
-        flag.easy = easy
-        let saved = flag
-        change { try await $0.setDayFlag(saved, now: Date(), zone: .current) }
+    @discardableResult
+    func setEasyDay(_ easy: Bool) -> Task<Bool, Never> {
+        change { store in
+            try await store.updateDayFlag(now: Date(), zone: .current) { $0.easy = easy }
+        }
     }
 }
 
@@ -378,7 +375,8 @@ private struct WeekBlock: View {
             return "Your week goal stays at \(goal). No catching up."
         }
         let left = goal - app.day.weekDone
-        if app.day.todays != nil && left > 0 {
+        // Said only while there are enough days left to do it.
+        if app.day.todays != nil && left > 0 && left <= 7 - app.today.weekday {
             let more = left == 1 ? "One more by Sunday." : "\(left) more by Sunday."
             guard let next = app.day.next, next.day.weekStart == app.today.weekStart else {
                 return more

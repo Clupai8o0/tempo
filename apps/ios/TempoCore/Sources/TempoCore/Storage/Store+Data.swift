@@ -30,15 +30,18 @@ extension Store {
     public func deleteEverything() async throws {
         // A barrier, so no save slips in between and no reader keeps the old pages alive.
         try await database.writer.barrierWriteWithoutTransaction { db in
+            // Wipes each page as it is freed, in case there is no room to rewrite the file below.
+            _ = try Row.fetchAll(db, sql: "PRAGMA secure_delete = ON")
             try db.inTransaction {
                 for name in Schema.localTables + Schema.syncedTables {
                     try db.execute(sql: "DELETE FROM \"\(name)\"")
                 }
                 return .commit
             }
-            try db.execute(sql: "VACUUM")
+            // It is all gone by now, so a full disk must not report that nothing was deleted.
+            try? db.execute(sql: "VACUUM")
             // The write-ahead log still holds the old pages until it is truncated.
-            _ = try Row.fetchAll(db, sql: "PRAGMA wal_checkpoint(TRUNCATE)")
+            _ = try? Row.fetchAll(db, sql: "PRAGMA wal_checkpoint(TRUNCATE)")
         }
     }
 

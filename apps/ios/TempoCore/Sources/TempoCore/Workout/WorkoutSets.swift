@@ -8,20 +8,18 @@ extension WeightUnit {
         case .lb: max(2.5, (fromKg / 0.45359237 / 2.5).rounded() * 2.5)
         }
     }
+
+    /// The most a set can weigh, typed or stepped: 500 kg, as this unit's largest quarter within it.
+    public var maxTyped: Double {
+        switch self {
+        case .kg: 500
+        case .lb: (500 / 0.45359237 * 4).rounded(.down) / 4
+        }
+    }
 }
 
 extension OpenWorkout {
-    /// The most a set can weigh, typed or stepped.
-    private static let maxKg = 500.0
     private static let maxSetsPerBlock = 20
-
-    /// The largest value of a unit, on the quarter, that stays within the limit.
-    private static func maxTyped(_ unit: WeightUnit) -> Double {
-        switch unit {
-        case .kg: maxKg
-        case .lb: (maxKg / 0.45359237 * 4).rounded(.down) / 4
-        }
-    }
 
     /// Steps an open set's weight by the number the person sees in their unit.
     public mutating func adjustWeight(_ at: SetPosition, by steps: Int, unit: WeightUnit, facts: [String: MoveFacts]) {
@@ -31,7 +29,7 @@ extension OpenWorkout {
         let set = blocks[at.block].sets[at.set]
         let shown = set.entered.flatMap { $0.unit == unit ? $0.value : nil } ?? unit.fromKg(set.weightKg)
         let step = unit.step(fromKg: Defaults.weightStepKg(fact.move, override: fact.weightStepKg))
-        let value = min(max(shown + Double(steps) * step, 0), Self.maxTyped(unit))
+        let value = min(max(shown + Double(steps) * step, 0), unit.maxTyped)
         guard steps != 0, value != shown else {
             return
         }
@@ -58,10 +56,10 @@ extension OpenWorkout {
 
     /// Sets an open set's weight as typed.
     public mutating func setWeight(_ at: SetPosition, typed: Double, unit: WeightUnit) {
-        guard exists(at), !blocks[at.block].sets[at.set].isDone, typed.isFinite else {
+        guard exists(at), !blocks[at.block].sets[at.set].isDone, !isHeld(at), typed.isFinite else {
             return
         }
-        let value = min(max(WeightUnit.rounded(typed), 0), Self.maxTyped(unit))
+        let value = min(max(WeightUnit.rounded(typed), 0), unit.maxTyped)
         let entered = EnteredWeight(value: value, unit: unit)
         let set = blocks[at.block].sets[at.set]
         guard set.weightKg != entered.kg || (set.entered != nil && set.entered != entered) else {
@@ -75,7 +73,7 @@ extension OpenWorkout {
 
     /// Sets an open set's reps, or a hold's seconds.
     public mutating func setReps(_ at: SetPosition, _ reps: Int, facts: [String: MoveFacts]) {
-        guard exists(at), !blocks[at.block].sets[at.set].isDone, let fact = facts[blocks[at.block].exercise] else {
+        guard exists(at), !blocks[at.block].sets[at.set].isDone, !isHeld(at), let fact = facts[blocks[at.block].exercise] else {
             return
         }
         let value = min(max(reps, 1), fact.move.hold ? 300 : 100)

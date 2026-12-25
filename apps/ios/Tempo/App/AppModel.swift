@@ -44,6 +44,10 @@ final class AppModel {
     @ObservationIgnored private(set) var store: Store?
     @ObservationIgnored private var bundled = Catalogue(moves: [])
     @ObservationIgnored private var writes: Task<Bool, Never>?
+    /// Reloads are numbered as they start, so a slow one never puts old data back over a newer one's.
+    @ObservationIgnored private var reloads = (started: 0, applied: 0)
+    /// Edits to the person that are on screen but not saved yet.
+    @ObservationIgnored private var personEdits = 0
     @ObservationIgnored private var toastAction: (() -> Void)?
     @ObservationIgnored private var toastTimer: Task<Void, Never>?
 
@@ -77,6 +81,10 @@ final class AppModel {
             bundled = opened.catalogue
             try await reload()
             databaseStatus = "SQLite open, \(app.sessions.count) sessions"
+            // Before anything can be tapped: starting a new session would close the unfinished one.
+            if let open = app.open {
+                await resume(open)
+            }
             phase = app.person == nil ? .firstRun : .ready
             #if DEBUG
             if Demo.name != nil {
@@ -84,14 +92,12 @@ final class AppModel {
                 openDemoPlace()
             }
             #endif
-            if let open = app.open {
-                await resume(open)
-            }
-            #if FOOD_AI
             Task.detached(priority: .background) {
+                ExportFile.clean()
+                #if FOOD_AI
                 await MealPhotos.tidy(opened)
+                #endif
             }
-            #endif
         } catch {
             LaunchClock.log.error("start failed: \(error.localizedDescription, privacy: .public)")
             store = nil
@@ -104,19 +110,34 @@ final class AppModel {
         guard let store else {
             return
         }
+        reloads.started += 1
+        let mine = reloads.started
         let now = Date()
         let zone = TimeZone.current
         let bundled = bundled
         let moves = catalogue.moves.count
-        let custom = app.customMoves
+        let custom = [app.customMoves, app.retiredMoves]
         let current = catalogue
-        let fresh = try await store.snapshot(now: now, zone: zone)
+        var fresh = try await store.snapshot(now: now, zone: zone)
+        if personEdits > 0, let shown = app.person {
+            fresh.person = shown
+        }
+        let snapshot = fresh
         let today = LocalDay(now, in: zone)
         let (merged, day) = await Task.detached(priority: .userInitiated) {
             // The merged catalogue only changes with the person's own moves.
-            let merged = moves > 0 && custom == fresh.customMoves ? current : bundled.adding(custom: fresh.customMoves)
-            return (merged, DayModel(fresh, catalogue: merged, today: today))
+            let merged = moves > 0 && custom == [snapshot.customMoves, snapshot.retiredMoves]
+                ? current : bundled.adding(custom: snapshot.customMoves, retired: snapshot.retiredMoves)
+            return (merged, DayModel(snapshot, catalogue: merged, today: today))
         }.value
+        guard mine > reloads.applied else {
+            return
+        }
+        reloads.applied = mine
+        // An edit made while this was reading is newer than what it read.
+        if personEdits > 0, let shown = app.person {
+            fresh.person = shown
+        }
         catalogue = merged
         self.today = today
         app = fresh
@@ -163,6 +184,8 @@ final class AppModel {
             } catch {
                 LaunchClock.log.error("write failed: \(error.localizedDescription, privacy: .public)")
                 self.show(Toast(icon: "x", title: "That did not save", note: "Your other data is safe. Try again."))
+                // Back to what is stored, so nothing on screen claims to be saved.
+                try? await self.reload()
                 return false
             }
         }
@@ -179,7 +202,20 @@ final class AppModel {
         // Shown at once; the write follows.
         app.person = saved
         apply(theme: saved.theme)
-        change { try await $0.updatePerson(saved, now: Date()) }
+        personEdits += 1
+        change { [weak self] store in
+            do {
+                try await store.updatePerson(saved, now: Date())
+            } catch {
+                await self?.personSaved()
+                throw error
+            }
+            await self?.personSaved()
+        }
+    }
+
+    private func personSaved() {
+        personEdits -= 1
     }
 
     func finishFirstRun(_ person: Person, weekGoal: Int) async {
@@ -199,6 +235,7 @@ final class AppModel {
         _ = await change { try await $0.deleteEverything() }.value
         if app.person == nil {
             workout?.silence()
+            ExportFile.clean()
             #if FOOD_AI
             MealPhotos.deleteAll()
             UserDefaults.standard.removeObject(forKey: ReadConsent.key)
@@ -302,10 +339,15 @@ final class AppModel {
     }
 
     private func resume(_ open: OpenWorkout) async {
-        guard let store, let facts = try? await store.facts(for: open.slugs, day: today) else {
+        guard let store, workout == nil else {
             return
         }
-        workout = WorkoutModel(open, facts: facts, app: self, store: store, touched: true)
+        do {
+            let facts = try await store.facts(for: open.slugs, day: today)
+            workout = WorkoutModel(open, facts: facts, app: self, store: store, touched: true)
+        } catch {
+            LaunchClock.log.error("resume failed: \(error.localizedDescription, privacy: .public)")
+        }
     }
 
     /// The live session is over: `summary` when it was finished, nil when it was left.

@@ -139,7 +139,7 @@ struct YouScreen: View {
         guard let last = app.app.food.weighIns.last else {
             return "Add one whenever you like"
         }
-        return "\(BodyWords.full(last.weightKg, app.unit)), \(Copy.ago(last.localDay, today: app.today))"
+        return "\(BodyWords.full(last.weightKg, app.unit)), \(Copy.ago(last.localDay, today: app.app.food.day))"
     }
 }
 

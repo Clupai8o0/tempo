@@ -134,7 +134,7 @@ extension AppModel {
             open(route)
         }
         let sheets: [String: Sheet] = [
-            "move": .move("barbell-bench-press-medium-grip", .library), "newMove": .newMove, "addMove": .addMove, "weekGoal": .weekGoal,
+            "move": .move("barbell-bench-press-medium-grip", .library), "newMove": .newMove, "addMove": .addMove(), "weekGoal": .weekGoal,
             "hurt": .hurt, "rest": .rest, "logMeal": .logMeal(nil), "body": .body, "weighIn": .weighIn, "foodTarget": .foodTarget, "pickPlan": .pickPlan(weekday: 2),
             "milestone": .milestone(.first), "receipt": .receipt(today.weekStart + -7),
         ]

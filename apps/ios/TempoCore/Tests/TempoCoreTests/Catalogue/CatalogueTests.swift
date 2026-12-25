@@ -49,6 +49,15 @@ struct CatalogueTests {
         #expect(custom.moves.count == 874)
     }
 
+    @Test("A deleted exercise keeps its name and is not offered again")
+    func retired() throws {
+        let gone = Self.move("custom-1", "Sled")
+        let catalog = try Catalogue.bundled().adding(custom: [], retired: [gone])
+        #expect(catalog["custom-1"] == gone)
+        #expect(!catalog.moves.contains { $0.slug == "custom-1" })
+        #expect(!catalog.search("sled", muscle: nil, kit: []).contains { $0.slug == "custom-1" })
+    }
+
     @Test("Words match muscle and equipment too")
     func fields() throws {
         let catalog = try Catalogue.bundled()

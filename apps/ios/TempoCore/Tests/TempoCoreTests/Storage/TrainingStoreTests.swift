@@ -106,8 +106,10 @@ struct TrainingStoreTests {
         let now = try Fixed.now
         let zone = try Fixed.melbourne
         let today = LocalDay(now, in: zone)
-        try await store.setDayFlag(DayFlag(easy: true), now: now, zone: zone)
-        try await store.setDayFlag(DayFlag(easy: false, extraMoves: ["plank"]), now: now, zone: zone)
+        try await store.updateDayFlag(now: now, zone: zone) { $0.easy = true }
+        try await store.updateDayFlag(now: now, zone: zone) { $0.extraMoves.append("plank") }
+        #expect(try await store.read { try Store.dayFlag($0, today: today) } == DayFlag(easy: true, extraMoves: ["plank"]))
+        try await store.updateDayFlag(now: now, zone: zone) { $0.easy = false }
         #expect(try await store.read { try Store.dayFlag($0, today: today) } == DayFlag(extraMoves: ["plank"]))
         #expect(try await store.read { try Store.dayFlag($0, today: today + 1) } == DayFlag())
         #expect(try await Fixed.count(store, "day_flag") == 1)
@@ -141,6 +143,7 @@ struct TrainingStoreTests {
         #expect(try await store.read(Store.customMoves) == [saved])
         try await store.deleteCustomMove(slug: saved.slug, now: now)
         #expect(try await store.read(Store.customMoves).isEmpty)
+        #expect(try await store.read(Store.retiredMoves) == [saved])
 
         try await store.setMovePref(MovePref(weightStepKg: 1), exercise: "curl", now: now)
         try await store.setMovePref(MovePref(restSeconds: 45), exercise: "curl", now: now)

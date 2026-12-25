@@ -85,22 +85,22 @@ final class WorkoutModel {
         finished(open.tick(at, facts: facts, today: today, now: Date()), id: set.id)
     }
 
-    /// What follows a logged set, however it was logged.
-    private func finished(_ result: TickResult, id: String?, quiet: Bool = false) {
+    /// What follows a logged set, however it was logged. Its rest counts from `start`.
+    private func finished(_ result: TickResult, id: String?, quiet: Bool = false, restFrom start: Date = Date()) {
         settleHold()
         if !quiet {
             result.records.isEmpty ? Haptics.done() : Haptics.success()
         }
         if let id, let at = position(of: id), let set = set(at), let move = facts[open.blocks[at.block].exercise]?.move {
             ratingId = app.person?.askRpe == true && !move.hold && set.rpe == nil ? id : nil
-            if !result.records.isEmpty {
-                UIAccessibility.post(notification: .announcement, argument: "New best")
-            }
+        }
+        if !result.records.isEmpty {
+            UIAccessibility.post(notification: .announcement, argument: "New best")
         }
         focusId = result.next.flatMap { self.set($0)?.id }
         // A countdown that is still running is not rest, and it needs the notice for itself.
         if let seconds = result.restSeconds, open.hold == nil {
-            startRest(seconds)
+            startRest(seconds, from: start)
         } else {
             endRest()
         }
@@ -124,9 +124,11 @@ final class WorkoutModel {
     }
 
     func log(_ sets: [SetFact], block: Int) {
-        guard !locked else {
+        guard !locked, !sets.isEmpty else {
             return
         }
+        touched = true
+        ratingId = nil
         let result = open.logShorthand(block: block, sets: sets, unit: app.unit, facts: facts, today: today, now: Date(), newId: newId)
         finished(result, id: nil)
     }
@@ -223,7 +225,7 @@ final class WorkoutModel {
     }
 
     func stopHold() {
-        guard !locked else {
+        guard !locked, open.hold != nil else {
             return
         }
         let id = open.hold.flatMap { set(SetPosition(block: $0.block, set: $0.set))?.id }
@@ -258,6 +260,10 @@ final class WorkoutModel {
         // The set belongs to the day the countdown ended, not the day the app was opened again.
         let day = LocalDay(due, in: .current)
         guard let result = open.finishHoldIfDue(facts: facts, today: day, now: Date()) else {
+            // The clock was set back while it ran, so there is more of it to wait for.
+            if due > Date() {
+                watchHold()
+            }
             return
         }
         closeHold()
@@ -266,7 +272,7 @@ final class WorkoutModel {
             Haptics.success()
             RestNotice.chime(on: app.comfort)
         }
-        finished(result, id: id, quiet: true)
+        finished(result, id: id, quiet: true, restFrom: due)
     }
 
     /// An edit can take the held set away; the countdown, its notice and the lit screen go with it.
@@ -285,20 +291,25 @@ final class WorkoutModel {
 
     // MARK: Rest
 
-    private func startRest(_ seconds: Int) {
-        let now = Date()
-        rest = Rest(start: now, end: now.addingTimeInterval(Double(seconds)))
-        watchRest(announce: true)
+    private func startRest(_ seconds: Int, from start: Date) {
+        let end = start.addingTimeInterval(Double(seconds))
+        // A hold that ended while the app was away can have its whole rest behind it.
+        guard end > Date() else {
+            endRest()
+            return
+        }
+        rest = Rest(start: start, end: end)
+        watchRest()
     }
 
     func addRest(_ seconds: Int = 15) {
-        guard var rest else {
+        guard !locked, var rest else {
             return
         }
         Haptics.tick()
         rest.end = rest.end.addingTimeInterval(Double(seconds))
         self.rest = rest
-        watchRest(announce: false)
+        watchRest()
     }
 
     func endRest() {
@@ -306,11 +317,14 @@ final class WorkoutModel {
         restTask = nil
         if rest != nil {
             rest = nil
+        }
+        // Even with no rest here, one from before the app was closed can still have a notice waiting.
+        if open.hold == nil {
             RestNotice.cancel()
         }
     }
 
-    private func watchRest(announce: Bool) {
+    private func watchRest() {
         guard let end = rest?.end else {
             return
         }
@@ -329,8 +343,8 @@ final class WorkoutModel {
         restTask = nil
         rest = nil
         RestNotice.cancel()
-        // Coming back to the app long after the rest ended is not news.
-        guard Date().timeIntervalSince(end) < 1.5 else {
+        // Coming back to the app long after the rest ended is not news, and neither is a rest in a closed session.
+        guard !locked, Date().timeIntervalSince(end) < 1.5 else {
             return
         }
         Haptics.success()

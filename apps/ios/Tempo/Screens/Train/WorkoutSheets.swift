@@ -62,7 +62,7 @@ struct NumberSheet: View {
     /// Why a typed number cannot be used, in the words quick entry uses for the same thing.
     static func problem(_ value: Double, field: SetField, hold: Bool, unit: WeightUnit, most: (reps: Int, seconds: Int) = (100, 300)) -> String? {
         if field == .weight {
-            return EnteredWeight(value: value, unit: unit).kg > 500 ? "Weights go up to \(unit.text(500)) \(unit.rawValue)." : nil
+            return value > unit.maxTyped ? "Weights go up to \(Copy.number(unit.maxTyped)) \(unit.rawValue)." : nil
         }
         if value < 1 {
             return hold ? "Each hold needs at least 1 second." : "Each set needs at least 1 rep."
@@ -87,7 +87,7 @@ struct ShorthandSheet: View {
         let move = app.catalogue[slug]
         let hold = move?.hold ?? false
         let weighted = (move?.baseKg ?? 0) > 0
-        let read = Shorthand.parse(text, weighted: weighted, hold: hold)
+        let read = Shorthand.parse(text, weighted: weighted, hold: hold, maxWeight: app.unit.maxTyped)
         SheetBody("Type your sets", note: hold
             ? "Seconds for each set, with a dash between them."
             : "\(weighted ? "Weight, then reps" : "Reps"). A dash starts the next set. Add @8 for how hard it was.") {
@@ -112,7 +112,7 @@ struct ShorthandSheet: View {
                     app.workout?.log(sets, block: block)
                     app.sheet = nil
                 case .failure(let error):
-                    problem = Self.words(error)
+                    problem = words(error)
                 }
             }
             .disabled(text.trimmingCharacters(in: .whitespaces).isEmpty)
@@ -135,7 +135,7 @@ struct ShorthandSheet: View {
         return "Log sets"
     }
 
-    static func words(_ error: ShorthandError) -> String {
+    private func words(_ error: ShorthandError) -> String {
         switch error {
         case .badInput:
             return "Could not read that. Try 60 3x5 or 22.5 8-8-7."
@@ -152,7 +152,7 @@ struct ShorthandSheet: View {
         case .holdTooLow:
             return "Each hold needs at least 1 second."
         case .weightTooHigh:
-            return "Weights go up to 500."
+            return "Weights go up to \(Copy.number(app.unit.maxTyped)) \(app.unit.rawValue)."
         case .rpeOutOfRange:
             return "How hard it was goes from 1 to 10, like @8."
         }
@@ -243,7 +243,7 @@ struct SwapSheet: View {
                         .foregroundStyle(palette.text2)
                 }
                 LinkButton("Look through the whole library") {
-                    app.sheet = .addMove
+                    app.sheet = .addMove(replacing: block)
                 }
             }
             .padding(.top, 20)

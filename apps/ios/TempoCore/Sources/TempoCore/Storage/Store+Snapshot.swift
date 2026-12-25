@@ -9,8 +9,8 @@ extension Store {
             let today = LocalDay(now, in: zone)
             return Snapshot(
                 person: try Self.person(db), weekGoal: try Self.weekGoal(db), plans: try Self.plans(db),
-                week: try Self.week(db), customMoves: try Self.customMoves(db), prefs: try Self.prefs(db),
-                day: try Self.dayFlag(db, today: today), hurt: try Self.hurt(db, today: today),
+                week: try Self.week(db), customMoves: try Self.customMoves(db), retiredMoves: try Self.retiredMoves(db),
+                prefs: try Self.prefs(db), day: try Self.dayFlag(db, today: today), hurt: try Self.hurt(db, today: today),
                 breakUntil: try Self.breakUntil(db), sessions: try Self.sessionRows(db), lifts: try Self.lifts(db),
                 milestones: try Self.milestones(db), open: try Self.openWorkout(db),
                 progress: try Self.progress(db, today: today, catalogue), food: try Self.foodSnapshot(db, now: now, zone: zone)

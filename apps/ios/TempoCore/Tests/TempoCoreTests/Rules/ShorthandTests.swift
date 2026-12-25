@@ -25,4 +25,12 @@ struct ShorthandTests {
             }
         }
     }
+
+    @Test("Pounds have their own weight limit")
+    func pounds() throws {
+        #expect((try? Shorthand.parse("600x5", weighted: true, hold: false).get()) == nil)
+        let sets = try Shorthand.parse("600x5", weighted: true, hold: false, maxWeight: WeightUnit.lb.maxTyped).get()
+        #expect(sets.map(\.weightKg) == [600] && sets.map(\.reps) == [5])
+        #expect((try? Shorthand.parse("1200x5", weighted: true, hold: false, maxWeight: WeightUnit.lb.maxTyped).get()) == nil)
+    }
 }

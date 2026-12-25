@@ -16,7 +16,8 @@ enum Sheet: Identifiable, Hashable {
     case pickPlan(weekday: Int)
     case planLine(PlanLine)
     // The live workout
-    case addMove
+    /// Joins the workout or the plan at the end, or takes the place of one of the workout's moves.
+    case addMove(replacing: Int? = nil)
     case swap(block: Int)
     case number(SetPosition, SetField)
     /// A move's own weight step and rest time.
@@ -73,8 +74,8 @@ struct SheetView: View {
             PickPlanSheet(weekday: weekday)
         case .planLine(let line):
             PlanLineSheet(line: line)
-        case .addMove:
-            AddMoveSheet()
+        case .addMove(let block):
+            AddMoveSheet(replacing: block)
         case .swap(let block):
             SwapSheet(block: block)
         case .number(let at, let field):

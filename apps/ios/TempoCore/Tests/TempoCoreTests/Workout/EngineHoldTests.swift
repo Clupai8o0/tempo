@@ -56,6 +56,8 @@ struct WorkoutHoldTests {
         let before = w
         w.adjustReps(Lab.at(0, 0), by: 1, facts: facts)
         w.adjustWeight(Lab.at(0, 0), by: 1, unit: .kg, facts: facts)
+        w.setReps(Lab.at(0, 0), 90, facts: facts)
+        w.setWeight(Lab.at(0, 0), typed: 20, unit: .kg)
         #expect(w == before)
     }
 

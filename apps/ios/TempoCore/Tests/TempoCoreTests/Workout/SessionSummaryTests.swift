@@ -118,6 +118,16 @@ struct WorkoutSummaryTests {
         #expect(w.summaryLab().hero == .best(exercise: "squat", weightKg: 35, upKg: 5))
     }
 
+    @Test func theGainIsAgainstTheBestFromBeforeTheSession() {
+        let before = Lab.facts(history: ["squat": [SetFact(weightKg: 80, reps: 5)]])
+        var w = Lab.start([Lab.line("squat", 2)], facts: before)
+        w.setWeight(Lab.at(0, 0), typed: 82.5, unit: .kg)
+        w.tickLab(0, 0, before)
+        w.setWeight(Lab.at(0, 1), typed: 85, unit: .kg)
+        w.tickLab(0, 1, before)
+        #expect(w.summaryLab(before).hero == .best(exercise: "squat", weightKg: 85, upKg: 5))
+    }
+
     @Test func finishRoundsMinutesAndCountsOneSet() {
         var w = Lab.start()
         w.tickLab(0, 0)

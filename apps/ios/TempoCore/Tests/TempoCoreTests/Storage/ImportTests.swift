@@ -57,6 +57,16 @@ struct ImportTests {
         }
     }
 
+    @Test("A set with nothing done in it is left out")
+    func empty() async throws {
+        let store = try await Lifts.store()
+        let file = Data(#"{"id":"p4","history":[{"date":"2026-02-03","lifts":{"bench":[{"w":60,"r":0},{"w":60,"r":5}]}}]}"#.utf8)
+        #expect(try await store.importAndroid(file, now: Fixed.now, zone: Fixed.melbourne) == 1)
+        let session = try #require(try await Lifts.snapshot(store).sessions.first)
+        #expect(try await store.session(id: session.id).map(\.fact.reps) == [5])
+        try await Lifts.matchesRebuild(store)
+    }
+
     @Test("A damaged file never crashes the app or brings in someone else's training")
     func damaged() async throws {
         let store = try await Lifts.store()

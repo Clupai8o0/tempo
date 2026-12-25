@@ -128,6 +128,7 @@ struct FixSetSheet: View {
     @State private var typing: SetField?
     @State private var text = ""
     @State private var problem: String?
+    @State private var asksDelete = false
 
     init(set: LoggedSet) {
         self.set = set
@@ -166,9 +167,20 @@ struct FixSetSheet: View {
                 .accessibilityIdentifier("save-fix")
                 .padding(.top, 24)
                 TButton(isOnly ? "Delete the session" : "Delete set", kind: .danger, fill: true) {
-                    remove()
+                    if isOnly {
+                        asksDelete = true
+                    } else {
+                        remove()
+                    }
                 }
                 .padding(.top, 10)
+                .confirmationDialog("Delete the session?", isPresented: $asksDelete, titleVisibility: .visible) {
+                    Button("Delete the session", role: .destructive) {
+                        remove()
+                    }
+                } message: {
+                    Text("This can't be undone.")
+                }
                 if isOnly {
                     Text("This is the only set of that session, so the session goes with it.")
                         .type(.small)
@@ -246,6 +258,10 @@ struct FixSetSheet: View {
                 typing = nil
             }
             .disabled(Copy.parse(text) == nil)
+            TButton("Cancel", kind: .ghost, fill: true) {
+                problem = nil
+                typing = nil
+            }
         }
         .padding(.top, 20)
         .onChange(of: text) {
@@ -264,7 +280,7 @@ struct FixSetSheet: View {
     }
 
     private func setWeight(_ value: Double) {
-        let weight = EnteredWeight(value: min(max(value, 0), app.unit == .kg ? 500 : 1102.25), unit: app.unit)
+        let weight = EnteredWeight(value: min(max(value, 0), app.unit.maxTyped), unit: app.unit)
         fact.weightKg = weight.kg
         entered = app.unit == .lb ? weight : nil
     }

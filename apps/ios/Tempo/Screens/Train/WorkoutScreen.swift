@@ -27,7 +27,7 @@ struct WorkoutScreen: View {
                         .id(block.id)
                     }
                     TButton("Add an exercise", icon: "plus", kind: .soft, fill: true) {
-                        app.sheet = .addMove
+                        app.sheet = .addMove()
                     }
                     .padding(.top, 40)
                 }
@@ -79,6 +79,9 @@ struct WorkoutScreen: View {
                     .type(.mono)
                     .monospacedDigit()
                     .accessibilityLabel("Time so far")
+                    .accessibilityValue(
+                        Text(timerInterval: open.startedAt...open.startedAt.addingTimeInterval(86_400), countsDown: false)
+                    )
             }
             .frame(maxWidth: .infinity)
             Text("\(progress.done)/\(progress.total)")
@@ -164,6 +167,7 @@ private struct BlockView: View, Equatable {
                 .padding(.bottom, 18)
             if let hold, block.sets.indices.contains(hold.set) {
                 HoldRing(timer: hold, model: model)
+                    .id(hold.startedAt)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
             }
@@ -264,6 +268,12 @@ private struct BlockView: View, Equatable {
             }
             Spacer(minLength: 0)
             Menu {
+                // At this size the picture that opens it is not shown.
+                if typeSize >= .accessibility1 {
+                    Button("How to do it", systemImage: "figure.strengthtraining.traditional") {
+                        app.sheet = .move(block.exercise, .workout(block: index))
+                    }
+                }
                 Button("Type your sets", systemImage: "keyboard") {
                     app.sheet = .shorthand(block: index)
                 }

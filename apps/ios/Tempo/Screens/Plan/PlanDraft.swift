@@ -17,6 +17,8 @@ final class PlanDraft {
     @ObservationIgnored var dropped = false
     /// What going to the background stored, which may no longer be what is on screen.
     @ObservationIgnored fileprivate var stored: (plan: Plan, days: Set<Int>)?
+    /// The days it was on when the page opened.
+    @ObservationIgnored fileprivate let firstDays: Set<Int>
     @ObservationIgnored private let newId: () -> String
 
     init(plan: Plan?, weekday: Int?, week: [Int: String], newId: @escaping () -> String) {
@@ -24,14 +26,12 @@ final class PlanDraft {
         self.week = week
         self.newId = newId
         self.plan = plan ?? Plan(id: newId(), name: "", items: [])
-        days = plan.map { plan in Set(week.filter { $0.value == plan.id }.keys) } ?? Set([weekday].compactMap(\.self))
+        firstDays = plan.map { plan in Set(week.filter { $0.value == plan.id }.keys) } ?? Set([weekday].compactMap(\.self))
+        days = firstDays
     }
 
     var changed: Bool {
-        guard let original else {
-            return !plan.items.isEmpty
-        }
-        return plan != original || days != Set(week.filter { $0.value == original.id }.keys)
+        days != firstDays || plan != original ?? Plan(id: plan.id, name: "", items: [])
     }
 
     /// The plan as it is stored: a missing name comes from its day.
@@ -88,12 +88,10 @@ extension AppModel {
             return
         }
         guard draft.changed, !draft.plan.items.isEmpty else {
-            // The edits were taken back, so a copy stored on the way to the background goes too.
-            if draft.stored != nil {
-                undo(draft)
-            }
+            takeBack(draft)
             if draft.changed {
-                show(Toast(icon: "x", title: "Nothing changed", note: "A plan needs at least one exercise."))
+                let title = draft.original == nil ? "Not saved" : "Nothing changed"
+                show(Toast(icon: "x", title: title, note: "A plan needs at least one exercise."))
             }
             return
         }
@@ -105,8 +103,21 @@ extension AppModel {
 
     /// Writes the draft without closing it, for when the app goes to the background.
     func keepDraft() {
-        if let draft, draft.changed, !draft.plan.items.isEmpty, !draft.dropped {
+        guard let draft, !draft.dropped else {
+            return
+        }
+        if draft.changed, !draft.plan.items.isEmpty {
             save(draft)
+        } else {
+            takeBack(draft)
+        }
+    }
+
+    /// The edits were undone by hand, so a copy stored on the way to the background goes too.
+    private func takeBack(_ draft: PlanDraft) {
+        if draft.stored != nil {
+            undo(draft)
+            draft.stored = nil
         }
     }
 
@@ -135,6 +146,8 @@ extension AppModel {
         let original = draft.original
         let id = draft.plan.id
         let week = draft.week
+        // Only the days this plan had or took: the rest of the week may have moved on since.
+        let touched = draft.firstDays.union(draft.stored?.days ?? [])
         change { store in
             let now = Date()
             if let original {
@@ -142,14 +155,20 @@ extension AppModel {
             } else {
                 try await store.deletePlan(id: id, now: now)
             }
-            for weekday in 1...7 {
+            for weekday in touched {
                 try await store.setWeekSlot(weekday: weekday, planId: week[weekday], now: now)
             }
         }
     }
 
-    func deletePlan(_ plan: Plan) {
-        let week = app.week
+    /// Deletes the plan that is open, as it was before it was opened.
+    func deletePlan(_ draft: PlanDraft) {
+        guard let plan = draft.original else {
+            return
+        }
+        draft.dropped = true
+        takeBack(draft)
+        let week = draft.week
         let wasDefault = person?.defaultPlanId == plan.id
         change { try await $0.deletePlan(id: plan.id, now: Date()) }
         show(Toast(icon: "trash", title: "\(plan.name) deleted", actionTitle: "Undo")) { [weak self] in
@@ -166,11 +185,22 @@ extension AppModel {
         }
     }
 
-    /// Moves added to today only.
-    func setExtraMoves(_ slugs: [String]) {
-        var flag = app.day
-        flag.extraMoves = slugs
-        let saved = flag
-        change { try await $0.setDayFlag(saved, now: Date(), zone: .current) }
+    /// Adds a move to today only.
+    func addExtraMove(_ slug: String) {
+        change { store in
+            try await store.updateDayFlag(now: Date(), zone: .current) { day in
+                if !day.extraMoves.contains(slug) {
+                    day.extraMoves.append(slug)
+                }
+            }
+        }
+    }
+
+    func removeExtraMove(_ slug: String) {
+        change { store in
+            try await store.updateDayFlag(now: Date(), zone: .current) { day in
+                day.extraMoves.removeAll { $0 == slug }
+            }
+        }
     }
 }

@@ -52,6 +52,7 @@ struct SettingsScreen: View {
 struct ProfileScreen: View {
     @Environment(AppModel.self) private var app
     @Environment(\.palette) private var palette
+    @Environment(\.scenePhase) private var scenePhase
     @State private var name = ""
 
     var body: some View {
@@ -120,6 +121,11 @@ struct ProfileScreen: View {
             name = person?.displayName ?? ""
         }
         .onDisappear(perform: saveName)
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active {
+                saveName()
+            }
+        }
     }
 
     private func saveName() {
@@ -222,25 +228,29 @@ struct DataScreen: View {
     }
 
     private func bringIn(_ url: URL) {
-        guard let store = app.store else {
-            return
-        }
-        Task {
+        let app = app
+        app.change { store in
             do {
-                let open = url.startAccessingSecurityScopedResource()
-                defer {
-                    if open {
-                        url.stopAccessingSecurityScopedResource()
-                    }
-                }
-                let data = try await Task.detached { try Data(contentsOf: url) }.value
-                let count = try await store.importAndroid(data, now: Date(), zone: .current)
-                try await app.reload()
-                app.show(Toast(title: count == 0 ? "Nothing new in that file" : "\(Copy.count(count, "session")) added"))
+                let count = try await store.importAndroid(try Self.read(url), now: Date(), zone: .current)
+                await app.show(Toast(title: count == 0 ? "Nothing new in that file" : "\(Copy.count(count, "session")) added"))
             } catch {
-                app.show(Toast(icon: "x", title: "That file did not open", note: "Pick the backup Tempo for Android exports."))
+                await app.show(Toast(icon: "x", title: "That file did not open", note: "Pick the backup Tempo for Android exports."))
             }
         }
+    }
+
+    /// Any file can be picked, so one far too big to be a backup is refused before it fills the memory.
+    private nonisolated static func read(_ url: URL) throws -> Data {
+        let open = url.startAccessingSecurityScopedResource()
+        defer {
+            if open {
+                url.stopAccessingSecurityScopedResource()
+            }
+        }
+        guard try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0 <= 50_000_000 else {
+            throw CocoaError(.fileReadTooLarge)
+        }
+        return try Data(contentsOf: url)
     }
 }
 
@@ -254,6 +264,15 @@ struct ExportFile: Transferable {
             let url = URL.temporaryDirectory.appending(path: "tempo-\(LocalDay(Date(), in: .current)).json")
             try data.write(to: url, options: [.atomic, .completeFileProtection])
             return SentTransferredFile(url)
+        }
+    }
+
+    /// Takes away the copies made for the share sheet, which nothing needs once it has handed them on.
+    static func clean() {
+        let folder = URL.temporaryDirectory
+        let files = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
+        for file in files where file.lastPathComponent.hasPrefix("tempo-") && file.pathExtension == "json" {
+            try? FileManager.default.removeItem(at: file)
         }
     }
 }

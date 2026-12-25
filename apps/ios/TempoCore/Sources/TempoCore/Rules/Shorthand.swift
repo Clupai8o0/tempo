@@ -16,18 +16,19 @@ public enum ShorthandError: String, Error, Sendable, CaseIterable {
 /// Quick entry such as `22.5 8-8-7 @9`. For holds, reps are seconds.
 public enum Shorthand {
     private static let maxSets = 20
-    private static let maxWeight = 500.0
 
-    /// Reads the sets typed. `weighted` is false for moves without load.
-    public static func parse(_ text: String, weighted: Bool, hold: Bool) -> Result<[SetFact], ShorthandError> {
+    /// Reads the sets typed. `weighted` is false for moves without load; `maxWeight` is in the unit they are typed in.
+    public static func parse(
+        _ text: String, weighted: Bool, hold: Bool, maxWeight: Double = 500
+    ) -> Result<[SetFact], ShorthandError> {
         do throws(ShorthandError) {
-            return .success(try sets(text, weighted: weighted, hold: hold))
+            return .success(try sets(text, weighted: weighted, hold: hold, maxWeight))
         } catch {
             return .failure(error)
         }
     }
 
-    private static func sets(_ text: String, weighted: Bool, hold: Bool) throws(ShorthandError) -> [SetFact] {
+    private static func sets(_ text: String, weighted: Bool, hold: Bool, _ maxWeight: Double) throws(ShorthandError) -> [SetFact] {
         let normalized = text.lowercased()
             .replacing("×", with: "x")
             .replacing("*", with: "x")
@@ -48,7 +49,7 @@ public enum Shorthand {
                 rpe = Rpe.snap(value)
                 group = String(group[..<suffix.range.lowerBound]).trimmingCharacters(in: .whitespacesAndNewlines)
             }
-            let piece = try parseGroup(group, weighted: weighted, hold: hold)
+            let piece = try parseGroup(group, weighted: weighted, hold: hold, maxWeight)
             if out.count + piece.count > maxSets {
                 throw .tooMany
             }
@@ -60,7 +61,9 @@ public enum Shorthand {
         return out
     }
 
-    private static func parseGroup(_ raw: String, weighted: Bool, hold: Bool) throws(ShorthandError) -> [SetFact] {
+    private static func parseGroup(
+        _ raw: String, weighted: Bool, hold: Bool, _ maxWeight: Double
+    ) throws(ShorthandError) -> [SetFact] {
         var group = raw.replacing(/\s*kg\s*/, with: " ")
             .replacing(/\s+/, with: " ")
             .trimmingCharacters(in: .whitespacesAndNewlines)
@@ -81,7 +84,7 @@ public enum Shorthand {
             }
             let weightKg = try weight(match.output.1)
             let reps = try number(match.output.2)
-            return try repeated(try number(match.output.3), weightKg, reps, hold)
+            return try repeated(try number(match.output.3), weightKg, reps, hold, maxWeight)
         }
         // weight, space, sets x reps (60 3x5)
         if let match = compact.wholeMatch(of: /([0-9]+(?:[.,][0-9]+)?)\s+([0-9]+)x([0-9]+)/) {
@@ -90,11 +93,11 @@ public enum Shorthand {
             }
             let weightKg = try weight(match.output.1)
             let count = try number(match.output.2)
-            return try repeated(count, weightKg, try number(match.output.3), hold)
+            return try repeated(count, weightKg, try number(match.output.3), hold, maxWeight)
         }
         // With no load, or after "bw", numbers with no "x" are all reps.
         if (!weighted || bodyweight) && !compact.contains("x") {
-            return try fromReps(try repList(compact), 0, hold)
+            return try fromReps(try repList(compact), 0, hold, maxWeight)
         }
         // weight, space, rep list (22.5 8-8-7)
         if let match = group.wholeMatch(of: /([0-9]+(?:[.,][0-9]+)?)\s+([0-9\s,\/\-]+)/) {
@@ -103,19 +106,19 @@ public enum Shorthand {
             }
             let weightKg = try weight(match.output.1)
             let reps = try repList(String(match.output.2))
-            try check(weightKg: weightKg)
-            return try fromReps(reps, weightKg, hold)
+            try check(weightKg: weightKg, maxWeight)
+            return try fromReps(reps, weightKg, hold, maxWeight)
         }
         // sets x reps with no weight
         if bodyweight || !weighted, let match = compact.wholeMatch(of: /([0-9]+)x([0-9]+)/) {
             let count = try number(match.output.1)
-            return try repeated(count, 0, try number(match.output.2), hold)
+            return try repeated(count, 0, try number(match.output.2), hold, maxWeight)
         }
         // one set: weight x reps, or bw x reps
         if let match = compact.wholeMatch(of: /([0-9]+(?:[.,][0-9]+)?)x([0-9]+)/) {
             let weightKg = bodyweight ? 0 : try weight(match.output.1)
             let reps = try number(match.output.2)
-            try check(weightKg: weightKg)
+            try check(weightKg: weightKg, maxWeight)
             try check(reps: reps, hold)
             return [SetFact(weightKg: weightKg, reps: reps)]
         }
@@ -129,7 +132,7 @@ public enum Shorthand {
             if !bodyweight && weighted {
                 throw .needWeight
             }
-            return try fromReps(reps, 0, hold)
+            return try fromReps(reps, 0, hold, maxWeight)
         }
         throw .badInput
     }
@@ -172,13 +175,15 @@ public enum Shorthand {
         }
     }
 
-    private static func check(weightKg: Double) throws(ShorthandError) {
+    private static func check(weightKg: Double, _ maxWeight: Double) throws(ShorthandError) {
         if weightKg < 0 || weightKg > maxWeight {
             throw .weightTooHigh
         }
     }
 
-    private static func repeated(_ count: Int, _ weightKg: Double, _ reps: Int, _ hold: Bool) throws(ShorthandError) -> [SetFact] {
+    private static func repeated(
+        _ count: Int, _ weightKg: Double, _ reps: Int, _ hold: Bool, _ maxWeight: Double
+    ) throws(ShorthandError) -> [SetFact] {
         if count < 1 {
             throw .badInput
         }
@@ -186,11 +191,13 @@ public enum Shorthand {
             throw .tooMany
         }
         try check(reps: reps, hold)
-        try check(weightKg: weightKg)
+        try check(weightKg: weightKg, maxWeight)
         return Array(repeating: SetFact(weightKg: weightKg, reps: reps), count: count)
     }
 
-    private static func fromReps(_ reps: [Int], _ weightKg: Double, _ hold: Bool) throws(ShorthandError) -> [SetFact] {
+    private static func fromReps(
+        _ reps: [Int], _ weightKg: Double, _ hold: Bool, _ maxWeight: Double
+    ) throws(ShorthandError) -> [SetFact] {
         if reps.isEmpty {
             throw .badInput
         }
@@ -198,7 +205,7 @@ public enum Shorthand {
             throw .tooMany
         }
         for value in reps {
-            try check(weightKg: weightKg)
+            try check(weightKg: weightKg, maxWeight)
             try check(reps: value, hold)
         }
         return reps.map { SetFact(weightKg: weightKg, reps: $0) }

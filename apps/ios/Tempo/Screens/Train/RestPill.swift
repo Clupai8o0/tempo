@@ -21,6 +21,7 @@ struct RestPill: View {
                 .fixedSize()
                 .padding(.leading, 6)
                 .accessibilityLabel("Rest left")
+                .accessibilityValue(Text(timerInterval: min(rest.start, rest.end)...rest.end, countsDown: true))
             if let next {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(next)

@@ -261,6 +261,8 @@ public struct Snapshot: Sendable, Hashable {
     /// ISO weekday (1 = Monday) to plan id. A missing day is a rest day.
     public var week: [Int: String]
     public var customMoves: [Move]
+    /// Deleted moves of their own. Sets and plans can still name them.
+    public var retiredMoves: [Move]
     public var prefs: [String: MovePref]
     /// Today's own choices.
     public var day: DayFlag
@@ -278,7 +280,7 @@ public struct Snapshot: Sendable, Hashable {
 
     public init(
         person: Person? = nil, weekGoal: Int = 3, plans: [Plan] = [], week: [Int: String] = [:], customMoves: [Move] = [],
-        prefs: [String: MovePref] = [:], day: DayFlag = DayFlag(), hurt: Hurt? = nil, breakUntil: LocalDay? = nil,
+        retiredMoves: [Move] = [], prefs: [String: MovePref] = [:], day: DayFlag = DayFlag(), hurt: Hurt? = nil, breakUntil: LocalDay? = nil,
         sessions: [SessionRow] = [], lifts: [String: LiftRow] = [:], milestones: [Milestone: LocalDay] = [:],
         open: OpenWorkout? = nil, progress: ProgressFacts = ProgressFacts(), food: FoodSnapshot
     ) {
@@ -287,6 +289,7 @@ public struct Snapshot: Sendable, Hashable {
         self.plans = plans
         self.week = week
         self.customMoves = customMoves
+        self.retiredMoves = retiredMoves
         self.prefs = prefs
         self.day = day
         self.hurt = hurt

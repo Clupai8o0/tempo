@@ -44,7 +44,7 @@ struct MoveSheet: View {
                 action(move)
                 if purpose == .library {
                     swaps
-                    if move.isCustom {
+                    if app.app.customMoves.contains(where: { $0.slug == slug }) {
                         TButton("Delete this exercise", kind: .danger, fill: true) {
                             delete(move)
                         }
@@ -139,9 +139,9 @@ struct MoveSheet: View {
                 }
             }
         } else {
-            app.setExtraMoves(app.app.day.extraMoves + [slug])
+            app.addExtraMove(slug)
             app.show(Toast(title: "\(move.name) added", note: "It's on today's list.", actionTitle: "Undo")) {
-                app.setExtraMoves(app.app.day.extraMoves.filter { $0 != slug })
+                app.removeExtraMove(slug)
             }
         }
     }
@@ -149,7 +149,7 @@ struct MoveSheet: View {
     private func delete(_ move: Move) {
         app.sheet = nil
         app.change { try await $0.deleteCustomMove(slug: move.slug, now: Date()) }
-        app.show(Toast(icon: "trash", title: "\(move.name) deleted", note: "Sets you logged with it stay."))
+        app.show(Toast(icon: "trash", title: "\(move.name) deleted", note: "Plans and sets that use it keep it."))
     }
 }
 

@@ -19,6 +19,7 @@ struct PlanScreen: View {
                 TButton("Save", small: true) {
                     app.back()
                 }
+                .disabled(app.draft?.plan.items.isEmpty ?? true)
                 .accessibilityIdentifier("save-plan")
             }
             .padding(.bottom, 22)
@@ -60,7 +61,7 @@ private struct PlanEditor: View {
         }
         .padding(.top, draft.plan.items.isEmpty ? 0 : 28)
         TButton("Add exercise", icon: "plus", kind: draft.plan.items.isEmpty ? .accent : .ghost, fill: true) {
-            app.sheet = .addMove
+            app.sheet = .addMove()
         }
         .accessibilityIdentifier("add-exercise")
         .padding(.top, 28)
@@ -76,11 +77,10 @@ private struct PlanEditor: View {
                 .foregroundStyle(palette.muted)
                 .padding(.top, 12)
         }
-        if let plan = draft.original {
+        if draft.original != nil {
             TButton("Delete plan", kind: .danger, fill: true) {
-                draft.dropped = true
+                app.deletePlan(draft)
                 app.back()
-                app.deletePlan(plan)
             }
             .padding(.top, 36)
         }
@@ -203,6 +203,10 @@ struct PlanLineSheet: View {
                 }
                 .accessibilityIdentifier("save-line")
                 .padding(.top, 24)
+                order
+            }
+        } else {
+            SheetBody("Not in the library", note: "This exercise is no longer there, so it is left out of your sessions.") {
                 order
             }
         }

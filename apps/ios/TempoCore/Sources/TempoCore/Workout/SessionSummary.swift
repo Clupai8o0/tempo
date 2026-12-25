@@ -115,7 +115,9 @@ public struct SessionSummary: Sendable, Hashable {
                 let kinds = Records.judge(set.fact, move: fact.move, against: record)
                 bests += kinds.map { SummaryBest(exercise: exercise, kind: $0, fact: set.fact) }
                 if kinds.first == .weight && set.weightKg > (top?.weightKg ?? 0) {
-                    top = (exercise, set.weightKg, record.heaviestKg)
+                    // The gain is over the best from before today; a first session compares with its own earlier sets.
+                    let before = fact.record.heaviestKg > 0 ? fact.record.heaviestKg : record.heaviestKg
+                    top = (exercise, set.weightKg, before)
                 }
             }
             record.add(set.fact)

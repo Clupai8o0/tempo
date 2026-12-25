@@ -53,7 +53,7 @@ extension Store {
         }
     }
 
-    /// Removes a move the person made. Logged sets keep their slug.
+    /// Takes a move the person made out of the library. Logged sets and plans keep it.
     public func deleteCustomMove(slug: String, now: Date) async throws {
         try await write(now: now) { try $0.delete(CustomMoveRow.self, where: Column("slug") == slug) }
     }
@@ -78,11 +78,13 @@ extension Store {
         }
     }
 
-    /// Today's easy day and added moves.
-    public func setDayFlag(_ flag: DayFlag, now: Date, zone: TimeZone) async throws {
+    /// Changes today's easy day or added moves, starting from what is stored now.
+    public func updateDayFlag(now: Date, zone: TimeZone, _ edit: @escaping @Sendable (inout DayFlag) -> Void) async throws {
         let day = LocalDay(now, in: zone).description
         try await write(now: now) { write in
             let old = try DayFlagRow.live.filter(Column("local_day") == day).fetchOne(write.db)
+            var flag = old?.value ?? DayFlag()
+            edit(&flag)
             try write.put(DayFlagRow(
                 id: old?.id ?? write.newId(), localDay: day, easy: flag.easy, extraMoves: flag.extraMoves
             ))
@@ -136,6 +138,11 @@ extension Store {
 
     static func customMoves(_ db: Database) throws -> [Move] {
         try CustomMoveRow.live.order(Column("id")).fetchAll(db).map(\.value)
+    }
+
+    /// Moves the person made and deleted, which sets and plans can still name.
+    static func retiredMoves(_ db: Database) throws -> [Move] {
+        try CustomMoveRow.filter(Column("deleted_at") != nil).order(Column("id")).fetchAll(db).map(\.value)
     }
 
     static func prefs(_ db: Database) throws -> [String: MovePref] {

@@ -153,11 +153,20 @@ struct ReceiptSheet: View {
     }
 
     private func foot(_ facts: WeekFacts) -> String {
-        let trained = "Trained in \(app.day.weeksTrained) of the last 12 weeks."
+        let trained = trained
         if facts.goal > 0 && facts.days >= facts.goal {
             return "Goal met. \(trained)"
         }
         return week == app.today.weekStart ? "Still going. \(trained)" : "A short week still counts. \(trained)"
+    }
+
+    /// An older week's receipt counts up to that week, so it says the same thing whenever it is opened.
+    private var trained: String {
+        guard week < app.today.weekStart else {
+            return "Trained in \(app.day.weeksTrained) of the last 12 weeks."
+        }
+        let sessions = app.app.sessions.map { WeekSession(localDay: $0.localDay, weekGoalThen: $0.weekGoalThen) }
+        return "Trained in \(Weeks.weeksTrained(today: week, sessions: sessions)) of the 12 weeks up to then."
     }
 
     /// The same card, drawn once as a picture for the share sheet.
