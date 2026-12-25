@@ -94,26 +94,38 @@ def masks(image: Image.Image) -> tuple[Image.Image, Image.Image | None]:
 
 
 def install(slugs: list[str]) -> int:
-    """Writes the masks beside the old pictograms and brings the manifest in line."""
+    """Puts the masks in place of the old pictograms and brings the manifest in line.
+
+    Everything is made and weighed first, so a bad picture or a set over budget changes nothing.
+    """
     path = THUMBS / "manifest.json"
     manifest = json.loads(path.read_text())
+    files = manifest["files"]
+    fresh: dict[str, bytes] = {}
+    gone: list[str] = []
     for slug in slugs:
         person, kit = masks(Image.open(SOLID / f"{slug}.png"))
         for name, mask in ((slug, None), (f"{slug}.solid", person), (f"{slug}.kit", kit)):
-            file = THUMBS / f"{name}.png"
             if mask is None:
-                file.unlink(missing_ok=True)
-                manifest["files"].pop(name, None)
+                gone.append(name)
+                files.pop(name, None)
                 continue
-            data = encode_thumb(mask)
-            file.write_bytes(data)
-            entry = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
-            manifest["files"][name] = entry | {"style": STYLE}
-    manifest["files"] = dict(sorted(manifest["files"].items()))
-    manifest["total_bytes"] = sum(f["bytes"] for f in manifest["files"].values())
+            data = fresh[name] = encode_thumb(mask)
+            digest = hashlib.sha256(data).hexdigest()
+            files[name] = {"bytes": len(data), "sha256": digest, "style": STYLE}
+    manifest["files"] = dict(sorted(files.items()))
+    manifest["count"] = len(files)
+    manifest["total_bytes"] = sum(f["bytes"] for f in files.values())
+    if manifest["total_bytes"] > manifest["budget_bytes"]:
+        print(f"over budget at {manifest['total_bytes'] // 1024} KB, nothing changed", file=sys.stderr)
+        return 1
+    for name, data in fresh.items():
+        (THUMBS / f"{name}.png").write_bytes(data)
+    for name in gone:
+        (THUMBS / f"{name}.png").unlink(missing_ok=True)
     path.write_text(json.dumps(manifest, indent=1) + "\n")
     print(f"{len(slugs)} moves in, {manifest['total_bytes'] // 1024} KB in all")
-    return 0 if manifest["total_bytes"] <= manifest["budget_bytes"] else 1
+    return 0
 
 
 def main() -> int:
