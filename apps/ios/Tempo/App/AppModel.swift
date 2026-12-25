@@ -245,13 +245,17 @@ final class AppModel {
         do {
             try await pictures.deleteAll()
         } catch {
-            LaunchClock.log.error("pictures not deleted: \(error.localizedDescription, privacy: .public)")
+            LaunchClock.log.error("pictures not deleted: \(PictureWords.fault(error), privacy: .public)")
             show(Toast(icon: "x", title: "Some pictures are still here", note: "Nothing else was deleted. Try again."))
             return
         }
         await workout?.standDown()
         _ = await change { try await $0.deleteEverything() }.value
         if app.person == nil {
+            // Once more, for anything that was saved or said while the rest was being deleted.
+            try? await pictures.deleteAll()
+            hideToast()
+            sheet = nil
             workout?.silence()
             ExportFile.clean()
             #if FOOD_AI

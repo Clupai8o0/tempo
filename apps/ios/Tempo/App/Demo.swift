@@ -142,7 +142,7 @@ enum Demo {
                     art.draw(in: CGRect(x: (900 - drawn.width) / 2, y: 1200 - drawn.height, width: drawn.width, height: drawn.height))
                 }
             }
-            try? await book.keep(jpeg, as: ProgressPhoto(id: "demo-\(index)", day: today - take.back, pose: take.pose))
+            try? await book.keep(jpeg, as: ProgressPhoto(id: "demo-\(index)", day: today - take.back, pose: take.pose), era: book.era)
         }
     }
 }

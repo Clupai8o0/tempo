@@ -1435,7 +1435,7 @@
     {
       "slug": "band-good-morning-pull-through",
       "name": "Band Good Morning (Pull Through)",
-      "short": "Band Pull-Through",
+      "short": "Pull-Through Good Morning",
       "source_id": "Band_Good_Morning_Pull_Through",
       "muscle": "Legs",
       "primary": [
@@ -30640,7 +30640,7 @@
     {
       "slug": "stiff-legged-dumbbell-deadlift",
       "name": "Stiff-Legged Dumbbell Deadlift",
-      "short": "Dumbbell Romanian Deadlift",
+      "short": "Stiff Dumbbell Deadlift",
       "source_id": "Stiff-Legged_Dumbbell_Deadlift",
       "muscle": "Legs",
       "primary": [

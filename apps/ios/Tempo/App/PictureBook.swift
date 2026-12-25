@@ -11,6 +11,10 @@ final class PictureBook {
     private(set) var all: [ProgressPhoto] = []
     /// The picture to compare the newest one with, by side; the oldest one until something is picked.
     var from: [PhotoPose: ProgressPhoto.ID] = [:]
+    /// The side being looked at; the first one there is until something is picked.
+    var side: PhotoPose?
+    /// Goes up with every "Delete everything".
+    private(set) var era = 0
 
     let folder: ProgressPhotoStore
     @ObservationIgnored private let files: Files
@@ -35,62 +39,86 @@ final class PictureBook {
     }
 
     func load() async {
-        try? await run { _ in }
+        _ = try? await run { _ in }
     }
 
     /// Files a picture that was already made small, or puts a deleted one back.
-    func keep(_ jpeg: Data, as photo: ProgressPhoto) async throws {
-        try await run { try $0.restore(jpeg, as: photo) }
+    /// `era` is the one the work began in: a picture from before "Delete everything" is not brought back after it.
+    func keep(_ jpeg: Data, as photo: ProgressPhoto, era: Int) async throws {
+        try await run(era: era) { try $0.restore(jpeg, as: photo) }
     }
 
     func change(_ photo: ProgressPhoto, day: LocalDay, pose: PhotoPose) async throws {
-        try await run { try $0.change(photo, day: day, pose: pose) }
+        try await run { store in
+            _ = try store.change(Self.current(photo, in: store) ?? photo, day: day, pose: pose)
+        }
     }
 
-    /// Hands back the file, so it can be put back.
-    func delete(_ photo: ProgressPhoto) async throws -> Data? {
-        let folder = folder
-        let old = await Task.detached { folder.data(photo) }.value
-        try await run { try $0.delete(photo) }
-        return old
+    /// Hands back the picture and its file, so it can be put back. Nil when there was nothing left to delete.
+    /// It is found by its id, because it may have been moved to another day or side since it was shown.
+    func delete(_ photo: ProgressPhoto) async throws -> (photo: ProgressPhoto, jpeg: Data?)? {
+        try await run { store in
+            guard let kept = Self.current(photo, in: store) else {
+                return nil
+            }
+            let jpeg = store.data(kept)
+            try store.delete(kept)
+            return (kept, jpeg)
+        }
     }
 
     func deleteAll() async throws {
         from = [:]
-        try await run { try $0.deleteAll() }
+        side = nil
+        era += 1
+        try await run(closing: true) { try $0.deleteAll() }
+    }
+
+    nonisolated private static func current(_ photo: ProgressPhoto, in store: ProgressPhotoStore) -> ProgressPhoto? {
+        store.all().first { $0.id == photo.id }
     }
 
     /// Does the work, then shows what is in the folder, whether it worked or not.
-    private func run(_ work: @escaping @Sendable (ProgressPhotoStore) throws -> Void) async throws {
-        let (turn, now, problem) = await files.run(work)
+    @discardableResult
+    private func run<T: Sendable>(
+        era started: Int? = nil, closing: Bool = false, _ work: @escaping @Sendable (ProgressPhotoStore) throws -> T
+    ) async throws -> T {
+        let (turn, now, result) = await files.run(era: started ?? era, closing: closing, work)
         // Two changes can come back in either order; the list from the later one stays.
         if turn > applied {
             applied = turn
             all = now
         }
-        if let problem {
-            throw problem
-        }
+        return try result.get()
     }
+
+    /// The pictures this belonged to were all deleted in the meantime.
+    private struct Closed: Error {}
 
     /// One change at a time, off the main thread.
     private actor Files {
         let folder: ProgressPhotoStore
         private var turn = 0
+        private var era = 0
 
         init(folder: ProgressPhotoStore) {
             self.folder = folder
         }
 
-        func run(_ work: @Sendable (ProgressPhotoStore) throws -> Void) -> (Int, [ProgressPhoto], (any Error)?) {
-            var problem: (any Error)?
-            do {
-                try work(folder)
-            } catch {
-                problem = error
+        func run<T: Sendable>(
+            era started: Int, closing: Bool, _ work: @Sendable (ProgressPhotoStore) throws -> T
+        ) -> (Int, [ProgressPhoto], Result<T, any Error>) {
+            if closing {
+                era = max(era, started)
+            }
+            let result = Result {
+                guard started >= era else {
+                    throw Closed()
+                }
+                return try work(folder)
             }
             turn += 1
-            return (turn, folder.all(), problem)
+            return (turn, folder.all(), result)
         }
     }
 }
@@ -108,20 +136,20 @@ extension AppModel {
             return false
         }
         let photo = ProgressPhoto(id: store.newId(now: Date()), day: day, pose: pose)
+        let era = pictures.era
         do {
-            try await pictures.keep(jpeg, as: photo)
+            try await pictures.keep(jpeg, as: photo, era: era)
         } catch {
-            LaunchClock.log.error("picture not kept: \(error.localizedDescription, privacy: .public)")
+            LaunchClock.log.error("picture not kept: \(PictureWords.fault(error), privacy: .public)")
+            return false
+        }
+        guard era == pictures.era else {
             return false
         }
         Haptics.done()
         show(Toast(icon: "camera", title: "\(pose.title) picture saved", note: Copy.listed(day, today: today), actionTitle: "Undo")) { [weak self] in
-            // It may have been moved to another day or side since.
-            guard let kept = self?.pictures.all.first(where: { $0.id == photo.id }) else {
-                return
-            }
             Task {
-                _ = try? await self?.pictures.delete(kept)
+                _ = try? await self?.pictures.delete(photo)
             }
         }
         return true
@@ -143,14 +171,17 @@ extension AppModel {
                 return
             }
             do {
-                let old = try await pictures.delete(photo)
-                show(Toast(icon: "trash", title: "Picture deleted", actionTitle: old == nil ? nil : "Undo")) { [weak self] in
-                    guard let old else {
+                let era = pictures.era
+                guard let gone = try await pictures.delete(photo), era == pictures.era else {
+                    return
+                }
+                show(Toast(icon: "trash", title: "Picture deleted", actionTitle: gone.jpeg == nil ? nil : "Undo")) { [weak self] in
+                    guard let jpeg = gone.jpeg else {
                         return
                     }
                     Task {
                         do {
-                            try await self?.pictures.keep(old, as: photo)
+                            try await self?.pictures.keep(jpeg, as: gone.photo, era: era)
                         } catch {
                             self?.show(Toast(icon: "x", title: "The picture could not be put back"))
                         }

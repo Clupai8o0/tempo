@@ -11,6 +11,7 @@ struct Picture: View {
     var whole = false
     @State private var image: UIImage?
     @State private var missing = false
+    @State private var loaded: ProgressPhoto?
     @Environment(AppModel.self) private var app
     @Environment(\.palette) private var palette
     @Environment(\.scenePhase) private var scenePhase
@@ -30,14 +31,28 @@ struct Picture: View {
             .background(palette.surface2)
             .clipShape(.rect(cornerRadius: radius))
             .contentShape(.rect)
-            .task(id: photo) {
+            // Again on the way back: a picture asked for while the phone was locked could not be read.
+            .task(id: Load(photo: photo, active: scenePhase == .active)) {
+                guard loaded != photo else {
+                    return
+                }
                 let folder = app.pictures.folder
                 let (photo, longest) = (photo, longest)
-                image = await Task.detached(priority: .userInitiated) {
+                let read = await Task.detached(priority: .userInitiated) {
                     folder.image(photo, longest: longest).map { UIImage(cgImage: $0) }
                 }.value
+                guard !Task.isCancelled else {
+                    return
+                }
+                image = read
                 missing = image == nil
+                loaded = missing ? nil : photo
             }
+    }
+
+    private struct Load: Hashable {
+        let photo: ProgressPhoto
+        let active: Bool
     }
 }
 

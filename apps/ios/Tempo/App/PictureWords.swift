@@ -1,3 +1,4 @@
+import Foundation
 import TempoCore
 
 extension PhotoPose {
@@ -30,6 +31,12 @@ enum PictureWords {
             return note(app)
         }
         return "Last one \(Copy.ago(last.day, today: app.app.food.day))"
+    }
+
+    /// What went wrong, for the log. The full text of a file error names the picture's day and side.
+    static func fault(_ error: any Error) -> String {
+        let fault = error as NSError
+        return "\(fault.domain) \(fault.code)"
     }
 
     /// "11 weeks apart"

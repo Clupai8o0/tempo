@@ -152,6 +152,7 @@ struct PictureSheet: View {
             if same.count > 2, same.last?.id != photo.id {
                 TButton("Compare with the newest", kind: .soft, fill: true) {
                     app.pictures.from[photo.pose] = photo.id
+                    app.pictures.side = photo.pose
                     app.sheet = nil
                     if app.paths[app.tab]?.last != .pictures {
                         app.open(.pictures)

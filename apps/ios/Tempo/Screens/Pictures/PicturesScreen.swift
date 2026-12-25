@@ -6,14 +6,13 @@ struct PicturesScreen: View {
     @Environment(AppModel.self) private var app
     @Environment(\.palette) private var palette
     @Environment(\.dynamicTypeSize) private var typeSize
-    @State private var picked: PhotoPose?
     /// Every day's weight, further back than the snapshot goes.
     @State private var weights: [LocalDay: Double] = [:]
 
     var body: some View {
         let all = app.pictures.all
         let poses = PhotoPose.allCases.filter { pose in all.contains { $0.pose == pose } }
-        let pose = picked.flatMap { poses.contains($0) ? $0 : nil } ?? poses.first
+        let pose = app.pictures.side.flatMap { poses.contains($0) ? $0 : nil } ?? poses.first
         let shown = all.filter { $0.pose == pose }
         Page {
             BackBar {
@@ -24,7 +23,7 @@ struct PicturesScreen: View {
                 ChipFlow(options: poses.map { ($0, $0.title) }) { value in
                     pose == value
                 } pick: { value in
-                    picked = value
+                    app.pictures.side = value
                 }
                 .padding(.top, 24)
             }

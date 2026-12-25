@@ -98,7 +98,7 @@ extension MedalProgress {
     static func nearest(_ all: [MedalProgress]) -> MedalProgress? {
         let open = all.filter { $0.next != nil && $0.track != .checkIns }
         guard let best = open.max(by: { $0.share < $1.share }), best.share > 0 else {
-            return open.first { $0.track == .total }
+            return open.first { $0.track == .total } ?? open.first
         }
         return best
     }
@@ -111,10 +111,11 @@ struct MedalGain: Hashable {
     let next: Double?
 
     /// The highest new step of each track that has more of them than before.
+    /// Never weigh-ins: a workout does not earn those, and the ladder can appear on a birthday mid-session.
     static func between(_ before: [MedalProgress], _ after: [MedalProgress]) -> [MedalGain] {
         let had = Dictionary(before.map { ($0.track, $0.days.count) }) { a, _ in a }
         return after.compactMap { medal in
-            guard medal.days.count > had[medal.track] ?? 0, let step = medal.latest else {
+            guard medal.track != .checkIns, medal.days.count > had[medal.track] ?? 0, let step = medal.latest else {
                 return nil
             }
             return MedalGain(track: medal.track, step: step, next: medal.next)

@@ -76,15 +76,16 @@ private struct StatusRow: View {
                     RowTile(content: tile)
                 }
                 VStack(alignment: .leading, spacing: 2) {
-                    HStack(alignment: .firstTextBaseline, spacing: 10) {
-                        Text(title)
-                            .type(.bodyStrong)
-                        Spacer(minLength: 0)
-                        if let value {
-                            Text(value)
-                                .font(.custom(FontName.display, size: 16, relativeTo: .body))
-                                .monospacedDigit()
-                                .lineLimit(1)
+                    // Beside the title while both fit whole, under it when they do not.
+                    ViewThatFits(in: .horizontal) {
+                        HStack(alignment: .firstTextBaseline, spacing: 10) {
+                            head.fixedSize()
+                            Spacer(minLength: 0)
+                            amount.fixedSize()
+                        }
+                        VStack(alignment: .leading, spacing: 2) {
+                            head
+                            amount
                         }
                     }
                     Text(note)
@@ -103,5 +104,18 @@ private struct StatusRow: View {
         }
         .buttonStyle(.press)
         .accessibilityElement(children: .combine)
+    }
+
+    private var head: some View {
+        Text(title)
+            .type(.bodyStrong)
+    }
+
+    @ViewBuilder private var amount: some View {
+        if let value {
+            Text(value)
+                .font(.custom(FontName.display, size: 16, relativeTo: .body))
+                .monospacedDigit()
+        }
     }
 }
