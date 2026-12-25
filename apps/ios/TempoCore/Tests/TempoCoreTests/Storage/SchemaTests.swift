@@ -69,7 +69,10 @@ struct SchemaTests {
         #expect(UUID(uuidString: first) != nil)
         #expect(first == first.lowercased())
         #expect(Array(first)[14] == "7")
-        #expect(source.next(at: now.addingTimeInterval(10)) > (ids.last ?? ""))
+        let later = source.next(at: now.addingTimeInterval(10))
+        #expect(later > (ids.last ?? ""))
+        // The phone's clock was put back a minute.
+        #expect(source.next(at: now.addingTimeInterval(-50)) > later)
     }
 
     @Test("UUIDv5 matches the standard example")

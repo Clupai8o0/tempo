@@ -19,7 +19,7 @@ extension Store {
     }
 
     private static func sessionRows(_ db: Database) throws -> [SessionRow] {
-        let goal = try Cache.goals(db)
+        let goals = try Cache.goals(db)
         let rows = try Row.fetchCursor(db, sql: """
             SELECT w.id, w.local_day, w.local_hour, w.started_at, w.ended_at, w.plan_id, p.name, w.quiet, w.feel,
                 t.exercises, t.sets, t.reps, t.volume_kg, t.records
@@ -35,7 +35,7 @@ extension Store {
             let ended: Int64 = row[4]
             sessions.append(SessionRow(
                 id: row[0], localDay: day, localHour: row[2],
-                minutes: max(1, Int((Double(ended - started) / 60_000).rounded())), weekGoalThen: goal(day),
+                minutes: max(1, Int((Double(ended - started) / 60_000).rounded())), weekGoalThen: goals.week(of: day),
                 planId: row[5], planName: row[6], quiet: row[7], feel: row[8],
                 exercises: try ColumnJSON.value([String].self, row[9], with: decoder), sets: row[10], reps: row[11],
                 volumeKg: row[12], records: row[13]

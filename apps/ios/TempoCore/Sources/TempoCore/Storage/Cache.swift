@@ -40,14 +40,26 @@ enum Cache {
         return moves
     }
 
-    /// The goal in force on each day: the newest change on or before it, else the oldest, else 3.
-    static func goals(_ db: Database) throws -> (LocalDay) -> Int {
+    /// The weekly goals over time.
+    struct Goals {
+        fileprivate let changes: [(day: LocalDay, goal: Int)]
+
+        /// The goal of the week a day is in: the newest change up to that Sunday, else the oldest, else 3.
+        func week(of day: LocalDay) -> Int {
+            on(day.weekStart + 6)
+        }
+
+        /// The goal as it stood on a day.
+        func on(_ day: LocalDay) -> Int {
+            (changes.last { $0.day <= day } ?? changes.first)?.goal ?? 3
+        }
+    }
+
+    static func goals(_ db: Database) throws -> Goals {
         let changes = try GoalChangeRow.live.order(Column("local_day")).fetchAll(db).map {
             (day: try storedDay($0.localDay), goal: $0.weekGoal)
         }
-        return { day in
-            (changes.last { $0.day <= day } ?? changes.first)?.goal ?? 3
-        }
+        return Goals(changes: changes)
     }
 
     static func rebuild(_ db: Database, _ catalogue: Catalogue) throws {
@@ -106,7 +118,7 @@ enum Cache {
     private static func writeTotals(
         _ db: Database, _ sessions: [Session], _ replay: ReplayResult, _ moves: [String: MoveTraits]
     ) throws -> [MilestoneSession] {
-        let goal = try goals(db)
+        let goals = try goals(db)
         let insert = try db.cachedStatement(sql: "INSERT INTO session_total VALUES (?, ?, ?, ?, ?, ?)")
         var out: [MilestoneSession] = []
         for session in sessions {
@@ -120,8 +132,9 @@ enum Cache {
             try insert.execute(arguments: [
                 session.id, try ColumnJSON.text(exercises), total.sets, total.reps, total.volumeKg, total.records,
             ])
+            // A goal raised after it was met takes nothing back, and one lowered later still counts.
             out.append(MilestoneSession(
-                localDay: session.day, weekGoalThen: goal(session.day), exercises: exercises,
+                localDay: session.day, weekGoalThen: min(goals.on(session.day), goals.week(of: session.day)), exercises: exercises,
                 volumeKg: total.volumeKg, records: total.records
             ))
         }
@@ -157,17 +170,24 @@ enum Cache {
 
     /// The day each milestone was first met, replaying oldest first.
     private static func writeMilestones(_ db: Database, _ sessions: [MilestoneSession]) throws {
+        guard let last = sessions.last else {
+            return
+        }
         var met: [Milestone: LocalDay] = [:]
+        // What the whole history does not reach, no part of it did. A week's goal can change, so that one is always checked.
+        var left = Milestone.allCases.filter {
+            $0 == .weekgoal || Milestones.isMet($0, today: last.localDay, weekGoal: last.weekGoalThen, sessions: sessions)
+        }
         var earlier: [MilestoneSession] = []
         earlier.reserveCapacity(sessions.count)
-        for session in sessions {
-            if met.count == Milestone.allCases.count {
-                break
-            }
+        for session in sessions where !left.isEmpty {
             earlier.append(session)
-            for milestone in Milestones.met(today: session.localDay, weekGoal: session.weekGoalThen, sessions: earlier)
-            where met[milestone] == nil {
+            left.removeAll { milestone in
+                guard Milestones.isMet(milestone, today: session.localDay, weekGoal: session.weekGoalThen, sessions: earlier) else {
+                    return false
+                }
                 met[milestone] = session.localDay
+                return true
             }
         }
         let insert = try db.cachedStatement(sql: "INSERT INTO milestone VALUES (?, ?)")

@@ -268,7 +268,9 @@ private struct AboutQuestion: View {
             } else {
                 HStack(spacing: 10) {
                     TField("Height", text: $answers.feet, keyboard: .numberPad, unit: "ft")
+                        .accessibilityIdentifier("height")
                     TField("Inches", text: $answers.inches, keyboard: .numberPad, unit: "in")
+                        .accessibilityIdentifier("inches")
                 }
             }
             TField("Weight", text: $answers.weight, keyboard: .decimalPad, unit: unit.rawValue)

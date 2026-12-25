@@ -2,12 +2,17 @@ import Foundation
 import GRDB
 
 extension Store {
-    /// Every live synced row as one JSON file the person can keep.
+    /// Every live synced row as one JSON file the person can keep. A workout still going is not in it yet.
     public func exportJSON(now: Date) async throws -> Data {
         let tables = try await read { db in
             var tables: [String: ExportValue] = [:]
             for name in Schema.syncedTables {
-                let rows = try Row.fetchAll(db, sql: "SELECT * FROM \"\(name)\" WHERE deleted_at IS NULL ORDER BY id")
+                let finished = switch name {
+                case "session": "AND ended_at IS NOT NULL"
+                case "set": "AND session_id IN (SELECT id FROM session WHERE ended_at IS NOT NULL)"
+                default: ""
+                }
+                let rows = try Row.fetchAll(db, sql: "SELECT * FROM \"\(name)\" WHERE deleted_at IS NULL \(finished) ORDER BY id")
                 tables[name] = .array(try rows.map(Self.exportRow))
             }
             return tables
@@ -23,12 +28,14 @@ extension Store {
 
     /// Empties every table, then rewrites the file so nothing deleted stays on disk.
     public func deleteEverything() async throws {
-        try await database.writer.write { db in
-            for name in Schema.localTables + Schema.syncedTables {
-                try db.execute(sql: "DELETE FROM \"\(name)\"")
+        // A barrier, so no save slips in between and no reader keeps the old pages alive.
+        try await database.writer.barrierWriteWithoutTransaction { db in
+            try db.inTransaction {
+                for name in Schema.localTables + Schema.syncedTables {
+                    try db.execute(sql: "DELETE FROM \"\(name)\"")
+                }
+                return .commit
             }
-        }
-        try await database.writer.writeWithoutTransaction { db in
             try db.execute(sql: "VACUUM")
             // The write-ahead log still holds the old pages until it is truncated.
             _ = try Row.fetchAll(db, sql: "PRAGMA wal_checkpoint(TRUNCATE)")

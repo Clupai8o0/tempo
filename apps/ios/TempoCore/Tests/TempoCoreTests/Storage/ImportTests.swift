@@ -56,4 +56,20 @@ struct ImportTests {
             }
         }
     }
+
+    @Test("A damaged file never crashes the app or brings in someone else's training")
+    func damaged() async throws {
+        let store = try await Lifts.store()
+        let zone = try Fixed.melbourne
+        let huge = Data(#"{"id":"p3","history":[{"date":"2026-02-03","mins":9000000000000000000,"lifts":{"bench":[{"w":1e300,"r":9000000000000000000},{"w":1e300,"r":9000000000000000000}]}},{"date":"2026-02-04","sets":9000000000000000000,"volume":1e300},{"date":"2026-+2-05","sets":3}]}"#.utf8)
+        #expect(try await store.importAndroid(huge, now: Fixed.now, zone: zone) == 2)
+        let app = try await Lifts.snapshot(store)
+        #expect(app.sessions.map(\.minutes) == [1440, 1])
+        #expect(app.sessions.allSatisfy { $0.volumeKg.isFinite })
+
+        let twoPeople = Data(#"{"current":"gone","profiles":[{"id":"a","history":[]},{"id":"b","history":[]}]}"#.utf8)
+        await #expect(throws: StoreError.corrupt("Android backup")) {
+            try await store.importAndroid(twoPeople, now: Fixed.now, zone: zone)
+        }
+    }
 }

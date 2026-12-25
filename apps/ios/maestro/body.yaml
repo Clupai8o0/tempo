@@ -46,3 +46,29 @@ appId: com.clupai.tempo
 - tapOn: { id: "body-next" }
 - assertVisible: "Tempo does not suggest numbers under 19.*"
 - takeScreenshot: 44-under-19
+# In pounds the height is feet and inches, and 12 inches is a foot, not 11.
+- launchApp:
+    arguments: { demo: "maya", demo-unit: "lb", sheet: "body" }
+- tapOn: "Lose weight.*"
+- tapOn: { id: "body-next" }
+- tapOn: { id: "health-none" }
+- tapOn: { id: "body-next" }
+- tapOn: { id: "born" }
+- eraseText: 6
+- inputText: "1996"
+- tapOn: { id: "height" }
+- eraseText: 3
+- inputText: "5"
+- tapOn: { id: "inches" }
+- eraseText: 3
+- inputText: "12"
+- tapOn: "Female"
+- tapOn: { id: "body-next" }
+- assertVisible: "Inches go up to 11.*"
+- takeScreenshot: 45-inches
+- tapOn: { id: "inches" }
+- eraseText: 3
+- inputText: "6"
+- tapOn: "Female"
+- tapOn: { id: "body-next" }
+- assertVisible: "Some walking.*"

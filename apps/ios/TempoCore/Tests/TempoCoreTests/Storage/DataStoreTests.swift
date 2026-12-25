@@ -64,6 +64,20 @@ struct DataStoreTests {
         #expect(export.tables["person"]?.first?.kit == ["Full gym"])
     }
 
+    @Test("A workout still going stays out of the export until it is finished")
+    func exportOpen() async throws {
+        let store = try await Lifts.store()
+        let workout = try Lifts.workout("a", at: Lifts.day(2), [(Lifts.pushups, [Lifts.Set(0, 10)])])
+        try await store.saveOpen(workout, now: Fixed.now)
+        func counts() async throws -> [Int?] {
+            let export = try JSONDecoder().decode(Export.self, from: await store.exportJSON(now: Fixed.now))
+            return [export.tables["session"]?.count, export.tables["set"]?.count]
+        }
+        #expect(try await counts() == [0, 0])
+        try await store.finishOpen(workout, at: Fixed.now)
+        #expect(try await counts() == [1, 1])
+    }
+
     @Test("Delete everything empties every table")
     func deleteEverything() async throws {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)

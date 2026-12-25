@@ -73,7 +73,9 @@ private struct AndroidBackup: Sendable {
     init(_ data: Data) throws {
         let decoder = JSONDecoder()
         if let state = try? decoder.decode(State.self, from: data) {
-            guard let current = state.profiles.first(where: { $0.id == state.current }) ?? state.profiles.first else {
+            // With several people in the file, a guess could bring in someone else's training.
+            let only = state.current == nil || state.profiles.count == 1 ? state.profiles.first : nil
+            guard let current = state.profiles.first(where: { $0.id == state.current }) ?? only else {
                 throw StoreError.notFound
             }
             profile = current
@@ -115,6 +117,11 @@ private struct AndroidImport {
         Ids.v5(namespace: Self.namespace, name: "\(profileId)/\(name)")
     }
 
+    /// A damaged file can hold any number, and a huge one would overflow the sums made from it.
+    private static func held(_ value: Int?, to most: Int) -> Int {
+        min(max(0, value ?? 0), most)
+    }
+
     mutating func sessions() throws -> Int {
         var added = 0
         for (position, session) in (backup.profile.history ?? []).enumerated() {
@@ -137,11 +144,11 @@ private struct AndroidImport {
         let started = try start(of: day, hour: hour)
         let lifts = (session.lifts ?? [:]).filter { !$0.value.isEmpty }
         try write.put(SessionRecord(
-            id: sessionId, startedAt: started, endedAt: started + Int64(max(0, session.mins ?? 0)) * 60_000,
+            id: sessionId, startedAt: started, endedAt: started + Int64(Self.held(session.mins, to: 24 * 60)) * 60_000,
             timeZone: zone.identifier, localDay: day.description, localHour: hour, quiet: session.quiet ?? false,
             feel: session.feel, source: "import",
-            legacySets: lifts.isEmpty ? max(0, session.sets ?? 0) : nil,
-            legacyVolumeKg: lifts.isEmpty ? max(0, session.volume ?? 0) : nil
+            legacySets: lifts.isEmpty ? Self.held(session.sets, to: 1000) : nil,
+            legacyVolumeKg: lifts.isEmpty ? min(max(0, session.volume ?? 0), 10_000_000) : nil
         ))
         // `ex` keeps the order the moves were done in; a JSON object does not.
         var order: [String] = []
@@ -156,9 +163,9 @@ private struct AndroidImport {
                 var row = SetRecord(
                     id: id("\(position)/\(androidId)/\(index)"), sessionId: sessionId, exercise: move.slug,
                     block: block, seq: seq, doneAt: started, localDay: day.description,
-                    weightKg: max(0, set.w ?? 0), rpe: storedRpe(set.rpe)
+                    weightKg: min(max(0, set.w ?? 0), 10_000), rpe: storedRpe(set.rpe)
                 )
-                row.setCount(set.r ?? 0, hold: move.hold)
+                row.setCount(Self.held(set.r, to: 100_000), hold: move.hold)
                 try write.put(row)
             }
         }

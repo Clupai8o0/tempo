@@ -157,7 +157,7 @@ struct DataScreen: View {
             BackBar {
                 app.back()
             }
-            ScreenTitle("Your data", note: "It lives on this phone and nowhere else.")
+            ScreenTitle("Your data", note: "It lives on this phone, not on our servers.")
             VStack(alignment: .leading, spacing: 14) {
                 if let store = app.store {
                     ShareLink(item: ExportFile(store: store), preview: SharePreview("Tempo export")) {

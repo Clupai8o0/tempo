@@ -105,6 +105,8 @@ extension Store {
         let day = FoodDay.day(of: now, in: zone).description
         try await write(now: now) { write in
             let old = try FoodTargetRow.live.filter(Column("effective_from") == day).fetchOne(write.db)
+            // Flying west can make today earlier than the last change, which would then take over again.
+            try write.delete(FoodTargetRow.self, where: Column("effective_from") > day)
             try write.put(FoodTargetRow(
                 id: old?.id ?? write.newId(), effectiveFrom: day, kcal: kcal, setByClinician: byClinician
             ))

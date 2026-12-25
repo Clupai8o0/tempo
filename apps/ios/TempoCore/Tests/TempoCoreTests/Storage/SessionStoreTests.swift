@@ -185,7 +185,41 @@ struct SessionStoreTests {
         }
     }
 
-    @Test("Each session keeps the goal of its day")
+    @Test("A week's goal is the last one set in it, and changing it takes no milestone back")
+    func goalChangedMidWeek() async throws {
+        let store = try await Lifts.store()
+        let zone = try Fixed.melbourne
+        try await store.setWeekGoal(2, now: Lifts.day(1), zone: zone)
+        try await Lifts.finish(store, try Lifts.workout("a", at: Lifts.day(2), [(Lifts.pushups, [S(0, 10)])]))
+        try await Lifts.finish(store, try Lifts.workout("b", at: Lifts.day(3), [(Lifts.pushups, [S(0, 11)])]))
+        #expect(try await Lifts.snapshot(store).milestones[.weekgoal] == LocalDay("2026-03-03"))
+        try await store.setWeekGoal(4, now: Lifts.day(5), zone: zone)
+        var app = try await Lifts.snapshot(store)
+        #expect(app.sessions.map(\.weekGoalThen) == [4, 4])
+        #expect(app.milestones[.weekgoal] == LocalDay("2026-03-03"))
+
+        let other = try await Lifts.store()
+        try await other.setWeekGoal(4, now: Lifts.day(1), zone: zone)
+        try await Lifts.finish(other, try Lifts.workout("a", at: Lifts.day(2), [(Lifts.pushups, [S(0, 10)])]))
+        try await Lifts.finish(other, try Lifts.workout("b", at: Lifts.day(3), [(Lifts.pushups, [S(0, 11)])]))
+        #expect(try await Lifts.snapshot(other).milestones[.weekgoal] == nil)
+        try await other.setWeekGoal(2, now: Lifts.day(5), zone: zone)
+        app = try await Lifts.snapshot(other)
+        #expect(app.sessions.map(\.weekGoalThen) == [2, 2])
+        #expect(app.milestones[.weekgoal] == LocalDay("2026-03-03"))
+    }
+
+    @Test("A goal set after flying west still wins")
+    func goalFlyingWest() async throws {
+        let store = try await Lifts.store()
+        let now = try Fixed.at(2026, 3, 10, 9, in: Fixed.melbourne)
+        try await store.setWeekGoal(5, now: now, zone: Fixed.melbourne)
+        let honolulu = try #require(TimeZone(identifier: "Pacific/Honolulu"))
+        try await store.setWeekGoal(4, now: now.addingTimeInterval(3600), zone: honolulu)
+        #expect(try await Lifts.snapshot(store).weekGoal == 4)
+    }
+
+    @Test("Each session keeps the goal of its week")
     func goals() async throws {
         let store = try await Lifts.store()
         let zone = try Fixed.melbourne

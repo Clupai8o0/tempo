@@ -28,6 +28,8 @@ extension Store {
         let catalogue = catalogue
         try await write(now: now) { write in
             let old = try GoalChangeRow.live.filter(Column("local_day") == day).fetchOne(write.db)
+            // Flying west can make today earlier than the last change, which would then win over this one.
+            try write.delete(GoalChangeRow.self, where: Column("local_day") > day)
             try write.put(GoalChangeRow(id: old?.id ?? write.newId(), localDay: day, weekGoal: goal))
             // The week goal milestone depends on the goals.
             try Cache.rebuild(write.db, catalogue)

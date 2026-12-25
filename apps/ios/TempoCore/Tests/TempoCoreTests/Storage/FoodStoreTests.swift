@@ -153,6 +153,10 @@ struct FoodStoreTests {
         try await store.clearTarget(now: tuesday, zone: zone)
         #expect(try await store.foodSnapshot(now: tuesday, zone: zone).target == nil)
         #expect(try await store.foodSnapshot(now: monday, zone: zone).target?.kcal == 2100)
+        // Cleared in Melbourne on Tuesday, set again in Honolulu, where it is still Monday.
+        let honolulu = try #require(TimeZone(identifier: "Pacific/Honolulu"))
+        try await store.setTarget(kcal: 1800, byClinician: false, now: tuesday.addingTimeInterval(3600), zone: honolulu)
+        #expect(try await store.foodSnapshot(now: tuesday, zone: zone).target?.kcal == 1800)
 
         var body = BodyProfile(sex: .average, birthYear: 1990, heightCm: 175, weightKg: 70, activity: 2)
         try await store.saveBody(body, now: monday)

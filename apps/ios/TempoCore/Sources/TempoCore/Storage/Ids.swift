@@ -50,7 +50,8 @@ final class IdSource: Sendable {
     func next(at instant: Date) -> String {
         let now = instant.epochMilliseconds
         let (milliseconds, counter) = state.withLock { last -> (Int64, UInt16) in
-            if now != last.milliseconds && now != last.milliseconds - 1 {
+            // A clock that steps back keeps counting from the newest id, so order holds.
+            if now > last.milliseconds {
                 last = (now, 0)
             } else if last.counter < 0x0FFF {
                 last.counter += 1
