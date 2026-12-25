@@ -16,6 +16,11 @@ migrated or uploaded.
   again on `34bfde5`. 22 catalogue tests.
 - Outside reviews: Grok 4.7 (5 findings), Gemini 4 Carbon (5) and Neon (8, then 4 on the fixes), all handled. The last
   Neon pass on `b1d1cbe` found nothing. Codex was out, so its review is still owed (below).
+- 26 Dec, gesture logging (D47, `docs/18-logging.md` "Sliding"): slide to log, dials for weight and reps, a rest clock you slide.
+  Built by Claude (Codex and Antigravity were out, Cursor and Grok paused). 236 core tests, release check (24 MB), and the
+  gestures, train, medals, workout-sheets, change-of-mind, library and plan journeys pass on the simulator (plan ran before the
+  review fixes). Opus (high) reviewed it in rounds; all findings fixed. Codex review still owed with the rest (item 2).
+  Not tried: a real finger on a real phone, and VoiceOver focus moving to the dials.
 
 ## Left, in order
 1. Exercise pictures: the owner OK'd redrawing the other 795 like the 78 staples ("about $42 plus some redos", 26 Dec).

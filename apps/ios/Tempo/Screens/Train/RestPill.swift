@@ -1,12 +1,15 @@
 import SwiftUI
+import TempoCore
 
-/// The rest clock over the finish button: a ring that empties, the time, what is next, and two buttons.
+/// The rest clock: a ring that empties, the time, what is next, and two buttons. Sliding along it changes the time.
 struct RestPill: View {
     let rest: WorkoutModel.Rest
     let next: String?
     let model: WorkoutModel
     @Environment(\.palette) private var palette
     @State private var amount = 1.0
+    /// Seconds the running slide would add or take away.
+    @State private var change: Int?
 
     var body: some View {
         HStack(spacing: 2) {
@@ -22,7 +25,13 @@ struct RestPill: View {
                 .padding(.leading, 6)
                 .accessibilityLabel("Rest left")
                 .accessibilityValue(Text(timerInterval: min(rest.start, rest.end)...rest.end, countsDown: true))
-            if let next {
+            if let change {
+                Text(slideText(change))
+                    .type(.smallStrong)
+                    .monospacedDigit()
+                    .lineLimit(1)
+                    .padding(.leading, 6)
+            } else if let next {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(next)
                         .type(.smallStrong)
@@ -48,6 +57,16 @@ struct RestPill: View {
         .padding(.trailing, 4)
         .foregroundStyle(palette.bg)
         .background(palette.text, in: .capsule)
+        .contentShape(.capsule)
+        .gesture(SidewaysDrag { _, moved in
+            slide(moved)
+        } ended: { speed in
+            let seconds = change ?? 0
+            change = nil
+            if speed != nil {
+                model.addRest(seconds)
+            }
+        })
         .padding(.horizontal, Metrics.gutter + 12)
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .accessibilityIdentifier("rest")
@@ -58,6 +77,21 @@ struct RestPill: View {
                 amount = 0
             }
         }
+    }
+
+    private func slide(_ moved: CGFloat) {
+        let seconds = RestSlide.seconds(moved: moved, left: rest.end.timeIntervalSinceNow)
+        if seconds != change {
+            change = seconds
+            Haptics.tick()
+        }
+    }
+
+    private func slideText(_ seconds: Int) -> String {
+        if Double(seconds) <= -rest.end.timeIntervalSinceNow {
+            return "Skip"
+        }
+        return seconds > 0 ? "+\(seconds)s" : "\(seconds)s"
     }
 
     private func button(_ title: String, label: String, action: @escaping () -> Void) -> some View {

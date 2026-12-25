@@ -21,6 +21,8 @@ final class WorkoutModel {
     private(set) var ratingId: String?
     /// The set to bring into view, changed by ticks only.
     private(set) var focusId: String?
+    /// The open set whose numbers are on the dials.
+    private(set) var dialId: String?
     private(set) var finishing = false
     /// Something was typed, swapped or logged, so closing asks before it throws the session away.
     private(set) var touched: Bool
@@ -94,10 +96,16 @@ final class WorkoutModel {
         if let id, let at = position(of: id), let set = set(at), let move = facts[open.blocks[at.block].exercise]?.move {
             ratingId = app.person?.askRpe == true && !move.hold && set.rpe == nil ? id : nil
         }
-        if !result.records.isEmpty {
-            UIAccessibility.post(notification: .announcement, argument: "New best")
+        let logged = quiet ? nil : id.flatMap(position).map { "Set \($0.set + 1) logged" }
+        let news = [logged, result.records.isEmpty ? nil : "New best"].compactMap(\.self)
+        if !news.isEmpty {
+            UIAccessibility.post(notification: .announcement, argument: news.joined(separator: ". "))
         }
         focusId = result.next.flatMap { self.set($0)?.id }
+        // A countdown can end while another set is on the dials: those stay.
+        if dialAt == nil {
+            dialId = nil
+        }
         // A countdown that is still running is not rest, and it needs the notice for itself.
         if let seconds = result.restSeconds, open.hold == nil {
             startRest(seconds, from: start)
@@ -121,6 +129,53 @@ final class WorkoutModel {
 
     func setReps(_ at: SetPosition, _ reps: Int) {
         edit { $0.setReps(at, reps, facts: facts) }
+    }
+
+    // MARK: Dials
+
+    /// The set on the dials, for as long as it is there and still open.
+    var dialAt: SetPosition? {
+        guard let dialId, let at = position(of: dialId), set(at)?.isDone == false else {
+            return nil
+        }
+        return at
+    }
+
+    /// Puts a set on the dials, or takes it off when it is there already.
+    func toggleDial(_ id: String) {
+        guard !locked else {
+            return
+        }
+        Haptics.tap()
+        dialId = dialId == id ? nil : id
+    }
+
+    func closeDial() {
+        dialId = nil
+    }
+
+    /// A ruler can still be coasting after its pad closed, so a dial only changes the set that is on it.
+    func dialWeight(_ id: String, to value: Double) {
+        guard dialId == id, let at = dialAt else {
+            return
+        }
+        edit { $0.dialWeight(at, to: value, unit: app.unit) }
+    }
+
+    func dialReps(_ id: String, to value: Double) {
+        guard dialId == id, let at = dialAt else {
+            return
+        }
+        setReps(at, Int(value))
+    }
+
+    func weightStep(_ at: SetPosition) -> Double {
+        open.weightStep(at, unit: app.unit, facts: facts) ?? 2.5
+    }
+
+    /// Gives an open set the numbers of an earlier one.
+    func copy(_ fact: SetFact, to at: SetPosition) {
+        edit { $0.copy(fact, to: at) }
     }
 
     func log(_ sets: [SetFact], block: Int) {
@@ -216,6 +271,7 @@ final class WorkoutModel {
         }
         Haptics.done()
         endRest()
+        dialId = nil
         edit { $0.startHold(at, now: Date()) }
         watchHold()
         noticeHold()
@@ -310,11 +366,16 @@ final class WorkoutModel {
     }
 
     func addRest(_ seconds: Int = 15) {
-        guard !locked, var rest else {
+        guard !locked, var rest, seconds != 0 else {
             return
         }
         Haptics.tick()
         rest.end = rest.end.addingTimeInterval(Double(seconds))
+        // Slid back past now: that is a skip.
+        guard rest.end > Date() else {
+            endRest()
+            return
+        }
         self.rest = rest
         watchRest()
     }

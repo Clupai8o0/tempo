@@ -1,0 +1,45 @@
+# Logging by sliding: the slide at the bottom, the dials, and the rest clock.
+appId: com.clupai.tempo
+---
+- launchApp:
+    clearState: true
+    arguments: { demo: "maya", train: "workout" }
+- assertVisible: { id: "log-slide" }
+- takeScreenshot: 90-slide
+# A tap, or a slide that stops early, logs nothing.
+- tapOn: { id: "log-slide" }
+- swipe: { start: "15%, 92%", end: "35%, 92%", duration: 1200 }
+- assertNotVisible: { id: "rest" }
+- swipe: { start: "15%, 92%", end: "92%, 92%", duration: 500 }
+- assertVisible: { id: "rest" }
+- assertVisible: "How hard was that.*"
+- takeScreenshot: 91-logged
+# The rest clock takes more time from a slide to the right, and a long one to the left skips it.
+- swipe: { from: { id: "rest" }, direction: RIGHT, duration: 600 }
+- takeScreenshot: 92-rest-longer
+- swipe: { start: "60%, 82%", end: "35%, 82%", duration: 600 }
+- takeScreenshot: 93-rest-shorter
+# The dials: a drag and a flick set the numbers, a tap on the number types it.
+- tapOn: { text: "Set 2 weight.*", index: 0 }
+- assertVisible: { id: "dial-weight" }
+- takeScreenshot: 94-dials
+- swipe: { start: "75%, 73%", end: "50%, 73%", duration: 700 }
+- waitForAnimationToEnd
+- takeScreenshot: 95-dialled
+- assertVisible: { id: "dial-last" }
+- tapOn: { id: "dial-last" }
+- assertNotVisible: { id: "dial-last" }
+- tapOn: "Close the dials"
+- assertNotVisible: { id: "dial-weight" }
+# Dial and log: the pad goes away with the set.
+- tapOn: { text: "Set 2 reps.*", index: 0 }
+- swipe: { start: "60%, 81%", end: "85%, 81%", duration: 700 }
+- waitForAnimationToEnd
+- assertVisible: { id: "dial-last" }
+- takeScreenshot: 96-reps
+- swipe: { start: "15%, 92%", end: "92%, 92%", duration: 500 }
+- assertNotVisible: { id: "dial-reps" }
+- assertVisible: { id: "rest" }
+- takeScreenshot: 97-second
+- swipe: { start: "95%, 82%", end: "5%, 82%", duration: 600 }
+- swipe: { start: "95%, 82%", end: "5%, 82%", duration: 600 }

@@ -496,7 +496,7 @@ struct SearchField: View {
     }
 }
 
-/// Minus, a number, plus. Tapping the number is for typing it, sliding along it steps, and holding a side repeats.
+/// Minus, a number, plus. Tapping the number opens it (dials, or a box to type in), sliding along it steps, and holding a side repeats.
 struct StepCell: View {
     let value: String
     let unit: String
@@ -505,6 +505,8 @@ struct StepCell: View {
     var canPlus = true
     var bare = false
     var highlight = false
+    /// Being changed somewhere else on the screen.
+    var active = false
     let minus: () -> Void
     let plus: () -> Void
     let edit: () -> Void
@@ -533,15 +535,16 @@ struct StepCell: View {
             .buttonStyle(.press)
             .gesture(SidewaysDrag(enabled: !bare) { _, moved in
                 slide(moved)
-            } ended: {
+            } ended: { _ in
                 slid = 0
             })
             side("plus", can: canPlus, action: plus)
         }
-        .background(bare ? .clear : palette.surface, in: .rect(cornerRadius: Metrics.radius))
+        .background(bare ? .clear : (active ? palette.surface3 : palette.surface), in: .rect(cornerRadius: Metrics.radius))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(label)
         .accessibilityValue("\(value) \(unit)")
+        .accessibilityAddTraits(active ? .isSelected : [])
         .accessibilityAdjustableAction { direction in
             guard !bare else {
                 return
@@ -600,7 +603,8 @@ struct StepCell: View {
 struct SidewaysDrag: UIGestureRecognizerRepresentable {
     var enabled = true
     let changed: (_ x: CGFloat, _ moved: CGFloat) -> Void
-    var ended: () -> Void = {}
+    /// How fast it was still going to the right when let go, or nil when the system took the drag away.
+    var ended: (_ speed: CGFloat?) -> Void = { _ in }
 
     final class Coordinator: NSObject, UIGestureRecognizerDelegate {
         func gestureRecognizerShouldBegin(_ recognizer: UIGestureRecognizer) -> Bool {
@@ -631,8 +635,10 @@ struct SidewaysDrag: UIGestureRecognizerRepresentable {
         switch recognizer.state {
         case .began, .changed:
             changed(context.converter.localLocation.x, recognizer.translation(in: recognizer.view).x)
-        case .ended, .cancelled, .failed:
-            ended()
+        case .ended:
+            ended(recognizer.velocity(in: recognizer.view).x)
+        case .cancelled, .failed:
+            ended(nil)
         default:
             break
         }

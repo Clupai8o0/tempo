@@ -1,7 +1,7 @@
 import SwiftUI
 import TempoCore
 
-/// The live session. One tap logs a set; everything else is a slide or a second tap away.
+/// The live session. A slide at the bottom or a tap on its check logs a set; a tap on a number brings up its dials.
 struct WorkoutScreen: View {
     let model: WorkoutModel
     @Environment(AppModel.self) private var app
@@ -21,7 +21,7 @@ struct WorkoutScreen: View {
                             block: block, index: index, blocks: open.blocks.count, facts: model.facts[block.exercise],
                             planned: plan?.items.first { $0.exercise == block.exercise }, move: app.catalogue[block.exercise],
                             quiet: open.quiet, unit: app.unit, nextId: next, ratingId: model.ratingId,
-                            hold: open.hold.flatMap { $0.block == index ? $0 : nil }, model: model
+                            hold: open.hold.flatMap { $0.block == index ? $0 : nil }, dialId: model.dialId, model: model
                         )
                         .equatable()
                         .id(block.id)
@@ -30,6 +30,11 @@ struct WorkoutScreen: View {
                         app.sheet = .addMove()
                     }
                     .padding(.top, 40)
+                    // While sets are left the slide has the bottom of the screen, so ending early is down here.
+                    if open.nextSet != nil && progress.done > 0 {
+                        finish(progress, kind: .ghost)
+                            .padding(.top, 10)
+                    }
                 }
                 .padding(.horizontal, Metrics.gutter)
                 .padding(.bottom, 32)
@@ -37,6 +42,18 @@ struct WorkoutScreen: View {
             .scrollIndicators(.hidden)
             .onChange(of: model.focusId) { old, id in
                 scroll(to: id, from: old, with: scroller)
+            }
+            .onChange(of: model.dialId) { _, id in
+                guard let id else {
+                    return
+                }
+                // After the pad has taken its room, so the set it changes is not left under it.
+                Task {
+                    try? await Task.sleep(for: .milliseconds(60))
+                    withAnimation(Motion.pick(Motion.inOut, calm: calm)) {
+                        scroller.scrollTo(id)
+                    }
+                }
             }
         }
         .safeAreaInset(edge: .top, spacing: 0) {
@@ -49,9 +66,10 @@ struct WorkoutScreen: View {
                         .id(rest.end)
                         .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
-                foot(progress)
+                foot(open, progress)
             }
             .animation(Motion.pick(Motion.slow, calm: calm), value: model.rest == nil)
+            .animation(Motion.pick(Motion.slow, calm: calm), value: model.dialAt)
         }
         .onAppear {
             Haptics.prepare()
@@ -98,8 +116,52 @@ struct WorkoutScreen: View {
         .background(palette.bg)
     }
 
-    private func foot(_ progress: WorkoutProgress) -> some View {
-        TButton(progress.done == 0 ? "Tick a set to finish" : "Finish, \(Copy.count(progress.done, "set")) logged", fill: true) {
+    /// The next set to slide, with the dials over it when a number was tapped. Once every set is in: finish.
+    @ViewBuilder private func foot(_ open: OpenWorkout, _ progress: WorkoutProgress) -> some View {
+        let dialled = model.dialAt
+        VStack(spacing: 18) {
+            if let at = dialled, let set = model.set(at) {
+                let block = open.blocks[at.block]
+                let last = model.facts[block.exercise]?.lastSets
+                DialPad(
+                    set: set, at: at, sets: block.sets.count, move: app.catalogue[block.exercise], last: last?[safe: at.set] ?? last?.last,
+                    unit: app.unit, step: model.weightStep(at), model: model
+                )
+                .id(set.id)
+                .transition(.opacity)
+            }
+            if open.hold == nil, let at = dialled ?? open.nextSet, let set = model.set(at) {
+                let move = app.catalogue[open.blocks[at.block].exercise]
+                let words = SetWords(move: move, unit: app.unit).one(set.fact)
+                let hold = move?.hold == true
+                LogSlider(
+                    title: "Slide to \(hold ? "start" : "log") \(words)",
+                    note: dialled == nil ? "\(move?.name ?? "Exercise"), set \(at.set + 1)" : nil,
+                    spoken: "\(hold ? "Start" : "Log") set \(at.set + 1), \(move?.name ?? "exercise"), \(words)", icon: hold ? "play" : "check"
+                ) {
+                    if hold {
+                        model.startHold(at)
+                    } else {
+                        model.tick(at)
+                    }
+                }
+            } else if open.hold == nil {
+                finish(progress)
+            }
+        }
+        .padding(.horizontal, Metrics.gutter)
+        .padding(.top, dialled == nil ? 12 : 16)
+        .padding(.bottom, 12)
+        .frame(maxWidth: .infinity)
+        .background {
+            UnevenRoundedRectangle(topLeadingRadius: dialled == nil ? 0 : Metrics.radiusCard, topTrailingRadius: dialled == nil ? 0 : Metrics.radiusCard)
+                .fill(dialled == nil ? palette.bg : palette.surface)
+                .ignoresSafeArea(edges: .bottom)
+        }
+    }
+
+    private func finish(_ progress: WorkoutProgress, kind: TButton.Kind = .accent) -> some View {
+        TButton(progress.done == 0 ? "Tick a set to finish" : "Finish, \(Copy.count(progress.done, "set")) logged", kind: kind, fill: true) {
             if progress.done < progress.total {
                 app.sheet = .finish
             } else {
@@ -110,9 +172,6 @@ struct WorkoutScreen: View {
         }
         .disabled(progress.done == 0 || model.finishing)
         .accessibilityIdentifier("finish")
-        .padding(.horizontal, Metrics.gutter)
-        .padding(.vertical, 12)
-        .background(palette.bg)
     }
 
     /// The same move keeps its place; a new move comes to the top with its picture and last time.
@@ -145,6 +204,7 @@ private struct BlockView: View, Equatable {
     let nextId: String?
     let ratingId: String?
     let hold: HoldTimer?
+    let dialId: String?
     let model: WorkoutModel
     @Environment(AppModel.self) private var app
     @Environment(\.palette) private var palette
@@ -153,7 +213,7 @@ private struct BlockView: View, Equatable {
     nonisolated static func == (a: BlockView, b: BlockView) -> Bool {
         a.block == b.block && a.index == b.index && a.blocks == b.blocks && a.facts == b.facts && a.planned == b.planned
             && a.move == b.move && a.quiet == b.quiet && a.unit == b.unit && a.hold == b.hold
-            && a.mine(a.nextId) == b.mine(b.nextId) && a.mine(a.ratingId) == b.mine(b.ratingId)
+            && a.mine(a.nextId) == b.mine(b.nextId) && a.mine(a.ratingId) == b.mine(b.ratingId) && a.mine(a.dialId) == b.mine(b.dialId)
     }
 
     /// Only an id in this block matters to it.
@@ -175,7 +235,8 @@ private struct BlockView: View, Equatable {
                 ForEach(Array(block.sets.enumerated()), id: \.element.id) { number, set in
                     SetRow(
                         set: set, at: SetPosition(block: index, set: number), isNext: set.id == nextId, traits: move?.traits,
-                        previousBest: facts?.record.heaviestKg, unit: unit, rating: set.id == ratingId, running: hold?.set == number, model: model
+                        previousBest: facts?.record.heaviestKg, unit: unit, rating: set.id == ratingId, running: hold?.set == number,
+                        dialled: set.id == dialId, model: model
                     )
                     .equatable()
                     .id(set.id)

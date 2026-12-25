@@ -15,6 +15,9 @@ appId: com.clupai.tempo
 - scrollUntilVisible:
     element: { id: "finish" }
     direction: DOWN
+    timeout: 45000
+# Clear of the bar at the bottom.
+- scroll
 - takeScreenshot: 13-bottom
 - tapOn: { id: "finish" }
 - takeScreenshot: 14-finish

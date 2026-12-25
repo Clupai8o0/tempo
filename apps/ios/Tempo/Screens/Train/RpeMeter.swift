@@ -79,7 +79,7 @@ struct RpeMeter: View {
                 .contentShape(.rect)
                 .gesture(SidewaysDrag { x, _ in
                     show(Self.value(at: x, width: proxy.size.width, halves: true))
-                } ended: {
+                } ended: { _ in
                     let chosen = live
                     live = nil
                     if let chosen {

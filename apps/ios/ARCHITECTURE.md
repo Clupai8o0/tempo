@@ -109,9 +109,11 @@ struct TickResult: Sendable { var records: [RecordKind]; var restSeconds: Int?; 
 struct SetPosition: Codable, Sendable, Hashable { var block: Int; var set: Int }
 ```
 `OpenWorkout` has mutating functions ported from `Workout.kt`. They only touch this value, take `facts: [String: MoveFacts]` where a rule needs them, and
-take the day and the instant as parameters: `tick`, `untick`, `adjustWeight(by:)`, `adjustReps(by:)`, `setWeight`, `setReps`, `setRpe`, `logShorthand`,
+take the day and the instant as parameters: `tick`, `untick`, `adjustWeight(by:)`, `adjustReps(by:)`, `dialWeight(to:)`, `copy(_:to:)`, `setWeight`, `setReps`, `setRpe`, `logShorthand`,
 `addSet`, `removeSet`, `swap`, `addMove`, `removeMove`, `moveBlock`, `startHold`, `stopHold`, `finishHoldIfDue`. `records` on every done set is recomputed
 in tick order after an untick, a fix or a removed set. A running hold ends only when its own set is ticked, removed or swapped.
+`Dial.swift` holds the rules behind the slides: `DialScale` (the stops of a number dial), `SlideToLog.logs` (when letting go counts) and `RestSlide.seconds`.
+The views only turn points into these. A slide the system takes away ends with no speed and never logs.
 In the app `WorkoutModel` owns the value: every edit saves, and once finishing or leaving starts nothing may write the session again. `progress` gives done and total. `SessionSummary.make(...)` builds the finish page from the workout,
 the facts and the earlier session it is compared with.
 

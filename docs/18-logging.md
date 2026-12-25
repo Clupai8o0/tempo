@@ -43,6 +43,18 @@ Defaults by `Exercise.equip`: Barbell 2.5, Dumbbell 2, Kettlebell 4, Cable 2.5, 
 else 2.5. Choices offered in the UI: 0.5, 1, 1.25, 2, 2.5, 4, 5, 10. `adjustWorkoutValue` uses it.
 Typed weights round to the nearest 0.25 (was 0.5). Reps step stays 1 (5 s for holds).
 
+**Sliding (iPhone, D47):** every slide has a tap that does the same.
+
+| Slide | What it does | Without sliding |
+|---|---|---|
+| The bar at the bottom | Logs the next set, or starts a hold. Counts past 60% of the way, or for a firm flick | The set's check |
+| Dials: tap a set's number to open | One stop is one step of that move. Reps have wide stops, weights reach far | Tap the big number to type; plus and minus on the row |
+| Along a number on the row | One step per 14 points | Plus and minus, or hold them |
+| Along the rest clock | 5 seconds per 12 points, up to 10 minutes left. All the way left skips | +15s and Skip |
+| Along "How hard was that?" | Picks the effort | Tap a bar |
+
+"Finish" takes the bar's place once every set is in. Before that it is at the end of the list.
+
 ## 2. Shorthand quick entry
 
 `parseShorthand(text: String, weighted: Boolean, hold: Boolean): ShorthandResult` in `Shorthand.kt`.

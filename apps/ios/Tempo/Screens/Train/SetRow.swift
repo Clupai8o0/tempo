@@ -11,6 +11,8 @@ struct SetRow: View, Equatable {
     let unit: WeightUnit
     let rating: Bool
     let running: Bool
+    /// Its numbers are on the dials.
+    let dialled: Bool
     let model: WorkoutModel
     @Environment(AppModel.self) private var app
     @Environment(\.palette) private var palette
@@ -18,7 +20,7 @@ struct SetRow: View, Equatable {
 
     nonisolated static func == (a: SetRow, b: SetRow) -> Bool {
         a.set == b.set && a.at == b.at && a.isNext == b.isNext && a.traits == b.traits && a.previousBest == b.previousBest
-            && a.unit == b.unit && a.rating == b.rating && a.running == b.running
+            && a.unit == b.unit && a.rating == b.rating && a.running == b.running && a.dialled == b.dialled
     }
 
     private var hold: Bool { traits?.hold ?? false }
@@ -61,35 +63,35 @@ struct SetRow: View, Equatable {
         let body = !weighted && set.weightKg == 0
         return StepCell(
             value: body ? "BW" : unit.text(set.weightKg), unit: body ? "body" : unit.rawValue, label: "Set \(at.set + 1) weight",
-            canMinus: set.weightKg > 0, bare: set.isDone, highlight: isBest
+            canMinus: set.weightKg > 0, bare: set.isDone, highlight: isBest, active: dialled
         ) {
             model.stepWeight(at, by: -1)
         } plus: {
             model.stepWeight(at, by: 1)
         } edit: {
-            type(.weight)
+            dial()
         }
     }
 
     private var reps: some View {
         StepCell(
             value: "\(set.reps)", unit: hold ? "seconds" : (set.reps == 1 ? "rep" : "reps"), label: "Set \(at.set + 1) \(hold ? "seconds" : "reps")",
-            canMinus: set.reps > 1, bare: set.isDone, highlight: isBest && hold
+            canMinus: set.reps > 1, bare: set.isDone, highlight: isBest && hold, active: dialled
         ) {
             model.stepReps(at, by: -1)
         } plus: {
             model.stepReps(at, by: 1)
         } edit: {
-            type(.reps)
+            dial()
         }
     }
 
     /// A logged set opens again from its check, and a running hold is left alone.
-    private func type(_ field: SetField) {
+    private func dial() {
         if set.isDone {
             app.show(Toast(title: "This set is logged", note: "Tap its check to change it."))
         } else if !running {
-            app.sheet = .number(at, field)
+            model.toggleDial(set.id)
         }
     }
 

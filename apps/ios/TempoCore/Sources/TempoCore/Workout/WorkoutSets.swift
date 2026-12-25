@@ -18,22 +18,42 @@ extension WeightUnit {
     }
 }
 
+extension DraftSet {
+    /// The weight as the person sees it: what they typed in this unit, or the kilos turned into it.
+    public func shown(in unit: WeightUnit) -> Double {
+        entered.flatMap { $0.unit == unit ? $0.value : nil } ?? unit.fromKg(weightKg)
+    }
+}
+
 extension OpenWorkout {
     private static let maxSetsPerBlock = 20
 
     /// Steps an open set's weight by the number the person sees in their unit.
     public mutating func adjustWeight(_ at: SetPosition, by steps: Int, unit: WeightUnit, facts: [String: MoveFacts]) {
-        guard exists(at), !blocks[at.block].sets[at.set].isDone, !isHeld(at), let fact = facts[blocks[at.block].exercise] else {
+        guard steps != 0, exists(at), let step = weightStep(at, unit: unit, facts: facts) else {
             return
         }
-        let set = blocks[at.block].sets[at.set]
-        let shown = set.entered.flatMap { $0.unit == unit ? $0.value : nil } ?? unit.fromKg(set.weightKg)
-        let step = unit.step(fromKg: Defaults.weightStepKg(fact.move, override: fact.weightStepKg))
-        let value = min(max(shown + Double(steps) * step, 0), unit.maxTyped)
-        guard steps != 0, value != shown else {
+        dialWeight(at, to: blocks[at.block].sets[at.set].shown(in: unit) + Double(steps) * step, unit: unit)
+    }
+
+    /// The weight step of a set's move, in the person's unit.
+    public func weightStep(_ at: SetPosition, unit: WeightUnit, facts: [String: MoveFacts]) -> Double? {
+        guard exists(at), let fact = facts[blocks[at.block].exercise] else {
+            return nil
+        }
+        return unit.step(fromKg: Defaults.weightStepKg(fact.move, override: fact.weightStepKg))
+    }
+
+    /// Puts an open set on a stop of the weight dial. Unlike a typed weight it is not rounded to a quarter:
+    /// a kg step can be finer (0.125).
+    public mutating func dialWeight(_ at: SetPosition, to value: Double, unit: WeightUnit) {
+        guard exists(at), !blocks[at.block].sets[at.set].isDone, !isHeld(at), value.isFinite else {
             return
         }
-        // A kg step keeps finer overrides (0.125) that an entered weight would round away.
+        let value = min(max(value, 0), unit.maxTyped)
+        guard value != blocks[at.block].sets[at.set].shown(in: unit) else {
+            return
+        }
         let entered = unit == .lb ? EnteredWeight(value: value, unit: unit) : nil
         change(at) {
             $0.weightKg = entered?.kg ?? unit.toKg(value)
@@ -81,6 +101,18 @@ extension OpenWorkout {
             return
         }
         change(at) { $0.reps = value }
+    }
+
+    /// Gives an open set the exact weight and reps of an earlier one.
+    public mutating func copy(_ fact: SetFact, to at: SetPosition) {
+        guard exists(at), !blocks[at.block].sets[at.set].isDone, !isHeld(at) else {
+            return
+        }
+        change(at) {
+            $0.weightKg = fact.weightKg
+            $0.entered = nil
+            $0.reps = fact.reps
+        }
     }
 
     /// Rates a set, done or open. Nil or a value that is not a number clears it.

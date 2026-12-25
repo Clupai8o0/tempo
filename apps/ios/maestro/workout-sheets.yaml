@@ -11,6 +11,8 @@ appId: com.clupai.tempo
 - assertVisible: "Swapped to Dumbbell Bench Press"
 - takeScreenshot: 54-swapped
 - tapOn: { text: "Set 1 weight.*", index: 0 }
+- takeScreenshot: 49-dials
+- tapOn: { id: "dial-type-weight" }
 - takeScreenshot: 50-number
 - tapOn: { id: "number" }
 - inputText: "900"
