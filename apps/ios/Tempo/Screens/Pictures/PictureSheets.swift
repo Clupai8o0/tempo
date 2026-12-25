@@ -5,6 +5,7 @@ import TempoCore
 struct AddPictureSheet: View {
     @Environment(AppModel.self) private var app
     @Environment(\.palette) private var palette
+    @Environment(\.scenePhase) private var scenePhase
     @State private var photo: ChosenPhoto?
     @State private var preview: UIImage?
     @State private var pose = PhotoPose.front
@@ -24,6 +25,7 @@ struct AddPictureSheet: View {
                     Image(uiImage: preview)
                         .resizable()
                         .scaledToFit()
+                        .overlay(scenePhase == .active ? .clear : palette.surface2)
                         .clipShape(.rect(cornerRadius: Metrics.radius))
                         .frame(maxHeight: 300)
                         .accessibilityLabel("The picture you chose")
@@ -141,7 +143,7 @@ struct PictureSheet: View {
     var body: some View {
         let same = app.pictures.all.filter { $0.pose == photo.pose }
         SheetBody(Copy.listed(photo.day, today: app.today), note: weight.map { "\(BodyWords.full($0, app.unit)) that day." }) {
-            Picture(photo: photo, longest: 1700, radius: Metrics.radiusLarge)
+            Picture(photo: photo, longest: 1700, radius: Metrics.radiusLarge, whole: true)
                 .aspectRatio(3 / 4, contentMode: .fit)
                 .accessibilityElement()
                 .accessibilityLabel("\(photo.pose.title) picture")

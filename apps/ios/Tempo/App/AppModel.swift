@@ -242,6 +242,8 @@ final class AppModel {
         await workout?.standDown()
         _ = await change { try await $0.deleteEverything() }.value
         if app.person == nil {
+            // An Undo still on screen would bring back something that was just asked to be gone.
+            hideToast()
             workout?.silence()
             ExportFile.clean()
             do {

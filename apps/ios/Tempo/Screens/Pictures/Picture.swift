@@ -7,6 +7,8 @@ struct Picture: View {
     /// The longer side it is decoded at, in pixels.
     let longest: Double
     var radius = Metrics.radius
+    /// All of it with bars at the sides, rather than filled to the edges with the ends cut off.
+    var whole = false
     @State private var image: UIImage?
     @State private var missing = false
     @Environment(AppModel.self) private var app
@@ -19,7 +21,7 @@ struct Picture: View {
                 if scenePhase == .active, let image {
                     Image(uiImage: image)
                         .resizable()
-                        .scaledToFill()
+                        .aspectRatio(contentMode: whole ? .fit : .fill)
                 } else if missing || scenePhase != .active {
                     Icon("camera", size: 22)
                         .foregroundStyle(palette.muted)
