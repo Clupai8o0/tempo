@@ -54,6 +54,7 @@ struct CatalogueTests {
         let gone = Self.move("custom-1", "Sled")
         let catalog = try Catalogue.bundled().adding(custom: [], retired: [gone])
         #expect(catalog["custom-1"] == gone)
+        #expect(catalog.listed("custom-1") == nil)
         #expect(!catalog.moves.contains { $0.slug == "custom-1" })
         #expect(!catalog.search("sled", muscle: nil, kit: []).contains { $0.slug == "custom-1" })
     }

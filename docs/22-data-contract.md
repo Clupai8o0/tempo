@@ -29,7 +29,7 @@ it is), `created_by` (who wrote it), `created_at`, `updated_at`, `deleted_at` (U
 |---|---|---|
 | `person` | `display_name`, `pronouns`, `figures` (`mixed` or `like-me`), `avatar`, `train_goal`, `kit` (JSON list), `unit` (`kg` or `lb`), `theme`, `ask_rpe`, `default_plan_id` | One row in I1. Becomes the account in I2 |
 | `goal_change` | `local_day`, `week_goal` (1 to 7) | One row per change. The current goal is the newest row |
-| `custom_move` | `slug` (`custom-` + the id, never renamed), `name`, `muscle`, `equipment`, `base_kg`, `reps`, `hold`, `assisted`, `seated`, `cues` | Owner only (D41). Fits every kit, since its owner has what it needs; the seated setup only when `seated` |
+| `custom_move` | `slug` (`custom-` + the id, never renamed), `name`, `muscle`, `equipment`, `base_kg`, `reps`, `hold`, `assisted`, `seated`, `cues` | Owner only (D41). Fits every kit, since its owner has what it needs; the seated setup only when `seated`. A deleted one leaves the library and search; plans and logged sets that use it keep it, with its name (25 Dec) |
 | `move_pref` | `exercise` (slug), `weight_step_kg`, `rest_seconds` | Unique per owner and move |
 | `session` | `started_at`, `ended_at`, `time_zone` (IANA), `local_day`, `local_hour`, `plan_id`, `quiet`, `feel`, `source` (`live`, `backfill`, `import`), `legacy_sets`, `legacy_volume_kg`, `notes` | `quiet` = an easy or hurt day: sets count, records are not judged. `legacy_*` only for imported sessions that have no sets |
 | `set` | `session_id`, `exercise` (slug), `block` (move order in the session), `seq` (tick order), `done_at`, `local_day`, `weight_kg`, `reps`, `hold_seconds`, `rpe`, `entered_weight`, `entered_unit`, `notes` | One row per **ticked** set. Unticking deletes the row |

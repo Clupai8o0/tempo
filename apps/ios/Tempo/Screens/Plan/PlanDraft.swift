@@ -147,7 +147,7 @@ extension AppModel {
         let id = draft.plan.id
         let week = draft.week
         // Only the days this plan had or took: the rest of the week may have moved on since.
-        let touched = draft.firstDays.union(draft.stored?.days ?? [])
+        let touched = (original == nil ? [] : draft.firstDays).union(draft.stored?.days ?? [])
         change { store in
             let now = Date()
             if let original {

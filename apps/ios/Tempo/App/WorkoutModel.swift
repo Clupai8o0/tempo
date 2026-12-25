@@ -218,6 +218,11 @@ final class WorkoutModel {
         endRest()
         edit { $0.startHold(at, now: Date()) }
         watchHold()
+        noticeHold()
+    }
+
+    /// Tells a locked phone when the hold is over.
+    private func noticeHold() {
         if let hold = open.hold {
             let name = app.catalogue[open.blocks[hold.block].exercise]?.name ?? "Hold"
             RestNotice.schedule(at: hold.startedAt.addingTimeInterval(Double(hold.targetSeconds)), title: "\(name) done", on: app.comfort)
@@ -263,6 +268,7 @@ final class WorkoutModel {
             // The clock was set back while it ran, so there is more of it to wait for.
             if due > Date() {
                 watchHold()
+                noticeHold()
             }
             return
         }

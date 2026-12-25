@@ -179,6 +179,8 @@ final class AppModel {
             }
             do {
                 try await work(store)
+                // Whatever is still being read may be from before this write, so it is not shown.
+                self.reloads.applied = self.reloads.started
                 try await self.reload()
                 return true
             } catch {

@@ -91,6 +91,11 @@ public struct Catalogue: Sendable {
         index[slug].map { moves[$0] } ?? retired[slug]
     }
 
+    /// The move with this slug if it can still be picked, so never a retired one.
+    public func listed(_ slug: String) -> Move? {
+        index[slug].map { moves[$0] }
+    }
+
     /// Moves matching every word and both filters; names starting with the text come first.
     /// A nil muscle or an empty kit means that filter is off.
     public func search(_ text: String, muscle: String?, kit: [String]) -> [Move] {

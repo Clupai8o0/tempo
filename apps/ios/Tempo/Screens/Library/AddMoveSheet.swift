@@ -70,7 +70,7 @@ struct AddMoveSheet: View {
     /// The six moves trained most lately.
     private var done: [Move] {
         app.app.lifts.sorted { ($0.value.lastDay, $0.value.sessions, $0.key) > ($1.value.lastDay, $1.value.sessions, $1.key) }
-            .prefix(6).compactMap { app.catalogue[$0.key] }
+            .lazy.compactMap { app.catalogue.listed($0.key) }.prefix(6).map(\.self)
     }
 
     private func rows(_ moves: [Move]) -> some View {
