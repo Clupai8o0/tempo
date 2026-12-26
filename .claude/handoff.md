@@ -60,6 +60,18 @@ migrated or uploaded.
    names kept in history, one hold at a time, launch without the open workout, day change, late sheets, machine steps),
    2 were already right (a hold that ends while away gets the day it ended; quick entry on a held set ends the hold, on
    purpose). New column `session.plan_name`, migration `v3-session-plan-name` on the phone.
+   **Then, only once all 873 pictures are in (owner's OK, 26 Dec): remove the server's OpenAI drawing.** The live app then
+   uses only Claude. Nothing calls the endpoint today (checked web, Swift and Kotlin code).
+   - Delete `POST /api/exercises/{id}/illustration`, `services/images.ensure` and their tests.
+   - Move the rest of the drawing code out of the server for offline use on this Mac: `app/images/*` and
+     `generate_and_store` go beside `scripts/generate_illustrations.py`, with their tests. `scripts/ios_thumbnails.py`
+     uses `chroma`, unless it is already retired. No `openai` setting stays in `app/core/config.py`.
+   - Keep every `illustration_*` column and field: the web still shows the saved pictures. No migration.
+   - Regenerate `apps/web/openapi.json` and `lib/api-types.ts`. Update `.env.example`, docs 03, 06, 09, 16, the "Images"
+     line in `CLAUDE.md`, a new row in the `docs/01` decision log, and OpenAI's row in `docs/legal/privacy.md`
+     (the page on `mc/web-legal` too).
+   - Checks: API tests, web types and build, `grep -ri openai apps/api/app` empty, Codex review. Commit locally only.
+   - After it is live: `OPENAI_API_KEY` can go from the server's settings on Vercel. Ask the owner first.
 3. Owner: two test iPhones, the app icon (a plain "T" now), the App Store record, the privacy page.
 4. `scripts/perf.sh <udid>` on a real iPhone, then TestFlight with the owner's OK (`scripts/testflight.sh --yes`).
 5. Merge to `main`. A push to `main` deploys web and api, so read the `tempo-ship` skill first. Migrations
