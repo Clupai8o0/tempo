@@ -155,11 +155,12 @@ struct SyncKey: Hashable, Sendable {
     func refuse(_ reason: String, _ db: Database, n: Int64) throws {
         try clear(db, ifUnchanged: n)
         if db.changesCount > 0 {
+            // Held back on the phone, so earlier pushes can still be saved.
             try db.cachedStatement(sql: """
                 INSERT INTO sync_row(table_name, id, problem) VALUES (?, ?, ?)
                 ON CONFLICT(table_name, id) DO UPDATE SET problem = excluded.problem,
-                    sent = CASE WHEN excluded.problem = 'workout_too_large' THEN sent END,
-                    late = CASE WHEN excluded.problem = 'workout_too_large' THEN late END
+                    sent = CASE WHEN excluded.problem IN ('workout_too_large', 'invalid_values') THEN sent END,
+                    late = CASE WHEN excluded.problem IN ('workout_too_large', 'invalid_values') THEN late END
                 """).execute(arguments: [table, id, reason])
         }
     }

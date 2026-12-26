@@ -555,6 +555,50 @@ struct SyncTests {
         #expect(try await phone.sync() == SyncReport())
     }
 
+    @Test("A chat's set does not bring back a workout whose deletion the server could not take")
+    func refusedDeletion() async throws {
+        let server = SyncServer()
+        let phone = try await Phone(server)
+        let workout = try phone.workout()
+        try await Lifts.finish(phone.store, workout)
+        try await phone.sync()
+        try await note(phone, workout.id, String(repeating: "x", count: 100_001))
+        try await phone.store.deleteSession(id: workout.id, now: Fixed.now)
+        #expect(try await phone.sync().refused == 2)
+        await server.chatSet(workout.id, SyncSet(
+            id: phone.store.newId(now: try Fixed.now), exercise: Lifts.bench, block: 0, seq: 9,
+            doneAt: try Fixed.now.epochMilliseconds + 7_200_000, weightKg: 60, reps: 5
+        ))
+        try await phone.sync()
+        #expect(try await Lifts.snapshot(phone.store).sessions.isEmpty)
+    }
+
+    @Test("A name too long to send does not forget a push that may still be saved")
+    func lateMoveAfterOverlong() async throws {
+        let server = SyncServer()
+        let phone = try await Phone(server)
+        var move = try await phone.store.saveCustomMove(sled(), now: Fixed.now)
+        try await phone.sync()
+        for name in ["Late", "Sled"] {
+            move.fullName = name
+            _ = try await phone.store.saveCustomMove(move, now: Fixed.now)
+            if name == "Late" {
+                await server.duringPush { throw SyncServer.Failure.lostReply }
+                await #expect(throws: SyncServer.Failure.lostReply) { try await phone.sync() }
+            } else {
+                try await phone.sync()
+            }
+        }
+        move.fullName = String(repeating: "x", count: 5001)
+        _ = try await phone.store.saveCustomMove(move, now: Fixed.now)
+        #expect(try await phone.sync().refused == 1)
+        move.fullName = "Right"
+        _ = try await phone.store.saveCustomMove(move, now: Fixed.now)
+        await server.renameMove("Late")
+        #expect(try await phone.sync().sent == 1)
+        #expect(await server.pushes.last?.moves.first?.values.name == "Right")
+    }
+
     @Test("Refused sets also go when their move comes back renamed by a chat")
     func correctedMoveRenamed() async throws {
         let server = SyncServer()

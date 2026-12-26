@@ -87,7 +87,8 @@ Answer `{ results: [{ kind: move|session|set, id, status: ok|conflict|rejected, 
   whether the phone hears that from its push or from a pull.
   Own moves are sent even when deleted, because plans and old sets can still name them.
 - Pulled rows never change the phone's `plan_id`. Unknown day and zone are filled from the phone's own zone.
-- A workout with no live sets and no legacy numbers is removed on the phone.
+- A workout with no live sets and no legacy numbers is removed on the phone, and comes back when a chat adds a set. One the person
+  deleted stays deleted.
 - `owner_id` stays the local person id in this slice. It never leaves the phone, so the rewrite in `docs/22` waits for sharing (I3).
 - The first sign-in sends everything already logged. A profile's database belongs to one account from then on, even after signing out,
   so two people's workouts never mix.

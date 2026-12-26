@@ -32,6 +32,13 @@ extension Write {
                 """, arguments: [id]) == nil else {
             return false
         }
+        let hidden = try Bool.fetchOne(db, sql: """
+            SELECT locally_hidden FROM sync_row WHERE table_name = 'session' AND id = ?
+            """, arguments: [id]) ?? false
+        // Deleted by the person, and the server could not take it: a chat's new set does not bring it back.
+        guard saved.deletedAt == nil || hidden else {
+            return false
+        }
         let eligible = !session.deleted && session.legacySets == nil && session.legacyVolumeKg == nil
         let empty = try eligible && SetRecord.live.filter(Column("session_id") == id).fetchCount(db) == 0
         // A late edit may need resending while the session is hidden only on this phone.

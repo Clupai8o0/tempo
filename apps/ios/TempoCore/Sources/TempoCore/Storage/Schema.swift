@@ -31,6 +31,9 @@ enum Schema {
             try db.execute(sql: "UPDATE session SET plan_name = (SELECT name FROM plan WHERE plan.id = session.plan_id)")
         }
         migrator.registerMigration("v4-sync", migrate: createSync)
+        migrator.registerMigration("v5-late-pushes") { db in
+            try db.execute(sql: "ALTER TABLE sync_row ADD COLUMN late TEXT")
+        }
     }
 
     private static func createSync(_ db: Database) throws {
@@ -41,7 +44,6 @@ enum Schema {
             ) WITHOUT ROWID;
             CREATE TABLE sync_row (
                 table_name TEXT NOT NULL, id TEXT NOT NULL, rev INTEGER, sent TEXT, problem TEXT,
-                late TEXT,
                 locally_hidden INTEGER NOT NULL DEFAULT 0,
                 PRIMARY KEY (table_name, id)
             ) WITHOUT ROWID;

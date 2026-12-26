@@ -112,15 +112,7 @@ final class Profiles {
             self?.edit(id) { $0.needsSignIn = true }
         }
         app.emptying = { [weak self] in
-            guard let self else {
-                return
-            }
-            // The list first: a profile without an account clears its own sign-in at the next start.
-            edit(id) {
-                $0.account = nil
-                $0.needsSignIn = false
-            }
-            await sessions[id].forget()
+            await self?.leave(id)
         }
         app.emptied = { [weak self] in
             await self?.emptied(id)
@@ -308,10 +300,21 @@ final class Profiles {
         }
     }
 
-    /// Files, settings and sign-in, then the name on the list. In that order: a name left behind can be removed again, files could not.
+    /// Before anything is deleted: stopped halfway, whoever starts over there must not get this account.
+    private func leave(_ id: DeviceProfile.ID) async {
+        // The list first: a profile without an account clears its own sign-in at the next start.
+        edit(id) {
+            $0.account = nil
+            $0.needsSignIn = false
+        }
+        await sessions[id].forget()
+    }
+
+    /// Sign-in, files and settings, then the name on the list. In that order: a name left behind can be removed again, files could not.
     private func erase(_ id: DeviceProfile.ID) async throws {
         let wasOpen = id == currentId
         let place = ProfilePlace(id: id, in: support)
+        await leave(id)
         do {
             try await Task.detached { try place.delete() }.value
         } catch {
@@ -321,7 +324,6 @@ final class Profiles {
             }
             throw AccountProblem.unavailable
         }
-        await sessions[id].forget()
         ProfileSettings.forget(id)
         list.remove(id)
         if wasOpen {
