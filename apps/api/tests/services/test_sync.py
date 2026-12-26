@@ -272,6 +272,35 @@ async def test_chat_corrections_leave_no_stale_pounds_or_day(db_session: AsyncSe
     assert seen.session.time_zone == "Australia/Melbourne"
 
 
+async def test_a_phone_does_not_round_what_a_chat_logged(db_session: AsyncSession) -> None:
+    user = await make_user(db_session)
+    await make_global_exercise(db_session, slug="bench-press")
+    body = workout()
+    await send(db_session, user.id, body)
+    sent = body.sets[0]
+    await db_session.execute(
+        update(ExerciseSet)
+        .where(ExerciseSet.id == sent.id)
+        .values(reps=3, hold_seconds=45, rpe=7.4)
+    )
+
+    async def push(**changes: Any) -> tuple[str, Any]:
+        saved = (await sync.pull(db_session, user.id)).workouts[0].sets[0]
+        shown = {"reps": None, "hold_seconds": 45, "rpe": 7.5, "base_rev": saved.rev}
+        row = sent.model_copy(update={**shown, **changes})
+        reply = await send(db_session, user.id, WorkoutIn(id=body.id, sets=[row]))
+        after = (await sync.pull(db_session, user.id)).workouts[0].sets[0]
+        return reply.results[0].status, after
+
+    for changes in ({"deleted": True}, {"deleted": False}, {"weight_kg": 55.0}):
+        status, row = await push(**changes)
+        assert status == "ok" and (row.reps, row.hold_seconds, row.rpe) == (3, 45, 7.4)
+    assert row.weight_kg == 55
+    assert (await push(base_rev=1))[0] == "conflict"
+    assert (await push(rpe=8.0))[1].rpe == 8
+    assert (await push(rpe=None))[1].rpe is None
+
+
 async def test_a_chat_rename_keeps_the_name_a_phone_gave_meanwhile(
     db_session: AsyncSession,
 ) -> None:

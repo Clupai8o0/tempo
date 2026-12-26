@@ -59,6 +59,14 @@ actor SyncServer: SyncTransport {
         sessions[session]?.rev = revision
     }
 
+    func renameMove(_ name: String) {
+        revision += 1
+        for id in moves.keys {
+            moves[id]?.values.name = name
+            moves[id]?.rev = revision
+        }
+    }
+
     func editSet(_ session: String, _ id: String, _ edit: @Sendable (inout SyncSet) -> Void) throws {
         var row = try #require(sets[session]?[id])
         edit(&row.values)

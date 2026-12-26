@@ -67,6 +67,8 @@ final class AppModel {
     @ObservationIgnored var signedOut: (() -> Void)?
     /// Called when everything here was deleted.
     @ObservationIgnored var emptied: (() async -> Void)?
+    /// Just before the database is emptied.
+    @ObservationIgnored var emptying: (() async -> Void)?
 
     @ObservationIgnored private let profile: DeviceProfile
     @ObservationIgnored private let place: ProfilePlace
@@ -357,6 +359,9 @@ final class AppModel {
             return
         }
         await workout?.standDown()
+        // Signed out first: if the app is stopped halfway, whoever starts over here must not get this account.
+        await emptying?()
+        account = nil
         _ = await change { try await $0.deleteEverything() }.value
         if app.person == nil {
             // Once more, for anything that was saved or said while the rest was being deleted.
@@ -371,7 +376,6 @@ final class AppModel {
             machines.putAllAway()
             settings.removeObject(forKey: MachineConsent.key)
             #endif
-            account = nil
             workout = nil
             train = nil
             paths = [:]

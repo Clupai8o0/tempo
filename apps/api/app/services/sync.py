@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import uuid
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
@@ -337,6 +338,17 @@ def _same(old: Mapping[str, Any], values: Mapping[str, Any]) -> bool:
     )
 
 
+def _keep_finer(old: Mapping[str, Any], values: dict[str, Any]) -> None:
+    """A phone shows RPE in half steps and a hold without reps. Sent back as shown, neither is an edit."""
+    if old["rpe"] is not None and values["rpe"] is not None:
+        # The same rounding as `Rpe.snap` on the phone.
+        if math.floor(float(old["rpe"]) * 2 + 0.5) / 2 == values["rpe"]:
+            values["rpe"] = float(old["rpe"])
+    if old["hold_seconds"] is not None and values["hold_seconds"] is not None:
+        if values["reps"] is None:
+            values["reps"] = old["reps"]
+
+
 async def push(
     db: AsyncSession, user_id: uuid.UUID, moves: Sequence[MoveIn], workouts: Sequence[WorkoutIn]
 ) -> PushOut:
@@ -564,6 +576,7 @@ async def push(
             values = {key: getattr(row, key) for key in _SET_EDIT}
             values["deleted_at"] = _deleted(old, row.deleted, now)
             if old:
+                _keep_finer(old, values)
                 if row.base_rev != old["rev"] and not _same(old, values):
                     result("set", row.id, "conflict")
                     continue

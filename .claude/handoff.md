@@ -1,3 +1,40 @@
+# Handoff: accounts and sync in the iPhone app (26 Dec 2026, evening)
+
+Branch `mc/ios-accounts-sync`, worktree `tempo-worktrees/mc-00ef03f6`. All local: nothing pushed, deployed, migrated or
+installed. Contract: `docs/24-account-sync.md` (D50). The older handoff for the rest of the app is below.
+
+## Done
+- Optional sign-in with Google through Tempo's own server. Without an account the app works as before.
+- Finished workouts and own moves sync both ways, so Claude sees what the app logs and the app shows what Claude logs.
+- Several people on one phone, each with their own account (asked for by the owner in another session; replaces D41's
+  "one signed-in person per phone").
+- Account page: sync state, Claude's connector address, sign out, delete account.
+- Built by: Codex Sol (server), Codex Astra (phone engine), Claude (sign-in, account screens, people, fixes after review).
+
+## Checks
+- 559 API tests, 340 core tests, release check (only Tempo's server, 26 MB).
+- Against a real local server with Google faked: sign in, 43 workouts and 561 sets sent, Claude's stand-in read them over
+  MCP and logged two, and a second phone received all 45. Nothing refused, nothing left waiting.
+- All 873 moves on the phone exist in the server's catalogue. Not checked against the production database.
+- Not tried: a real Google sign-in, a real iPhone, Claude itself.
+
+## Left, in order
+1. Join with `mc/ios-onboarding-performance-animation` (worktree `mc-9aa5ad44`). Take its side for `YouScreen.swift`,
+   `RootView.swift` and `Screens/People/PeopleLayer.swift`. In `TempoApp.swift` add `@State private var people = PeopleStage()`
+   after `launch`, and `.environment(people)` right after `.environment(profiles)`.
+2. Owner's security sign-off (phase 3 rule): the built-in client, `/oauth/revoke`, `DELETE /api/me`, `/api/sync`.
+3. Going live, only with the owner's OK: migrate production (0009, 0010, 0011), then push the API to `main`, which deploys
+   it. Follow `tempo-ship`. Until then the app on a phone cannot sign in. `mc/api-billing-admin` and `mc/api-ops` have their
+   own 0009 and 0010: whichever goes second needs new numbers.
+4. Sign in with Apple, before the App Store: needs Apple Developer setup and a nullable `google_sub`.
+5. App Store privacy label: "Data not collected" is no longer true once someone signs in.
+6. "Delete account" leaves server-drawn pictures of own moves in Blob.
+
+## Guardrails that apply
+g146 (shared simulator, take a `sim:ios` turn), g148 (owner's iPhone, queue `iphone:sam`), g158 (outside builders in a worktree).
+
+---
+
 # Handoff: the iPhone app, with food, medals and pictures (25 Dec 2026, evening)
 
 Branch `mc/build-mobile-version-nomnom`, worktree `tempo-worktrees/mc-4e9751c9`. All local: nothing pushed, deployed,

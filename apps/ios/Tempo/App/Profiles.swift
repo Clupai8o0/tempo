@@ -111,6 +111,17 @@ final class Profiles {
         app.signedOut = { [weak self] in
             self?.edit(id) { $0.needsSignIn = true }
         }
+        app.emptying = { [weak self] in
+            guard let self else {
+                return
+            }
+            // The list first: a profile without an account clears its own sign-in at the next start.
+            edit(id) {
+                $0.account = nil
+                $0.needsSignIn = false
+            }
+            await sessions[id].forget()
+        }
         app.emptied = { [weak self] in
             await self?.emptied(id)
         }
@@ -320,9 +331,8 @@ final class Profiles {
         }
     }
 
-    /// The person deleted everything they had here. That signs them out, and with others on the phone it takes them off it.
+    /// The person deleted everything they had here, and is signed out. With others on the phone it takes them off it.
     private func emptied(_ id: DeviceProfile.ID) async {
-        await sessions[id].forget()
         edit(id) {
             $0 = DeviceProfile(id: id, theme: $0.theme, lastUsed: $0.lastUsed)
         }

@@ -33,7 +33,7 @@ extension Store {
                     guard let rev = result.rev, rev > 0 else {
                         throw StoreError.corrupt("sync revision")
                     }
-                    try key.accept(rev, db, previous: batch.previous[key])
+                    try key.accept(rev, db, late: batch.late[key], now: now)
                     try key.clear(db, ifUnchanged: n)
                     switch result.kind {
                     case .session: accepted.insert(result.id)
@@ -75,11 +75,12 @@ struct SyncBatch: Sendable {
     var body = SyncPush()
     var versions: [SyncKey: Int64] = [:]
     var previous: [SyncKey: String] = [:]
+    var late: [SyncKey: String] = [:]
     var refused = 0
 
     fileprivate mutating func collect(_ db: Database) throws {
         let moves = try Row.fetchAll(db, sql: """
-            SELECT m.*, d.n, r.rev, r.sent FROM sync_dirty d JOIN custom_move m ON m.id = d.id
+            SELECT m.*, d.n, r.rev, r.sent, r.late FROM sync_dirty d JOIN custom_move m ON m.id = d.id
             LEFT JOIN sync_row r ON r.table_name = d.table_name AND r.id = d.id
             WHERE d.table_name = 'custom_move' ORDER BY m.id
             """)
@@ -118,7 +119,7 @@ struct SyncBatch: Sendable {
                 try SyncKey.retryOversized(id, db)
             }
             let row = try Row.fetchOne(db, sql: """
-                SELECT w.*, d.n, r.rev, r.sent, r.locally_hidden FROM session w
+                SELECT w.*, d.n, r.rev, r.sent, r.late, r.locally_hidden FROM session w
                 JOIN sync_dirty d ON d.table_name = 'session' AND w.id = d.id
                 LEFT JOIN sync_row r ON r.table_name = d.table_name AND r.id = d.id
                 WHERE w.id = ?
@@ -126,7 +127,7 @@ struct SyncBatch: Sendable {
             let parent = try row.flatMap { try candidate(.session, $0, db) }
             // Number against the whole workout even when just one set is being corrected.
             let sets = try Row.fetchAll(db, sql: """
-                SELECT s.*, d.n, r.rev, r.sent FROM (
+                SELECT s.*, d.n, r.rev, r.sent, r.late FROM (
                     SELECT t.*, COUNT(*) FILTER (WHERE t.deleted_at IS NULL OR known.rev IS NOT NULL OR known.sent IS NOT NULL)
                         OVER (PARTITION BY exercise ORDER BY seq, t.id) AS set_number
                     FROM "set" t LEFT JOIN sync_row known ON known.table_name = 'set' AND known.id = t.id
@@ -210,6 +211,11 @@ struct SyncBatch: Sendable {
         versions[item.key] = item.n
         previous[item.key] = item.row["sent"]
         let sent = try SyncAttempts.adding(values, to: previous[item.key])
+        if let unanswered = previous[item.key] {
+            let settled: String? = item.row["late"]
+            late[item.key] = try SyncAttempts.values(Values.self, unanswered)
+                .reduce(settled) { try SyncAttempts.adding($1, to: $0) }
+        }
         try db.cachedStatement(sql: """
             INSERT INTO sync_row(table_name, id, sent) VALUES (?, ?, ?)
             ON CONFLICT(table_name, id) DO UPDATE SET sent = excluded.sent, problem = NULL

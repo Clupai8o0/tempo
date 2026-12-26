@@ -67,6 +67,7 @@ Answer `{ results: [{ kind: move|session|set, id, status: ok|conflict|rejected, 
 - Unknown exercise: `rejected`, `unknown_exercise`. A set whose session was rejected or is missing: `rejected`, `no_session`.
 - An existing session only takes `feel`, `notes`, `quiet` and `deleted`. An existing set takes weight, reps, hold, RPE, entered
   weight, notes and `deleted`. So a phone never moves or ends a workout a chat is still logging.
+- A phone shows RPE in half steps and a hold without reps. When it sends those back as shown, the server keeps the finer values a chat logged.
 - Text limits only stop nonsense (names 5,000 characters, notes 100,000), because a phone also sends back what a chat wrote. The phone
   holds back a row over them, since one bad row refuses the whole batch. A name without a Latin letter or digit is fine.
 - The answer leaves after the save, never before it: the phone forgets a change once it hears `ok`.
@@ -78,17 +79,19 @@ Answer `{ results: [{ kind: move|session|set, id, status: ok|conflict|rejected, 
 - A sync is: pull to the end, push what changed, pull again. It runs on opening the app, a few seconds after a change, and by hand.
   One at a time. The log screen never waits for it.
 - **Conflict: the server's row wins**, because phone clocks can't decide. If the server's row equals what this phone last sent, the
-  answer was only lost: the phone keeps its newer edit and sends it again. It stops assuming that 10 minutes after a clean sync.
+  answer was only lost: the phone keeps its newer edit and sends it again. A push without an answer stops counting 10 minutes after
+  a later push of that row was answered. For a workout only `feel`, `notes`, `quiet` and `deleted` are compared.
 - A row can change without a new `rev` (the end of a workout a chat is still logging), so a pulled row with the `rev` the phone
-  already has is still compared, unless the phone has its own change to it.
-- A row the server refuses waits until it is edited. Sets refused for a move they need go again once that move is in.
+  already has is still compared. If the phone has its own change to it, that stays and only the server's times and title come in.
+- A row the server refuses waits until it is edited. Sets refused for a move they need go again once that move is in,
+  whether the phone hears that from its push or from a pull.
   Own moves are sent even when deleted, because plans and old sets can still name them.
 - Pulled rows never change the phone's `plan_id`. Unknown day and zone are filled from the phone's own zone.
 - A workout with no live sets and no legacy numbers is removed on the phone.
 - `owner_id` stays the local person id in this slice. It never leaves the phone, so the rewrite in `docs/22` waits for sharing (I3).
 - The first sign-in sends everything already logged. A profile's database belongs to one account from then on, even after signing out,
   so two people's workouts never mix.
-- Sign out keeps the workouts on the phone. "Delete everything" clears this profile and signs out; the account keeps its copy, and the
+- Sign out keeps the workouts on the phone. "Delete everything" signs out and then clears this profile; the account keeps its copy, and the
   screen says so. "Delete account" clears the server and keeps the phone.
 
 Known limits, accepted:

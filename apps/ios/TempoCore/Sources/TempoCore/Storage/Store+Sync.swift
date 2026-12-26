@@ -25,7 +25,10 @@ enum SyncAttempts {
         return try ColumnJSON.text(pending)
     }
 
-    static func values<T: Codable>(_: T.Type, _ text: String) throws -> [T] {
+    static func values<T: Codable>(_: T.Type, _ text: String?) throws -> [T] {
+        guard let text else {
+            return []
+        }
         if text.first == "[" {
             return try ColumnJSON.value([T].self, text)
         }
@@ -93,15 +96,13 @@ extension Store {
         }
     }
 
-    /// A timed-out push can still be saved after its undo was acknowledged, but not this long after. Without a limit, the
-    /// same value typed by a chat much later would pass for that push and be undone.
+    /// A timed-out push can still be saved after a later one was acknowledged, but not this long after. Without a limit,
+    /// the same value typed by a chat much later would pass for that push and be undone.
     func forgetAttempts(binding: SyncBinding, now: Date) async throws {
         try await database.writer.write { db in
             try Self.checkAccount(binding, db)
             try db.execute(sql: """
-                UPDATE sync_row SET sent = NULL WHERE sent IS NOT NULL
-                    AND (SELECT last_synced_at FROM sync_state) < ?
-                    AND NOT EXISTS (SELECT 1 FROM sync_dirty d WHERE d.table_name = sync_row.table_name AND d.id = sync_row.id)
+                UPDATE sync_row SET late = NULL, late_at = NULL WHERE late_at < ?
                 """, arguments: [now.epochMilliseconds - 600_000])
         }
     }
@@ -133,13 +134,15 @@ struct SyncKey: Hashable, Sendable {
         try db.cachedStatement(sql: sql).execute(arguments: [table, id, n, n])
     }
 
-    func accept(_ rev: Int64, _ db: Database, previous: String? = nil) throws {
+    /// `late` holds the earlier pushes that never got an answer.
+    func accept(_ rev: Int64, _ db: Database, late: String? = nil, now: Date? = nil) throws {
         // A no-op acknowledgement leaves older requests able to commit against the same base.
         try db.cachedStatement(sql: """
             INSERT INTO sync_row(table_name, id, rev) VALUES (?, ?, ?)
-            ON CONFLICT(table_name, id) DO UPDATE SET rev = excluded.rev,
-                sent = CASE WHEN rev = excluded.rev THEN ? END, problem = NULL
-            """).execute(arguments: [table, id, rev, previous])
+            ON CONFLICT(table_name, id) DO UPDATE SET rev = excluded.rev, sent = NULL, problem = NULL,
+                late = CASE WHEN rev = excluded.rev THEN coalesce(?, late) END,
+                late_at = CASE WHEN rev = excluded.rev THEN coalesce(?, late_at) END
+            """).execute(arguments: [table, id, rev, late, late == nil ? nil : now?.epochMilliseconds])
     }
 
     func refuse(_ reason: String, _ db: Database, n: Int64) throws {
@@ -148,7 +151,9 @@ struct SyncKey: Hashable, Sendable {
             try db.cachedStatement(sql: """
                 INSERT INTO sync_row(table_name, id, problem) VALUES (?, ?, ?)
                 ON CONFLICT(table_name, id) DO UPDATE SET problem = excluded.problem,
-                    sent = CASE WHEN excluded.problem = 'workout_too_large' THEN sent END
+                    sent = CASE WHEN excluded.problem = 'workout_too_large' THEN sent END,
+                    late = CASE WHEN excluded.problem = 'workout_too_large' THEN late END,
+                    late_at = CASE WHEN excluded.problem = 'workout_too_large' THEN late_at END
                 """).execute(arguments: [table, id, reason])
         }
     }

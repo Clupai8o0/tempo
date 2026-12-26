@@ -487,6 +487,67 @@ struct SyncTests {
         #expect(try await phone.store.session(id: workout.id).first?.fact.weightKg == (later > 600 ? 70 : 60))
     }
 
+    @Test("An attempt from an hour ago is forgotten even when the row was edited since")
+    func oldAttemptThenEdit() async throws {
+        let server = SyncServer()
+        let phone = try await Phone(server)
+        let workout = try phone.workout()
+        let set = workout.blocks[0].sets[0].id
+        try await Lifts.finish(phone.store, workout)
+        try await phone.sync()
+        try await phone.fix(set, kg: 70)
+        await server.duringPush { throw SyncServer.Failure.lostReply }
+        await #expect(throws: SyncServer.Failure.lostReply) { try await phone.sync() }
+        try await phone.fix(set, kg: 60)
+        try await phone.sync()
+        try await phone.fix(set, kg: 80)
+        try await server.editSet(workout.id, set) { $0.weightKg = 70 }
+        let report = try await phone.engine.sync(now: Fixed.now.addingTimeInterval(3600), zone: Fixed.melbourne)
+        #expect(report.replaced == 1 && report.sent == 0)
+        #expect(try await phone.store.session(id: workout.id).first?.fact.weightKg == 70)
+    }
+
+    @Test("A chat's extra set brings the new end and leaves the phone's feel alone", arguments: [true, false])
+    func liveChatDuringEdit(lost: Bool) async throws {
+        let server = SyncServer()
+        let phone = try await Phone(server)
+        let workout = try phone.workout()
+        try await Lifts.finish(phone.store, workout)
+        try await phone.sync()
+        try await phone.store.setFeel(session: workout.id, feel: "Easy", now: Fixed.now)
+        if lost {
+            await server.loseNextReply()
+            await #expect(throws: SyncServer.Failure.lostReply) { try await phone.sync() }
+        }
+        try await phone.store.setFeel(session: workout.id, feel: lost ? "Hard" : nil, now: Fixed.now)
+        let end = try Fixed.now.epochMilliseconds + 7_200_000
+        await server.chatSet(workout.id, SyncSet(
+            id: phone.store.newId(now: try Fixed.now), exercise: Lifts.bench, block: 0, seq: 9, doneAt: end, weightKg: 60, reps: 5
+        ))
+        #expect(try await phone.sync().replaced == 0)
+        let saved = try await phone.store.read { try SessionRecord.fetchOne($0, key: workout.id) }
+        #expect(saved?.endedAt == end && saved?.feel == (lost ? "Hard" : nil))
+        #expect(await server.pushes.last?.workouts.first?.session?.values.feel == (lost ? "Hard" : nil))
+        #expect(try await phone.store.syncStatus().pending == 0)
+        #expect(try await phone.sync() == SyncReport())
+    }
+
+    @Test("Refused sets also go when their move comes back renamed by a chat")
+    func correctedMoveRenamed() async throws {
+        let server = SyncServer()
+        let phone = try await Phone(server)
+        var move = try await phone.store.saveCustomMove(sled(String(repeating: "x", count: 5001)), now: Fixed.now)
+        try await Lifts.finish(phone.store, phone.workout(move.slug))
+        try await phone.sync()
+        move.fullName = "Sled"
+        _ = try await phone.store.saveCustomMove(move, now: Fixed.now)
+        await server.loseNextReply()
+        await #expect(throws: SyncServer.Failure.lostReply) { try await phone.sync() }
+        await server.renameMove("Heavy sled")
+        #expect(try await phone.sync().sent == 1)
+        #expect(try await phone.store.syncStatus().refused == 0)
+    }
+
     @Test("A bare move from an old backup is sent as one the server knows")
     func bareMove() async throws {
         let server = SyncServer()

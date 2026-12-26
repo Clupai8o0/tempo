@@ -85,7 +85,7 @@ private struct SyncPull {
         }
     }
 
-    mutating func merge<Record: SyncedRow, Values: Codable & Equatable>(
+    mutating func merge<Record: Mergeable, Values: SyncEdits>(
         _ kind: SyncResult.Kind, _ rev: Int64?, _ record: Record, _ deleted: Bool,
         values: (Record) throws -> Values
     ) throws {
@@ -95,55 +95,79 @@ private struct SyncPull {
         let db = write.db
         let key = SyncKey(kind, record.id)
         let state = try Row.fetchOne(db, sql: """
-            SELECT r.rev, r.sent, r.problem, r.locally_hidden, d.n FROM (SELECT ? AS table_name, ? AS id)
+            SELECT r.rev, r.sent, r.late, r.problem, r.locally_hidden, d.n FROM (SELECT ? AS table_name, ? AS id)
             LEFT JOIN sync_row r USING (table_name, id) LEFT JOIN sync_dirty d USING (table_name, id)
             """, arguments: [key.table, key.id])
         let known: Int64? = state?["rev"]
         let dirty: Int64? = state?["n"]
         let problem: String? = state?["problem"]
-        // The same version can still bring news: the end of a workout moves with its last set, and an acknowledgement
-        // carries the version of a chat's edit we have not seen.
-        let again = rev == known && dirty == nil && problem == nil
-        guard rev > (known ?? 0) || again else {
+        guard rev >= (known ?? 0) else {
             return
         }
-        var old = try Record.fetchOne(db, key: key.id)
+        let saved = try Record.fetchOne(db, key: key.id)
+        if let set = record as? SetRecord, let other = saved as? SetRecord, set.sessionId != other.sessionId {
+            throw StoreError.corrupt("sync set session")
+        }
+        var old = saved
         let hidden: Bool? = state?["locally_hidden"]
         if hidden == true {
             old?.deletedAt = nil
         }
-        if let set = record as? SetRecord, let other = old as? SetRecord, set.sessionId != other.sessionId {
-            throw StoreError.corrupt("sync set session")
-        }
         var record = record
         record.deletedAt = deleted ? write.now.epochMilliseconds : nil
         let incoming = try values(record)
-        let differs = try old.map(values) != incoming
-        if again {
-            if differs {
+        let current = try old.map(values)
+        if rev == known {
+            // The same version can still bring news: the end of a workout moves with its last set, and an
+            // acknowledgement carries the version of a chat's edit we have not seen.
+            if let saved, dirty != nil || problem != nil {
+                try keep(saved, record, key, dirty: dirty != nil, values: values)
+            } else if current != incoming {
                 try replace(record, deleted, key)
             }
             return
         }
-        let sent: String? = state?["sent"]
+        let attempts = try SyncAttempts.values(Values.self, state?["sent"]) + SyncAttempts.values(Values.self, state?["late"])
         try key.accept(rev, db)
+        if kind == .move {
+            try key.retrySets(db)
+        }
         if problem == "workout_too_large" {
             retryOversized = true
         }
-        if let sent, try SyncAttempts.values(Values.self, sent).contains(incoming) {
+        if let saved, let current, attempts.contains(where: incoming.sameEdits) {
             // An older request may commit even after our undo got a no-op acknowledgement.
-            if dirty == nil && differs {
+            let resend = dirty == nil && !incoming.sameEdits(as: current)
+            if resend {
                 try db.execute(sql: "INSERT INTO sync_dirty VALUES (?, ?, 1)", arguments: [key.table, key.id])
             }
+            try keep(saved, record, key, dirty: dirty != nil || resend, values: values)
             return
         }
         if dirty != nil {
             report.replaced += 1
         }
-        if differs {
+        if current != incoming {
             try replace(record, deleted, key)
         }
         try key.clear(db)
+    }
+
+    /// The phone's own edits stay, and what only the server decides comes in around them.
+    private mutating func keep<Record: Mergeable, Values: SyncEdits>(
+        _ saved: Record, _ record: Record, _ key: SyncKey, dirty: Bool, values: (Record) throws -> Values
+    ) throws {
+        var merged = record
+        merged.keepEdits(of: saved)
+        guard try values(merged) != values(saved) else {
+            return
+        }
+        try write.put(merged, deleted: saved.deletedAt != nil)
+        if !dirty {
+            try key.clear(write.db)
+        }
+        report.changed = true
+        report.received += 1
     }
 
     private mutating func replace<Record: SyncedRow>(_ record: Record, _ deleted: Bool, _ key: SyncKey) throws {
@@ -151,5 +175,41 @@ private struct SyncPull {
         try key.clear(write.db)
         report.changed = true
         report.received += 1
+    }
+}
+
+/// Of a workout the phone can only change a few values; its times and title are the server's.
+private protocol SyncEdits: Codable, Equatable {
+    func sameEdits(as other: Self) -> Bool
+}
+
+extension SyncEdits {
+    fileprivate func sameEdits(as other: Self) -> Bool { self == other }
+}
+
+extension SyncMove: SyncEdits {}
+extension SyncSet: SyncEdits {}
+extension SyncSession: SyncEdits {
+    fileprivate func sameEdits(as other: Self) -> Bool {
+        feel == other.feel && notes == other.notes && quiet == other.quiet && deleted == other.deleted
+    }
+}
+
+private protocol Mergeable: SyncedRow {
+    mutating func keepEdits(of saved: Self)
+}
+
+extension Mergeable {
+    fileprivate mutating func keepEdits(of saved: Self) { self = saved }
+}
+
+extension CustomMoveRow: Mergeable {}
+extension SetRecord: Mergeable {}
+extension SessionRecord: Mergeable {
+    fileprivate mutating func keepEdits(of saved: Self) {
+        feel = saved.feel
+        notes = saved.notes
+        quiet = saved.quiet
+        deletedAt = saved.deletedAt
     }
 }
