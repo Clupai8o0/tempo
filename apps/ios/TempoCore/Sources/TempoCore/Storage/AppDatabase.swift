@@ -17,12 +17,9 @@ public final class AppDatabase: Sendable {
         return migrator
     }
 
-    /// Opens (or creates) the database file in Application Support. Call off the main thread:
+    /// Opens (or creates) a profile's database file in its folder. Call off the main thread:
     /// opening is not part of the launch budget, so the first frame never waits on disk.
-    public static func openOnDisk(fileManager: FileManager = .default) throws -> AppDatabase {
-        let folder = try fileManager
-            .url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-            .appendingPathComponent("Database", isDirectory: true)
+    public static func openOnDisk(in folder: URL, fileManager: FileManager = .default) throws -> AppDatabase {
         try fileManager.createDirectory(at: folder, withIntermediateDirectories: true)
         var config = Configuration()
         config.label = "tempo"
