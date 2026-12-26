@@ -77,17 +77,20 @@ other to Other.
 16. otherwise `other`.
 
 ### Start weight and reps (unless overridden)
+Start weights are for someone new to the move (D48). They only fill the first session; after that
+the app uses what was lifted. They never go to 0 for a loaded move, because `base_kg` 0 means bodyweight.
+
 | Case | `base_kg` | `reps` |
 |---|---|---|
 | hold, not carry | stretch and cardio 0; Other uses the Other weight row; else 0 | stretch 30, cardio 300, core 45, else 30 |
-| carry | Dumbbell, Kettlebell 16; Barbell, Other 40; else 0 | 40 |
+| carry | Dumbbell, Kettlebell 12; Barbell, Other 20; else 0 | 40 |
 | Bodyweight, Bands | 0 | pull_v 6, core 15, calf 15, plyo 8, else 10 |
-| Barbell | squat 40, hinge 50, bridge 50, push_h 40, push_v 30, pull_h 40, lunge 30, power 30, calf 40, else 20 | power 3; squat, hinge, push_h, push_v, pull_h 5; isolation patterns 12; else 8 |
-| Dumbbell (per hand) | squat, lunge, hinge, bridge, push_h, push_v, pull_h, pull_v, power 10; else 6 | compound patterns 8; isolation patterns 12; calf 15 |
-| Kettlebell | hinge 16; else 12 | hinge 15; power 5; else 8 |
-| Cable | compound patterns 25; else 10 | compound 10; else 12 |
-| Machine | squat 60; other compound patterns 40; else 20 | compound 10; else 12 |
-| Other | `n` has medicine ball or equipment medicine ball 4; plate, svend, crucifix 10; sled, prowler, sandbag, circus bell, drag, chain 20; stone, log, tire, keg, axle, trap bar, rickshaw, car deadlift, power stairs 40; else 0 (so a "weighted" pull-up or dip stays a bodyweight move with added load, per the contract). The medicine ball check uses the raw dataset equipment | 8, or 10 when 0 |
+| Barbell | hinge with deadlift in `n` 40 (not one-arm); bridge, pull_h 30; else 20, the empty bar | power 3; squat, hinge, push_h, push_v, pull_h 5; isolation patterns 12; else 8 |
+| Dumbbell (per hand) | squat, lunge, hinge, bridge, push_h, push_v, pull_h, pull_v, power 8; else 4 | compound patterns 8; isolation patterns 12; calf 15 |
+| Kettlebell | hinge 12; else 8 | hinge 15; power 5; else 8 |
+| Cable | compound patterns 20; else 10 | compound 10; else 12 |
+| Machine | leg press, hack squat 40; other compound patterns 20; else 10 | compound 10; else 12 |
+| Other | `n` has medicine ball or equipment medicine ball 4; plate, svend, crucifix 5; deadlift 40; sled, prowler, sandbag, circus bell, drag, chain, stone, log, tire, keg, axle, trap bar, rickshaw, power stairs 20; else 0 (so a "weighted" pull-up or dip stays a bodyweight move with added load, per the contract). The medicine ball check uses the raw dataset equipment | 8, or 10 when 0 |
 
 Compound patterns: squat, lunge, hinge, bridge, push_h, push_v, pull_h, pull_v, power, carry.
 Isolation patterns: curl, extend, raise, fly, leg_iso, calf, core, other. kind plyo always gets

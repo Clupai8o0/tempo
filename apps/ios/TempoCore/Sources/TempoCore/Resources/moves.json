@@ -95,7 +95,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 20.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "Triceps on the pads, feet under rollers",
@@ -238,7 +238,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Lock the bell overhead, eyes on it",
@@ -350,7 +350,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Palms face in, elbows pinned",
@@ -426,7 +426,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Sit back on the incline, arms hang",
@@ -509,7 +509,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 25.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Handles at shoulder height, palms forward",
@@ -547,7 +547,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Elbows slightly bent",
@@ -587,7 +587,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Press both bells up over the chest",
@@ -630,7 +630,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bell hangs between the legs",
@@ -671,7 +671,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bell in the rack, wrist straight",
@@ -711,7 +711,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Hinge forward, flat back",
@@ -753,7 +753,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Plank on the bells, feet wide",
@@ -895,7 +895,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Lie face down on an incline bench",
@@ -971,7 +971,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bells at the upper chest, palms in",
@@ -1012,7 +1012,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Lie flat, bells by the thighs, palms up",
@@ -1055,7 +1055,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Straddle the bar, arms wrapped",
@@ -1102,7 +1102,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Wrap the stone, flat back",
@@ -1677,7 +1677,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 50.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Eyes under the bar",
@@ -1795,7 +1795,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 100.0,
+      "base_kg": 40.0,
       "assisted": false,
       "cues": [
         "Bar over mid-foot",
@@ -1837,7 +1837,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 60.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar sits on the upper back, not the neck",
@@ -1878,7 +1878,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 50.0,
+      "base_kg": 30.0,
       "assisted": false,
       "cues": [
         "Bar over the hips, feet flat",
@@ -1916,7 +1916,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Medium grip, bar over the neck",
@@ -1956,7 +1956,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar behind you, palms back",
@@ -1996,7 +1996,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 70.0,
+      "base_kg": 30.0,
       "assisted": false,
       "cues": [
         "Bench under the shoulder blades",
@@ -2035,7 +2035,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Shoulder blades pinned to the bench",
@@ -2111,7 +2111,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the upper back, tall chest",
@@ -2224,7 +2224,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Balls of the feet on the block",
@@ -2262,7 +2262,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Sit tall, bar locked out overhead",
@@ -2412,7 +2412,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Wide stance, lead foot angled out",
@@ -2453,7 +2453,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar sits on the upper back, not the neck",
@@ -2496,7 +2496,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the upper back, brace",
@@ -2538,7 +2538,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Whole foot on the box",
@@ -2578,7 +2578,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the back, chest tall",
@@ -2809,7 +2809,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Arch, feet planted, blades pinned",
@@ -2889,7 +2889,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Blades back, feet planted",
@@ -3009,7 +3009,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Shoulders across the bench, hips low",
@@ -3087,7 +3087,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 30.0,
       "assisted": false,
       "cues": [
         "Hinge to near parallel, flat back",
@@ -3123,7 +3123,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Forehead on the bench, arms hang",
@@ -3201,7 +3201,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 30.0,
       "assisted": false,
       "cues": [
         "Hinge over the bar, flat back",
@@ -3240,7 +3240,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 30.0,
       "assisted": false,
       "cues": [
         "Hinge forward, knees soft",
@@ -3280,7 +3280,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Hinge forward, flat back",
@@ -3320,7 +3320,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Palms face each other, flat back",
@@ -3364,7 +3364,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bell in the rack, feet wide",
@@ -3481,7 +3481,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Board on the chest, blades back",
@@ -3830,7 +3830,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Swing the bell back hard",
@@ -3959,7 +3959,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the back, wide stance",
@@ -4003,7 +4003,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Wide stance, brace hard",
@@ -4047,7 +4047,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Wide stance, brace hard",
@@ -4118,7 +4118,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the front shoulders",
@@ -4232,7 +4232,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 20.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "Back flat, upper arms parallel to floor",
@@ -4270,7 +4270,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 25.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Sit tall, elbows bent to 90",
@@ -4383,7 +4383,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 25.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Squat down to grab the handles",
@@ -4489,7 +4489,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 25.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Lie on the incline, bar overhead",
@@ -4594,7 +4594,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 25.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Arms out in a T, elbows straight",
@@ -5025,7 +5025,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 25.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Handles at shoulder height, palms forward",
@@ -5135,7 +5135,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 20.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "Pads on the shoulders, arms relaxed",
@@ -5170,7 +5170,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 20.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "Balls of the feet on the plate",
@@ -5204,7 +5204,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 20.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "Balls of the feet on the edge",
@@ -5238,7 +5238,7 @@
       "force": "push",
       "hold": false,
       "reps": 15,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Ball of the foot on the dumbbell",
@@ -5760,7 +5760,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 60.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the back, feet forward",
@@ -6222,7 +6222,7 @@
       "force": "pull",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar over the mid foot, flat back",
@@ -6269,7 +6269,7 @@
       "force": "push",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Clean it to the front rack",
@@ -6319,7 +6319,7 @@
       "force": "push",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Clean the bar to the shoulders",
@@ -6365,7 +6365,7 @@
       "force": "pull",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Hips low, chest up",
@@ -6410,7 +6410,7 @@
       "force": "pull",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the blocks, hips set",
@@ -6455,7 +6455,7 @@
       "force": "pull",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar over the mid foot",
@@ -6497,7 +6497,7 @@
       "force": "pull",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar at mid thigh, slight lean",
@@ -6581,7 +6581,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Hands shoulder width, blades back",
@@ -6620,7 +6620,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Shoulders across the bench, hips low",
@@ -6734,7 +6734,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Narrow grip, elbows tucked",
@@ -6774,7 +6774,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 25.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Narrow grip, chest up",
@@ -6969,7 +6969,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Rest the upper arm on the inner thigh",
@@ -7045,7 +7045,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Palms in, arms at sides",
@@ -7165,7 +7165,7 @@
       "force": "static",
       "hold": true,
       "reps": 30,
-      "base_kg": 10.0,
+      "base_kg": 5.0,
       "assisted": false,
       "cues": [
         "Arms straight out to the sides",
@@ -7311,7 +7311,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Upper arms out, elbows at 90",
@@ -7432,7 +7432,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 50.0,
+      "base_kg": 40.0,
       "assisted": false,
       "cues": [
         "Shins to the bar, flat back",
@@ -7475,7 +7475,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 50.0,
+      "base_kg": 40.0,
       "assisted": false,
       "cues": [
         "Shins to the bar, flat back",
@@ -7514,7 +7514,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Feet locked, blades back",
@@ -7625,7 +7625,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Feet locked, bells at the chest",
@@ -7662,7 +7662,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Slight bend in the elbows",
@@ -7698,7 +7698,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Arms up over the chest",
@@ -7882,7 +7882,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Wide grip, bar over the chest",
@@ -7925,7 +7925,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 50.0,
+      "base_kg": 40.0,
       "assisted": false,
       "cues": [
         "Stand on the plate, flat back",
@@ -8006,7 +8006,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Sit tall, handles at the sides",
@@ -8162,7 +8162,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bells hang between the legs",
@@ -8205,7 +8205,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bells in the rack, elbows down",
@@ -8248,7 +8248,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bells in the rack",
@@ -8289,7 +8289,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Hike both bells back",
@@ -8333,7 +8333,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "One bell overhead, one low",
@@ -8529,7 +8529,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Palms face the thighs, elbows pinned",
@@ -8569,7 +8569,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Blades back, bells at the chest",
@@ -8609,7 +8609,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Palms face in, blades back",
@@ -8648,7 +8648,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 10.0,
+      "base_kg": 6.0,
       "assisted": false,
       "cues": [
         "Elbows pinned",
@@ -8694,7 +8694,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bells to the floor, hips back",
@@ -8737,7 +8737,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Lie flat, bells pressed up",
@@ -8774,7 +8774,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Slight bend in the elbows",
@@ -8815,7 +8815,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Chest on the incline, palms in",
@@ -8854,7 +8854,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Arms locked over the shoulders",
@@ -8893,7 +8893,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bells at sides, chest tall",
@@ -8932,7 +8932,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Chest down on a low incline",
@@ -8967,7 +8967,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Face down, elbow bent to 90",
@@ -9003,7 +9003,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Chest on the bench, arms hang",
@@ -9038,7 +9038,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Lie on your side, elbow at 90",
@@ -9076,7 +9076,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bell at the shoulder, brace",
@@ -9115,7 +9115,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Arm straight overhead",
@@ -9155,7 +9155,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Bell in front of the thigh",
@@ -9191,7 +9191,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Chest on the incline, arms hang",
@@ -9229,7 +9229,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Bells at the sides, palms back",
@@ -9269,7 +9269,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bells at sides, stand tall",
@@ -9308,7 +9308,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Thumbs up, arms angled forward",
@@ -9348,7 +9348,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Sit on the bench, bell at the chest",
@@ -9385,7 +9385,7 @@
       "force": "push",
       "hold": false,
       "reps": 15,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Bell on the thigh above the knee",
@@ -9423,7 +9423,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bells at shoulder height",
@@ -9462,7 +9462,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Arms long, bells at sides",
@@ -9499,7 +9499,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Bell in one hand, other on the waist",
@@ -9539,7 +9539,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bells at sides, chest up",
@@ -9581,7 +9581,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bells at sides, brace",
@@ -9622,7 +9622,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Whole foot on the box",
@@ -9659,7 +9659,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Arms up, palms face forward",
@@ -9882,7 +9882,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the back, feet on the platform",
@@ -9921,7 +9921,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 25.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Sit tall, arms long",
@@ -10067,7 +10067,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Lie back, same side knee bent across",
@@ -10103,7 +10103,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Lie on your side, elbow at 90",
@@ -10326,7 +10326,7 @@
       "force": null,
       "hold": true,
       "reps": 40,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Stand tall, shoulders back",
@@ -10545,7 +10545,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Sit back on the incline",
@@ -10621,7 +10621,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Lie flat, bar over the chest",
@@ -10660,7 +10660,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Lie flat, chains on the bar",
@@ -10817,7 +10817,7 @@
       "force": "push",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Arms straight out in front",
@@ -10979,7 +10979,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the front shoulders, elbows high",
@@ -11020,7 +11020,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar in the front rack, elbows high",
@@ -11176,7 +11176,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Bells in front of the thighs",
@@ -11212,7 +11212,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Sit back, arms straight, palms down",
@@ -11282,7 +11282,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 5.0,
       "assisted": false,
       "cues": [
         "Hold the plate at nine and three",
@@ -11320,7 +11320,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Lie back, bar over the thighs",
@@ -11360,7 +11360,7 @@
       "force": "push",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Elbows high, bar on the shoulders",
@@ -11402,7 +11402,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bells in the rack, elbows tucked",
@@ -11438,7 +11438,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Bells in front of the thighs",
@@ -11478,7 +11478,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 25.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Cross the arms, palms forward",
@@ -11554,7 +11554,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Feet on the plate, knees behind the pad",
@@ -11636,7 +11636,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Hold the bell at the chest",
@@ -11676,7 +11676,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 50.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the upper back, soft knees",
@@ -11716,7 +11716,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 50.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Set up under the bar on the pins",
@@ -11863,7 +11863,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 60.0,
+      "base_kg": 40.0,
       "assisted": false,
       "cues": [
         "Back flat on the pad",
@@ -11899,7 +11899,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Palms face each other",
@@ -11939,7 +11939,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Palms face each other",
@@ -12093,7 +12093,7 @@
       "force": "pull",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar at the thighs, hips back",
@@ -12140,7 +12140,7 @@
       "force": "pull",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar below the knees, back flat",
@@ -12188,7 +12188,7 @@
       "force": "pull",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Wide grip, bar at the hips",
@@ -12236,7 +12236,7 @@
       "force": "pull",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Wide grip, bar just below the knees",
@@ -12279,7 +12279,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 50.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Start bent over, bar across the back",
@@ -12390,7 +12390,7 @@
       "force": "push",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the back, snatch grip",
@@ -12957,7 +12957,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 30.0,
       "assisted": false,
       "cues": [
         "Chest on the bench, palms down, elbows out",
@@ -12996,7 +12996,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 25.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Sit tall, elbows bent to 90",
@@ -13072,7 +13072,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Palms face each other",
@@ -13109,7 +13109,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Arms hang straight down",
@@ -13147,7 +13147,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Pinkies together over the chest",
@@ -13185,7 +13185,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Pinkies together over the chest",
@@ -13224,7 +13224,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Shoulder blades pinned to the bench",
@@ -13261,7 +13261,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Arms hang, palms face in",
@@ -13297,7 +13297,7 @@
       "force": null,
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Arms hang, palms turned out",
@@ -13769,7 +13769,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Bells at the thighs, arms straight",
@@ -14110,7 +14110,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Straddle the bar, one hand front one back",
@@ -14152,7 +14152,7 @@
       "force": "push",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar in the rack, split stance",
@@ -14194,7 +14194,7 @@
       "force": "push",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar in the rack, torso vertical",
@@ -14236,7 +14236,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Close grip, elbows forward",
@@ -14321,7 +14321,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Tilt the keg, grab the bottom edge",
@@ -14359,7 +14359,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bell at the shoulder, palm in",
@@ -14402,7 +14402,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bell between the feet, hips back",
@@ -14444,7 +14444,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Hinge with a flat back",
@@ -14484,7 +14484,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bell hangs, hips back",
@@ -14526,7 +14526,7 @@
       "force": "pull",
       "hold": false,
       "reps": 15,
-      "base_kg": 16.0,
+      "base_kg": 12.0,
       "assisted": false,
       "cues": [
         "Stand on one leg, soft knee",
@@ -14566,7 +14566,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Hinge with a flat back",
@@ -14602,7 +14602,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Wide stance, bell hangs at the waist",
@@ -14641,7 +14641,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bell at the chest, one leg out",
@@ -14679,7 +14679,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Sit tall, bell in the rack",
@@ -14719,7 +14719,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bells in the rack",
@@ -14762,7 +14762,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Wide stance, bell between the feet",
@@ -14801,7 +14801,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bells in the rack",
@@ -14840,7 +14840,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Lock the arm, eyes on the bell",
@@ -14884,7 +14884,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Lock the arm, eyes on the bell",
@@ -14927,7 +14927,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bell locked overhead",
@@ -15309,7 +15309,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 25.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Kneel, arms extended in front",
@@ -15386,7 +15386,7 @@
       "force": "push",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Kneel with the bar on the back",
@@ -15428,7 +15428,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 25.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Kneel, arm extended, palm forward",
@@ -15468,7 +15468,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Kneel with the bar on the back",
@@ -15781,7 +15781,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 20.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "Pad on the lower shins",
@@ -15857,7 +15857,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Cross the working side leg over the other leg",
@@ -15897,7 +15897,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 60.0,
+      "base_kg": 40.0,
       "assisted": false,
       "cues": [
         "Feet flat, shoulder width",
@@ -16008,7 +16008,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Handles at mid chest",
@@ -16048,7 +16048,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Hips back, flat back",
@@ -16087,7 +16087,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Handles at the lower chest",
@@ -16126,7 +16126,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Chest on the pad",
@@ -16165,7 +16165,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Handles at the upper chest",
@@ -16205,7 +16205,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Chest on the pad",
@@ -16243,7 +16243,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Handles at shoulder height",
@@ -16283,7 +16283,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 20.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "Arms straight",
@@ -16453,7 +16453,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Hips back, pull the log to the lap",
@@ -16745,7 +16745,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Step forward into a lunge",
@@ -16785,7 +16785,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Split stance, bar on the back",
@@ -16892,7 +16892,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 30.0,
       "assisted": false,
       "cues": [
         "Chest on the bench",
@@ -17071,7 +17071,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Arms straight up, palms in",
@@ -17107,7 +17107,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 5.0,
       "assisted": false,
       "cues": [
         "Shoulders just past the bench end",
@@ -17141,7 +17141,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 5.0,
       "assisted": false,
       "cues": [
         "Shoulders just past the bench end",
@@ -17281,7 +17281,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 20.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "Hips pressed into the pad",
@@ -17319,7 +17319,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 60.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Back flat on the pad",
@@ -17355,7 +17355,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Lie chest down on a flat bench",
@@ -17425,7 +17425,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Chest on the bench, palms in",
@@ -17460,7 +17460,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Lie back, arms hang off the bench",
@@ -17499,7 +17499,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Chest on the pad",
@@ -17573,7 +17573,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Handles at chest level",
@@ -17609,7 +17609,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 20.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "Upper arms flat on the pad",
@@ -17644,7 +17644,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 20.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "Arms flat on the pad",
@@ -17682,7 +17682,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Handles at shoulder height",
@@ -17719,7 +17719,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 20.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "Elbows on the pad",
@@ -17871,7 +17871,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Chest on the incline bench",
@@ -18114,7 +18114,7 @@
       "force": "pull",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Wide grip, bar close",
@@ -18200,7 +18200,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 60.0,
+      "base_kg": 40.0,
       "assisted": false,
       "cues": [
         "Feet close on the platform",
@@ -18240,7 +18240,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 60.0,
+      "base_kg": 40.0,
       "assisted": false,
       "cues": [
         "Feet close on the platform",
@@ -18281,7 +18281,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Feet close, bar on the back",
@@ -18361,7 +18361,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Medium grip, bar over the neck",
@@ -18509,7 +18509,7 @@
       "force": "push",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar high on the back",
@@ -18693,7 +18693,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Brace so the body stays square",
@@ -18730,7 +18730,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Arm flat on the pad",
@@ -18771,7 +18771,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Hand and knee on the bench, flat back",
@@ -18808,7 +18808,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Brace, slight bend in the elbow",
@@ -18847,7 +18847,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Knees bent, neutral grip",
@@ -18917,7 +18917,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Lie side on, on the incline",
@@ -18957,7 +18957,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Hike the bell back",
@@ -18996,7 +18996,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Clean the bell to the rack",
@@ -19037,7 +19037,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Lie down, bell at the chest",
@@ -19077,7 +19077,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bell in the rack",
@@ -19118,7 +19118,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bell in the rack",
@@ -19157,7 +19157,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bell at the shoulder, palm forward",
@@ -19198,7 +19198,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bell in the rack",
@@ -19238,7 +19238,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Hinge, flat back",
@@ -19281,7 +19281,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Hike the bell back",
@@ -19325,7 +19325,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bell in the rack",
@@ -19367,7 +19367,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Squat down, then extend to raise the bell",
@@ -19411,7 +19411,7 @@
       "force": "pull",
       "hold": false,
       "reps": 15,
-      "base_kg": 16.0,
+      "base_kg": 12.0,
       "assisted": false,
       "cues": [
         "Hike the bell back like a football",
@@ -19451,7 +19451,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 25.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Reach up, stretch the lat",
@@ -19489,7 +19489,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 30.0,
       "assisted": false,
       "cues": [
         "Hinge, flat back",
@@ -19568,7 +19568,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Raise the bell fast",
@@ -19612,7 +19612,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bell locked overhead",
@@ -19650,7 +19650,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Arm straight up, palm toward the feet",
@@ -19694,7 +19694,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 50.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Stand beside the bar",
@@ -19730,7 +19730,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Soft elbow",
@@ -19766,7 +19766,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Arm straight up, palm toward the face",
@@ -19918,7 +19918,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Rear foot on the bench",
@@ -19996,7 +19996,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Clean the bell up fast",
@@ -20193,7 +20193,7 @@
       "force": "push",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Wide grip, bar locked overhead",
@@ -20391,7 +20391,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Forearms on the bench, palms down",
@@ -20497,7 +20497,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Forearms on the bench, palms up",
@@ -20714,7 +20714,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar starts on the pins",
@@ -20822,7 +20822,7 @@
       "force": "static",
       "hold": true,
       "reps": 30,
-      "base_kg": 10.0,
+      "base_kg": 5.0,
       "assisted": false,
       "cues": [
         "Pinch plates smooth side out",
@@ -20857,7 +20857,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 5.0,
       "assisted": false,
       "cues": [
         "Sit back, feet up, plate in front of your abs",
@@ -20932,7 +20932,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Wide stance, toes out",
@@ -20972,7 +20972,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Hand on the bell, body straight",
@@ -21092,7 +21092,7 @@
       "force": "pull",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar over the midfoot, flat back",
@@ -21133,7 +21133,7 @@
       "force": "pull",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the blocks, flat back",
@@ -21179,7 +21179,7 @@
       "force": "push",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar in the rack",
@@ -21218,7 +21218,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Bells at the sides, palms in",
@@ -21262,7 +21262,7 @@
       "force": "pull",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Wide grip, flat back",
@@ -21310,7 +21310,7 @@
       "force": "pull",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the blocks, wide grip",
@@ -21357,7 +21357,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Grip the handles, flat back",
@@ -21431,7 +21431,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Arms on the pad, palms in",
@@ -21584,7 +21584,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 25.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Face away, rope between the legs",
@@ -21662,7 +21662,7 @@
       "force": "push",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar in the rack",
@@ -21705,7 +21705,7 @@
       "force": "push",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the back, wide grip",
@@ -22178,7 +22178,7 @@
       "force": "pull",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Start in the scarecrow position",
@@ -22223,7 +22223,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 50.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the pins, flat back",
@@ -22264,7 +22264,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 50.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the pins, flat back",
@@ -22419,7 +22419,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Shoulder blades pinned",
@@ -22463,7 +22463,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Sit back to the box",
@@ -22507,7 +22507,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 50.0,
+      "base_kg": 40.0,
       "assisted": false,
       "cues": [
         "Bar over the midfoot, flat back",
@@ -22549,7 +22549,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the back, brace",
@@ -22595,7 +22595,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 50.0,
+      "base_kg": 40.0,
       "assisted": false,
       "cues": [
         "Wide stance, grip inside the knees",
@@ -22782,7 +22782,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Chest on the incline pad",
@@ -22818,7 +22818,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Chest on pad, arms perpendicular to bench",
@@ -22858,7 +22858,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 30.0,
       "assisted": false,
       "cues": [
         "Palms up, hinge to near parallel",
@@ -22934,7 +22934,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Hips off the back of the pad",
@@ -22971,7 +22971,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 20.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "Sit tall, handles at shoulder level",
@@ -23008,7 +23008,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 5.0,
       "assisted": false,
       "cues": [
         "Grip the plate at 11 and 1, palms down",
@@ -23046,7 +23046,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Palms up, hands shoulder width",
@@ -23125,7 +23125,7 @@
       "force": null,
       "hold": true,
       "reps": 40,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Stand centred, grip the handles",
@@ -23287,7 +23287,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the upper back, stand tall",
@@ -23365,7 +23365,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 60.0,
+      "base_kg": 30.0,
       "assisted": false,
       "cues": [
         "Soft knees",
@@ -23407,7 +23407,7 @@
       "force": "pull",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Stand on the platform, soft knees",
@@ -23561,7 +23561,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 25.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Hinge slightly, arms long",
@@ -23993,7 +23993,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Sit tall, grip wider than shoulders",
@@ -24067,7 +24067,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Lean forward, upper arm by your side",
@@ -24105,7 +24105,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Chest near the thighs",
@@ -24142,7 +24142,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Hinge forward, elbows high",
@@ -24221,7 +24221,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 45.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Sit tall",
@@ -24261,7 +24261,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 25.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Back tall, handles at the shoulders",
@@ -24299,7 +24299,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 20.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "Pad snug on the lower thighs",
@@ -24409,7 +24409,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Sit tall, palms facing in",
@@ -24446,7 +24446,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Sit tall, palms facing in",
@@ -24484,7 +24484,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Forearms on the thighs, palms down",
@@ -24521,7 +24521,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Forearms on the thighs, palms up",
@@ -24560,7 +24560,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 14.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Sit tall, ribs down",
@@ -24748,7 +24748,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 50.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the upper back, sit tall",
@@ -24892,7 +24892,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 20.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "Lap pad snug above the knees",
@@ -24969,7 +24969,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 25.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Sit tall, arm long",
@@ -25007,7 +25007,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Forearm on the thigh, palm down",
@@ -25044,7 +25044,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Forearm on the thigh, palm up",
@@ -25191,7 +25191,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Sit tall, slight elbow bend",
@@ -25228,7 +25228,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Weight overhead, elbows in",
@@ -25304,7 +25304,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Weights at the shoulders, palms in",
@@ -25346,7 +25346,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 25.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Wide split stance, arm long",
@@ -25654,7 +25654,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Slight bend in the elbows",
@@ -25693,7 +25693,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Raise in front to shoulder height",
@@ -26198,7 +26198,7 @@
       "force": null,
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Wide stance, grip the dumbbell head",
@@ -26439,7 +26439,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 20.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "One leg under the pad",
@@ -26984,7 +26984,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 20.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "Bar behind you, arms long",
@@ -27022,7 +27022,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Shoulder blades pinned",
@@ -27062,7 +27062,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Hinge, back flat",
@@ -27098,7 +27098,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 20.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "Balls of the feet on the block",
@@ -27135,7 +27135,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Hands shoulder width, elbows in",
@@ -27174,7 +27174,7 @@
       "force": null,
       "hold": false,
       "reps": 10,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Feet locked, blades pinned",
@@ -27216,7 +27216,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Hips back, arms long",
@@ -27256,7 +27256,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 20.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "Lie on the bench, feet on the bar",
@@ -27293,7 +27293,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Blades back on the incline",
@@ -27333,7 +27333,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 60.0,
+      "base_kg": 40.0,
       "assisted": false,
       "cues": [
         "Middle of the feet on the bar",
@@ -27373,7 +27373,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 20.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "Wide grip, free hand off the bar",
@@ -27409,7 +27409,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Sit tall under the bar",
@@ -27451,7 +27451,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 60.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the back, one foot forward",
@@ -27488,7 +27488,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 20.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "Heels on the platform, toes off",
@@ -27527,7 +27527,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 60.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar across the back of the shoulders",
@@ -27567,7 +27567,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Soft knees, bar at the thighs",
@@ -27608,7 +27608,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 20.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "Hands shoulder width",
@@ -27647,7 +27647,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on back, rear foot on the bench",
@@ -27691,7 +27691,7 @@
       "force": "pull",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Wide grip, chest up",
@@ -27737,7 +27737,7 @@
       "force": "push",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the back, snatch grip",
@@ -27784,7 +27784,7 @@
       "force": "pull",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Wide grip, back flat",
@@ -27833,7 +27833,7 @@
       "force": "pull",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the blocks, snatch grip",
@@ -27879,7 +27879,7 @@
       "force": "pull",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Wide grip, chest up",
@@ -27921,7 +27921,7 @@
       "force": "pull",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Snatch grip, bar at the thighs",
@@ -28003,7 +28003,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Sit back to the box",
@@ -28045,7 +28045,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Brace hard",
@@ -28085,7 +28085,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Wide stance, weights in hand",
@@ -28249,7 +28249,7 @@
       "force": "pull",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Pull from the floor",
@@ -28294,7 +28294,7 @@
       "force": "push",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the shoulders",
@@ -28387,7 +28387,7 @@
       "force": "pull",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Wide grip, chest up",
@@ -28430,7 +28430,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Rear foot up, dumbbells at sides",
@@ -28513,7 +28513,7 @@
       "force": "push",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the shoulders",
@@ -28559,7 +28559,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the upper back",
@@ -28602,7 +28602,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the upper back",
@@ -28645,7 +28645,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the upper back",
@@ -28765,7 +28765,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Weights at the shoulders",
@@ -28803,7 +28803,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the upper back",
@@ -28839,7 +28839,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar behind the head, below the neck",
@@ -28878,7 +28878,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Hinge, upper arm by your side",
@@ -28914,7 +28914,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Hinge, elbows high",
@@ -29022,7 +29022,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar at the front",
@@ -29062,7 +29062,7 @@
       "force": "push",
       "hold": false,
       "reps": 10,
-      "base_kg": 25.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Split stance, handles at chest",
@@ -29170,7 +29170,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 20.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "Pads on the shoulders",
@@ -29206,7 +29206,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Hinge forward, arm hanging",
@@ -29242,7 +29242,7 @@
       "force": "push",
       "hold": false,
       "reps": 15,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Dumbbells at your sides",
@@ -29279,7 +29279,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Weights at head height, elbows bent to 90",
@@ -29319,7 +29319,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Palms down, elbows pinned",
@@ -29355,7 +29355,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Arms straight in front",
@@ -29390,7 +29390,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Weight overhead, elbows in",
@@ -29429,7 +29429,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Overhand grip, hands close",
@@ -29671,7 +29671,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Start with palms facing inward",
@@ -29742,7 +29742,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 20.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "Pad just under the calf",
@@ -29895,7 +29895,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar at the collarbone, brace",
@@ -29935,7 +29935,7 @@
       "force": "static",
       "hold": true,
       "reps": 30,
-      "base_kg": 10.0,
+      "base_kg": 5.0,
       "assisted": false,
       "cues": [
         "Hold the plates by the ridge",
@@ -30005,7 +30005,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Arm over the bench",
@@ -30044,7 +30044,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Weight overhead, elbow up",
@@ -30120,7 +30120,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Palm in, weight at the shoulder",
@@ -30160,7 +30160,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Palms in, weights at shoulders",
@@ -30578,7 +30578,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 50.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the upper back",
@@ -30618,7 +30618,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 50.0,
+      "base_kg": 40.0,
       "assisted": false,
       "cues": [
         "Soft knees, bar at the thighs",
@@ -30658,7 +30658,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Soft knees, weights at the thighs",
@@ -30734,7 +30734,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Lie across the bench",
@@ -30772,7 +30772,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 25.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Arms long, slight hinge",
@@ -30810,7 +30810,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 30.0,
       "assisted": false,
       "cues": [
         "Stand on the bench, hinge",
@@ -30931,7 +30931,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 50.0,
+      "base_kg": 40.0,
       "assisted": false,
       "cues": [
         "Wide stance, grip inside knees",
@@ -30976,7 +30976,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 50.0,
+      "base_kg": 40.0,
       "assisted": false,
       "cues": [
         "Wide stance, grip inside knees",
@@ -31021,7 +31021,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 50.0,
+      "base_kg": 40.0,
       "assisted": false,
       "cues": [
         "Wide stance, grip inside knees",
@@ -31414,7 +31414,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 5.0,
       "assisted": false,
       "cues": [
         "Squeeze the plates together",
@@ -31453,7 +31453,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 30.0,
       "assisted": false,
       "cues": [
         "Hinge, back flat",
@@ -31492,7 +31492,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Weights over the chest",
@@ -31568,7 +31568,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 20.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "Sit tall, pads outside the knees",
@@ -31605,7 +31605,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 20.0,
+      "base_kg": 10.0,
       "assisted": false,
       "cues": [
         "Sit tall, pads inside the knees",
@@ -31649,7 +31649,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Grip under the tread, feet back",
@@ -31834,7 +31834,7 @@
       "force": "push",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Hinge, upper arm by your side",
@@ -32126,7 +32126,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Arms flat on the pad",
@@ -32169,7 +32169,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bells between the feet",
@@ -32212,7 +32212,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bells at the shoulders",
@@ -32253,7 +32253,7 @@
       "force": "push",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Bells at the shoulders",
@@ -32293,7 +32293,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 12.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Hinge, back flat",
@@ -32333,7 +32333,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 25.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Palms toward you",
@@ -32597,7 +32597,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 25.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Lean back slightly",
@@ -32675,7 +32675,7 @@
       "force": "pull",
       "hold": false,
       "reps": 8,
-      "base_kg": 10.0,
+      "base_kg": 8.0,
       "assisted": false,
       "cues": [
         "Weight between the legs",
@@ -32906,7 +32906,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar on the upper back",
@@ -32985,7 +32985,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Hold the rack, plate on your chest",
@@ -33101,7 +33101,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Wide grip, blades pinned",
@@ -33140,7 +33140,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Feet locked, wide grip",
@@ -33179,7 +33179,7 @@
       "force": "pull",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Lie on the decline",
@@ -33219,7 +33219,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 25.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Wide grip, chest up",
@@ -33258,7 +33258,7 @@
       "force": "pull",
       "hold": false,
       "reps": 10,
-      "base_kg": 25.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Wide grip",
@@ -33372,7 +33372,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Wide stance, toes out",
@@ -33413,7 +33413,7 @@
       "force": "pull",
       "hold": false,
       "reps": 3,
-      "base_kg": 30.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Wide stance, legs nearly straight",
@@ -33682,7 +33682,7 @@
       "force": null,
       "hold": true,
       "reps": 40,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Under the yoke, brace",
@@ -33722,7 +33722,7 @@
       "force": "push",
       "hold": false,
       "reps": 5,
-      "base_kg": 40.0,
+      "base_kg": 20.0,
       "assisted": false,
       "cues": [
         "Bar in the elbows",
@@ -33761,7 +33761,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Palms in, elbows pinned",
@@ -33801,7 +33801,7 @@
       "force": "pull",
       "hold": false,
       "reps": 12,
-      "base_kg": 6.0,
+      "base_kg": 4.0,
       "assisted": false,
       "cues": [
         "Arms on the pad, palms down",

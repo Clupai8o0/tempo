@@ -66,7 +66,9 @@ struct NewMoveSheet: View {
             return 10
         case "Kettlebell":
             return 8
-        case "Dumbbell", "Other":
+        case "Dumbbell":
+            return 4
+        case "Other":
             return 5
         default:
             return 0

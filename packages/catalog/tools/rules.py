@@ -228,7 +228,7 @@ STAPLES: frozenset[str] = frozenset(
 ANDROID_OVERRIDES: dict[str, dict[str, Any]] = {
     "barbell-full-squat": {
         "muscle": "Legs",
-        "base_kg": 60,
+        "base_kg": 20,
         "reps": 5,
         "hold": False,
         "cues": [
@@ -240,7 +240,7 @@ ANDROID_OVERRIDES: dict[str, dict[str, Any]] = {
     },
     "barbell-deadlift": {
         "muscle": "Back",
-        "base_kg": 100,
+        "base_kg": 40,
         "reps": 5,
         "hold": False,
         "cues": [
@@ -264,7 +264,7 @@ ANDROID_OVERRIDES: dict[str, dict[str, Any]] = {
     },
     "one-arm-kettlebell-swings": {
         "muscle": "Glutes",
-        "base_kg": 16,
+        "base_kg": 12,
         "reps": 15,
         "hold": False,
         "cues": [
@@ -276,7 +276,7 @@ ANDROID_OVERRIDES: dict[str, dict[str, Any]] = {
     },
     "seated-dumbbell-press": {
         "muscle": "Shoulders",
-        "base_kg": 14,
+        "base_kg": 8,
         "reps": 8,
         "hold": False,
         "cues": [
@@ -300,7 +300,7 @@ ANDROID_OVERRIDES: dict[str, dict[str, Any]] = {
     },
     "barbell-bench-press-medium-grip": {
         "muscle": "Chest",
-        "base_kg": 50,
+        "base_kg": 20,
         "reps": 5,
         "hold": False,
         "cues": [
@@ -312,7 +312,7 @@ ANDROID_OVERRIDES: dict[str, dict[str, Any]] = {
     },
     "romanian-deadlift": {
         "muscle": "Legs",
-        "base_kg": 60,
+        "base_kg": 30,
         "reps": 8,
         "hold": False,
         "cues": [
@@ -324,7 +324,7 @@ ANDROID_OVERRIDES: dict[str, dict[str, Any]] = {
     },
     "seated-cable-rows": {
         "muscle": "Back",
-        "base_kg": 45,
+        "base_kg": 20,
         "reps": 10,
         "hold": False,
         "cues": [
@@ -348,7 +348,7 @@ ANDROID_OVERRIDES: dict[str, dict[str, Any]] = {
     },
     "dumbbell-bicep-curl": {
         "muscle": "Arms",
-        "base_kg": 10,
+        "base_kg": 6,
         "reps": 12,
         "hold": False,
         "cues": [
@@ -360,7 +360,7 @@ ANDROID_OVERRIDES: dict[str, dict[str, Any]] = {
     },
     "barbell-hip-thrust": {
         "muscle": "Glutes",
-        "base_kg": 70,
+        "base_kg": 30,
         "reps": 10,
         "hold": False,
         "cues": [
@@ -582,19 +582,15 @@ def compute_hold(*, kind: str, pattern: str, force: str | None, name: str) -> bo
     return _has(n, hold_terms)
 
 
-def _barbell_base(pattern: str) -> float:
-    table = {
-        "squat": 40,
-        "hinge": 50,
-        "bridge": 50,
-        "push_h": 40,
-        "push_v": 30,
-        "pull_h": 40,
-        "lunge": 30,
-        "power": 30,
-        "calf": 40,
-    }
-    return float(table.get(pattern, 20))
+# First weights are for someone new to the move (D48): the empty bar unless the bar starts on the
+# floor or the hips do the work. Going up is one flick, a first set that is too heavy is not.
+def _barbell_base(name: str, pattern: str) -> float:
+    n = _name_lower(name)
+    if _has(n, ("deadlift",)) and pattern == "hinge" and not _has(n, ("one-arm",)):
+        return 40.0
+    if pattern in ("bridge", "pull_h"):
+        return 30.0
+    return 20.0
 
 
 def _barbell_reps(pattern: str) -> int:
@@ -609,8 +605,8 @@ def _barbell_reps(pattern: str) -> int:
 
 def _dumbbell_base(pattern: str) -> float:
     if pattern in COMPOUND_PATTERNS:
-        return 10.0
-    return 6.0
+        return 8.0
+    return 4.0
 
 
 def _dumbbell_reps(pattern: str) -> int:
@@ -624,7 +620,7 @@ def _dumbbell_reps(pattern: str) -> int:
 
 
 def _kettlebell_base(pattern: str) -> float:
-    return 16.0 if pattern == "hinge" else 12.0
+    return 12.0 if pattern == "hinge" else 8.0
 
 
 def _kettlebell_reps(pattern: str) -> int:
@@ -636,19 +632,19 @@ def _kettlebell_reps(pattern: str) -> int:
 
 
 def _cable_base(pattern: str) -> float:
-    return 25.0 if pattern in COMPOUND_PATTERNS else 10.0
+    return 20.0 if pattern in COMPOUND_PATTERNS else 10.0
 
 
 def _cable_reps(pattern: str) -> int:
     return 10 if pattern in COMPOUND_PATTERNS else 12
 
 
-def _machine_base(pattern: str) -> float:
-    if pattern == "squat":
-        return 60.0
-    if pattern in COMPOUND_PATTERNS:
+def _machine_base(name: str, pattern: str) -> float:
+    if pattern == "squat" and _has(_name_lower(name), ("leg press", "hack squat")):
         return 40.0
-    return 20.0
+    if pattern in COMPOUND_PATTERNS:
+        return 20.0
+    return 10.0
 
 
 def _machine_reps(pattern: str) -> int:
@@ -661,7 +657,9 @@ def _other_base(name: str, equipment: str | None) -> float:
     if _has(n, ("medicine ball",)) or eq == "medicine ball":
         return 4.0
     if _has(n, ("plate", "svend", "crucifix")):
-        return 10.0
+        return 5.0
+    if _has(n, ("deadlift",)):
+        return 40.0
     if _has(n, ("sled", "prowler", "sandbag", "circus bell", "drag", "chain")):
         return 20.0
     if _has(
@@ -674,11 +672,10 @@ def _other_base(name: str, equipment: str | None) -> float:
             "axle",
             "trap bar",
             "rickshaw",
-            "car deadlift",
             "power stairs",
         ),
     ):
-        return 40.0
+        return 20.0
     return 0.0
 
 
@@ -704,9 +701,9 @@ def compute_base_reps(
 
     if pattern == "carry":
         if equipment in ("Dumbbell", "Kettlebell"):
-            base = 16.0
+            base = 12.0
         elif equipment in ("Barbell", "Other"):
-            base = 40.0
+            base = 20.0
         else:
             base = 0.0
         return base, 40
@@ -724,7 +721,7 @@ def compute_base_reps(
         return 0.0, reps
 
     if equipment == "Barbell":
-        return _barbell_base(pattern), _barbell_reps(pattern)
+        return _barbell_base(name, pattern), _barbell_reps(pattern)
     if equipment == "Dumbbell":
         return _dumbbell_base(pattern), _dumbbell_reps(pattern)
     if equipment == "Kettlebell":
@@ -732,7 +729,7 @@ def compute_base_reps(
     if equipment == "Cable":
         return _cable_base(pattern), _cable_reps(pattern)
     if equipment == "Machine":
-        return _machine_base(pattern), _machine_reps(pattern)
+        return _machine_base(name, pattern), _machine_reps(pattern)
 
     base = _other_base(name, raw_equipment)
     reps = 10 if base == 0 else 8

@@ -135,12 +135,33 @@ def test_android_ids(moves: dict[str, dict]) -> None:
 
 def test_android_overrides(moves: dict[str, dict]) -> None:
     squat = moves["barbell-full-squat"]
-    assert squat["base_kg"] == 60
+    assert squat["base_kg"] == 20
     assert squat["reps"] == 5
     assert squat["muscle"] == "Legs"
     plank = moves["plank"]
     assert plank["hold"] is True
     assert plank["reps"] == 45
+
+
+def test_first_weights_suit_a_beginner(moves: dict[str, dict]) -> None:
+    """D48. The nine loaded moves Android has too must keep these numbers in both apps."""
+    shared = {
+        "squat": 20,
+        "deadlift": 40,
+        "swing": 12,
+        "press": 8,
+        "bench": 20,
+        "rdl": 30,
+        "row": 20,
+        "curl": 6,
+        "hipthrust": 30,
+    }
+    ids = _load_json("android_ids.json")["ids"]
+    for short, kg in shared.items():
+        assert moves[ids[short]]["base_kg"] == kg, short
+    most = {"Barbell": 40, "Dumbbell": 8, "Kettlebell": 12, "Cable": 20, "Machine": 40, "Other": 40}
+    for slug, move in moves.items():
+        assert move["base_kg"] <= most.get(move["equipment"], 0), slug
 
 
 def test_fixture_selection(moves: dict[str, dict]) -> None:
