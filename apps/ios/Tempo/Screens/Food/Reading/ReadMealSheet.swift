@@ -202,7 +202,7 @@ struct ReadMealSheet: View {
     private func read(_ request: Request) async {
         let next: Phase
         do {
-            let draft = try await MealReader.current.meal(jpeg: request.jpeg, note: request.note)
+            let draft = try await app.reader.meal(jpeg: request.jpeg, note: request.note)
             next = draft.isFood ? .draft(draft) : .notFood
         } catch let problem as ReadProblem {
             next = .failed(problem)

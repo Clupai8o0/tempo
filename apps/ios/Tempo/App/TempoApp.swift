@@ -4,7 +4,7 @@ import UIKit
 
 @main
 struct TempoApp: App {
-    @State private var app = AppModel()
+    @State private var profiles = Profiles()
     @State private var launch = LaunchState()
 
     init() {
@@ -27,7 +27,14 @@ struct TempoApp: App {
 
     private var root: some View {
         RootView()
-            .environment(app)
+            .environment(profiles.app)
+            // Someone else's app is a new one from the ground up, with their own switches under every `@AppStorage`.
+            .id(ObjectIdentifier(profiles.app))
+            .defaultAppStorage(profiles.app.settings)
+            .overlay {
+                PeopleLayer()
+            }
+            .environment(profiles)
             .environment(launch)
             .overlay(alignment: .bottom) {
                 // Launch with `-readout YES` to see and measure the launch time on a real phone.

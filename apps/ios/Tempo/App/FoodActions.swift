@@ -11,13 +11,16 @@ extension AppModel {
         let now = Date()
         let when = day.map { FoodDay.instant(on: $0, now: now, in: .current) } ?? now
         let name = Self.mealName(title)
+        #if FOOD_AI
+        let photos = mealPhotos
+        #endif
         change { [weak self] store in
             let meal = try await store.addMeal(
                 title: name, breakdown: breakdown, source: source, occurredAt: when, hasPhoto: photo != nil, now: now, zone: .current
             )
             #if FOOD_AI
             if let photo {
-                MealPhotos.keep(photo, for: meal.id)
+                photos.keep(photo, for: meal.id)
             }
             #endif
             await self?.logged(meal)

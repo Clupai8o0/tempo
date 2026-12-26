@@ -26,7 +26,7 @@ progress and food (D44, D45) for one person, all on the phone. `ARCHITECTURE.md`
 | Make the Xcode project | `scripts/gen.sh` |
 | CI check: TempoCore tests and benchmarks, simulator build | `scripts/test.sh` |
 | Every journey on a booted simulator with a Debug build | `scripts/journeys.sh <udid>` |
-| Release build has no network code, asks only for the camera, and cannot read the photo library | `scripts/check-release.sh` |
+| Release build knows only Tempo's server, asks only for the camera, and cannot read the photo library | `scripts/check-release.sh` |
 | Launch check, simulator (numbers not judged) | `scripts/perf.sh` |
 | Launch check, real iPhone (gates every TestFlight build) | `TEMPO_IOS_TEAM=… scripts/perf.sh <udid>` |
 | Upload to internal TestFlight (owner OKs each upload) | `TEMPO_IOS_TEAM=… scripts/testflight.sh --yes` |
@@ -34,10 +34,16 @@ progress and food (D44, D45) for one person, all on the phone. `ARCHITECTURE.md`
 `TEMPO_IOS_BUNDLE_ID` defaults to `com.clupai.tempo`; set it if Phase 0 reserved another id.
 
 ## Photo reads are off in builds people get (`FOOD_AI`)
-Reading a meal, a scale or a gym machine needs the server and an account, which come with sync (phase 11). Until then the
-code compiles only in Debug (`project.yml`), so a Release build has no network code and keeps the "Data not
-collected" label. To ship it: sign-in, migrations `0009_ai_calls` and `0010_ai_calls_machine`, and `ANTHROPIC_API_KEY` in production, new
+Reading a meal, a scale or a gym machine sends a photo to the server, which needs an account. The code compiles only in
+Debug (`project.yml`). To ship it: migrations `0009_ai_calls` and `0010_ai_calls_machine`, and `ANTHROPIC_API_KEY` in production, new
 camera text (today's says the picture stays on the phone), and a new privacy label.
+
+## Accounts, sync and several people (D50, `docs/24-account-sync.md`)
+- `Profiles` owns the list of people and the open one's `AppModel`. A switch makes a new `AppModel`; nothing is carried over.
+- `AccountSession` (TempoCore) holds one person's tokens; `Keychain` keeps them. Screens never see a token.
+- `SyncModel` runs `SyncEngine` when the app opens, a few seconds after a change, and by hand.
+- To try a server on this Mac: a Debug build with `-server http://localhost:8000`. iOS blocks plain http, so the test build
+  needs `NSAllowsLocalNetworking` in its Info.plist; `check-release.sh` fails if that ever reaches a Release build.
 
 ## Progress pictures
 The camera and Apple's photo picker are in every build, for progress pictures only. The picker hands over the one
@@ -45,8 +51,8 @@ picture chosen, so the app never asks for the photo library. Pictures are shrunk
 details, and kept as locked files in the app's folder. They are in the phone's own backup, not in Tempo's export.
 
 ## Demo data (Debug only)
-Launch with `-demo new|fresh|maya|big`, plus any of `-demo-theme <id>`, `-demo-unit kg|lb`,
-`-tab home|library|progress|you`, `-route week|settings|medals|pictures|foodDay|...`, `-sheet logMeal|weighIn|...`,
+Launch with `-demo new|fresh|maya|big`, plus any of `-people 3`, `-account YES`, `-demo-server offline`, `-demo-theme <id>`, `-demo-unit kg|lb`,
+`-tab home|library|progress|you`, `-route week|settings|account|medals|pictures|foodDay|...`, `-sheet logMeal|weighIn|...`,
 `-train preview|workout`. `Demo.swift` has the full lists. The demo lives in memory and never touches the real database.
 
 ## Launch time

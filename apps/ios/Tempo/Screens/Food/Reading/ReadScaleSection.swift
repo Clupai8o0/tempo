@@ -5,6 +5,7 @@ import TempoCore
 /// A photo of the scale, for the weigh-in sheet. Only suggests a number; saving stays the person's tap.
 struct ReadScaleSection: View {
     let onRead: (Double, String?) -> Void
+    @Environment(AppModel.self) private var app
     @Environment(\.palette) private var palette
     @AppStorage(ReadConsent.key) private var allowed = false
     @State private var open = false
@@ -50,7 +51,7 @@ struct ReadScaleSection: View {
 
     private func read(_ jpeg: Data) async {
         do {
-            let reading = try await MealReader.current.weight(jpeg: jpeg)
+            let reading = try await app.reader.weight(jpeg: jpeg)
             guard !Task.isCancelled else {
                 return
             }

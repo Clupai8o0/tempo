@@ -178,6 +178,8 @@ private struct RouteView: View {
             ProfileScreen()
         case .data:
             DataScreen()
+        case .account:
+            AccountScreen()
         case .foodDay:
             FoodDayScreen()
         case .foodTarget:

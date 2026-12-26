@@ -206,7 +206,7 @@ private struct MachinePhotoSection: View {
 
 /// Says who reads the photo and waits for a clear yes. A yes for food photos does not count for these.
 struct MachineConsent: View {
-    static let key = "machine-reads-allowed"
+    nonisolated static let key = "machine-reads-allowed"
     let answer: (Bool) -> Void
 
     var body: some View {

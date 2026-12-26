@@ -4,6 +4,7 @@ import TempoCore
 /// Everything about the person rather than today's session.
 struct YouScreen: View {
     @Environment(AppModel.self) private var app
+    @Environment(Profiles.self) private var profiles
     @Environment(\.palette) private var palette
 
     var body: some View {
@@ -50,6 +51,9 @@ struct YouScreen: View {
             VStack(alignment: .leading, spacing: 10) {
                 row("user", "Profile", "Name, goal and equipment") {
                     app.open(.profile)
+                }
+                row("cloud", "Account", SyncWords.row(profiles.current, app.sync)) {
+                    app.open(.account)
                 }
                 row("gear", "Settings", "Units, text size, motion, theme") {
                     app.open(.settings)

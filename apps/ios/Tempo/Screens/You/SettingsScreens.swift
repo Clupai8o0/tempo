@@ -154,6 +154,7 @@ struct ProfileScreen: View {
 
 struct DataScreen: View {
     @Environment(AppModel.self) private var app
+    @Environment(Profiles.self) private var profiles
     @Environment(\.palette) private var palette
     @State private var asksDelete = false
     @State private var picksFile = false
@@ -163,7 +164,8 @@ struct DataScreen: View {
             BackBar {
                 app.back()
             }
-            ScreenTitle("Your data", note: "It lives on this phone, not on our servers.")
+            ScreenTitle("Your data", note: hasAccount
+                ? "It lives on this phone. Your sessions and own moves are in your account too." : "It lives on this phone, not on our servers.")
             VStack(alignment: .leading, spacing: 14) {
                 if let store = app.store {
                     ShareLink(item: ExportFile(store: store), preview: SharePreview("Tempo export")) {
@@ -211,13 +213,22 @@ struct DataScreen: View {
                 }
             }
         } message: {
-            Text("This removes it all from this phone and can't be undone. Export first if you want a copy.\(app.pictures.all.isEmpty ? "" : " An export does not include your pictures.")")
+            Text(deleteNote)
         }
         .fileImporter(isPresented: $picksFile, allowedContentTypes: [.json, .plainText, .data]) { result in
             if case .success(let url) = result {
                 bringIn(url)
             }
         }
+    }
+
+    private var hasAccount: Bool { profiles.current.account != nil }
+
+    private var deleteNote: String {
+        let export = "This removes it all from this phone and can't be undone. Export first if you want a copy."
+        let pictures = app.pictures.all.isEmpty ? "" : " An export does not include your pictures."
+        let account = hasAccount ? " It also signs you out. The workouts in your account stay there: delete the account to remove those too." : ""
+        return export + pictures + account
     }
 
     private var exportNote: String {

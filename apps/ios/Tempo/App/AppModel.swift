@@ -4,7 +4,7 @@ import SwiftUI
 import TempoCore
 import UIKit
 
-/// The whole app's state: one snapshot of the database, what is worked out from it, and where the person is.
+/// One person's whole app: a snapshot of their database, what is worked out from it, and where they are.
 /// Screens read this and call `change` to write; every write is followed by a fresh snapshot.
 @MainActor
 @Observable
@@ -13,7 +13,13 @@ final class AppModel {
         case loading, firstRun, ready, broken
     }
 
-    private(set) var phase = Phase.loading
+    private(set) var phase = Phase.loading {
+        didSet {
+            if phase == .ready {
+                startSync()
+            }
+        }
+    }
     private(set) var app = Snapshot(food: FoodSnapshot(day: LocalDay(number: 0)))
     private(set) var catalogue = Catalogue(moves: [])
     private(set) var day = DayModel.empty
@@ -41,14 +47,33 @@ final class AppModel {
     /// Shown by the launch read-out: proof that the database really opened.
     private(set) var databaseStatus = "not opened"
     private(set) var toast: Toast?
-    var comfort = Comfort.load() {
-        didSet { comfort.save() }
+    var comfort: Comfort {
+        didSet { comfort.save(in: settings) }
     }
 
-    let pictures = PictureBook()
+    let pictures: PictureBook
+    let sync = SyncModel()
     #if FOOD_AI
     let machines = MachineDesk()
+    let mealPhotos: MealPhotos
     #endif
+    /// This person's own switches, next to their database.
+    @ObservationIgnored let settings: UserDefaults
+    @ObservationIgnored let session: AccountSession
+
+    /// Called when the name, picture or theme may have changed, for the list of people.
+    @ObservationIgnored var personChanged: ((Person) -> Void)?
+    /// The server no longer accepts this person's sign-in.
+    @ObservationIgnored var signedOut: (() -> Void)?
+    /// Called when everything here was deleted.
+    @ObservationIgnored var emptied: (() async -> Void)?
+
+    @ObservationIgnored private let profile: DeviceProfile
+    @ObservationIgnored private let place: ProfilePlace
+    /// Whose account the workouts go to; nil when there is no sign-in.
+    @ObservationIgnored private var account: Account?
+    /// Someone else has the phone now. Nothing here may write any more.
+    @ObservationIgnored private var closed = false
 
     @ObservationIgnored private(set) var store: Store?
     @ObservationIgnored private var bundled = Catalogue(moves: [])
@@ -60,30 +85,54 @@ final class AppModel {
     @ObservationIgnored private var toastAction: (() -> Void)?
     @ObservationIgnored private var toastTimer: Task<Void, Never>?
 
-    /// The palette of the last run, so the first frame already has the right colours.
-    private(set) var palette = Palette.named(UserDefaults.standard.string(forKey: "theme"))
+    private(set) var palette: Palette
 
     var person: Person? { app.person }
     var unit: WeightUnit { app.person?.unit ?? .kg }
     var firstName: String { app.person?.displayName.split(separator: " ").first.map(String.init) ?? "" }
 
+    init(_ profile: DeviceProfile, support: URL, session: AccountSession) {
+        let place = ProfilePlace(id: profile.id, in: support)
+        let settings = ProfileSettings.of(profile.id)
+        self.profile = profile
+        self.place = place
+        self.settings = settings
+        self.session = session
+        account = profile.needsSignIn ? nil : profile.account
+        comfort = Comfort.load(from: settings)
+        // From the list, so the first frame already has the right colours.
+        palette = Palette.named(profile.theme)
+        pictures = PictureBook(place.pictures)
+        #if FOOD_AI
+        mealPhotos = MealPhotos(folder: place.mealPhotos)
+        #endif
+        sync.signedOut = { [weak self] in
+            self?.account = nil
+            self?.signedOut?()
+        }
+        sync.arrived = { [weak self] report in
+            await self?.synced(report)
+        }
+    }
+
     // MARK: Start and refresh
 
     /// Opens the database and the catalogue off the main thread, then shows the app.
     func start() async {
-        guard store == nil else {
+        guard store == nil, !closed else {
             return
         }
         phase = .loading
+        let (place, profile) = (place, profile)
         do {
             let opened = try await Task.detached(priority: .userInitiated) {
                 async let catalogue = Catalogue.bundled()
                 #if DEBUG
                 if let demo = Demo.name {
-                    return try await Demo.open(demo, catalogue: try await catalogue)
+                    return try await Demo.open(demo, for: profile, catalogue: try await catalogue)
                 }
                 #endif
-                let database = try AppDatabase.openOnDisk()
+                let database = try AppDatabase.openOnDisk(in: place.database)
                 return Store(database: database, catalogue: try await catalogue)
             }.value
             store = opened
@@ -105,10 +154,13 @@ final class AppModel {
             Task {
                 await pictures.load()
             }
+            #if FOOD_AI
+            let mealPhotos = mealPhotos
+            #endif
             Task.detached(priority: .background) {
                 ExportFile.clean()
                 #if FOOD_AI
-                await MealPhotos.tidy(opened)
+                await mealPhotos.tidy(opened)
                 #endif
             }
         } catch {
@@ -157,6 +209,9 @@ final class AppModel {
         self.day = day
         version += 1
         apply(theme: fresh.person?.theme)
+        if let person = fresh.person {
+            personChanged?(person)
+        }
     }
 
     /// The day may have changed while the app was away, and a rest that is still running needs a notice.
@@ -167,6 +222,7 @@ final class AppModel {
             sendMachinePhotos()
         }
         #endif
+        sync.sceneChanged(active: active)
         guard active, phase == .ready else {
             return
         }
@@ -198,7 +254,6 @@ final class AppModel {
             return
         }
         palette = Palette.named(theme)
-        UserDefaults.standard.set(theme, forKey: "theme")
     }
 
     // MARK: Writes
@@ -210,11 +265,12 @@ final class AppModel {
         let before = writes
         let task = Task { [weak self] in
             _ = await before?.value
-            guard let self, let store = self.store else {
+            guard let self, let store = self.store, !self.closed else {
                 return false
             }
             do {
                 try await work(store)
+                self.sync.soon()
                 // Whatever is still being read may be from before this write, so it is not shown.
                 self.reloads.applied = self.reloads.started
                 try await self.reload()
@@ -240,6 +296,7 @@ final class AppModel {
         // Shown at once; the write follows.
         app.person = saved
         apply(theme: saved.theme)
+        personChanged?(saved)
         personEdits += 1
         change { [weak self] store in
             do {
@@ -276,16 +333,24 @@ final class AppModel {
         }
     }
 
-    /// Back to a phone that has never seen Tempo.
+    /// The welcome is over.
+    func firstRunDone() {
+        phase = .ready
+    }
+
+    /// Back to a phone that has never seen this person. Their account, if they have one, keeps its workouts.
     func deleteEverything() async {
         // An Undo still on screen would bring back something that was just asked to be gone.
         hideToast()
+        // First, so nothing that is deleted here is on its way back at the same time.
+        await sync.end()
         // Pictures first: once the profile is gone, nothing would lead back to a picture left behind.
         do {
             try await pictures.deleteAll()
         } catch {
             LaunchClock.log.error("pictures not deleted: \(PictureWords.fault(error), privacy: .public)")
             show(Toast(icon: "x", title: "Some pictures are still here", note: "Nothing else was deleted. Try again."))
+            startSync()
             return
         }
         await workout?.standDown()
@@ -298,18 +363,130 @@ final class AppModel {
             workout?.silence()
             ExportFile.clean()
             #if FOOD_AI
-            MealPhotos.deleteAll()
-            UserDefaults.standard.removeObject(forKey: ReadConsent.key)
+            mealPhotos.deleteAll()
+            settings.removeObject(forKey: ReadConsent.key)
             machines.putAllAway()
-            UserDefaults.standard.removeObject(forKey: MachineConsent.key)
+            settings.removeObject(forKey: MachineConsent.key)
             #endif
+            account = nil
             workout = nil
             train = nil
             paths = [:]
             tab = .home
-            phase = .firstRun
+            // With others on this phone, one of them comes next instead of the welcome.
+            await emptied?()
+            if !closed {
+                phase = .firstRun
+            }
         } else {
             workout?.carryOn()
+            startSync()
+        }
+    }
+
+    /// Puts everything away for the next person. False when a set could not be saved: then nothing changed.
+    /// `forGood` is for someone who is about to be deleted, so nothing is worth waiting for.
+    func close(forGood: Bool = false) async -> Bool {
+        while phase == .loading {
+            try? await Task.sleep(for: .milliseconds(20))
+        }
+        if let workout {
+            if forGood {
+                await workout.standDown()
+                workout.silence()
+            } else if !(await workout.park()) {
+                return false
+            }
+        }
+        await sync.end()
+        while let last = writes {
+            _ = await last.value
+            if writes == last {
+                break
+            }
+        }
+        closed = true
+        sheet = nil
+        hideToast()
+        RestNotice.cancel()
+        #if FOOD_AI
+        machines.putAllAway()
+        #endif
+        try? store?.close()
+        return true
+    }
+
+    // MARK: The account
+
+    /// From here on what is logged belongs to this account. Throws when it already belongs to another one.
+    func bind(_ account: Account, replacing old: Account?) async throws {
+        guard let store else {
+            throw AccountProblem.unavailable
+        }
+        do {
+            if let old, old.id != account.id {
+                try await store.unbindAccount()
+            }
+            try await store.bindAccount(id: account.id)
+        } catch StoreError.otherAccount {
+            throw AccountProblem.otherAccount("")
+        } catch {
+            LaunchClock.log.error("account not bound: \(error.localizedDescription, privacy: .public)")
+            throw AccountProblem.unavailable
+        }
+    }
+
+    /// The account is gone, so what is here belongs to nobody but this phone.
+    func unbind() async {
+        do {
+            try await store?.unbindAccount()
+        } catch {
+            LaunchClock.log.error("account not unbound: \(error.localizedDescription, privacy: .public)")
+        }
+    }
+
+    func beginSync(as account: Account) {
+        self.account = account
+        startSync()
+    }
+
+    func endSync() async {
+        account = nil
+        await sync.end()
+    }
+
+    /// Runs once the app is up and there is a sign-in; the first pull waits for nothing on screen, and nothing waits for it.
+    private func startSync() {
+        guard phase == .ready, !closed, !sync.isOn, let store, let account else {
+            return
+        }
+        Task {
+            do {
+                try await store.bindAccount(id: account.id)
+            } catch {
+                LaunchClock.log.error("sync not started: \(error.localizedDescription, privacy: .public)")
+                return
+            }
+            // Signed out or closed in the meantime.
+            guard self.account == account, !closed, !sync.isOn else {
+                return
+            }
+            sync.begin(store: store, transport: ServerSync(account: session))
+            sync.now()
+        }
+    }
+
+    private func synced(_ report: SyncReport?) async {
+        guard !closed else {
+            return
+        }
+        if report?.changed != false {
+            // Whatever is still being read may be from before this.
+            reloads.applied = reloads.started
+            try? await reload()
+        }
+        if let report, report.replaced > 0 {
+            show(Toast(icon: "cloud", title: "Updated from your account", note: "A newer change replaced one made on this phone."))
         }
     }
 
@@ -420,6 +597,7 @@ final class AppModel {
     /// The live session is over: `summary` when it was finished, nil when it was left.
     func endWorkout(_ summary: SummaryModel?) {
         workout = nil
+        sync.soon()
         if let summary {
             train = .summary(summary)
         } else {
@@ -457,27 +635,53 @@ enum Route: Hashable {
     case settings
     case profile
     case data
+    case account
     case foodDay
     case foodTarget
     case weights
     case pictures
 }
 
-/// Settings that belong to this phone, not to the training log.
+/// Settings that belong to a person on this phone, not to the training log.
 struct Comfort: Codable, Equatable {
     var calm = false
     var largeText = false
     var restSound = true
     var restNotice = true
 
-    static func load() -> Comfort {
-        guard let data = UserDefaults.standard.data(forKey: "comfort"), let saved = try? JSONDecoder().decode(Comfort.self, from: data) else {
+    static func load(from settings: UserDefaults) -> Comfort {
+        guard let data = settings.data(forKey: "comfort"), let saved = try? JSONDecoder().decode(Comfort.self, from: data) else {
             return Comfort()
         }
         return saved
     }
 
-    func save() {
-        UserDefaults.standard.set(try? JSONEncoder().encode(self), forKey: "comfort")
+    func save(in settings: UserDefaults) {
+        settings.set(try? JSONEncoder().encode(self), forKey: "comfort")
+    }
+}
+
+/// Where each person's switches are kept. The first one's stay where they were before there were several.
+enum ProfileSettings {
+    static func of(_ id: DeviceProfile.ID) -> UserDefaults {
+        id == ProfileList.firstId ? .standard : UserDefaults(suiteName: suite(id)) ?? .standard
+    }
+
+    static func forget(_ id: DeviceProfile.ID) {
+        guard id == ProfileList.firstId else {
+            UserDefaults.standard.removePersistentDomain(forName: suite(id))
+            return
+        }
+        var keys = ["comfort", "theme"]
+        #if FOOD_AI
+        keys += [ReadConsent.key, MachineConsent.key]
+        #endif
+        for key in keys {
+            UserDefaults.standard.removeObject(forKey: key)
+        }
+    }
+
+    private static func suite(_ id: DeviceProfile.ID) -> String {
+        "profile.\(id)"
     }
 }

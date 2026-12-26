@@ -7,6 +7,7 @@ struct MealPhoto: View {
     /// The longer side it is decoded at, in pixels.
     let longest: Double
     @State private var image: UIImage?
+    @Environment(AppModel.self) private var app
     @Environment(\.palette) private var palette
 
     var body: some View {
@@ -24,7 +25,7 @@ struct MealPhoto: View {
             .clipShape(.rect(cornerRadius: 14))
             .accessibilityHidden(true)
             .task(id: id) {
-                image = await MealPhotos.image(id, longest: longest)
+                image = await app.mealPhotos.image(id, longest: longest)
             }
     }
 }

@@ -5,24 +5,50 @@ import UIKit
 
 /// Made-up people for screenshots and tests, kept in memory only.
 /// `-demo fresh|maya|big`, then optionally `-tab progress`, `-route week`, `-sheet logMeal`.
+/// `-people 3` puts more people on the phone, and `-account YES` signs Maya in.
 enum Demo {
     static var name: String? {
         UserDefaults.standard.string(forKey: "demo")
     }
 
-    static func open(_ name: String, catalogue: Catalogue) async throws -> Store {
+    private static let others = [("Sam", "avatar_man", "grove"), ("Priya", "avatar_woman", "aurora"), ("Alex", "avatar_nb", "dawn"), ("Joan", "avatar_older", "chalk")]
+
+    /// Maya, and as many others as `-people` asks for.
+    static func people() -> ProfileList {
+        let settings = UserDefaults.standard
+        let now = Date()
+        var list = ProfileList(first: DeviceProfile(
+            id: ProfileList.firstId, name: name == "new" ? "" : "Maya", avatar: "avatar_woman", theme: Palette.named(settings.string(forKey: "demo-theme")).id,
+            lastUsed: now, account: isSignedIn(ProfileList.firstId) ? DemoServer.account : nil
+        ))
+        for (index, other) in others.prefix(max(0, settings.integer(forKey: "people") - 1)).enumerated() {
+            list.add(DeviceProfile(
+                id: "demo-\(index)", name: other.0, avatar: other.1, theme: Palette.named(other.2).id, lastUsed: now.addingTimeInterval(Double(index + 1) * -86_400),
+                account: index == 0 ? Account(id: "sam", email: "sam@example.com", name: "Sam") : nil, needsSignIn: index == 0
+            ))
+        }
+        return list
+    }
+
+    static func isSignedIn(_ id: DeviceProfile.ID) -> Bool {
+        id == ProfileList.firstId && UserDefaults.standard.bool(forKey: "account")
+    }
+
+    static func open(_ demo: String, for profile: DeviceProfile, catalogue: Catalogue) async throws -> Store {
         let store = Store(database: try AppDatabase.inMemory(), catalogue: catalogue)
+        // Someone who was only just added has the welcome before them.
+        let isMaya = profile.id == ProfileList.firstId
+        let name = isMaya ? demo : profile.id.hasPrefix("demo-") ? "maya" : "new"
         let now = Date()
         let zone = TimeZone.current
         let today = LocalDay(now, in: zone)
         guard name != "new" else {
             return store
         }
-        let theme = UserDefaults.standard.string(forKey: "demo-theme") ?? "ember"
         try await store.createPerson(
             Person(
-                id: store.newId(now: now), displayName: "Maya", pronouns: "She/her", avatar: "avatar_woman", trainGoal: "stronger",
-                kit: ["Full gym"], unit: WeightUnit(rawValue: UserDefaults.standard.string(forKey: "demo-unit") ?? "kg") ?? .kg, theme: theme
+                id: store.newId(now: now), displayName: profile.name, pronouns: isMaya ? "She/her" : nil, avatar: profile.avatar ?? "initials", trainGoal: "stronger",
+                kit: ["Full gym"], unit: WeightUnit(rawValue: UserDefaults.standard.string(forKey: "demo-unit") ?? "kg") ?? .kg, theme: profile.theme
             ),
             now: now
         )
@@ -147,6 +173,59 @@ enum Demo {
     }
 }
 
+/// Tokens for a made-up person, gone when the app is.
+final class DemoVault: TokenVault, @unchecked Sendable {
+    private let lock = NSLock()
+    private var tokens: AccountTokens?
+
+    init(isSignedIn: Bool) {
+        tokens = isSignedIn ? AccountTokens(access: "demo", refresh: "demo", expiresAt: .distantFuture) : nil
+    }
+
+    func load() -> AccountTokens? {
+        lock.withLock { tokens }
+    }
+
+    func save(_ tokens: AccountTokens) {
+        lock.withLock { self.tokens = tokens }
+    }
+
+    func clear() {
+        lock.withLock { tokens = nil }
+    }
+}
+
+/// Tempo's server as far as a demo needs it: everyone who signs in is Maya, and everything sent is taken.
+/// `-demo-server offline` never answers.
+struct DemoServer: ServerCalling {
+    static let account = Account(id: "maya", email: "maya@example.com", name: "Maya")
+
+    func send(_ request: URLRequest) async throws -> (status: Int, data: Data) {
+        try await Task.sleep(for: .milliseconds(400))
+        if UserDefaults.standard.string(forKey: "demo-server") == "offline" {
+            throw AccountProblem.offline
+        }
+        switch request.url?.lastPathComponent {
+        case "token":
+            return (200, Data(#"{"access_token":"demo","refresh_token":"demo","expires_in":3600}"#.utf8))
+        case "me" where request.httpMethod != "DELETE":
+            return (200, try JSONEncoder().encode(Self.account))
+        case "sync" where request.httpMethod == "POST":
+            let sent = try JSONDecoder().decode(SyncPush.self, from: request.httpBody ?? Data())
+            var results = sent.moves.map { SyncResult(kind: .move, id: $0.values.id, status: .ok, rev: 1) }
+            for workout in sent.workouts {
+                results += workout.session.map { [SyncResult(kind: .session, id: $0.values.id, status: .ok, rev: 1)] } ?? []
+                results += workout.sets.map { SyncResult(kind: .set, id: $0.values.id, status: .ok, rev: 1) }
+            }
+            return (200, try JSONEncoder().encode(SyncPushResult(results: results)))
+        case "sync":
+            return (200, try JSONEncoder().encode(SyncPage(next: 0)))
+        default:
+            return (204, Data())
+        }
+    }
+}
+
 extension AppModel {
     /// Goes straight to the screen named in the launch arguments.
     func openDemoPlace() {
@@ -156,7 +235,7 @@ extension AppModel {
         }
         let routes: [String: Route] = [
             "week": .week, "newPlan": .newPlan(weekday: 2), "receipts": .receipts, "medals": .medals, "pictures": .pictures, "settings": .settings,
-            "profile": .profile, "data": .data, "foodDay": .foodDay, "foodTarget": .foodTarget, "weights": .weights,
+            "profile": .profile, "data": .data, "account": .account, "foodDay": .foodDay, "foodTarget": .foodTarget, "weights": .weights,
             "lift": .lift("barbell-bench-press-medium-grip"), "plan": .plan(app.plans.first?.id ?? ""),
         ]
         if let route = settings.string(forKey: "route").flatMap({ routes[$0] }) {

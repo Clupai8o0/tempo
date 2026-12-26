@@ -6,7 +6,7 @@ Tempo is a workout log. This page says what we collect, why, and how to delete i
 
 ## If you only use the app on your phone
 - Your profiles, workouts, plans and settings stay on your phone. We don't receive them.
-- Android may include them in your phone's own backup to your Google account. You control that in Android settings.
+- Your phone's own backup (iCloud or Google) may include them. You control that in your phone's settings.
 - "Export my data" makes a file on your phone. Where it goes next is up to you.
 
 ## If you join the AI waitlist
@@ -14,7 +14,9 @@ Tempo is a workout log. This page says what we collect, why, and how to delete i
 - We use it to email you once when a feature you picked opens. We don't sell it or use it for ads.
 - We store a one-way scrambled form of your IP address for up to a day to stop spam. We never store the address itself.
 
-## If you sign in (web, chat apps, and later sync on the phone)
+## If you sign in (the phone app, the web, and chat apps)
+On the iPhone, only finished workouts and exercises you made up are sent. Food, weight, pictures, plans and settings stay on the phone.
+
 | What | Why |
 |---|---|
 | Your Google (or Apple) account ID, email, name and profile picture | To know it's you |
@@ -41,7 +43,7 @@ Chat apps you connect (Claude, ChatGPT) get the training data you allow, under t
 
 ## Deleting your data
 - On the phone: You, then "Delete my profile" or "Erase everything on this phone".
-- Your account: sign in at tempo.clupai.com/account/delete and confirm. This deletes your account, workouts, connections and waitlist entries at once. We keep a record of past payments, without your workouts, because tax law requires it. If you pay for Tempo Pro, cancel it in Google Play or the App Store as well: deleting your account does not stop the store billing you.
+- Your account: in the iPhone app, You, Account, "Delete account", or sign in at tempo.clupai.com/account/delete and confirm. This deletes your account, workouts, connections and waitlist entries at once. We keep a record of past payments, without your workouts, because tax law requires it. If you pay for Tempo Pro, cancel it in Google Play or the App Store as well: deleting your account does not stop the store billing you.
 - Waitlist only: email [contact email] and we remove you within 30 days.
 
 ## Children

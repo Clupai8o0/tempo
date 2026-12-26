@@ -590,6 +590,23 @@ final class WorkoutModel {
         await saving?.value
     }
 
+    /// Steps aside for someone else on this phone. The session stays open in the log, to go on with later,
+    /// but nothing here runs or writes any more. False when a set could not be saved.
+    func park() async -> Bool {
+        guard !locked else {
+            return false
+        }
+        finishing = true
+        defer { finishing = false }
+        await flush()
+        guard !dirty else {
+            return false
+        }
+        ended = true
+        silence()
+        return true
+    }
+
     /// The delete did not go through, so the session goes on.
     func carryOn() {
         ended = false

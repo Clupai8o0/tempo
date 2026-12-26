@@ -110,6 +110,11 @@ public struct ProfileList: Codable, Hashable, Sendable {
         support.appending(path: "profiles.json")
     }
 
+    /// False on a phone that never had a list: a fresh install, or one from before there were several people.
+    public static func isSaved(in support: URL, files: FileManager = .default) -> Bool {
+        files.fileExists(atPath: file(in: support).path)
+    }
+
     /// The saved list. When it is missing or damaged, everyone whose folder is here is put back on it,
     /// so a broken file never hides someone's training.
     public static func load(from support: URL, theme: String, now: Date, files: FileManager = .default) -> ProfileList {

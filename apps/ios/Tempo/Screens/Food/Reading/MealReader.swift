@@ -11,26 +11,25 @@ protocol MealReading: Sendable {
     func machine(jpeg: Data, unit: WeightUnit) async throws -> MachineReading
 }
 
-enum MealReader {
-    static var current: any MealReading {
+extension AppModel {
+    var reader: any MealReading {
         #if DEBUG
         if Demo.name != nil {
             return DemoReader()
         }
         #endif
-        return ServerReader(token: nil)
+        return ServerReader(account: session)
     }
 }
 
 /// The yes to sending photos and descriptions, kept on this phone. Nothing is sent without it.
 enum ReadConsent {
-    static let key = "food-reads-allowed"
+    nonisolated static let key = "food-reads-allowed"
 }
 
-/// The API's three reads. `token` stays nil until people can sign in, and then nothing is sent at all.
+/// The API's three reads. Without a sign-in nothing is sent at all.
 struct ServerReader: MealReading {
-    var base = URL(string: "https://api.tempo.clupai.com/api/")!
-    let token: String?
+    let account: AccountSession
 
     func meal(jpeg: Data?, note: String?) async throws -> MealDraft {
         let (status, data) = try await post("food/read-meal", FoodReads.body(jpeg: jpeg, note: note))
@@ -48,21 +47,18 @@ struct ServerReader: MealReading {
     }
 
     private func post(_ path: String, _ body: Data) async throws -> (Int, Data) {
-        guard let token else {
-            throw ReadProblem.signedOut
-        }
-        var request = URLRequest(url: base.appending(path: path))
-        request.httpMethod = "POST"
-        // The server gives up on the model after 55 seconds.
-        request.timeoutInterval = 65
-        request.httpBody = body
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         do {
-            let (data, response) = try await URLSession.shared.data(for: request)
-            return ((response as? HTTPURLResponse)?.statusCode ?? 0, data)
-        } catch let error as URLError where error.code != .cancelled {
-            throw error.code == .timedOut ? ReadProblem.unavailable : ReadProblem.offline
+            // The server gives up on the model after 55 seconds.
+            return try await account.send("POST", "api/\(path)", json: body, timeout: 65)
+        } catch let problem as AccountProblem {
+            switch problem {
+            case .offline:
+                throw ReadProblem.offline
+            case .unavailable:
+                throw ReadProblem.unavailable
+            case .signedOut, .denied, .otherAccount, .keychain:
+                throw ReadProblem.signedOut
+            }
         }
     }
 }
@@ -71,7 +67,7 @@ extension ReadProblem {
     var words: String {
         switch self {
         case .signedOut:
-            return "Reading photos needs an account, and signing in is not here yet. Type it in for now."
+            return "Reading photos needs an account. Sign in under You, or type it in for now."
         case .limit:
             return "That is all the reads for today. Typing still works."
         case .offline:

@@ -1,0 +1,46 @@
+# The optional account: signing in, the first sync, signing out and back in, deleting the account, and no signal.
+appId: com.clupai.tempo
+---
+- launchApp:
+    clearState: true
+    arguments: { demo: "maya", tab: "you" }
+- scrollUntilVisible:
+    element: "Account"
+- assertVisible: "Optional. Lets Claude see your workouts"
+- tapOn: "Account"
+- assertVisible: "Claude can see your workouts"
+- takeScreenshot: 90-account-out
+- tapOn: { id: "sign-in" }
+- extendedWaitUntil:
+    visible: ".*Up to date.*"
+    timeout: 20000
+- assertVisible: "maya@example.com"
+- takeScreenshot: 91-account-in
+- tapOn: { id: "copy-address" }
+- assertVisible: "Address copied"
+- scrollUntilVisible:
+    element: { id: "sign-out" }
+- tapOn: { id: "sign-out" }
+- assertVisible: "Sign in again"
+- takeScreenshot: 92-account-signed-out
+- tapOn: { id: "sign-in" }
+- extendedWaitUntil:
+    visible: ".*Up to date.*"
+    timeout: 20000
+- scrollUntilVisible:
+    element: { id: "delete-account" }
+- tapOn: { id: "delete-account" }
+- takeScreenshot: 93-account-delete
+- tapOn: "Delete account"
+- extendedWaitUntil:
+    visible: "Continue with Google"
+    timeout: 10000
+- tapOn: "Back"
+- tapOn: "Home"
+- launchApp:
+    arguments: { demo: "maya", route: "account", account: "YES", demo-server: "offline" }
+- extendedWaitUntil:
+    visible: ".*Not synced yet.*"
+    timeout: 10000
+- assertVisible: ".*You look offline.*"
+- takeScreenshot: 94-account-offline

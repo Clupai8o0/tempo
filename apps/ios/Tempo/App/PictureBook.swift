@@ -2,7 +2,7 @@ import Foundation
 import Observation
 import TempoCore
 
-/// The progress pictures on this phone. They are files and nothing else: no row in the database points at them,
+/// One person's progress pictures on this phone. They are files and nothing else: no row in the database points at them,
 /// so an export can never carry one out.
 @MainActor
 @Observable
@@ -20,18 +20,9 @@ final class PictureBook {
     @ObservationIgnored private let files: Files
     @ObservationIgnored private var applied = 0
 
-    init() {
-        folder = ProgressPhotoStore(folder: Self.place)
+    init(_ place: URL) {
+        folder = ProgressPhotoStore(folder: place)
         files = Files(folder: folder)
-    }
-
-    private static var place: URL {
-        #if DEBUG
-        if Demo.name != nil {
-            return .temporaryDirectory.appending(path: "DemoPictures")
-        }
-        #endif
-        return .applicationSupportDirectory.appending(path: "ProgressPictures")
     }
 
     func on(_ day: LocalDay) -> [ProgressPhoto] {
