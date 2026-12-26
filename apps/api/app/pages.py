@@ -57,11 +57,7 @@ def _document(title: str, body: str) -> str:
 
 def error_page(title: str, message: str, *, status: int) -> HTMLResponse:
     """A neutral error page (used for non-redirectable auth/OAuth failures)."""
-    body = (
-        '<p class="brand">Tempo</p>'
-        f"<h1>{html.escape(title)}</h1>"
-        f"<p>{html.escape(message)}</p>"
-    )
+    body = f'<p class="brand">Tempo</p><h1>{html.escape(title)}</h1><p>{html.escape(message)}</p>'
     return HTMLResponse(_document(title, body), status_code=status)
 
 

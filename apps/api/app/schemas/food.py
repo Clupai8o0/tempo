@@ -1,6 +1,6 @@
 """Request and response shapes for food reads (docs/23).
 
-Sizes and pairings are checked in ``services/food``, so a rejected photo is never echoed back in
+Sizes and pairings are checked in ``services/photo_ai``, so a rejected photo is never echoed back in
 a validation error.
 """
 

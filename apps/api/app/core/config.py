@@ -117,9 +117,9 @@ class Settings(BaseSettings):
     # that can sit on any surface (docs/06). Do not set this to "transparent": the API 400s.
     openai_image_background: str = "opaque"
 
-    # ── Food reads: Anthropic Messages API (docs/23) ──────────────────────────────────
-    # Unset key → the food endpoints answer 503. The limit is photo, text and scale reads
-    # together, per user, per rolling 24 hours.
+    # AI reads: Anthropic Messages API (docs/23).
+    # Unset key means the food and machine endpoints answer 503. All their reads share
+    # one limit per user per rolling 24 hours.
     anthropic_api_key: SecretStr | None = None
     food_ai_model: str = "claude-haiku-5-5"
     food_ai_daily_limit: int = 60

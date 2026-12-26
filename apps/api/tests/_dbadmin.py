@@ -127,8 +127,7 @@ def installed_extensions(url: str) -> set[str]:
 def check_constraints(url: str, table: str) -> set[str]:
     """The names of the CHECK constraints on ``table`` as the database actually has them."""
     sql = (
-        "SELECT conname FROM pg_constraint "
-        f"WHERE conrelid = '{table}'::regclass AND contype = 'c'"
+        f"SELECT conname FROM pg_constraint WHERE conrelid = '{table}'::regclass AND contype = 'c'"
     )
     return set(_run(_fetch_column(url, sql)))
 

@@ -9,7 +9,7 @@ from typing import Any
 import httpx
 import pytest
 from app.core.config import get_settings
-from app.services import food_ai
+from app.services import photo_ai
 
 NOT_FOOD: dict[str, Any] = {
     "isFood": False,
@@ -54,12 +54,12 @@ def model(monkeypatch: pytest.MonkeyPatch) -> Iterator[FakeModel]:
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
     monkeypatch.setenv("FOOD_AI_MODEL", "")
     monkeypatch.setenv("FOOD_AI_DAILY_LIMIT", "")
-    monkeypatch.setattr(food_ai, "RETRY_DELAY_SECONDS", 0)
+    monkeypatch.setattr(photo_ai, "RETRY_DELAY_SECONDS", 0)
     get_settings.cache_clear()
     fake = FakeModel()
-    food_ai.set_transport(httpx.MockTransport(fake))
+    photo_ai.set_transport(httpx.MockTransport(fake))
     yield fake
-    food_ai.set_transport(None)
+    photo_ai.set_transport(None)
     get_settings.cache_clear()
 
 

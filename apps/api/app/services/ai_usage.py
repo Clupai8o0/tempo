@@ -1,4 +1,4 @@
-"""The cap on model reads: photo, text and scale share one count per rolling 24 hours."""
+"""Food and machine model reads share one cap per user per rolling 24 hours."""
 
 from __future__ import annotations
 

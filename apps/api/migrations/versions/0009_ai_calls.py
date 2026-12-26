@@ -1,4 +1,4 @@
-"""ai_calls: the usage cap for food reads (docs/23). One new table, nothing altered.
+"""ai_calls: the usage cap for model reads (docs/23). One new table, nothing altered.
 
 Revision ID: 0009_ai_calls
 Revises: 0008_planned_sets

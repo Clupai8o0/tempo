@@ -9,11 +9,11 @@ from collections.abc import Callable
 import httpx
 import pytest
 from app.core.errors import ErrorKind, ServiceError
-from app.services import food_ai
+from app.services import food_ai, photo_ai
 
 from tests.food.conftest import NOT_FOOD, FakeModel
 
-PHOTO = food_ai.Photo(data="a" * 100, media_type="image/jpeg")
+PHOTO = photo_ai.Photo(data="a" * 100, media_type="image/jpeg")
 IMAGE_BLOCK = {
     "type": "image",
     "source": {"type": "base64", "media_type": "image/jpeg", "data": "a" * 100},
@@ -57,8 +57,8 @@ async def test_default_request_is_haiku_without_thinking_or_fallback(model: Fake
 
 
 def test_deadlines() -> None:
-    assert food_ai.ATTEMPT_TIMEOUT_SECONDS == 50
-    assert food_ai.OVERALL_TIMEOUT_SECONDS == 55
+    assert photo_ai.ATTEMPT_TIMEOUT_SECONDS == 50
+    assert photo_ai.OVERALL_TIMEOUT_SECONDS == 55
 
 
 @pytest.mark.parametrize("name", ["test-model", "claude-haiku-4-5", "claude-haiku-6-0"])
@@ -130,7 +130,7 @@ async def test_a_timed_out_attempt_is_not_repeated(model: FakeModel) -> None:
 
 
 async def test_overall_deadline(model: FakeModel, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(food_ai, "OVERALL_TIMEOUT_SECONDS", 0.05)
+    monkeypatch.setattr(photo_ai, "OVERALL_TIMEOUT_SECONDS", 0.05)
     model.before_reply = lambda: asyncio.sleep(5)
     with pytest.raises(ServiceError) as caught:
         await food_ai.read_scale(PHOTO)
