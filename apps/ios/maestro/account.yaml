@@ -6,9 +6,10 @@ appId: com.clupai.tempo
     arguments: { demo: "maya", tab: "you" }
 - scrollUntilVisible:
     element: "Account"
+    centerElement: true
 - assertVisible: "Optional. Lets Claude see your workouts"
 - tapOn: "Account"
-- assertVisible: "Claude can see your workouts"
+- assertVisible: ".*Claude can see your workouts.*"
 - takeScreenshot: 90-account-out
 - tapOn: { id: "sign-in" }
 - extendedWaitUntil:
@@ -20,6 +21,7 @@ appId: com.clupai.tempo
 - assertVisible: "Address copied"
 - scrollUntilVisible:
     element: { id: "sign-out" }
+    centerElement: true
 - tapOn: { id: "sign-out" }
 - assertVisible: "Sign in again"
 - takeScreenshot: 92-account-signed-out
@@ -29,6 +31,7 @@ appId: com.clupai.tempo
     timeout: 20000
 - scrollUntilVisible:
     element: { id: "delete-account" }
+    centerElement: true
 - tapOn: { id: "delete-account" }
 - takeScreenshot: 93-account-delete
 - tapOn: "Delete account"

@@ -48,7 +48,9 @@ struct ProfileListTests {
         var list = ProfileList(first: made("first", 0))
         list.add(made("b", 1, account: Account(id: "acc", email: "b@example.com", name: "Bo")))
         list.use("b", now: day)
+        #expect(!ProfileList.isSaved(in: support))
         try list.save(to: support)
+        #expect(ProfileList.isSaved(in: support))
         #expect(ProfileList.load(from: support, theme: "ink", now: day) == list)
     }
 
@@ -82,5 +84,21 @@ struct ProfileListTests {
         #expect(FileManager.default.fileExists(atPath: ProfilePlace(id: "b", in: support).database.path))
         try ProfilePlace(id: "b", in: support).delete()
         #expect(!FileManager.default.fileExists(atPath: ProfilePlace(id: "b", in: support).pictures.path))
+    }
+
+    @Test("Closing one person's log lets it be opened again, and nothing writes to the closed one")
+    func closed() async throws {
+        defer { try? FileManager.default.removeItem(at: support) }
+        let place = ProfilePlace(id: "b", in: support)
+        let store = try await Fixed.store(.openOnDisk(in: place.database))
+        try store.close()
+        await #expect(throws: (any Error).self) {
+            _ = try await store.read { try Store.person($0) }
+        }
+        let again = Store(database: try .openOnDisk(in: place.database), catalogue: Catalogue(moves: []))
+        #expect(try await again.read { try Store.person($0) }?.displayName == "Sam")
+        try again.close()
+        try place.delete()
+        #expect(!FileManager.default.fileExists(atPath: place.database.path))
     }
 }

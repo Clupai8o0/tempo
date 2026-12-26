@@ -6,9 +6,14 @@ import UIKit
 /// Made-up people for screenshots and tests, kept in memory only.
 /// `-demo fresh|maya|big`, then optionally `-tab progress`, `-route week`, `-sheet logMeal`.
 /// `-people 3` puts more people on the phone, and `-account YES` signs Maya in.
+/// With `-server http://localhost:8000` they sign in to that server for real, instead of to a made-up one.
 enum Demo {
     static var name: String? {
         UserDefaults.standard.string(forKey: "demo")
+    }
+
+    static var fakesServer: Bool {
+        name != nil && UserDefaults.standard.string(forKey: "server") == nil
     }
 
     private static let others = [("Sam", "avatar_man", "grove"), ("Priya", "avatar_woman", "aurora"), ("Alex", "avatar_nb", "dawn"), ("Joan", "avatar_older", "chalk")]

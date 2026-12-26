@@ -42,8 +42,10 @@ final class Profiles {
         #if DEBUG
         if Demo.name != nil {
             support = .temporaryDirectory.appending(path: "Demo", directoryHint: .isDirectory)
-            caller = DemoServer()
             saved = Demo.people()
+            if Demo.fakesServer {
+                caller = DemoServer()
+            }
         }
         #endif
         let isNew = saved == nil && !ProfileList.isSaved(in: support)
@@ -208,7 +210,7 @@ final class Profiles {
     private func askServer() async throws -> (Account, AccountTokens)? {
         let flow = OAuthFlow(server: server)
         #if DEBUG
-        if Demo.name != nil {
+        if Demo.fakesServer {
             return try await AccountSession.begin(flow, code: "demo", caller: caller)
         }
         #endif
