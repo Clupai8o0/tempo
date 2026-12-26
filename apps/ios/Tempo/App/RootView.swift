@@ -51,6 +51,9 @@ struct RootView: View {
             await app.start()
             launch.contentShown(databaseStatus: app.databaseStatus)
         }
+        .task {
+            await app.watchDays()
+        }
         .onChange(of: scenePhase) { _, phase in
             app.sceneChanged(active: phase == .active)
         }

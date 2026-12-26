@@ -271,12 +271,19 @@ struct FixSetSheet: View {
 
     // MARK: Edits
 
-    private func stepWeight(_ direction: Double) {
+    private func stepWeight(_ direction: Int) {
         guard let move else {
             return
         }
+        if let machine = app.app.prefs[set.exercise]?.machine {
+            if let next = machine.stepped(fromKg: fact.weightKg, by: direction) {
+                fact.weightKg = next.kg
+                entered = next.entered
+            }
+            return
+        }
         let step = app.unit.step(fromKg: Defaults.weightStepKg(move.traits, override: app.app.prefs[set.exercise]?.stepKg))
-        setWeight(app.unit.fromKg(fact.weightKg) + direction * step)
+        setWeight(app.unit.fromKg(fact.weightKg) + Double(direction) * step)
     }
 
     private func setWeight(_ value: Double) {

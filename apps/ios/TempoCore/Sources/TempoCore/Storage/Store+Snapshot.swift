@@ -26,7 +26,7 @@ extension Store {
     private static func sessionRows(_ db: Database) throws -> [SessionRow] {
         let goals = try Cache.goals(db)
         let rows = try Row.fetchCursor(db, sql: """
-            SELECT w.id, w.local_day, w.local_hour, w.started_at, w.ended_at, w.plan_id, p.name, w.quiet, w.feel,
+            SELECT w.id, w.local_day, w.local_hour, w.started_at, w.ended_at, w.plan_id, COALESCE(w.plan_name, p.name), w.quiet, w.feel,
                 t.exercises, t.sets, t.reps, t.volume_kg, t.records
             FROM session w JOIN session_total t ON t.session_id = w.id LEFT JOIN plan p ON p.id = w.plan_id
             WHERE w.ended_at IS NOT NULL AND w.deleted_at IS NULL
@@ -87,7 +87,7 @@ extension Store {
         let plan = try session.planId.flatMap { try PlanRow.fetchOne(db, key: $0) }
         return OpenWorkout(
             id: session.id, startedAt: Date(timeIntervalSince1970: Double(session.startedAt) / 1000),
-            timeZone: session.timeZone, planId: session.planId, planName: plan?.name, quiet: session.quiet,
+            timeZone: session.timeZone, planId: session.planId, planName: session.planName ?? plan?.name, quiet: session.quiet,
             blocks: blocks, nextSeq: (rows.map(\.seq).max() ?? 0) + 1
         )
     }

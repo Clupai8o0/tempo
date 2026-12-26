@@ -99,8 +99,9 @@ struct HurtSheet: View {
                     return
                 }
                 let hurt = Hurt(area: area, untilDay: span.map { spans[$0].until } ?? app.app.hurt?.untilDay ?? app.today)
+                let turn = app.sheetTurn
                 Task {
-                    if await app.change({ try await $0.setHurt(hurt, now: Date()) }).value {
+                    if await app.change({ try await $0.setHurt(hurt, now: Date()) }).value, app.sheetTurn == turn {
                         app.sheet = app.workout == nil ? .adjusted : nil
                     }
                 }

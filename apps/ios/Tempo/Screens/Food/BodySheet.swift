@@ -404,8 +404,9 @@ private struct BodyResult: View {
                 var answered = profile
                 answered.pace = option.pace
                 let saved = answered
+                let turn = app.sheetTurn
                 Task {
-                    if await app.change({ try await $0.saveBody(saved, now: Date()) }).value {
+                    if await app.change({ try await $0.saveBody(saved, now: Date()) }).value, app.sheetTurn == turn {
                         app.sheet = .foodTarget
                     }
                 }

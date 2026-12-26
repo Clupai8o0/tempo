@@ -77,9 +77,15 @@ struct ImportTests {
         #expect(app.sessions.map(\.minutes) == [1440, 1])
         #expect(app.sessions.allSatisfy { $0.volumeKg.isFinite })
 
-        let twoPeople = Data(#"{"current":"gone","profiles":[{"id":"a","history":[]},{"id":"b","history":[]}]}"#.utf8)
-        await #expect(throws: StoreError.corrupt("Android backup")) {
-            try await store.importAndroid(twoPeople, now: Fixed.now, zone: zone)
+        let people = #"[{"id":"a","history":[]},{"id":"b","history":[]}]"#
+        for file in [
+            #"{"current":"gone","profiles":\#(people)}"#, #"{"profiles":\#(people)}"#,
+            #"{"profiles":[{"history":[]},{"id":"b","history":[]}]}"#,
+        ] {
+            let twoPeople = Data(file.utf8)
+            await #expect(throws: StoreError.corrupt("Android backup")) {
+                try await store.importAndroid(twoPeople, now: Fixed.now, zone: zone)
+            }
         }
     }
 }

@@ -233,7 +233,8 @@ final class WorkoutModel {
     }
 
     func swap(block: Int, to slug: String) async -> Bool {
-        guard await learn(slug) else {
+        // The list can change while the history is read, so the block is found again by its id.
+        guard let id = open.blocks[safe: block]?.id, await learn(slug), let block = open.blocks.firstIndex(where: { $0.id == id }) else {
             return false
         }
         edit { $0.swap(block: block, to: slug, facts: facts, newId: newId) }
@@ -282,6 +283,10 @@ final class WorkoutModel {
 
     func startHold(_ at: SetPosition) {
         guard !locked else {
+            return
+        }
+        guard open.hold == nil else {
+            app.show(Toast(icon: "x", title: "A hold is still running", note: "Stop it first."))
             return
         }
         Haptics.done()

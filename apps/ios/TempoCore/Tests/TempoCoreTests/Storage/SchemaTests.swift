@@ -11,7 +11,7 @@ struct SchemaTests {
         _ = try AppDatabase(queue)
         let again = try AppDatabase(queue)
         let applied = try again.writer.read { try AppDatabase.migrator.appliedIdentifiers($0) }
-        #expect(applied == ["v1-training", "v1-food", "v1-cache", "v2-machine"])
+        #expect(applied == ["v1-training", "v1-food", "v1-cache", "v2-machine", "v3-session-plan-name"])
         let tables = try again.writer.read { db in
             try String.fetchSet(db, sql: "SELECT name FROM sqlite_master WHERE type = 'table'")
         }

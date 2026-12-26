@@ -15,6 +15,8 @@ struct SessionRecord: SyncedRow, Equatable {
     var localDay: String
     var localHour: Int
     var planId: String?
+    /// What the plan was called then. A ready-made session has a name and no plan.
+    var planName: String?
     var quiet: Bool
     var feel: String?
     var source: String

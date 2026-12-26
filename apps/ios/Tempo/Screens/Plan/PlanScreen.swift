@@ -270,9 +270,16 @@ struct PlanLineSheet: View {
         }
     }
 
-    private func nudge(_ move: Move, _ direction: Double) {
+    private func nudge(_ move: Move, _ direction: Int) {
+        if let machine = app.app.prefs[move.slug]?.machine {
+            if let next = machine.stepped(fromKg: line.weightKg ?? 0, by: direction) {
+                line.weightKg = next.kg
+                line.entered = next.entered
+            }
+            return
+        }
         let stepKg = Defaults.weightStepKg(move.traits, override: app.app.prefs[move.slug]?.stepKg)
-        let typed = app.unit.fromKg(line.weightKg ?? 0) + direction * app.unit.step(fromKg: stepKg)
+        let typed = app.unit.fromKg(line.weightKg ?? 0) + Double(direction) * app.unit.step(fromKg: stepKg)
         let entered = EnteredWeight(value: min(max(typed, 0), app.unit.fromKg(500)), unit: app.unit)
         line.entered = entered
         line.weightKg = entered.kg

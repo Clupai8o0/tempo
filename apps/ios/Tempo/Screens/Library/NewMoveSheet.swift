@@ -77,6 +77,7 @@ struct NewMoveSheet: View {
 
     private func save() {
         saving = true
+        let turn = app.sheetTurn
         let move = Move(
             slug: "custom-new", name: clean, muscle: muscle, equipment: equipment, hold: hold,
             reps: hold ? 30 : 10, baseKg: hold ? 0 : startKg, seated: seated
@@ -86,7 +87,7 @@ struct NewMoveSheet: View {
                 saving = false
                 return
             }
-            app.sheet = nil
+            app.closeSheet(ifStill: turn)
             app.show(Toast(title: "Added to your library", note: "It shows up in swaps and plans too"))
         }
     }

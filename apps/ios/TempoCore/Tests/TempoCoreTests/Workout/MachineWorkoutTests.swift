@@ -312,4 +312,26 @@ struct MachineWorkoutTests {
         #expect(near.stop(for: 5.0004) == 0)
         #expect(DialScale(start: 12, values: []).stops == 0...0)
     }
+
+    @Test func aRetypedNumberIsNotWrittenOverByTheSetBefore() throws {
+        let facts = Lab.facts()
+        var w = Lab.start([Lab.line("squat", 3)])
+        let (kg, reps) = (w.blocks[0].sets[1].weightKg, w.blocks[0].sets[1].reps)
+        w.setWeight(Lab.at(0, 1), typed: kg, unit: .kg)
+        w.adjustWeight(Lab.at(0, 0), by: 1, unit: .kg, facts: facts)
+        #expect(w.blocks[0].sets.map(\.weightKg) == [kg + 2.5, kg, kg])
+        w = Lab.start([Lab.line("squat", 3)])
+        w.setReps(Lab.at(0, 1), reps, facts: facts)
+        w.adjustReps(Lab.at(0, 0), by: 1, facts: facts)
+        #expect(w.blocks[0].sets.map(\.reps) == [reps + 1, reps, reps])
+    }
+
+    @Test func pastSetsAndPlansStepAlongTheMachine() throws {
+        let machine = try #require(Machine(unit: .lb, weights: [10, 20, 35]))
+        let up = try #require(machine.stepped(fromKg: machine.kg(20), by: 1))
+        #expect(up.kg == machine.kg(35) && up.entered == EnteredWeight(value: 35, unit: .lb))
+        #expect(machine.stepped(fromKg: machine.kg(35), by: 1)?.kg == machine.kg(35))
+        #expect(machine.stepped(fromKg: machine.kg(35) + 5, by: 1) == nil)
+        #expect(machine.stepped(fromKg: machine.kg(35) + 5, by: -1)?.kg == machine.kg(35))
+    }
 }

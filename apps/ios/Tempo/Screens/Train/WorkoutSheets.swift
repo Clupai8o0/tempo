@@ -225,9 +225,10 @@ struct SwapSheet: View {
                 ForEach(options, id: \.self) { option in
                     if let move = app.catalogue[option] {
                         Button {
+                            let turn = app.sheetTurn
                             Task {
                                 if await app.workout?.swap(block: block, to: option) == true {
-                                    app.sheet = nil
+                                    app.closeSheet(ifStill: turn)
                                     app.show(Toast(icon: "swap", title: "Swapped to \(move.name.lowercasedFirst)"))
                                 }
                             }

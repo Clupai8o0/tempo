@@ -74,8 +74,8 @@ private struct AndroidBackup: Sendable {
         let decoder = JSONDecoder()
         if let state = try? decoder.decode(State.self, from: data) {
             // With several people in the file, a guess could bring in someone else's training.
-            let only = state.current == nil || state.profiles.count == 1 ? state.profiles.first : nil
-            guard let current = state.profiles.first(where: { $0.id == state.current }) ?? only else {
+            let only = state.profiles.count == 1 ? state.profiles.first : nil
+            guard let current = state.profiles.first(where: { $0.id != nil && $0.id == state.current }) ?? only else {
                 throw StoreError.notFound
             }
             profile = current

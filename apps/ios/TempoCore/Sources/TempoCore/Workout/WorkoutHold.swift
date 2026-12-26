@@ -1,9 +1,9 @@
 import Foundation
 
 extension OpenWorkout {
-    /// Starts the countdown for an open set, aiming for its seconds.
+    /// Starts the countdown for an open set, aiming for its seconds. One runs at a time: a second start changes nothing.
     public mutating func startHold(_ at: SetPosition, now: Date) {
-        guard exists(at), !blocks[at.block].sets[at.set].isDone else {
+        guard hold == nil, exists(at), !blocks[at.block].sets[at.set].isDone else {
             return
         }
         hold = HoldTimer(block: at.block, set: at.set, targetSeconds: max(1, blocks[at.block].sets[at.set].reps), startedAt: now)

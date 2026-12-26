@@ -112,4 +112,33 @@ struct DataStoreTests {
         let median = samples.dropFirst(3).sorted()[25]
         #expect(median < .milliseconds(5), "median \(median)")
     }
+
+    @Test("A deleted move of their own is exported while a set or a plan still names it")
+    func exportDeletedMoves() async throws {
+        let store = try await Lifts.store()
+        var slugs: [String] = []
+        for name in ["Sled", "Rope", "Tyre"] {
+            let move = Move(slug: "", name: name, muscle: "legs", equipment: "machine", reps: 10, baseKg: 0)
+            slugs.append(try await store.saveCustomMove(move, now: Fixed.now).slug)
+        }
+        try await store.finishOpen(Lifts.workout("a", at: Lifts.day(2), [(slugs[0], [Lifts.Set(0, 10)])]), at: Fixed.now)
+        try await store.savePlan(Plan(id: "p", name: "Push", items: [PlanLine(id: "l", exercise: slugs[1])]), now: Fixed.now)
+        for slug in slugs {
+            try await store.deleteCustomMove(slug: slug, now: Fixed.now)
+        }
+        let export = try JSONDecoder().decode(MoveExport.self, from: await store.exportJSON(now: Fixed.now))
+        #expect(Set(export.tables.custom_move.map(\.slug)) == Set(slugs.prefix(2)))
+        #expect(export.tables.custom_move.allSatisfy { $0.deleted_at != nil })
+    }
+
+    private struct MoveExport: Decodable {
+        struct Tables: Decodable {
+            var custom_move: [Entry]
+        }
+        struct Entry: Decodable {
+            var slug: String
+            var deleted_at: Int64?
+        }
+        var tables: Tables
+    }
 }

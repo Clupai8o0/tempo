@@ -3,16 +3,22 @@ import GRDB
 
 extension Store {
     /// Every live synced row as one JSON file the person can keep. A workout still going is not in it yet.
+    /// A deleted move of their own stays in, marked as deleted, while a set or a plan in the file still names it.
     public func exportJSON(now: Date) async throws -> Data {
         let tables = try await read { db in
             var tables: [String: ExportValue] = [:]
             for name in Schema.syncedTables {
-                let finished = switch name {
-                case "session": "AND ended_at IS NOT NULL"
-                case "set": "AND session_id IN (SELECT id FROM session WHERE ended_at IS NOT NULL)"
-                default: ""
+                let kept = switch name {
+                case "session": "deleted_at IS NULL AND ended_at IS NOT NULL"
+                case "set": Self.exportedSets
+                case "custom_move":
+                    """
+                    deleted_at IS NULL OR slug IN (SELECT exercise FROM "set" WHERE \(Self.exportedSets))
+                        OR slug IN (SELECT exercise FROM plan_item WHERE deleted_at IS NULL)
+                    """
+                default: "deleted_at IS NULL"
                 }
-                let rows = try Row.fetchAll(db, sql: "SELECT * FROM \"\(name)\" WHERE deleted_at IS NULL \(finished) ORDER BY id")
+                let rows = try Row.fetchAll(db, sql: "SELECT * FROM \"\(name)\" WHERE \(kept) ORDER BY id")
                 tables[name] = .array(try rows.map(Self.exportRow))
             }
             return tables
@@ -45,6 +51,7 @@ extension Store {
         }
     }
 
+    private static let exportedSets = "deleted_at IS NULL AND session_id IN (SELECT id FROM session WHERE ended_at IS NOT NULL)"
     private static let jsonColumns: Set<String> = ["kit", "cues", "extra_moves", "items", "questions", "answers", "machine"]
     private static let flagColumns: Set<String> = [
         "ask_rpe", "easy", "hold", "assisted", "seated", "quiet", "set_by_clinician", "has_photo", "no_auto_target",

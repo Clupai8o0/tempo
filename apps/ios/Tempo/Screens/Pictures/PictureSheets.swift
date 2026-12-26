@@ -69,6 +69,7 @@ struct AddPictureSheet: View {
             return
         }
         saving = true
+        let turn = app.sheetTurn
         Task {
             let saved = await app.addPicture(photo.jpeg, day: day, pose: pose)
             saving = false
@@ -79,8 +80,8 @@ struct AddPictureSheet: View {
             if another {
                 self.photo = nil
                 preview = nil
-            } else if app.sheet == .addPicture {
-                app.sheet = nil
+            } else {
+                app.closeSheet(ifStill: turn)
             }
         }
     }

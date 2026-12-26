@@ -109,14 +109,15 @@ struct AddMoveSheet: View {
             return
         }
         adding = true
+        let turn = app.sheetTurn
         Task {
             if let replacing {
                 if await app.workout?.swap(block: replacing, to: move.slug) == true {
-                    app.sheet = nil
+                    app.closeSheet(ifStill: turn)
                     app.show(Toast(icon: "swap", title: "Swapped to \(move.name.lowercasedFirst)"))
                 }
             } else if await app.workout?.add(move.slug) == true {
-                app.sheet = nil
+                app.closeSheet(ifStill: turn)
                 app.show(Toast(icon: "plus", title: "\(move.name) added"))
             }
             adding = false

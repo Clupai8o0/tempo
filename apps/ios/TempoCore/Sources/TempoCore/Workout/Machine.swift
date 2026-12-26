@@ -120,6 +120,19 @@ public struct Machine: Codable, Sendable, Hashable {
         return values[min(max(base + held, 0), values.count - 1)]
     }
 
+    /// The setting a tap on plus or minus reaches. Nil for a typed weight outside the stack when the tap points farther
+    /// away from it, so it stays put.
+    func next(fromKg weight: Double, by steps: Int) -> Double? {
+        let stop = stop(fromKg: weight, by: steps)
+        let wrongWay = (steps > 0 && kg(stop) < weight) || (steps < 0 && kg(stop) > weight)
+        return wrongWay ? nil : stop
+    }
+
+    /// The same tap as a weight, for a set of an earlier session or a line of a plan.
+    public func stepped(fromKg weight: Double, by steps: Int) -> (kg: Double, entered: EnteredWeight?)? {
+        next(fromKg: weight, by: steps).map { (kg($0), entered($0)) }
+    }
+
     /// True when a weight in kilos is this setting.
     func has(_ stop: Double, kg weight: Double) -> Bool {
         abs(kg(stop) - weight) <= Self.toleranceKg

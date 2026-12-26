@@ -43,13 +43,9 @@ extension OpenWorkout {
         }
         if let machine = facts[blocks[at.block].exercise]?.machine {
             let weight = blocks[at.block].sets[at.set].weightKg
-            let stop = machine.stop(fromKg: weight, by: steps)
-            // A typed weight outside the stack stays put when the tap points farther away from it.
-            if (steps > 0 && machine.kg(stop) < weight)
-                || (steps < 0 && machine.kg(stop) > weight) {
-                return
+            if let stop = machine.next(fromKg: weight, by: steps) {
+                setStop(at, stop, machine: machine)
             }
-            setStop(at, stop, machine: machine)
         } else if let step = weightStep(at, unit: unit, facts: facts) {
             dialWeight(at, to: blocks[at.block].sets[at.set].shown(in: unit) + Double(steps) * step, unit: unit, facts: facts)
         }
@@ -172,6 +168,7 @@ extension OpenWorkout {
         guard set.weightKg != entered.kg || (set.entered != nil && set.entered != entered) else {
             // Still their own number now, so a machine set later leaves it alone.
             blocks[at.block].sets[at.set].followsHand = true
+            blocks[at.block].sets[at.set].typedSame = true
             return
         }
         change(at) {
@@ -187,6 +184,7 @@ extension OpenWorkout {
         }
         let value = min(max(reps, 1), fact.move.hold ? 300 : 100)
         guard value != blocks[at.block].sets[at.set].reps else {
+            blocks[at.block].sets[at.set].typedSame = true
             return
         }
         change(at) { $0.reps = value }
@@ -212,7 +210,8 @@ extension OpenWorkout {
         blocks[at.block].sets[at.set].rpe = rpe.flatMap { $0.isFinite ? Rpe.snap($0) : nil }
     }
 
-    /// Ticks what quick entry read into a block's open sets, adding sets when it runs out.
+    /// Ticks what quick entry read into a block's open sets, adding sets when it runs out. A set being held counts as
+    /// open: what was typed is its result, and the countdown ends.
     @discardableResult
     public mutating func logShorthand(
         block: Int, sets: [SetFact], unit: WeightUnit, facts: [String: MoveFacts], today: LocalDay, now: Date, newId: () -> String

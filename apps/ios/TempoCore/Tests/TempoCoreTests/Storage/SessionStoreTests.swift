@@ -280,6 +280,20 @@ struct SessionStoreTests {
         }
         #expect(sessions.count > 40)
     }
+
+    @Test("A finished session keeps the name its plan had, and a ready-made one keeps its name")
+    func planNames() async throws {
+        let store = try await Lifts.store()
+        try await store.savePlan(Plan(id: "p", name: "Push", items: []), now: Fixed.now)
+        var planned = try Lifts.workout("a", at: Lifts.day(2), planId: "p", [(Lifts.pushups, [Lifts.Set(0, 10)])])
+        planned.planName = "Push"
+        try await store.finishOpen(planned, at: Lifts.day(2, hour: 19))
+        var starter = try Lifts.workout("b", at: Lifts.day(3), [(Lifts.pushups, [Lifts.Set(0, 10)])])
+        starter.planName = "Full body"
+        try await store.finishOpen(starter, at: Lifts.day(3, hour: 19))
+        try await store.savePlan(Plan(id: "p", name: "Chest day", items: []), now: Fixed.now)
+        #expect(try await Lifts.snapshot(store).sessions.map(\.planName) == ["Push", "Full body"])
+    }
 }
 
 /// A small seeded generator, so a failing run can be repeated.

@@ -155,11 +155,11 @@ extension OpenWorkout {
         }
     }
 
-    /// Copies a set's numbers to the open sets after it, up to the next one the person edited.
+    /// Copies a set's numbers to the open sets after it, up to the next one the person edited or typed.
     mutating func propagate(from at: SetPosition) {
         let source = blocks[at.block].sets[at.set]
         for i in blocks[at.block].sets.indices.dropFirst(at.set + 1) {
-            if blocks[at.block].sets[i].edited {
+            if blocks[at.block].sets[i].edited || blocks[at.block].sets[i].typedSame == true {
                 break
             }
             if !blocks[at.block].sets[i].isDone && !isHeld(SetPosition(block: at.block, set: i)) {

@@ -28,7 +28,11 @@ final class AppModel {
     private(set) var visited: Set<Tab> = [.home]
     /// Pushed screens, one stack per tab.
     var paths: [Tab: [Route]] = [:]
-    var sheet: Sheet?
+    var sheet: Sheet? {
+        didSet { sheetTurn += 1 }
+    }
+    /// Changes whenever a sheet opens or closes, so work that ends late can tell whether its own is still up.
+    @ObservationIgnored private(set) var sheetTurn = 0
     /// Preview, live workout and summary, over everything else.
     var train: TrainStage?
     private(set) var workout: WorkoutModel?
@@ -88,7 +92,7 @@ final class AppModel {
             databaseStatus = "SQLite open, \(app.sessions.count) sessions"
             // Before anything can be tapped: starting a new session would close the unfinished one.
             if let open = app.open {
-                await resume(open)
+                try await resume(open)
             }
             phase = app.person == nil ? .firstRun : .ready
             #if DEBUG
@@ -168,6 +172,24 @@ final class AppModel {
         }
         Task {
             try? await reload()
+        }
+    }
+
+    /// Reads everything again when the day turns over with the app still open: at midnight for training, at 4 for food.
+    func watchDays() async {
+        while !Task.isCancelled {
+            let now = Date()
+            let turns = [0, 4].compactMap {
+                Calendar.current.nextDate(after: now, matching: DateComponents(hour: $0, minute: 0, second: 0), matchingPolicy: .nextTime)
+            }
+            guard let turn = turns.min() else {
+                return
+            }
+            // A little late, so the clock has surely passed it.
+            try? await Task.sleep(for: .seconds(turn.timeIntervalSince(now) + 0.5), clock: .continuous)
+            if !Task.isCancelled && phase == .ready {
+                try? await reload()
+            }
         }
     }
 
@@ -324,6 +346,13 @@ final class AppModel {
 
     // MARK: Going places
 
+    /// Closes a sheet once its work is done, unless the person has moved on to another one.
+    func closeSheet(ifStill turn: Int) {
+        if sheetTurn == turn {
+            sheet = nil
+        }
+    }
+
     func open(_ route: Route) {
         paths[tab, default: []].append(route)
     }
@@ -379,16 +408,13 @@ final class AppModel {
         train = .workout
     }
 
-    private func resume(_ open: OpenWorkout) async {
+    /// Throws when it cannot be read back: the app must not open without it, or the next start would close it.
+    private func resume(_ open: OpenWorkout) async throws {
         guard let store, workout == nil else {
             return
         }
-        do {
-            let facts = try await store.facts(for: open.slugs, day: today)
-            workout = WorkoutModel(open, facts: facts, app: self, store: store, touched: true)
-        } catch {
-            LaunchClock.log.error("resume failed: \(error.localizedDescription, privacy: .public)")
-        }
+        let facts = try await store.facts(for: open.slugs, day: today)
+        workout = WorkoutModel(open, facts: facts, app: self, store: store, touched: true)
     }
 
     /// The live session is over: `summary` when it was finished, nil when it was left.

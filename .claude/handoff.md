@@ -15,12 +15,18 @@ migrated or uploaded.
   pictures, you and medals journeys. All 13 journeys passed on the build two fix rounds earlier (`6fbf73e`); body, library and train
   again on `34bfde5`. 22 catalogue tests.
 - Outside reviews: Grok 4.7 (5 findings), Gemini 4 Carbon (5) and Neon (8, then 4 on the fixes), all handled. The last
-  Neon pass on `b1d1cbe` found nothing. Codex was out, so its review is still owed (below).
+  Neon pass on `b1d1cbe` found nothing. Codex was out then; reviewed 26 Dec (item 2).
 - 26 Dec, gesture logging (D47, `docs/18-logging.md` "Sliding"): slide to log, dials for weight and reps, a rest clock you slide.
   Built by Claude (Codex and Antigravity were out, Cursor and Grok paused). 236 core tests, release check (24 MB), and the
   gestures, train, medals, workout-sheets, change-of-mind, library and plan journeys pass on the simulator (plan ran before the
-  review fixes). Opus (high) reviewed it in rounds; all findings fixed. Codex review still owed with the rest (item 2).
+  review fixes). Opus (high) reviewed it in rounds; all findings fixed. Codex reviewed it on 26 Dec (item 2).
   Not tried: a real finger on a real phone, and VoiceOver focus moving to the dials.
+- 26 Dec, machine photos (D49): "Scan the machine" under a move's sets. Take or pick a photo, keep logging while Claude
+  reads the weights, press "Use these". The dial and the plus and minus then stop only on that machine's weights. The same
+  sheet works by hand (lowest, highest, gap, add-on, kg or lb). Photos are read in Debug builds only until sign-in; by hand
+  works in every build. Codex Sol built the server and the weight rules, Claude the screens.
+- Owner's calls, 26 Dec: "Finish" stays at the end of the list. Asked for Claude instead of OpenAI: everything that reads
+  (meals, scale, machines) already is Claude (`claude-haiku-5-5`); OpenAI only draws pictures, which Claude cannot do.
 
 ## Left, in order
 1. Exercise pictures: the owner OK'd redrawing the other 795 like the 78 staples ("about $42 plus some redos", 26 Dec).
@@ -50,16 +56,18 @@ migrated or uploaded.
      Review: Codex and Gemini were out on 26 Dec, so Opus (high) reviewed these commits twice; all findings fixed.
    - Keys: the OpenAI key was replaced on 25 Dec and works. The Gemini image key ("not valid") and OpenRouter (no credits)
      were still broken that evening.
-2. Codex review, owed on the whole branch. Main login is back about 27 Dec 11:00; `codex-plus` refuses the GPT-6 models.
-   Review by folder with inline packets, not the whole diff in one go. D46 work alone: `--base 7ebc0ca`.
+2. Done 26 Dec: the Codex review owed on the older iPhone code. 14 findings in four parts: 12 fixed (export, import, plan
+   names kept in history, one hold at a time, launch without the open workout, day change, late sheets, machine steps),
+   2 were already right (a hold that ends while away gets the day it ended; quick entry on a held set ends the hold, on
+   purpose). New column `session.plan_name`, migration `v3-session-plan-name` on the phone.
 3. Owner: two test iPhones, the app icon (a plain "T" now), the App Store record, the privacy page.
 4. `scripts/perf.sh <udid>` on a real iPhone, then TestFlight with the owner's OK (`scripts/testflight.sh --yes`).
-5. Merge to `main`. A push to `main` deploys web and api, so read the `tempo-ship` skill first. Migration
-   `0009_ai_calls` runs on production before the push. Photo reads also need `ANTHROPIC_API_KEY` there.
+5. Merge to `main`. A push to `main` deploys web and api, so read the `tempo-ship` skill first. Migrations
+   `0009_ai_calls` and `0010_ai_calls_machine` run on production before the push. Photo reads also need `ANTHROPIC_API_KEY` there.
 6. Then phase 11 (sign-in and sync). It turns photo reads on, and needs a human security sign-off.
 
 ## Open risks
-- Never tried against the live Claude API: the meal and scale reads are tested with a stand-in client only.
+- Never tried against the live Claude API: the meal, scale and machine reads are tested with a stand-in client only.
 - Never run on a real phone: launch time, haptics, camera and rest notifications are simulator-checked at best.
 - Progress pictures are in the phone's own backup (so a new phone keeps them) but not in an export, and there is no way
   to share or save one out of the app yet.

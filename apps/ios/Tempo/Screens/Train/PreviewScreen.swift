@@ -66,7 +66,7 @@ struct PreviewScreen: View {
                 app.sheet = .adjusted
             }
         } else if app.app.day.easy {
-            NoteLine(icon: "sun", title: "Easy day", note: "About 80% of last time. Reps the same.", action: "Undo") {
+            NoteLine(icon: "sun", title: "Easy day", note: "About 90% of last time. Reps the same.", action: "Undo") {
                 app.setEasyDay(false)
             }
         }

@@ -56,7 +56,7 @@ Typed weights round to the nearest 0.25 (was 0.5). Reps step stays 1 (5 s for ho
 **Machine weights (iPhone, D49):** an exercise can carry the weights its machine really has (`move_pref.machine`),
 read off a photo or filled in by hand. Then the dial and plus and minus stop on those weights only, the next step up
 is the machine's next weight, and sets still to do start on one of them. A weight typed during the workout always
-wins; one fixed in a plan moves to the nearest the machine has. An easier day takes the next weight down. With no machine set, the step rules above apply.
+wins; one fixed in a plan moves to the nearest the machine has. An easier day takes about 10% off and never rounds back to the harder side. With no machine set, the step rules above apply.
 
 "Finish" takes the bar's place once every set is in. Before that it is at the end of the list.
 

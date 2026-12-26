@@ -22,6 +22,12 @@ enum Schema {
                 t.add(column: "machine", .text)
             }
         }
+        migrator.registerMigration("v3-session-plan-name") { db in
+            try db.alter(table: "session") { t in
+                t.add(column: "plan_name", .text)
+            }
+            try db.execute(sql: "UPDATE session SET plan_name = (SELECT name FROM plan WHERE plan.id = session.plan_id)")
+        }
     }
 
     private static func synced(_ db: Database, _ name: String, _ columns: (TableDefinition) -> Void) throws {

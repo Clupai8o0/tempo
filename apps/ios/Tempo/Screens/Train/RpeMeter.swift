@@ -79,10 +79,11 @@ struct RpeMeter: View {
                 .contentShape(.rect)
                 .gesture(SidewaysDrag { x, _ in
                     show(Self.value(at: x, width: proxy.size.width, halves: true))
-                } ended: { _ in
+                } ended: { speed in
                     let chosen = live
                     live = nil
-                    if let chosen {
+                    // No speed means the system took the drag away, so nothing was chosen.
+                    if speed != nil, let chosen {
                         pick(chosen)
                     }
                 })

@@ -12,6 +12,8 @@ public struct DraftSet: Codable, Sendable, Hashable, Identifiable {
     public var edited: Bool
     /// A copy of numbers changed by hand, kept even if the original set is removed. Optional for older drafts.
     var followsHand: Bool?
+    /// The person typed the number it already had. It is theirs, so the set before no longer writes over it.
+    var typedSame: Bool?
     /// Tick order in the session. Nil while the set is open.
     public var doneSeq: Int?
     public var doneDay: LocalDay?

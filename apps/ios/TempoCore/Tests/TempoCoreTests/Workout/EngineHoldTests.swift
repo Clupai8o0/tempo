@@ -79,4 +79,12 @@ struct WorkoutHoldTests {
         #expect(!w.blocks[0].sets[0].isDone)
         #expect(w.hold?.set == 1)
     }
+
+    @Test func aSecondHoldLeavesTheRunningOneAlone() {
+        var w = Lab.start([Lab.line("plank", 2)])
+        w.startHold(Lab.at(0, 0), now: Lab.now)
+        let running = w.hold
+        w.startHold(Lab.at(0, 1), now: Lab.now.addingTimeInterval(10))
+        #expect(w.hold == running)
+    }
 }

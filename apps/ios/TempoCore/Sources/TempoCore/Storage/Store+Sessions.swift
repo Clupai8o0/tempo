@@ -155,6 +155,7 @@ extension Store {
             localHour: localHour(workout.startedAt, in: zone), quiet: workout.quiet, source: "live"
         )
         session.planId = workout.planId
+        session.planName = workout.planName
         session.quiet = workout.quiet
         if session != old {
             try write.put(session)
