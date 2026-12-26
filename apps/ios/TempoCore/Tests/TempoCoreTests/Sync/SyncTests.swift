@@ -507,6 +507,29 @@ struct SyncTests {
         #expect(try await phone.store.session(id: workout.id).first?.fact.weightKg == 70)
     }
 
+    @Test("A second lost push does not make the first one count for longer", arguments: [720.0, 500])
+    func oldAttemptThenAnother(later: TimeInterval) async throws {
+        let server = SyncServer()
+        let phone = try await Phone(server)
+        let workout = try phone.workout()
+        let set = workout.blocks[0].sets[0].id
+        try await Lifts.finish(phone.store, workout)
+        try await phone.sync()
+        for (kg, wait) in [(70.0, 0.0), (80, 300)] {
+            let now = try Fixed.now.addingTimeInterval(wait)
+            try await phone.fix(set, kg: kg)
+            await server.duringPush { throw SyncServer.Failure.lostReply }
+            await #expect(throws: SyncServer.Failure.lostReply) {
+                try await phone.engine.sync(now: now, zone: Fixed.melbourne)
+            }
+            try await phone.fix(set, kg: 60)
+            try await phone.engine.sync(now: now, zone: Fixed.melbourne)
+        }
+        try await server.editSet(workout.id, set) { $0.weightKg = 70 }
+        try await phone.engine.sync(now: Fixed.now.addingTimeInterval(later), zone: Fixed.melbourne)
+        #expect(try await phone.store.session(id: workout.id).first?.fact.weightKg == (later > 600 ? 70 : 60))
+    }
+
     @Test("A chat's extra set brings the new end and leaves the phone's feel alone", arguments: [true, false])
     func liveChatDuringEdit(lost: Bool) async throws {
         let server = SyncServer()

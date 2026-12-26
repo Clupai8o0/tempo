@@ -12,6 +12,12 @@ struct SyncBinding: Hashable, Sendable {
     let generation: Int64
 }
 
+/// A push that never got an answer, and when a later push of the same row did.
+struct LatePush<T: Codable>: Codable {
+    let at: Int64
+    let value: T
+}
+
 // More than one timed-out request can still commit against the same base revision.
 enum SyncAttempts {
     static func adding<T: Codable & Equatable>(_ value: T, to previous: String?) throws -> String {
@@ -102,7 +108,9 @@ extension Store {
         try await database.writer.write { db in
             try Self.checkAccount(binding, db)
             try db.execute(sql: """
-                UPDATE sync_row SET late = NULL, late_at = NULL WHERE late_at < ?
+                UPDATE sync_row SET late = (
+                    SELECT json_group_array(json(value)) FROM json_each(late) WHERE json_extract(value, '$.at') >= ?
+                ) WHERE late IS NOT NULL
                 """, arguments: [now.epochMilliseconds - 600_000])
         }
     }
@@ -135,14 +143,13 @@ struct SyncKey: Hashable, Sendable {
     }
 
     /// `late` holds the earlier pushes that never got an answer.
-    func accept(_ rev: Int64, _ db: Database, late: String? = nil, now: Date? = nil) throws {
+    func accept(_ rev: Int64, _ db: Database, late: String? = nil) throws {
         // A no-op acknowledgement leaves older requests able to commit against the same base.
         try db.cachedStatement(sql: """
             INSERT INTO sync_row(table_name, id, rev) VALUES (?, ?, ?)
             ON CONFLICT(table_name, id) DO UPDATE SET rev = excluded.rev, sent = NULL, problem = NULL,
-                late = CASE WHEN rev = excluded.rev THEN coalesce(?, late) END,
-                late_at = CASE WHEN rev = excluded.rev THEN coalesce(?, late_at) END
-            """).execute(arguments: [table, id, rev, late, late == nil ? nil : now?.epochMilliseconds])
+                late = CASE WHEN rev = excluded.rev THEN coalesce(?, late) END
+            """).execute(arguments: [table, id, rev, late])
     }
 
     func refuse(_ reason: String, _ db: Database, n: Int64) throws {
@@ -152,8 +159,7 @@ struct SyncKey: Hashable, Sendable {
                 INSERT INTO sync_row(table_name, id, problem) VALUES (?, ?, ?)
                 ON CONFLICT(table_name, id) DO UPDATE SET problem = excluded.problem,
                     sent = CASE WHEN excluded.problem = 'workout_too_large' THEN sent END,
-                    late = CASE WHEN excluded.problem = 'workout_too_large' THEN late END,
-                    late_at = CASE WHEN excluded.problem = 'workout_too_large' THEN late_at END
+                    late = CASE WHEN excluded.problem = 'workout_too_large' THEN late END
                 """).execute(arguments: [table, id, reason])
         }
     }

@@ -5,7 +5,7 @@ extension Store {
     func collectPush(binding: SyncBinding, now: Date) async throws -> SyncBatch {
         try await database.writer.write { db in
             try Self.checkAccount(binding, db)
-            var batch = SyncBatch()
+            var batch = SyncBatch(now: now)
             try batch.collect(db)
             if batch.versions.isEmpty {
                 try db.execute(sql: "UPDATE sync_state SET last_synced_at = ?", arguments: [now.epochMilliseconds])
@@ -33,7 +33,7 @@ extension Store {
                     guard let rev = result.rev, rev > 0 else {
                         throw StoreError.corrupt("sync revision")
                     }
-                    try key.accept(rev, db, late: batch.late[key], now: now)
+                    try key.accept(rev, db, late: batch.late[key])
                     try key.clear(db, ifUnchanged: n)
                     switch result.kind {
                     case .session: accepted.insert(result.id)
@@ -72,6 +72,7 @@ extension Store {
 
 /// The dirty counters are local to this request and never leave the phone.
 struct SyncBatch: Sendable {
+    let now: Date
     var body = SyncPush()
     var versions: [SyncKey: Int64] = [:]
     var previous: [SyncKey: String] = [:]
@@ -212,9 +213,10 @@ struct SyncBatch: Sendable {
         previous[item.key] = item.row["sent"]
         let sent = try SyncAttempts.adding(values, to: previous[item.key])
         if let unanswered = previous[item.key] {
-            let settled: String? = item.row["late"]
-            late[item.key] = try SyncAttempts.values(Values.self, unanswered)
-                .reduce(settled) { try SyncAttempts.adding($1, to: $0) }
+            // Each keeps its own time, so a new one never makes an old one last longer.
+            let new = try SyncAttempts.values(Values.self, unanswered)
+            let old = try SyncAttempts.values(LatePush<Values>.self, item.row["late"]).filter { !new.contains($0.value) }
+            late[item.key] = try ColumnJSON.text(old + new.map { LatePush(at: now.epochMilliseconds, value: $0) })
         }
         try db.cachedStatement(sql: """
             INSERT INTO sync_row(table_name, id, sent) VALUES (?, ?, ?)

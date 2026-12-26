@@ -41,7 +41,7 @@ enum Schema {
             ) WITHOUT ROWID;
             CREATE TABLE sync_row (
                 table_name TEXT NOT NULL, id TEXT NOT NULL, rev INTEGER, sent TEXT, problem TEXT,
-                late TEXT, late_at INTEGER,
+                late TEXT,
                 locally_hidden INTEGER NOT NULL DEFAULT 0,
                 PRIMARY KEY (table_name, id)
             ) WITHOUT ROWID;

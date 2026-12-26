@@ -12,7 +12,7 @@ installed. Contract: `docs/24-account-sync.md` (D50). The older handoff for the 
 - Built by: Codex Sol (server), Codex Astra (phone engine), Claude (sign-in, account screens, people, fixes after review).
 
 ## Checks
-- 559 API tests, 340 core tests, release check (only Tempo's server, 26 MB).
+- 559 API tests, 341 core tests, release check (only Tempo's server, 26 MB).
 - Against a real local server with Google faked: sign in, 43 workouts and 561 sets sent, Claude's stand-in read them over
   MCP and logged two, and a second phone received all 45. Nothing refused, nothing left waiting.
 - All 873 moves on the phone exist in the server's catalogue. Not checked against the production database.

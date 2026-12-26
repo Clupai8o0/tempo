@@ -127,7 +127,8 @@ private struct SyncPull {
             }
             return
         }
-        let attempts = try SyncAttempts.values(Values.self, state?["sent"]) + SyncAttempts.values(Values.self, state?["late"])
+        let attempts = try SyncAttempts.values(Values.self, state?["sent"])
+            + SyncAttempts.values(LatePush<Values>.self, state?["late"]).map(\.value)
         try key.accept(rev, db)
         if kind == .move {
             try key.retrySets(db)
