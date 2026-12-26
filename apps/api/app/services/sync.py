@@ -5,7 +5,7 @@ from __future__ import annotations
 import uuid
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any, Literal, cast
 
 from pydantic import ValidationError
@@ -19,7 +19,6 @@ from app.models import (
     ExerciseSet,
     ExerciseSlugAlias,
     PlannedSet,
-    UserSync,
     WorkoutSession,
 )
 from app.schemas.sync import (
@@ -35,6 +34,7 @@ from app.schemas.sync import (
     WorkoutOut,
 )
 from app.services import exercises, sessions, sets
+from app.services.locks import lock_user
 
 # These match packages/catalog/tools/rules.py, including its unknown-value defaults.
 _MUSCLES = {
@@ -90,6 +90,9 @@ _SERVER_EQUIPMENT = {
     "Machine": "machine",
     "Other": "other",
 }
+# A chat often gives a workout only its day, which is stored as midnight UTC: up to 14 hours from now
+# where today has already begun. Migration 0011 and `_PULL` hold the same number.
+_AHEAD = timedelta(hours=14)
 _APP_KEYS = ("muscle", "equipment", "base_kg", "reps", "hold", "assisted", "seated")
 _SESSION_EDIT = ("feel", "notes", "quiet")
 _SET_EDIT = ("weight_kg", "reps", "hold_seconds", "rpe", "entered_weight", "entered_unit", "notes")
@@ -138,7 +141,8 @@ _PULL = text("""
     WITH workout_revs AS (
         SELECT w.id, greatest(w.rev, coalesce(max(s.rev), 0)) AS rev
         FROM workout_sessions w LEFT JOIN exercise_sets s ON s.session_id=w.id
-        WHERE w.user_id=:user_id AND w.sync_ready AND w.performed_at <= statement_timestamp()
+        WHERE w.user_id=:user_id AND w.sync_ready
+        AND w.performed_at <= statement_timestamp() + interval '14 hours'
         GROUP BY w.id
         HAVING count(s.id)>0 OR w.legacy_sets IS NOT NULL OR w.legacy_volume_kg IS NOT NULL
     ), stream AS (
@@ -171,7 +175,7 @@ async def pull(db: AsyncSession, user_id: uuid.UUID, after: int = 0, limit: int 
     ready = (
         WorkoutSession.user_id == user_id,
         WorkoutSession.sync_ready.is_(False),
-        WorkoutSession.performed_at <= func.statement_timestamp(),
+        WorkoutSession.performed_at <= func.statement_timestamp() + _AHEAD,
     )
     if (await db.execute(select(WorkoutSession.id).where(*ready).limit(1))).first():
         # Eligibility changing with time must not hide a workout behind an old cursor.
@@ -617,9 +621,3 @@ async def push(
         if r.status in {"ok", "conflict"}:
             r.rev = revisions.get((r.kind, r.id))
     return PushOut(results=results)
-
-
-async def lock_user(db: AsyncSession, user_id: uuid.UUID) -> None:
-    """All application writers take the counter before any training-row locks."""
-    await db.execute(pg_insert(UserSync).values(user_id=user_id).on_conflict_do_nothing())
-    await db.execute(select(UserSync.rev).where(UserSync.user_id == user_id).with_for_update())

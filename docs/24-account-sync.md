@@ -54,7 +54,8 @@ Workout { id, session: Session | null, sets: [Set] }        session is null in a
   (sets without one follow those that have one, by time logged, then number), `weight_kg` 0 when empty.
   `time_zone`, `local_day` and `local_hour` stay null when unknown, except that a start at exactly 00:00:00 UTC is a date
   without a time: then `local_day` is that date and `local_hour` 12.
-- A session planned for the future, or with no sets ever and no legacy numbers, is not sent.
+- A session with no sets ever and no legacy numbers is not sent, and neither is one more than 14 hours ahead. A chat that gives
+  only today's date means midnight UTC, which is still ahead during a morning in Melbourne.
 
 ### `POST /api/sync`
 Body `{ moves: [Move], workouts: [Workout] }`, at most 200 moves, 100 workouts and 2,000 sets. All in one transaction.

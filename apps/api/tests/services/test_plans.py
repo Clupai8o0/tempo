@@ -1073,5 +1073,4 @@ async def test_purge_skips_an_exercise_something_still_points_at(
     # Once the line has aged out too, both go.
     later = now + timedelta(days=40)
     swept = await corrections.purge(db_session, user_id=user.id, older_than_days=30, now=later)
-    # The prescription can go; the move's tombstone remains for offline devices.
-    assert swept.counts["planned_set"] == 1 and swept.counts["exercise"] == 0
+    assert swept.counts["planned_set"] == 1 and swept.counts["exercise"] == 1

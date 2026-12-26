@@ -21,6 +21,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core import clock, errors
 from app.core.slugs import slugify
 from app.models import Exercise, ExerciseSet, ExerciseSlugAlias, PlannedSet
+from app.services.locks import lock_user
 
 _CUSTOM_SOURCE = "custom"
 
@@ -216,8 +217,6 @@ async def create_custom(
     instructions: list[str] | None = None,
 ) -> Exercise:
     """Create a custom exercise owned by ``user_id``. Raises ``conflict`` on slug clash."""
-    from app.services.sync import lock_user
-
     await lock_user(db, user_id)
     final_slug = custom_slug(slug or name)
     if not final_slug:
@@ -305,8 +304,6 @@ async def update_custom(
     fixing a typo in a name should not 404 every reference to it. The exercise's own ``slug`` is
     always the current one, so nothing about display or new links changes.
     """
-    from app.services.sync import lock_user
-
     await lock_user(db, user_id)
     exercise = await _owned_custom(db, user_id, exercise_id)
 
@@ -416,8 +413,6 @@ async def delete_custom(
     — ``corrections.purge`` skips an exercise anything still points at, rather than attempting the
     ``DELETE`` and raising a foreign-key violation.
     """
-    from app.services.sync import lock_user
-
     await lock_user(db, user_id)
     exercise = await _owned_custom(db, user_id, exercise_id)
 

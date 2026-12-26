@@ -596,7 +596,7 @@ async def test_purge_refuses_a_zero_day_window(db_session: AsyncSession) -> None
     assert "older_than_days" in caught.value.message
 
 
-async def test_purge_retains_sync_tombstones_for_offline_devices(db_session: AsyncSession) -> None:
+async def test_purge_erases_only_what_is_old_enough(db_session: AsyncSession) -> None:
     user, exercise, session = await _fixture(db_session)
     await _log(db_session, user, session, exercise, number=1, weight=100, reps=5)
     now = datetime.now(tz=UTC)
@@ -605,7 +605,7 @@ async def test_purge_retains_sync_tombstones_for_offline_devices(db_session: Asy
     preview = await corrections.purge(
         db_session, user_id=user.id, older_than_days=30, dry_run=True, now=now
     )
-    assert preview.total == 0 and preview.dry_run is True
+    assert preview.total == 2 and preview.dry_run is True
     assert (
         await db_session.execute(select(WorkoutSession).where(WorkoutSession.id == session.id))
     ).scalar_one_or_none() is not None
@@ -615,7 +615,7 @@ async def test_purge_retains_sync_tombstones_for_offline_devices(db_session: Asy
     assert untouched.total == 0
 
     erased = await corrections.purge(db_session, user_id=user.id, older_than_days=30, now=now)
-    assert erased.total == 0
+    assert erased.total == 2
     assert (
         await db_session.execute(select(WorkoutSession).where(WorkoutSession.id == session.id))
-    ).scalar_one_or_none() is not None
+    ).scalar_one_or_none() is None

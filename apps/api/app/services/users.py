@@ -23,6 +23,8 @@ from app.models import (
     PlannedSet,
     User,
 )
+from app.services.locks import lock_user
+from app.services.oauth import APP_CLIENT_ID
 
 # Sentinel identity for the stubbed dev user (never a real Google account).
 DEV_EMAIL = "dev@tempo.local"
@@ -77,11 +79,9 @@ async def delete_account(
     db: AsyncSession, user_id: uuid.UUID, *, client_id: str | None = None
 ) -> None:
     """Delete dependents before custom moves, whose reference FKs intentionally restrict deletes."""
-    if client_id not in (None, "tempo-ios"):
+    if client_id not in (None, APP_CLIENT_ID):
         raise errors.forbidden("Only the account owner can delete this account")
     await get(db, user_id)
-    from app.services.sync import lock_user
-
     await lock_user(db, user_id)
     for model in (PlannedSet, PersonalRecordHistory, PersonalRecord, ExerciseSet):
         await db.execute(delete(model).where(model.user_id == user_id))

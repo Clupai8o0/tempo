@@ -48,7 +48,11 @@ def upgrade() -> None:
     op.create_check_constraint("entered_unit", "exercise_sets", "entered_unit IN ('kg','lb')")
     op.add_column("exercises", sa.Column("app_move", postgresql.JSONB()))
     op.add_column("exercises", sa.Column("client_key", sa.Text()))
-    op.execute("UPDATE workout_sessions SET sync_ready = (performed_at <= CURRENT_TIMESTAMP)")
+    # Today's date alone is midnight UTC, up to 14 hours away where today has already begun.
+    op.execute(
+        "UPDATE workout_sessions "
+        "SET sync_ready = (performed_at <= CURRENT_TIMESTAMP + interval '14 hours')"
+    )
     # One stable ordering across tables, including tombstones, before any trigger runs.
     op.execute("""
         CREATE TEMP TABLE sync_backfill ON COMMIT DROP AS
@@ -93,7 +97,7 @@ def upgrade() -> None:
                 END IF;
             END IF;
             IF TG_TABLE_NAME = 'workout_sessions' THEN
-                NEW.sync_ready := NEW.performed_at <= clock_timestamp();
+                NEW.sync_ready := NEW.performed_at <= clock_timestamp() + interval '14 hours';
             END IF;
             INSERT INTO user_sync(user_id, rev) VALUES(owner, 1)
             ON CONFLICT (user_id) DO UPDATE SET rev = user_sync.rev + 1

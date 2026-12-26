@@ -40,6 +40,9 @@ from app.models import (
     OAuthRefreshToken,
 )
 
+# Tempo's own iPhone app, added by migration 0011. It never registers itself.
+APP_CLIENT_ID = "tempo-ios"
+
 logger = get_logger("tempo.oauth")
 
 # Scopes advertised in the AS/PRM metadata (docs/05 B1). Dot form is the wire contract.
@@ -443,6 +446,19 @@ async def resolve_access_token(
         client_id=row.client_id,
         scopes=parse_scope(row.scope),
     )
+
+
+async def has_app(db: AsyncSession, user_id: uuid.UUID) -> bool:
+    """Whether this person ever signed in on an iPhone. Signing out there keeps its place in the sync."""
+    return (
+        await db.execute(
+            select(OAuthRefreshToken.id)
+            .where(
+                OAuthRefreshToken.user_id == user_id, OAuthRefreshToken.client_id == APP_CLIENT_ID
+            )
+            .limit(1)
+        )
+    ).first() is not None
 
 
 async def revoke(db: AsyncSession, *, token: str | None, client_id: str | None) -> None:

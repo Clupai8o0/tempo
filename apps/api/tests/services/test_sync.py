@@ -14,6 +14,7 @@ from app.models import (
     Exercise,
     ExerciseSet,
     ExerciseSlugAlias,
+    OAuthRefreshToken,
     PersonalRecord,
     PlannedSet,
     User,
@@ -21,7 +22,8 @@ from app.models import (
     WorkoutSession,
 )
 from app.schemas.sync import MoveIn, SessionIn, SetIn, WorkoutIn
-from app.services import corrections, exercises, plans, sessions, sets, sync, users
+from app.services import corrections, exercises, oauth, plans, sessions, sets, sync, users
+from app.services.locks import lock_user
 from sqlalchemy import delete, event, func, select, text, update
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
@@ -163,11 +165,21 @@ async def test_deleted_workout_survives_purge_for_an_offline_device(
     training = workout()
     await send(db_session, user.id, training)
     cursor = (await sync.pull(db_session, user.id)).next
+    await oauth._issue_token_pair(
+        db_session,
+        user_id=user.id,
+        client_id=oauth.APP_CLIENT_ID,
+        scope="workouts.read workouts.write",
+        resource="https://api.example.com/mcp",
+    )
+    # Signed out since, but the phone still has the workout and its place in the stream.
+    await db_session.execute(update(OAuthRefreshToken).values(revoked_at=datetime.now(UTC)))
     now = datetime.now(UTC)
     await sessions.delete(
         db_session, user_id=user.id, session_id=training.id, at=now - timedelta(days=40)
     )
-    await corrections.purge(db_session, user_id=user.id, older_than_days=30, now=now)
+    report = await corrections.purge(db_session, user_id=user.id, older_than_days=30, now=now)
+    assert report.total == 0
     page = await sync.pull(db_session, user.id, cursor)
     assert page.workouts[0].session.deleted and page.workouts[0].sets[0].deleted
 
@@ -276,7 +288,7 @@ async def test_future_workout_gets_a_fresh_revision_when_it_becomes_visible(
 ) -> None:
     user = await make_user(db_session)
     await make_global_exercise(db_session)
-    future = datetime.now(UTC) + timedelta(seconds=2)
+    future = datetime.now(UTC) + timedelta(hours=14, seconds=2)
     ms = round(future.timestamp() * 1000)
     hidden = workout()
     hidden.session.started_at = ms
@@ -286,12 +298,28 @@ async def test_future_workout_gets_a_fresh_revision_when_it_becomes_visible(
     await send(db_session, user.id, hidden, visible)
     first = await sync.pull(db_session, user.id)
     assert [w.id for w in first.workouts] == [visible.id]
-    await asyncio.sleep(max(0, (future - datetime.now(UTC)).total_seconds()) + 0.02)
+    until = future - timedelta(hours=14) - datetime.now(UTC)
+    await asyncio.sleep(max(0, until.total_seconds()) + 0.02)
     second = await sync.pull(db_session, user.id, first.next)
     assert [w.id for w in second.workouts] == [hidden.id]
     assert second.next > first.next
     again = await sync.pull(db_session, user.id, second.next)
     assert not again.workouts and again.next == second.next
+
+
+async def test_todays_date_alone_arrives_where_today_began_before_utc(
+    db_session: AsyncSession,
+) -> None:
+    """Midnight UTC is still ahead during a morning in Melbourne, and the workout is already done."""
+    user = await make_user(db_session)
+    ex = await make_global_exercise(db_session)
+    ahead = await make_session(
+        db_session, user_id=user.id, performed_at=datetime.now(UTC) + timedelta(hours=3)
+    )
+    await sets.log_set(
+        db_session, user_id=user.id, session_id=ahead.id, exercise_id=ex.id, set_number=1, reps=5
+    )
+    assert [w.id for w in (await sync.pull(db_session, user.id)).workouts] == [ahead.id]
 
 
 async def test_mixed_stream_uses_highest_workout_rev_and_includes_old_customs(
@@ -475,7 +503,7 @@ async def test_chat_writer_and_push_use_the_same_lock_order(_migrated_db: str, w
             line_id = line.id
             await seed.commit()
         async with maker() as first, maker() as second:
-            await sync.lock_user(first, user_id)
+            await lock_user(first, user_id)
             second_pid = (await second.execute(text("SELECT pg_backend_pid()"))).scalar_one()
             if writer == "session":
                 pending = sessions.update(

@@ -55,6 +55,7 @@ from app.models import (
     PersonalRecordHistory,
     WorkoutSession,
 )
+from app.services.locks import lock_user
 
 # Concrete record metrics and their stored units.
 _UNIT_BY_METRIC = {"weight": "kg", "reps": "reps", "hold_time": "s"}
@@ -313,8 +314,6 @@ async def _recompute(
     Returns each set's :class:`PrOutcome` keyed by set id so callers can report the
     verdict for the set they just touched.
     """
-    from app.services.sync import lock_user
-
     await lock_user(db, user_id)
     rows = (
         await db.execute(
@@ -706,8 +705,6 @@ async def log_set(
     ``client_key`` makes the call idempotent: a retry that never saw the first response returns the
     original set and its current verdict rather than logging the same set twice.
     """
-    from app.services.sync import lock_user
-
     await lock_user(db, user_id)
     replay = await _existing_by_client_key(db, user_id, client_key)
     if replay is not None:
@@ -761,8 +758,6 @@ async def log_sets(
     chronological replay, so running it per row would be quadratic for no benefit; the verdicts it
     returns describe the same final state either way.
     """
-    from app.services.sync import lock_user
-
     await lock_user(db, user_id)
     if not drafts:
         raise errors.validation("sets must not be empty")
@@ -849,8 +844,6 @@ async def update_set(
     The recompute is not optional bookkeeping: editing the set that set a record would otherwise
     leave ``personal_records`` pointing at a value that no longer exists anywhere in the log.
     """
-    from app.services.sync import lock_user
-
     await lock_user(db, user_id)
     exercise_set = await get_set(db, user_id=user_id, set_id=set_id)
 
@@ -879,8 +872,6 @@ async def delete_set(
     Soft, so it can be restored, and so the record that referenced it falls back to the next best
     rather than to nothing. The recompute simply stops seeing the row.
     """
-    from app.services.sync import lock_user
-
     await lock_user(db, user_id)
     exercise_set = await get_set(db, user_id=user_id, set_id=set_id)
     if exercise_set.deleted_at is None:

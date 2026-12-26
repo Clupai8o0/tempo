@@ -22,7 +22,7 @@ from app.models import (
     UserSync,
     WorkoutSession,
 )
-from app.services import oauth, sets
+from app.services import oauth, sets, users
 from httpx import AsyncClient
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -220,6 +220,34 @@ async def test_ios_full_code_flow_and_revoke(
         secret not in caplog.text
         for secret in (tokens["refresh_token"], tokens["access_token"], rotated["refresh_token"])
     )
+
+
+async def test_a_cookie_that_outlived_its_account_signs_in_again(
+    unauth_client: AsyncClient, db_session: AsyncSession
+) -> None:
+    user = await make_user(db_session)
+    cookies = session_cookies(user.id)
+    params = {
+        "response_type": "code",
+        "client_id": "tempo-ios",
+        "redirect_uri": "com.clupai.tempo:/oauth/callback",
+        "scope": "workouts.read workouts.write",
+        "state": "s",
+        "code_challenge": pkce_pair()[1],
+        "code_challenge_method": "S256",
+        "resource": get_settings().mcp_resource,
+    }
+    consent = await unauth_client.get("/oauth/authorize", params=params, cookies=cookies)
+    assert consent.status_code == 200
+    await users.delete_account(db_session, user.id)
+    again = await unauth_client.get("/oauth/authorize", params=params, cookies=cookies)
+    assert again.status_code == 302 and "/oauth/login/google" in again.headers["location"]
+    approved = await unauth_client.post(
+        "/oauth/authorize/consent",
+        data={"approval": extract_approval(consent.text), "decision": "approve"},
+        cookies=cookies,
+    )
+    assert approved.status_code == 401
 
 
 @pytest.mark.parametrize("via", ["session", "tempo-ios"])
