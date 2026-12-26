@@ -90,7 +90,7 @@ async def test_sync_scope_boundary(
         method,
         "/api/sync",
         headers=bearer(tokens.access_token),
-        **({"json": {}} if method == "post" else {}),
+        json={} if method == "post" else None,
     )
     assert response.status_code == 403
 

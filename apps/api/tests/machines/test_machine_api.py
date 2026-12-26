@@ -7,7 +7,7 @@ import base64
 import logging
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
-from typing import Any
+from typing import Any, Literal
 
 import pytest
 from app.core import clock
@@ -50,7 +50,7 @@ async def test_each_kind_has_the_exact_response(
 
 @pytest.mark.parametrize("prefer_unit", [None, "kg", "lb"])
 async def test_preferred_unit_reaches_the_prompt_without_converting_the_reply(
-    app_client: AsyncClient, model: FakeModel, prefer_unit: str | None
+    app_client: AsyncClient, model: FakeModel, prefer_unit: Literal["kg", "lb"] | None
 ) -> None:
     body = PHOTO if prefer_unit is None else PHOTO | {"prefer_unit": prefer_unit}
     model.reply = STACK | {"unit": "lb", "weights": [20, 40, 60]}
@@ -217,7 +217,12 @@ async def test_parallel_food_and_machine_reads_cannot_pass_the_cap(
         async with maker() as db:
             try:
                 if index % 2:
-                    await machines.read_machine(db, user_id=user.id, **PHOTO)
+                    await machines.read_machine(
+                        db,
+                        user_id=user.id,
+                        image_base64=PHOTO["image_base64"],
+                        media_type=PHOTO["media_type"],
+                    )
                 else:
                     await food.read_meal(db, user_id=user.id, note="Toast")
             except ServiceError as exc:

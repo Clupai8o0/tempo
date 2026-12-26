@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import asyncio
 import uuid
-from datetime import UTC, datetime, timedelta
+from collections.abc import Coroutine
+from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
 import pytest
@@ -49,6 +50,11 @@ def move(**changes: Any) -> MoveIn:
             **changes,
         }
     )
+
+
+def head(row: WorkoutIn) -> SessionIn:
+    assert row.session is not None
+    return row.session
 
 
 def workout(*, count: int = 1, exercise: str = "bench-press", **changes: Any) -> WorkoutIn:
@@ -156,8 +162,8 @@ async def test_pull_reads_legacy_content_beyond_device_input_limits(
     )
     page = await sync.pull(db_session, user.id)
     assert len(page.moves[0].cues) == 21
-    assert len(page.workouts[0].session.notes) == 5001
-    assert len(page.workouts[0].sets[0].notes) == 5001
+    assert len(page.workouts[0].session.notes or "") == 5001
+    assert len(page.workouts[0].sets[0].notes or "") == 5001
     assert page.workouts[0].session.started_at < 0
     # The phone can correct any of it and send the rest back as it came.
     moves = [
@@ -362,19 +368,19 @@ async def test_stale_conflicts_and_idempotent_retries(db_session: AsyncSession) 
     assert all(r.status == "ok" for r in retry.results)
     assert await revisions(db_session, user.id) == before
     stale = training.model_copy(deep=True)
-    stale.session.notes = "different"
+    head(stale).notes = "different"
     stale.sets[0].weight_kg = 100
     reply = await send(
         db_session, user.id, stale, moves=[own.model_copy(update={"name": "Different"})]
     )
     assert all(r.status == "conflict" for r in reply.results)
     assert await revisions(db_session, user.id) == before
-    stale.session.base_rev = initial.results[1].rev
+    head(stale).base_rev = initial.results[1].rev
     stale.sets[0].base_rev = initial.results[2].rev
     # Timing, title, ordering and exercise identity stay with their original writer.
-    stale.session.started_at += 60000
-    stale.session.ended_at += 60000
-    stale.session.title = "Ignored"
+    head(stale).started_at += 60000
+    head(stale).ended_at += 60000
+    head(stale).title = "Ignored"
     stale.sets[0].seq = 77
     changed = await send(db_session, user.id, stale)
     assert all(r.status == "ok" for r in changed.results)
@@ -407,7 +413,8 @@ async def test_130_workouts_page_without_gaps_or_repeats(db_session: AsyncSessio
     rows = [workout() for _ in range(130)]
     await send(db_session, user.id, *rows[:100])
     await send(db_session, user.id, *rows[100:])
-    seen, cursor, sizes = [], 0, []
+    seen: list[uuid.UUID] = []
+    cursor, sizes = 0, []
     while True:
         page = await sync.pull(db_session, user.id, cursor, 50)
         assert page.next > cursor
@@ -430,8 +437,8 @@ async def test_future_workout_gets_a_fresh_revision_when_it_becomes_visible(
     future = datetime.now(UTC) + timedelta(hours=14, seconds=2)
     ms = round(future.timestamp() * 1000)
     hidden = workout()
-    hidden.session.started_at = ms
-    hidden.session.ended_at = ms
+    head(hidden).started_at = ms
+    head(hidden).ended_at = ms
     hidden.sets[0].done_at = ms
     visible = workout()
     await send(db_session, user.id, hidden, visible)
@@ -499,7 +506,7 @@ async def test_mcp_writer_defaults_midnight_and_unsent_plans(db_session: AsyncSe
     page = await sync.pull(db_session, user.id)
     assert len(page.workouts) == 1
     row = page.workouts[0]
-    assert row.session.local_day.isoformat() == "2026-01-01" and row.session.local_hour == 12
+    assert row.session.local_day == date(2026, 1, 1) and row.session.local_hour == 12
     assert row.session.time_zone is None
     assert row.sets[0].block == 0 and row.sets[0].seq == 0 and row.sets[0].done_at > 0
     assert row.sets[0].weight_kg == 0
@@ -523,8 +530,8 @@ async def test_records_delete_and_selective_restore(db_session: AsyncSession) ->
             select(PersonalRecord.value).where(PersonalRecord.pr_type == "weight")
         )
     ).scalar_one() == 50
-    training.session.base_rev = original.results[0].rev
-    training.session.deleted = True
+    head(training).base_rev = original.results[0].rev
+    head(training).deleted = True
     deleted = await send(db_session, user.id, training.model_copy(update={"sets": []}))
     page = await sync.pull(db_session, user.id)
     assert page.workouts[0].session.deleted and all(s.deleted for s in page.workouts[0].sets)
@@ -534,8 +541,8 @@ async def test_records_delete_and_selective_restore(db_session: AsyncSession) ->
     assert (
         await db_session.execute(select(PlannedSet.deleted_at).where(PlannedSet.id == line.id))
     ).scalar_one() is not None
-    training.session.base_rev = deleted.results[0].rev
-    training.session.deleted = False
+    head(training).base_rev = deleted.results[0].rev
+    head(training).deleted = False
     restored_set = page.workouts[0].sets[0]
     live = next(s for s in training.sets if s.id == restored_set.id)
     live.base_rev = restored_set.rev
@@ -593,11 +600,11 @@ async def test_two_real_connections_serialize_conflicting_pushers(_migrated_db: 
             await seed.commit()
         async with maker() as first, maker() as second:
             a = training.model_copy(deep=True)
-            a.session.base_rev = initial.results[0].rev
-            a.session.notes = "first"
+            head(a).base_rev = initial.results[0].rev
+            head(a).notes = "first"
             a.sets = []
             b = a.model_copy(deep=True)
-            b.session.notes = "second"
+            head(b).notes = "second"
             first_result = await send(first, user_id, a)
             second_pid = (await second.execute(text("SELECT pg_backend_pid()"))).scalar_one()
             task = asyncio.create_task(send(second, user_id, b))
@@ -644,12 +651,14 @@ async def test_chat_writer_and_push_use_the_same_lock_order(_migrated_db: str, w
         async with maker() as first, maker() as second:
             await lock_user(first, user_id)
             second_pid = (await second.execute(text("SELECT pg_backend_pid()"))).scalar_one()
+            pending: Coroutine[Any, Any, object]
+            moves: list[MoveIn]
             if writer == "session":
                 pending = sessions.update(
                     second, user_id=user_id, session_id=training.id, changes={"notes": "chat"}
                 )
-                training.session.base_rev = initial.results[1].rev
-                training.session.notes = "phone"
+                head(training).base_rev = initial.results[1].rev
+                head(training).notes = "phone"
                 batch, moves = [training.model_copy(update={"sets": []})], []
             elif writer == "set":
                 pending = sets.update_set(
@@ -680,8 +689,8 @@ async def test_chat_writer_and_push_use_the_same_lock_order(_migrated_db: str, w
                         reps=5,
                     )
                 )
-                training.session.base_rev = initial.results[1].rev
-                training.session.deleted = True
+                head(training).base_rev = initial.results[1].rev
+                head(training).deleted = True
                 batch, moves = [training.model_copy(update={"sets": []})], []
             task = asyncio.create_task(pending)
             async with asyncio.timeout(5):
