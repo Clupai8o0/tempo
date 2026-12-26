@@ -160,7 +160,7 @@ async def _enforce_registration_rate_limit(db: AsyncSession) -> None:
         await db.execute(
             select(func.count())
             .select_from(OAuthClient)
-            .where(OAuthClient.created_at >= window_start)
+            .where(OAuthClient.created_at >= window_start, OAuthClient.is_dynamic.is_(True))
         )
     ).scalar_one()
     if recent >= settings.oauth_registration_rate_limit_per_minute:
@@ -377,6 +377,8 @@ async def refresh_access_token(
     if row.client_id != client_id:
         raise OAuthError("invalid_grant", "refresh token was issued to a different client")
 
+    await _lock_refresh_chain(db, row.chain_id)
+    await db.refresh(row)
     now = datetime.now(UTC)
     if row.revoked_at is not None:
         # Reuse of an already-rotated token → token theft. Burn the whole lineage.
@@ -443,6 +445,22 @@ async def resolve_access_token(
     )
 
 
+async def revoke(db: AsyncSession, *, token: str | None, client_id: str | None) -> None:
+    """RFC 7009: a refresh credential revokes its chain without revealing token existence."""
+    if not token or not client_id:
+        raise OAuthError("invalid_request", "token and client_id are required")
+    row = (
+        await db.execute(
+            select(OAuthRefreshToken).where(
+                OAuthRefreshToken.token_hash == security.hash_token(token),
+                OAuthRefreshToken.client_id == client_id,
+            )
+        )
+    ).scalar_one_or_none()
+    if row is not None:
+        await _revoke_chain(db, chain_id=row.chain_id, user_id=row.user_id, client_id=row.client_id)
+
+
 # ── internals ─────────────────────────────────────────────────────────────────────────
 async def _issue_token_pair(
     db: AsyncSession,
@@ -497,6 +515,7 @@ async def _revoke_chain(
 ) -> None:
     """Token-theft response: revoke every refresh token in the chain + the client's live
     access tokens, forcing a full re-authorization."""
+    await _lock_refresh_chain(db, chain_id)
     now = datetime.now(UTC)
     await db.execute(
         update(OAuthRefreshToken)
@@ -516,3 +535,8 @@ async def _revoke_chain(
         .values(revoked_at=now)
     )
     await db.flush()
+
+
+async def _lock_refresh_chain(db: AsyncSession, chain_id: uuid.UUID) -> None:
+    # A rotation must not insert a descendant after a revocation's statement snapshot.
+    await db.execute(select(func.pg_advisory_xact_lock(chain_id.int & ((1 << 63) - 1))))

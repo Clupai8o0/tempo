@@ -3,9 +3,23 @@
 from __future__ import annotations
 
 import uuid
-from datetime import datetime
+from datetime import date, datetime
+from decimal import Decimal
 
-from sqlalchemy import DateTime, ForeignKey, Index, Integer, Text, text
+from sqlalchemy import (
+    BigInteger,
+    Boolean,
+    CheckConstraint,
+    Date,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    Numeric,
+    SmallInteger,
+    Text,
+    text,
+)
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.base import Base, created_at_col, uuid_pk
@@ -20,6 +34,9 @@ from app.models.soft_delete import (
 class WorkoutSession(Base):
     __tablename__ = "workout_sessions"
     __table_args__ = (
+        CheckConstraint("local_hour BETWEEN 0 AND 23", name="local_hour"),
+        CheckConstraint("source IN ('live','backfill','import')", name="source"),
+        Index("workout_sessions_sync_idx", "user_id", "rev"),
         Index("workout_sessions_user_date_idx", "user_id", text("performed_at DESC")),
         Index("workout_sessions_type_idx", "user_id", "type"),
         client_key_index("workout_sessions"),
@@ -27,6 +44,16 @@ class WorkoutSession(Base):
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
+    rev: Mapped[int] = mapped_column(BigInteger, nullable=False, server_default="0")
+    time_zone: Mapped[str | None] = mapped_column(Text)
+    local_day: Mapped[date | None] = mapped_column(Date)
+    local_hour: Mapped[int | None] = mapped_column(SmallInteger)
+    quiet: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("false"))
+    feel: Mapped[str | None] = mapped_column(Text)
+    source: Mapped[str | None] = mapped_column(Text)
+    legacy_sets: Mapped[int | None] = mapped_column(Integer)
+    legacy_volume_kg: Mapped[Decimal | None] = mapped_column(Numeric)
+    sync_ready: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
     user_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("users.id", ondelete="CASCADE"), nullable=False
     )

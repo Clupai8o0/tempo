@@ -29,6 +29,7 @@ from app.api.routers import (
     sessions,
     sets,
     skills,
+    sync,
 )
 from app.auth import routes as auth_routes
 from app.core.config import get_settings
@@ -38,6 +39,7 @@ from app.mcp.asgi import build_mcp_route, mcp_lifespan
 from app.oauth import authorize as oauth_authorize
 from app.oauth import metadata as oauth_metadata
 from app.oauth import register as oauth_register
+from app.oauth import revoke as oauth_revoke
 from app.oauth import token as oauth_token
 
 __all__ = ["create_app", "app"]
@@ -58,11 +60,13 @@ _ROUTERS = (
     corrections,
     food,
     machines,
+    sync,
     auth_routes,
     oauth_metadata,
     oauth_register,
     oauth_authorize,
     oauth_token,
+    oauth_revoke,
 )
 
 REQUEST_ID_HEADER = "X-Request-ID"

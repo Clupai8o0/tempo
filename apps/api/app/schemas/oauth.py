@@ -48,6 +48,7 @@ class AuthorizationServerMetadata(BaseModel):
     authorization_endpoint: str
     token_endpoint: str
     registration_endpoint: str
+    revocation_endpoint: str
     response_types_supported: list[str]
     grant_types_supported: list[str]
     code_challenge_methods_supported: list[str]

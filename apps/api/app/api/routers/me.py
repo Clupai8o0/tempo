@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import CurrentUser, current_user, get_db
+from app.auth.session import clear_session_cookie
 from app.schemas.users import MeOut, MeUpdate
 from app.services import users
 
@@ -29,3 +30,14 @@ async def update_me(
 ) -> MeOut:
     user = await users.update_preferences(db, cu.user_id, unit_pref=payload.unit_pref)
     return MeOut.model_validate(user)
+
+
+@router.delete("/me", status_code=204)
+async def delete_me(
+    cu: CurrentUser = Depends(current_user),
+    db: AsyncSession = Depends(get_db),
+) -> Response:
+    await users.delete_account(db, cu.user_id, client_id=cu.client_id)
+    response = Response(status_code=204)
+    clear_session_cookie(response)
+    return response

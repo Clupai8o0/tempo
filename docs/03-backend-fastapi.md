@@ -3,6 +3,11 @@
 The API is one FastAPI app that exposes **REST**, the **MCP server**, and the **OAuth AS** —
 all thin adapters over a shared `services/` layer. Python 3.13, fully async.
 
+Device/account endpoints: `GET /api/sync?after=0&limit=50` requires `workouts.read`;
+`POST /api/sync` requires `workouts.write` and delegates atomic batches to `services/sync.py`.
+`DELETE /api/me` delegates permanent account removal to `services/users.delete_account`.
+These are account and device plumbing, so they have no MCP training-feature counterpart; see `24`.
+
 ## Package layout
 
 ```

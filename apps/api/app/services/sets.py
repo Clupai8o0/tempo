@@ -94,7 +94,9 @@ async def _assert_session_owned(
     owned = (
         await db.execute(
             select(WorkoutSession.id).where(
-                WorkoutSession.id == session_id, WorkoutSession.user_id == user_id
+                WorkoutSession.id == session_id,
+                WorkoutSession.user_id == user_id,
+                WorkoutSession.deleted_at.is_(None),
             )
         )
     ).first()
@@ -311,9 +313,13 @@ async def _recompute(
     Returns each set's :class:`PrOutcome` keyed by set id so callers can report the
     verdict for the set they just touched.
     """
+    from app.services.sync import lock_user
+
+    await lock_user(db, user_id)
     rows = (
         await db.execute(
             select(ExerciseSet, WorkoutSession.performed_at)
+            .execution_options(populate_existing=True)
             .join(WorkoutSession, ExerciseSet.session_id == WorkoutSession.id)
             .where(
                 ExerciseSet.user_id == user_id,
@@ -700,6 +706,9 @@ async def log_set(
     ``client_key`` makes the call idempotent: a retry that never saw the first response returns the
     original set and its current verdict rather than logging the same set twice.
     """
+    from app.services.sync import lock_user
+
+    await lock_user(db, user_id)
     replay = await _existing_by_client_key(db, user_id, client_key)
     if replay is not None:
         return LoggedSet(set=replay, pr=await _verdict_for(db, user_id, replay))
@@ -752,6 +761,9 @@ async def log_sets(
     chronological replay, so running it per row would be quadratic for no benefit; the verdicts it
     returns describe the same final state either way.
     """
+    from app.services.sync import lock_user
+
+    await lock_user(db, user_id)
     if not drafts:
         raise errors.validation("sets must not be empty")
     await _assert_session_owned(db, user_id, session_id)
@@ -837,6 +849,9 @@ async def update_set(
     The recompute is not optional bookkeeping: editing the set that set a record would otherwise
     leave ``personal_records`` pointing at a value that no longer exists anywhere in the log.
     """
+    from app.services.sync import lock_user
+
+    await lock_user(db, user_id)
     exercise_set = await get_set(db, user_id=user_id, set_id=set_id)
 
     for key, value in changes.items():
@@ -864,6 +879,9 @@ async def delete_set(
     Soft, so it can be restored, and so the record that referenced it falls back to the next best
     rather than to nothing. The recompute simply stops seeing the row.
     """
+    from app.services.sync import lock_user
+
+    await lock_user(db, user_id)
     exercise_set = await get_set(db, user_id=user_id, set_id=set_id)
     if exercise_set.deleted_at is None:
         exercise_set.deleted_at = at or clock.now()

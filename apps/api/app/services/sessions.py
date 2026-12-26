@@ -167,6 +167,9 @@ async def create(
     Which is not hypothetical: a retried call that never saw its response left two identical
     `upper_hypertrophy` sessions dated 1 May, and nothing could tell them apart afterwards.
     """
+    from app.services.sync import lock_user
+
+    await lock_user(db, user_id)
     if client_key is not None:
         replay = (
             await db.execute(
@@ -287,6 +290,9 @@ async def update(
     recomputes the records for every exercise it touched — a session's date is *when its sets
     happened*, so changing it reorders the chronology those records are derived from.
     """
+    from app.services.sync import lock_user
+
+    await lock_user(db, user_id)
     session = await _owned(db, user_id, session_id)
     for key, value in changes.items():
         if key not in _UPDATABLE:
@@ -366,6 +372,9 @@ async def delete(
     and a plan for a workout that no longer exists is not something anyone would choose to keep.
     ``restore`` brings it back with the session.
     """
+    from app.services.sync import lock_user
+
+    await lock_user(db, user_id)
     session = await _owned(db, user_id, session_id)
     from app.services import integrity, plans
 
@@ -504,6 +513,9 @@ async def finish_session(
     there is one place the number comes from. On a session nobody prescribed, ``percent`` is
     ``None`` — see :class:`app.services.plans.Adherence`.
     """
+    from app.services.sync import lock_user
+
+    await lock_user(db, user_id)
     session = await _owned(db, user_id, session_id)
     if session.ended_at is None:
         await _stamp_finished(db, session, ended_at or datetime.now(tz=UTC))
@@ -527,6 +539,9 @@ async def get_active_session(
     happened and not the hours it sat forgotten. The newest still-live session is returned
     (D31).
     """
+    from app.services.sync import lock_user
+
+    await lock_user(db, user_id)
     at = now or datetime.now(tz=UTC)
     open_sessions = (
         (

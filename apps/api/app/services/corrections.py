@@ -101,6 +101,9 @@ async def restore(
     :func:`app.services.plans.reopen_if_claim_taken`). Restoring it with the claim intact would put
     two live rows in the partial unique index and turn the **undo** into a 500.
     """
+    from app.services.sync import lock_user
+
+    await lock_user(db, user_id)
     model = _model_for(entity_type)
     row = await _fetch(db, model, user_id, entity_id)
 
@@ -185,6 +188,9 @@ async def purge(
             older_than_days=older_than_days,
         )
 
+    from app.services.sync import lock_user
+
+    await lock_user(db, user_id)
     cutoff = (now or clock.now()) - timedelta(days=older_than_days)
     counts: dict[str, int] = {}
 
@@ -249,6 +255,9 @@ async def purge(
 
     for name, model, predicate in order:
         where = predicate()
+        if model in (Exercise, ExerciseSet, WorkoutSession):
+            # An offline phone may still need this deletion. There is no cursor reset yet.
+            where = (*where, model.rev == 0)
         counts[name] = (
             await db.execute(select(func.count()).select_from(model).where(*where))
         ).scalar_one()

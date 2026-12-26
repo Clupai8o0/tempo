@@ -447,6 +447,9 @@ async def add_planned_sets(
     autoflush them — so "one bad line aborts the call" would depend on the caller's transaction
     being rolled back rather than on this function.
     """
+    from app.services.sync import lock_user
+
+    await lock_user(db, user_id)
     if not drafts:
         raise errors.validation("planned_sets must not be empty")
     await _owned_session(db, user_id, session_id)
@@ -577,6 +580,9 @@ async def update_planned_set(
     is bookkeeping about the prescription, and rewriting the log to match would be the one edit
     this module must never make.
     """
+    from app.services.sync import lock_user
+
+    await lock_user(db, user_id)
     planned = await _owned_planned(db, user_id, planned_set_id)
     for key, value in changes.items():
         if key not in _UPDATABLE:
@@ -608,6 +614,9 @@ async def delete_planned_set(
     work. Taking a line out of the plan is a statement about the plan, not a retraction of training
     that happened — deleting the set is ``delete_set``, and it is a different decision.
     """
+    from app.services.sync import lock_user
+
+    await lock_user(db, user_id)
     planned = await _owned_planned(db, user_id, planned_set_id)
     planned.deleted_at = at or clock.now()
     await db.flush()
@@ -642,6 +651,9 @@ async def complete(
     ``client_key`` makes the call idempotent end to end: a retry returns the original set, its
     current PR verdict, and the same link.
     """
+    from app.services.sync import lock_user
+
+    await lock_user(db, user_id)
     planned = await _owned_planned(db, user_id, planned_set_id)
 
     standing = await _live_completion(db, planned)

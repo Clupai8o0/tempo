@@ -62,6 +62,11 @@ Session cookie:
 
 ## Part B — The Authorization Server (MCP-facing)
 
+Migration `0011` registers public client `tempo-ios` with only `com.clupai.tempo:/oauth/callback`;
+dynamic registration still requires HTTPS. Metadata advertises `revocation_endpoint`.
+`POST /oauth/revoke` accepts form `token` and `client_id`, revokes the refresh chain and returns
+200 for unknown tokens. `DELETE /api/me` allows a web session or `tempo-ios` only and clears its cookie.
+
 Implements the **MCP Authorization spec (2025-06-18)** = OAuth 2.1 + these RFCs. Every MUST
 below is from the spec; treat them as acceptance criteria.
 
