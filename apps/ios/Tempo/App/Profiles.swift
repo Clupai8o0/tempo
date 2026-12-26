@@ -158,11 +158,13 @@ final class Profiles {
                 await AccountSession.revoke(tokens, server: server, caller: caller)
                 throw AccountProblem.otherAccount(bound.email)
             }
+            // The list can have lost whose training this is; the training itself never forgets.
+            var isFirst = false
             do {
-                try await app.bind(account, replacing: current.account)
+                isFirst = try await app.bind(account, replacing: current.account)
                 try await sessions[id].keep(tokens)
             } catch {
-                if current.account == nil {
+                if isFirst {
                     await app.unbind()
                 }
                 await AccountSession.revoke(tokens, server: server, caller: caller)

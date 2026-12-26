@@ -93,6 +93,19 @@ extension Store {
         }
     }
 
+    /// A timed-out push can still be saved after its undo was acknowledged, but not this long after. Without a limit, the
+    /// same value typed by a chat much later would pass for that push and be undone.
+    func forgetAttempts(binding: SyncBinding, now: Date) async throws {
+        try await database.writer.write { db in
+            try Self.checkAccount(binding, db)
+            try db.execute(sql: """
+                UPDATE sync_row SET sent = NULL WHERE sent IS NOT NULL
+                    AND (SELECT last_synced_at FROM sync_state) < ?
+                    AND NOT EXISTS (SELECT 1 FROM sync_dirty d WHERE d.table_name = sync_row.table_name AND d.id = sync_row.id)
+                """, arguments: [now.epochMilliseconds - 600_000])
+        }
+    }
+
     // A profile can be cleared or rebound while the transport is running.
     static func checkAccount(_ binding: SyncBinding, _ db: Database) throws {
         let account = try String.fetchOne(
@@ -138,6 +151,16 @@ struct SyncKey: Hashable, Sendable {
                     sent = CASE WHEN excluded.problem = 'workout_too_large' THEN sent END
                 """).execute(arguments: [table, id, reason])
         }
+    }
+
+    // The server refused these for a move it did not have yet.
+    func retrySets(_ db: Database) throws {
+        try db.execute(sql: """
+            INSERT OR IGNORE INTO sync_dirty
+            SELECT 'set', s.id, 1 FROM sync_row r JOIN "set" s ON s.id = r.id
+            WHERE r.table_name = 'set' AND r.problem = 'unknown_exercise'
+                AND s.exercise = (SELECT slug FROM custom_move WHERE id = ?)
+            """, arguments: [id])
     }
 
     // A removal or a server correction can make the remaining changes fit in one batch.

@@ -392,37 +392,115 @@ struct SyncTests {
         #expect(try await phone.store.syncStatus().refused == 0)
     }
 
-    @Test("A move deleted before the first sign-in still goes when sets were logged with it", arguments: [true, false])
-    func deletedMove(logged: Bool) async throws {
+    @Test("A move deleted before it was ever sent still takes its sets along", arguments: [true, false])
+    func deletedMove(before: Bool) async throws {
         let server = SyncServer()
-        let a = try await Phone(server, bind: false)
+        let a = try await Phone(server, bind: !before)
         let b = try await Phone(server)
-        let move = try await a.store.saveCustomMove(
-            Move(slug: "", name: "Sled", muscle: "Legs", equipment: "Machine", reps: 5, baseKg: 10), now: Fixed.now
-        )
-        if logged {
+        let move = try await a.store.saveCustomMove(sled(), now: Fixed.now)
+        if before {
             try await Lifts.finish(a.store, a.workout(move.slug, kg: 30))
         }
         try await a.store.deleteCustomMove(slug: move.slug, now: Fixed.now)
-        try await a.store.bindAccount(id: "sam")
-        let sent = try await a.sync()
-        #expect(sent.sent == (logged ? 3 : 0) && sent.refused == 0)
+        if before {
+            try await a.store.bindAccount(id: "sam")
+        }
+        #expect(try await a.sync().sent == (before ? 3 : 1))
+        if !before {
+            // A plan can still hold it.
+            try await Lifts.finish(a.store, a.workout(move.slug, kg: 30))
+            #expect(try await a.sync().sent == 2)
+        }
+        #expect(try await a.store.syncStatus().refused == 0)
         try await b.sync()
         let app = try await Lifts.snapshot(b.store)
-        #expect(app.customMoves.isEmpty && app.sessions.count == (logged ? 1 : 0))
+        #expect(app.customMoves.isEmpty && app.sessions.map(\.sets) == [1])
         #expect(try await b.store.syncStatus().pending == 0)
     }
 
-    @Test("A move without a muscle or equipment, from an old backup, is sent as one the server knows")
+    @Test("Sets refused for their move go once the move does")
+    func correctedMove() async throws {
+        let server = SyncServer()
+        let phone = try await Phone(server)
+        var move = try await phone.store.saveCustomMove(sled(String(repeating: "x", count: 5001)), now: Fixed.now)
+        try await Lifts.finish(phone.store, phone.workout(move.slug))
+        let first = try await phone.sync()
+        #expect(first.sent == 1 && first.refused == 2)
+        move.fullName = "Sled"
+        _ = try await phone.store.saveCustomMove(move, now: Fixed.now)
+        #expect(try await phone.sync().sent == 2)
+        #expect(try await phone.store.syncStatus().refused == 0)
+    }
+
+    @Test("A workout logged set by set in a chat grows longer on the phone")
+    func liveChat() async throws {
+        let server = SyncServer()
+        let phone = try await Phone(server)
+        let workout = try phone.workout(count: 2)
+        let start = try Fixed.now.epochMilliseconds
+        let sets = workout.blocks[0].sets.enumerated().map { i, set in
+            SyncSet(
+                id: set.id, exercise: Lifts.bench, block: 0, seq: i + 1, doneAt: start + Int64(i) * 1_200_000,
+                weightKg: 60, reps: 5
+            )
+        }
+        await server.chat(SyncSession(id: workout.id, startedAt: start, endedAt: start, source: "live"), [sets[0]])
+        try await phone.sync()
+        await server.chatSet(workout.id, sets[1])
+        #expect(try await phone.sync().received == 2)
+        #expect(try await phone.store.read { try SessionRecord.fetchOne($0, key: workout.id)?.endedAt } == start + 1_200_000)
+        #expect(try await phone.sync() == SyncReport())
+        #expect(await server.pushes.isEmpty)
+    }
+
+    @Test("A title typed in a chat during a push that changes nothing still arrives")
+    func renamedDuringPush() async throws {
+        let server = SyncServer()
+        let phone = try await Phone(server)
+        let workout = try phone.workout()
+        try await Lifts.finish(phone.store, workout)
+        try await phone.sync()
+        try await phone.store.setFeel(session: workout.id, feel: "Good", now: Fixed.now)
+        try await phone.store.setFeel(session: workout.id, feel: nil, now: Fixed.now)
+        await server.duringPush { await server.rename(workout.id, "Renamed") }
+        try await phone.sync()
+        #expect(try await Lifts.snapshot(phone.store).sessions.first?.planName == "Renamed")
+        #expect(try await phone.store.syncStatus().pending == 0)
+    }
+
+    @Test("A push that timed out long ago no longer passes for a chat's correction", arguments: [1.0, 3600])
+    func oldAttempt(later: TimeInterval) async throws {
+        let server = SyncServer()
+        let phone = try await Phone(server)
+        let workout = try phone.workout()
+        let set = workout.blocks[0].sets[0].id
+        try await Lifts.finish(phone.store, workout)
+        try await phone.sync()
+        try await phone.fix(set, kg: 70)
+        await server.duringPush { throw SyncServer.Failure.lostReply }
+        await #expect(throws: SyncServer.Failure.lostReply) { try await phone.sync() }
+        try await phone.fix(set, kg: 60)
+        try await phone.sync()
+        try await server.editSet(workout.id, set) { $0.weightKg = 70 }
+        try await phone.engine.sync(now: Fixed.now.addingTimeInterval(later), zone: Fixed.melbourne)
+        // Straight after the undo it is taken for the late push, and the undo wins.
+        #expect(try await phone.store.session(id: workout.id).first?.fact.weightKg == (later > 600 ? 70 : 60))
+    }
+
+    @Test("A bare move from an old backup is sent as one the server knows")
     func bareMove() async throws {
         let server = SyncServer()
         let phone = try await Phone(server)
-        let move = Move(slug: "", name: "Sled", muscle: "", equipment: "", reps: 5, baseKg: 10)
+        let move = Move(slug: "", name: "", muscle: "", equipment: "", reps: 5, baseKg: 10)
         _ = try await phone.store.saveCustomMove(move, now: Fixed.now)
         #expect(try await phone.sync().sent == 1)
         let sent = try #require(await server.pushes.first?.moves.first?.values)
-        #expect(sent.muscle == "Core" && sent.equipment == "Other")
+        #expect(sent.name == "Own move" && sent.muscle == "Core" && sent.equipment == "Other")
         #expect(try await phone.sync() == SyncReport())
+    }
+
+    private func sled(_ name: String = "Sled") -> Move {
+        Move(slug: "", name: name, muscle: "Legs", equipment: "Machine", reps: 5, baseKg: 10)
     }
 
     private func note(_ phone: Phone, _ session: String, _ text: String) async throws {

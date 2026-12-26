@@ -129,6 +129,7 @@ private actor SyncRuns {
         guard start.binding == binding else {
             throw StoreError.otherAccount
         }
+        try await store.forgetAttempts(binding: binding, now: now)
         var cursor = start.cursor
         var report = SyncReport()
         var conflicts: Set<SyncKey> = []

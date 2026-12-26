@@ -422,15 +422,18 @@ final class AppModel {
     // MARK: The account
 
     /// From here on what is logged belongs to this account. Throws when it already belongs to another one.
-    func bind(_ account: Account, replacing old: Account?) async throws {
+    /// True when what is here belonged to no account until now, so a sign-in that fails after this can be undone.
+    func bind(_ account: Account, replacing old: Account?) async throws -> Bool {
         guard let store else {
             throw AccountProblem.unavailable
         }
         do {
+            let isFirst = try await store.boundAccount() == nil
             if let old, old.id != account.id {
                 try await store.unbindAccount()
             }
             try await store.bindAccount(id: account.id)
+            return isFirst
         } catch StoreError.otherAccount {
             throw AccountProblem.otherAccount("")
         } catch {

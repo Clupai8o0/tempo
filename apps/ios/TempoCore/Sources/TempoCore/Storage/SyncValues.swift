@@ -16,11 +16,12 @@ private func number(_ decimal: Decimal) -> Double {
 
 extension SyncMove {
     init(_ row: CustomMoveRow) throws {
-        // A move from an old Android backup can have neither.
+        // A move from an old Android backup can have none of these.
+        let name = row.name.isEmpty ? "Own move" : row.name
         let muscle = SyncLimits.muscles.contains(row.muscle) ? row.muscle : "Core"
         let equipment = SyncLimits.equipment.contains(row.equipment) ? row.equipment : "Other"
         self.init(
-            id: row.id, deleted: row.deletedAt != nil, name: row.name, muscle: muscle,
+            id: row.id, deleted: row.deletedAt != nil, name: name, muscle: muscle,
             equipment: equipment, baseKg: try weight(row.baseKg), reps: row.reps,
             hold: row.hold, assisted: row.assisted, seated: row.seated, cues: row.cues
         )
@@ -52,9 +53,11 @@ extension SyncSession {
         let start = Date(timeIntervalSince1970: Double(startedAt) / 1000)
         // Travel must not move an earlier chat workout when only its notes changed.
         let prior = previous?.startedAt == startedAt ? previous : nil
-        let localZone = (timeZone ?? prior?.timeZone).flatMap(TimeZone.init(identifier:)) ?? zone
+        // Foundation reads "UTC" back as "GMT", so the name is kept as it came.
+        let name = [timeZone, prior?.timeZone].compactMap(\.self).first { TimeZone(identifier: $0) != nil } ?? zone.identifier
+        let localZone = TimeZone(identifier: name) ?? zone
         return SessionRecord(
-            id: id, startedAt: startedAt, endedAt: endedAt, timeZone: localZone.identifier,
+            id: id, startedAt: startedAt, endedAt: endedAt, timeZone: name,
             localDay: localDay ?? LocalDay(start, in: localZone).description,
             localHour: localHour ?? Store.localHour(start, in: localZone), planId: previous?.planId,
             planName: title, quiet: quiet, feel: feel, source: source,

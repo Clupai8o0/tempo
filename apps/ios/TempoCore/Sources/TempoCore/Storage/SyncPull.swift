@@ -99,7 +99,12 @@ private struct SyncPull {
             LEFT JOIN sync_row r USING (table_name, id) LEFT JOIN sync_dirty d USING (table_name, id)
             """, arguments: [key.table, key.id])
         let known: Int64? = state?["rev"]
-        guard rev > (known ?? 0) else {
+        let dirty: Int64? = state?["n"]
+        let problem: String? = state?["problem"]
+        // The same version can still bring news: the end of a workout moves with its last set, and an acknowledgement
+        // carries the version of a chat's edit we have not seen.
+        let again = rev == known && dirty == nil && problem == nil
+        guard rev > (known ?? 0) || again else {
             return
         }
         var old = try Record.fetchOne(db, key: key.id)
@@ -113,14 +118,18 @@ private struct SyncPull {
         var record = record
         record.deletedAt = deleted ? write.now.epochMilliseconds : nil
         let incoming = try values(record)
-        let dirty: Int64? = state?["n"]
+        let differs = try old.map(values) != incoming
+        if again {
+            if differs {
+                try replace(record, deleted, key)
+            }
+            return
+        }
         let sent: String? = state?["sent"]
-        let problem: String? = state?["problem"]
         try key.accept(rev, db)
         if problem == "workout_too_large" {
             retryOversized = true
         }
-        let differs = try old.map(values) != incoming
         if let sent, try SyncAttempts.values(Values.self, sent).contains(incoming) {
             // An older request may commit even after our undo got a no-op acknowledgement.
             if dirty == nil && differs {
@@ -132,10 +141,15 @@ private struct SyncPull {
             report.replaced += 1
         }
         if differs {
-            try write.put(record, deleted: deleted)
-            report.changed = true
-            report.received += 1
+            try replace(record, deleted, key)
         }
         try key.clear(db)
+    }
+
+    private mutating func replace<Record: SyncedRow>(_ record: Record, _ deleted: Bool, _ key: SyncKey) throws {
+        try write.put(record, deleted: deleted)
+        try key.clear(write.db)
+        report.changed = true
+        report.received += 1
     }
 }

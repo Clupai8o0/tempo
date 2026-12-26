@@ -35,8 +35,10 @@ extension Store {
                     }
                     try key.accept(rev, db, previous: batch.previous[key])
                     try key.clear(db, ifUnchanged: n)
-                    if result.kind == .session {
-                        accepted.insert(result.id)
+                    switch result.kind {
+                    case .session: accepted.insert(result.id)
+                    case .move: try key.retrySets(db)
+                    case .set: break
                     }
                     report.sent += 1
                 case .conflict:
@@ -189,9 +191,9 @@ struct SyncBatch: Sendable {
     private mutating func candidate(_ kind: SyncResult.Kind, _ row: Row, _ db: Database) throws -> Candidate? {
         let key = SyncKey(kind, row["id"])
         let n: Int64 = row["n"]
-        // An attempted insert with a lost reply may already exist on the server.
-        let unknown = row["deleted_at"] != nil && row["rev"] == nil && row["sent"] == nil
-        if try unknown && !(kind == .move && logged(row["slug"], db)) {
+        // An attempted insert with a lost reply may already exist on the server. A deleted move always goes: a plan can
+        // still name it, and the server only takes sets of a move it knows.
+        if kind != .move && row["deleted_at"] != nil && row["rev"] == nil && row["sent"] == nil {
             try key.clear(db)
             try db.execute(sql: "DELETE FROM sync_row WHERE table_name = ? AND id = ?", arguments: [key.table, key.id])
             return nil
@@ -202,11 +204,6 @@ struct SyncBatch: Sendable {
             return nil
         }
         return Candidate(key: key, row: row, n: n)
-    }
-
-    /// Sets keep a move that was taken out of the library, so the server needs it to take them.
-    private func logged(_ slug: String, _ db: Database) throws -> Bool {
-        try !SetRecord.live.filter(Column("exercise") == slug).isEmpty(db)
     }
 
     private mutating func save<Values>(_ values: Values, _ item: Candidate, _ db: Database) throws -> SyncRow<Values> {

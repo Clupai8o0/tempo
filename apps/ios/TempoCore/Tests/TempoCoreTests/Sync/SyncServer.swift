@@ -44,6 +44,21 @@ actor SyncServer: SyncTransport {
         }
     }
 
+    /// A chat's set moves the end of its workout, which is worked out on reading, and not the workout's own version.
+    func chatSet(_ session: String, _ row: SyncSet) {
+        revision += 1
+        sets[session, default: [:]][row.id] = SyncRow(row, rev: revision)
+        if let end = sessions[session]?.values.endedAt, row.doneAt > end {
+            sessions[session]?.values.endedAt = row.doneAt
+        }
+    }
+
+    func rename(_ session: String, _ title: String) {
+        revision += 1
+        sessions[session]?.values.title = title
+        sessions[session]?.rev = revision
+    }
+
     func editSet(_ session: String, _ id: String, _ edit: @Sendable (inout SyncSet) -> Void) throws {
         var row = try #require(sets[session]?[id])
         edit(&row.values)

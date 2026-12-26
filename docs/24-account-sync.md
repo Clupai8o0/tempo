@@ -78,7 +78,11 @@ Answer `{ results: [{ kind: move|session|set, id, status: ok|conflict|rejected, 
 - A sync is: pull to the end, push what changed, pull again. It runs on opening the app, a few seconds after a change, and by hand.
   One at a time. The log screen never waits for it.
 - **Conflict: the server's row wins**, because phone clocks can't decide. If the server's row equals what this phone last sent, the
-  answer was only lost: the phone keeps its newer edit and sends it again.
+  answer was only lost: the phone keeps its newer edit and sends it again. It stops assuming that 10 minutes after a clean sync.
+- A row can change without a new `rev` (the end of a workout a chat is still logging), so a pulled row with the `rev` the phone
+  already has is still compared, unless the phone has its own change to it.
+- A row the server refuses waits until it is edited. Sets refused for a move they need go again once that move is in.
+  Own moves are sent even when deleted, because plans and old sets can still name them.
 - Pulled rows never change the phone's `plan_id`. Unknown day and zone are filled from the phone's own zone.
 - A workout with no live sets and no legacy numbers is removed on the phone.
 - `owner_id` stays the local person id in this slice. It never leaves the phone, so the rewrite in `docs/22` waits for sharing (I3).
@@ -87,12 +91,17 @@ Answer `{ results: [{ kind: move|session|set, id, status: ok|conflict|rejected, 
 - Sign out keeps the workouts on the phone. "Delete everything" clears this profile and signs out; the account keeps its copy, and the
   screen says so. "Delete account" clears the server and keeps the phone.
 
+Known limits, accepted:
+- Deleting a workout, or its last set on the phone, also deletes sets a chat added since the last sync. `restore` brings them back.
+- An imported Android backup has fixed ids, so the same file cannot go to a second account while the first still has it.
+
 ## Several people on one phone
 Each person has their own account. A phone can hold several profiles; most have one, and then nothing about this shows.
 - A profile is one folder: its own database, progress pictures and meal photos. The files from before are the first profile and
   don't move. Others live in `Application Support/Profiles/<profile id>/`.
 - A small list (`profiles.json`) holds each profile's id, name, avatar, theme, last use and account. Tokens are one Keychain entry per profile.
   Theme, text size, motion and the AI consents are per profile too.
+- The database itself remembers its account. If `profiles.json` is ever lost, another account is still refused.
 - Signing in on a profile with no account adopts what is there. If that account already has a profile here, the app offers that one instead.
 - Adding an account signs in first, then makes an empty profile and pulls into it.
 - Switching closes one profile and opens the other. A workout still going stays saved in its own.
