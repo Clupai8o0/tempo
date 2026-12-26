@@ -314,11 +314,17 @@ final class Profiles {
     private func erase(_ id: DeviceProfile.ID) async throws {
         let wasOpen = id == currentId
         let place = ProfilePlace(id: id, in: support)
+        let account = list.profiles.first { $0.id == id }?.account
         await leave(id)
         do {
             try await Task.detached { try place.delete() }.value
         } catch {
             LaunchClock.log.error("profile not deleted: \(error.localizedDescription, privacy: .public)")
+            // Still here, and what is in it still belongs to that account.
+            edit(id) {
+                $0.account = account
+                $0.needsSignIn = account != nil
+            }
             if wasOpen {
                 open(id)
             }
