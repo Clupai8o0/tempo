@@ -13,8 +13,10 @@ installed. Contract: `docs/24-account-sync.md` (D50). The older handoff for the 
 
 ## Checks
 - 559 API tests, 343 core tests, release check (only Tempo's server, 26 MB).
-- Against a real local server with Google faked: sign in, 43 workouts and 561 sets sent, Claude's stand-in read them over
-  MCP and logged two, and a second phone received all 45. Nothing refused, nothing left waiting.
+- Final code, against a real local server with Google faked: sign in, 43 workouts and 561 sets sent, a second phone received
+  them all, Claude's stand-in logged one more over MCP and it reached the phone. Nothing refused, nothing left waiting.
+- The other session ran first-run, people, medals, train, you and gestures on this code joined with its branch: all pass.
+- Last Codex review (high) on the final code: no defects. Earlier rounds by Codex, Astra and Opus are all handled.
 - All 873 moves on the phone exist in the server's catalogue. Not checked against the production database.
 - Not tried: a real Google sign-in, a real iPhone, Claude itself.
 
