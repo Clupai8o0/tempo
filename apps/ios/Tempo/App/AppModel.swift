@@ -74,6 +74,9 @@ final class AppModel {
     @ObservationIgnored private var account: Account?
     /// Someone else has the phone now. Nothing here may write any more.
     @ObservationIgnored private var closed = false
+    /// Signed out, being put away or being emptied: sync stays off.
+    @ObservationIgnored private var syncHeld = false
+    @ObservationIgnored private var syncStart: Task<Void, Never>?
 
     @ObservationIgnored private(set) var store: Store?
     @ObservationIgnored private var bundled = Catalogue(moves: [])
@@ -343,14 +346,14 @@ final class AppModel {
         // An Undo still on screen would bring back something that was just asked to be gone.
         hideToast()
         // First, so nothing that is deleted here is on its way back at the same time.
-        await sync.end()
+        await stopSync()
         // Pictures first: once the profile is gone, nothing would lead back to a picture left behind.
         do {
             try await pictures.deleteAll()
         } catch {
             LaunchClock.log.error("pictures not deleted: \(PictureWords.fault(error), privacy: .public)")
             show(Toast(icon: "x", title: "Some pictures are still here", note: "Nothing else was deleted. Try again."))
-            startSync()
+            resumeSync()
             return
         }
         await workout?.standDown()
@@ -380,7 +383,7 @@ final class AppModel {
             }
         } else {
             workout?.carryOn()
-            startSync()
+            resumeSync()
         }
     }
 
@@ -398,7 +401,7 @@ final class AppModel {
                 return false
             }
         }
-        await sync.end()
+        await stopSync()
         while let last = writes {
             _ = await last.value
             if writes == last {
@@ -447,28 +450,45 @@ final class AppModel {
 
     func beginSync(as account: Account) {
         self.account = account
-        startSync()
+        if sync.isOn {
+            // Signed in once more: a trip that was under way ended with the old sign-in.
+            sync.now()
+        } else {
+            resumeSync()
+        }
     }
 
     func endSync() async {
         account = nil
+        await stopSync()
+    }
+
+    /// Nothing starts again until `resumeSync`, and a start that is under way is waited for.
+    private func stopSync() async {
+        syncHeld = true
+        await syncStart?.value
         await sync.end()
+    }
+
+    private func resumeSync() {
+        syncHeld = false
+        startSync()
     }
 
     /// Runs once the app is up and there is a sign-in; the first pull waits for nothing on screen, and nothing waits for it.
     private func startSync() {
-        guard phase == .ready, !closed, !sync.isOn, let store, let account else {
+        guard phase == .ready, !closed, !syncHeld, !sync.isOn, let store, let account else {
             return
         }
-        Task {
+        syncStart = Task {
             do {
                 try await store.bindAccount(id: account.id)
             } catch {
                 LaunchClock.log.error("sync not started: \(error.localizedDescription, privacy: .public)")
                 return
             }
-            // Signed out or closed in the meantime.
-            guard self.account == account, !closed, !sync.isOn else {
+            // Signed out or put away in the meantime.
+            guard self.account == account, !syncHeld, !sync.isOn else {
                 return
             }
             sync.begin(store: store, transport: ServerSync(account: session))

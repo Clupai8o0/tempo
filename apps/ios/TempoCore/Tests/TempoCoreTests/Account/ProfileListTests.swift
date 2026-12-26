@@ -70,6 +70,23 @@ struct ProfileListTests {
         #expect(list.current.id == "first")
     }
 
+    @Test("Someone whose name could not be saved on the list is still found, and someone taken off it is not")
+    func reconciled() throws {
+        defer { try? FileManager.default.removeItem(at: support) }
+        var list = ProfileList(first: made("first", 0))
+        list.add(made("b", 1))
+        list.use("b", now: day)
+        list.remove("first")
+        try list.save(to: support)
+        #expect(ProfileList.load(from: support, theme: "ink", now: day) == list)
+        for id in ["b", "c"] {
+            try FileManager.default.createDirectory(at: ProfilePlace(id: id, in: support).database, withIntermediateDirectories: true)
+        }
+        let found = ProfileList.load(from: support, theme: "ink", now: day)
+        #expect(found.profiles.map(\.id) == ["b", "c"])
+        #expect(found.current == list.current)
+    }
+
     @Test("Deleting one person leaves the others' files alone")
     func deleted() throws {
         defer { try? FileManager.default.removeItem(at: support) }

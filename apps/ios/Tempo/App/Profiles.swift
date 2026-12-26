@@ -94,6 +94,13 @@ final class Profiles {
     /// Keeps the list in step with what happens in the open app.
     private func attach() {
         let id = currentId
+        if current.account == nil {
+            // Left over when the app was stopped halfway through signing in or out, or the Keychain would not clear.
+            let session = sessions[id]
+            Task {
+                await session.forget()
+            }
+        }
         app.personChanged = { [weak self] person in
             self?.edit(id) {
                 $0.name = person.displayName
@@ -155,6 +162,9 @@ final class Profiles {
                 try await app.bind(account, replacing: current.account)
                 try await sessions[id].keep(tokens)
             } catch {
+                if current.account == nil {
+                    await app.unbind()
+                }
                 await AccountSession.revoke(tokens, server: server, caller: caller)
                 throw error
             }
@@ -185,7 +195,7 @@ final class Profiles {
                     throw AccountProblem.unavailable
                 }
             } catch {
-                _ = try? await sessions[new.id].signOut()
+                await sessions[new.id].forget()
                 throw error
             }
             list.add(new)
@@ -254,7 +264,7 @@ final class Profiles {
                 }
                 throw error
             }
-            _ = try? await sessions[id].signOut()
+            await sessions[id].forget()
             await app.unbind()
             edit(id) {
                 $0.account = nil
@@ -298,7 +308,7 @@ final class Profiles {
             }
             throw AccountProblem.unavailable
         }
-        _ = try? await sessions[id].signOut()
+        await sessions[id].forget()
         ProfileSettings.forget(id)
         list.remove(id)
         if wasOpen {
@@ -310,7 +320,7 @@ final class Profiles {
 
     /// The person deleted everything they had here. That signs them out, and with others on the phone it takes them off it.
     private func emptied(_ id: DeviceProfile.ID) async {
-        _ = try? await sessions[id].signOut()
+        await sessions[id].forget()
         edit(id) {
             $0 = DeviceProfile(id: id, theme: $0.theme, lastUsed: $0.lastUsed)
         }

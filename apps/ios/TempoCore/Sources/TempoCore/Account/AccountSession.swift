@@ -71,12 +71,26 @@ public actor AccountSession {
     /// Forgets the tokens at once, then tells the server, which may be out of reach. The task ends when that is done.
     @discardableResult
     public func signOut() throws(AccountProblem) -> Task<Void, Never> {
-        let old = try? held()
+        _ = try? held()
         do {
             try vault.clear()
         } catch {
             throw .keychain
         }
+        return end()
+    }
+
+    /// For a profile that no longer has an account: whoever uses it next must not find a sign-in here.
+    /// Tokens the Keychain will not let go of are not used again, and the next start tries once more to clear them.
+    @discardableResult
+    public func forget() -> Task<Void, Never> {
+        _ = try? held()
+        try? vault.clear()
+        return end()
+    }
+
+    private func end() -> Task<Void, Never> {
+        let old = tokens
         era += 1
         tokens = nil
         loaded = true
@@ -103,6 +117,7 @@ public actor AccountSession {
     // MARK: Requests
 
     /// Sends a request with the token on it. A refused token is renewed once and the request sent again.
+    /// It belongs to the sign-in it started under: when that ends or is replaced, it is dropped with a `CancellationError`.
     public func send(
         _ method: String, _ path: String, query: [URLQueryItem] = [], json: Data? = nil, timeout: TimeInterval = 30
     ) async throws -> (status: Int, data: Data) {
@@ -116,12 +131,14 @@ public actor AccountSession {
             request.httpBody = json
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         }
-        let token = try await usable()
-        let first = try await caller.send(signed(request, token))
+        let mine = era
+        let token = try await current(mine) { try await usable() }
+        let first = try await current(mine) { try await caller.send(signed(request, token)) }
         guard first.status == 401 else {
             return first
         }
-        let second = try await caller.send(signed(request, try await renewed(from: token)))
+        let newer = try await current(mine) { try await renewed(from: token) }
+        let second = try await current(mine) { try await caller.send(signed(request, newer)) }
         guard second.status != 401 else {
             throw AccountProblem.unavailable
         }
@@ -130,6 +147,20 @@ public actor AccountSession {
 
     /// For tests that need to catch a renewal halfway.
     var isRenewing: Bool { renewal != nil }
+
+    /// The answer, unless the sign-in changed while waiting for it.
+    private func current<T: Sendable>(_ mine: Int, _ step: () async throws -> T) async throws -> T {
+        let answer: T
+        do {
+            answer = try await step()
+        } catch {
+            throw mine == era ? error : CancellationError()
+        }
+        guard mine == era else {
+            throw CancellationError()
+        }
+        return answer
+    }
 
     private func signed(_ request: URLRequest, _ tokens: AccountTokens) -> URLRequest {
         var request = request

@@ -23,6 +23,12 @@ appId: com.clupai.tempo
 # The first workout with a barbell squat in it earns a medal on the spot.
 - launchApp:
     arguments: { demo: "fresh", train: "workout" }
+# The first medal is for a 40 kg squat, and the plan starts someone new on less.
+- tapOn: { text: "Set 1 weight.*", index: 0 }
+- tapOn: { id: "dial-type-weight" }
+- tapOn: { id: "number" }
+- inputText: "40"
+- tapOn: "Set it"
 - tapOn: { id: "next-tick" }
 - tapOn: { id: "next-tick" }
 - takeScreenshot: 83-workout

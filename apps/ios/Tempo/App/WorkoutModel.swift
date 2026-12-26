@@ -511,6 +511,8 @@ final class WorkoutModel {
                 } catch {
                     LaunchClock.log.error("session save failed: \(error.localizedDescription, privacy: .public)")
                     app.show(Toast(icon: "x", title: "That set did not save", note: "It is still here. The next tap tries again."))
+                    // Still owed: finishing and leaving try once more, and nobody else gets the phone before it is saved.
+                    dirty = true
                     break
                 }
             }

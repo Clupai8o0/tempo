@@ -115,20 +115,17 @@ public struct ProfileList: Codable, Hashable, Sendable {
         files.fileExists(atPath: file(in: support).path)
     }
 
-    /// The saved list. When it is missing or damaged, everyone whose folder is here is put back on it,
-    /// so a broken file never hides someone's training.
+    /// The saved list, with everyone whose folder is here put back on it: a list that is missing, damaged
+    /// or could not be saved the last time never hides someone's training.
     public static func load(from support: URL, theme: String, now: Date, files: FileManager = .default) -> ProfileList {
-        if let data = try? Data(contentsOf: file(in: support)), let list = try? JSONDecoder().decode(ProfileList.self, from: data),
-           list.profiles.contains(where: { $0.id == list.currentId }) {
-            return list
-        }
         var list = ProfileList(first: DeviceProfile(id: firstId, theme: theme, lastUsed: now))
+        if let data = try? Data(contentsOf: file(in: support)), let saved = try? JSONDecoder().decode(ProfileList.self, from: data),
+           saved.profiles.contains(where: { $0.id == saved.currentId }) {
+            list = saved
+        }
         let folders = (try? files.contentsOfDirectory(at: ProfilePlace.folder(in: support), includingPropertiesForKeys: nil)) ?? []
-        for folder in folders.sorted(by: { $0.lastPathComponent < $1.lastPathComponent }) {
-            let id = folder.lastPathComponent
-            if files.fileExists(atPath: ProfilePlace(id: id, in: support).database.path) {
-                list.add(DeviceProfile(id: id, theme: theme, lastUsed: .distantPast))
-            }
+        for id in [firstId] + folders.map(\.lastPathComponent).sorted() where files.fileExists(atPath: ProfilePlace(id: id, in: support).database.path) {
+            list.add(DeviceProfile(id: id, theme: theme, lastUsed: .distantPast))
         }
         return list
     }

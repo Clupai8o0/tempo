@@ -19,6 +19,9 @@ private final class FakeServer: ServerCalling {
     let state = Mutex(State())
     /// Holds a renewal until the test lets it go.
     let gate = Mutex<AsyncStream<Void>?>(nil)
+    /// The same for a request with a token on it, and how many are being held.
+    let requests = Mutex<AsyncStream<Void>?>(nil)
+    let waiting = Mutex(0)
 
     func issue() -> AccountTokens {
         state.withLock { Self.issue(&$0) }
@@ -35,6 +38,10 @@ private final class FakeServer: ServerCalling {
         let path = request.url?.path ?? ""
         let body = String(decoding: request.httpBody ?? Data(), as: UTF8.self)
         if path == "/oauth/token", let gate = gate.withLock({ $0 }) {
+            for await _ in gate {}
+        }
+        if path.hasPrefix("/api/"), let gate = requests.withLock({ $0 }) {
+            waiting.withLock { $0 += 1 }
             for await _ in gate {}
         }
         return try state.withLock { state in
@@ -205,10 +212,45 @@ struct AccountSessionTests {
         let ended = try await session.signOut()
         open.finish()
         await ended.value
-        _ = await request.result
+        await #expect(throws: CancellationError.self) { try await request.value }
         #expect(vault.kept.withLock { $0 } == nil)
         #expect(await !session.isSignedIn)
         #expect(server.state.withLock { $0.revoked } == ["token=refresh-2&client_id=tempo-ios"])
+        #expect(server.state.withLock { !$0.paths.contains("/api/sync") })
+    }
+
+    @Test("What one account was sending never goes out under the next one")
+    func replacedWhileSending() async throws {
+        let vault = FakeVault(server.issue())
+        let session = session(vault)
+        let (stream, open) = AsyncStream<Void>.makeStream()
+        server.requests.withLock { $0 = stream }
+        let request = Task { try await session.send("POST", "api/sync", json: Data("mine".utf8)) }
+        while server.waiting.withLock({ $0 }) == 0 {
+            await Task.yield()
+        }
+        // Someone else's tokens, and the first ones no longer work: the answer on its way is a 401.
+        try await session.keep(server.issue())
+        server.requests.withLock { $0 = nil }
+        open.finish()
+        await #expect(throws: CancellationError.self) { try await request.value }
+        #expect(server.state.withLock { $0.paths.filter { $0 == "/api/sync" }.count } == 1)
+        #expect(try await session.send("GET", "api/sync").status == 200)
+    }
+
+    @Test("A profile without an account keeps no sign-in, even when the Keychain will not clear")
+    func forget() async throws {
+        let vault = FakeVault(server.issue())
+        let session = session(vault)
+        #expect(await session.isSignedIn)
+        vault.broken.withLock { $0 = true }
+        await session.forget().value
+        #expect(await !session.isSignedIn)
+        await #expect(throws: AccountProblem.signedOut) { try await session.send("GET", "api/sync") }
+        #expect(server.state.withLock { $0.revoked } == ["token=refresh-1&client_id=tempo-ios"])
+        vault.broken.withLock { $0 = false }
+        await self.session(vault).forget().value
+        #expect(vault.kept.withLock { $0 } == nil)
     }
 
     @Test("Leaving the screen does not stop a renewal")
