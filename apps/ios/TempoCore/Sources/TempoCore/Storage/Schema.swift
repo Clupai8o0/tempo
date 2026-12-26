@@ -8,6 +8,8 @@ enum Schema {
         "day_flag", "hurt", "break", "meal", "weigh_in", "food_target", "body_profile",
     ]
     static let localTables = ["session_draft", "session_total", "set_pr", "lift_record", "milestone", "next_bump"]
+    static let syncTables = ["sync_dirty", "sync_row", "sync_state"]
+    static let trackedTables = ["custom_move", "session", "set"]
 
     static func register(_ migrator: inout DatabaseMigrator) {
         migrator.registerMigration("v1-training") { db in
@@ -27,6 +29,43 @@ enum Schema {
                 t.add(column: "plan_name", .text)
             }
             try db.execute(sql: "UPDATE session SET plan_name = (SELECT name FROM plan WHERE plan.id = session.plan_id)")
+        }
+        migrator.registerMigration("v4-sync", migrate: createSync)
+    }
+
+    private static func createSync(_ db: Database) throws {
+        try db.execute(sql: """
+            CREATE TABLE sync_dirty (
+                table_name TEXT NOT NULL, id TEXT NOT NULL, n INTEGER NOT NULL,
+                PRIMARY KEY (table_name, id)
+            ) WITHOUT ROWID;
+            CREATE TABLE sync_row (
+                table_name TEXT NOT NULL, id TEXT NOT NULL, rev INTEGER, sent TEXT, problem TEXT,
+                locally_hidden INTEGER NOT NULL DEFAULT 0,
+                PRIMARY KEY (table_name, id)
+            ) WITHOUT ROWID;
+            CREATE TABLE sync_state (
+                binding INTEGER PRIMARY KEY,
+                account_id TEXT NOT NULL, cursor INTEGER NOT NULL DEFAULT 0, last_synced_at INTEGER
+            );
+            CREATE UNIQUE INDEX sync_singleton ON sync_state((1));
+            """)
+        for table in trackedTables {
+            for event in ["INSERT", "UPDATE"] {
+                // An outer OR clause can override INSERT OR IGNORE inside a trigger.
+                try db.execute(sql: """
+                    CREATE TRIGGER sync_\(table)_\(event) AFTER \(event) ON "\(table)" BEGIN
+                        INSERT INTO sync_dirty VALUES ('\(table)', NEW.id, 1)
+                        ON CONFLICT(table_name, id) DO UPDATE SET n = n + 1;
+                    END
+                    """)
+            }
+            // Unticking and leaving a draft remove its rows outright.
+            try db.execute(sql: """
+                CREATE TRIGGER sync_\(table)_delete AFTER DELETE ON "\(table)" BEGIN
+                    DELETE FROM sync_dirty WHERE table_name = '\(table)' AND id = OLD.id;
+                END
+                """)
         }
     }
 

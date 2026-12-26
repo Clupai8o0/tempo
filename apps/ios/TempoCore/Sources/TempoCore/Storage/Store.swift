@@ -7,6 +7,8 @@ public enum StoreError: Error, Sendable, Hashable {
     case noPerson
     /// The phone already has its one person.
     case personExists
+    /// This profile already belongs to another account.
+    case otherAccount
     /// No live row with that id.
     case notFound
     case weightOutOfRange
@@ -62,10 +64,10 @@ struct Write {
     }
 
     /// Inserts, or updates by id keeping who made the row and when. A deleted row comes back.
-    func put<Row: SyncedRow>(_ row: Row) throws {
+    func put<Row: SyncedRow>(_ row: Row, deleted: Bool = false) throws {
         var row = row
         row.updatedAt = now.epochMilliseconds
-        row.deletedAt = nil
+        row.deletedAt = deleted ? row.updatedAt : nil
         if let old = try Row.fetchOne(db, key: row.id) {
             row.ownerId = old.ownerId
             row.createdBy = old.createdBy
