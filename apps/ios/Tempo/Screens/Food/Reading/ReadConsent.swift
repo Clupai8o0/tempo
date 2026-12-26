@@ -4,13 +4,12 @@ import SwiftUI
 /// Says who reads photos and descriptions, and waits for a clear yes. Shown until there is one.
 struct ReadConsentPanel: View {
     let answer: (Bool) -> Void
-    @Environment(\.palette) private var palette
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            fact("Your photo, or what you write, goes to Claude, made by Anthropic. It works out the calories or reads the scale.")
-            fact("Tempo's server does not keep it, and Anthropic does not train on it. The photo stays on this phone.")
-            fact("The number is an estimate, not medical advice.")
+            ConsentFact("Your photo, or what you write, goes to Claude, made by Anthropic. It works out the calories or reads the scale.")
+            ConsentFact("Tempo's server does not keep it, and Anthropic does not train on it. The photo stays on this phone.")
+            ConsentFact("The number is an estimate, not medical advice.")
             VStack(spacing: 10) {
                 TButton("OK, go ahead", fill: true) {
                     answer(true)
@@ -24,8 +23,18 @@ struct ReadConsentPanel: View {
             .padding(.top, 8)
         }
     }
+}
 
-    private func fact(_ text: String) -> some View {
+/// One thing to know before saying yes, with a tick.
+struct ConsentFact: View {
+    let text: String
+    @Environment(\.palette) private var palette
+
+    init(_ text: String) {
+        self.text = text
+    }
+
+    var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
             Icon("check", size: 18)
                 .foregroundStyle(palette.accent)

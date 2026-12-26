@@ -39,12 +39,11 @@ extension OpenWorkout {
     static func draftSets(
         _ item: PlannedSets, _ fact: MoveFacts, quiet: Bool, entered: EnteredWeight? = nil, newId: () -> String
     ) -> [DraftSet] {
-        Prefill.sets(
-            move: fact.move, item: item, lastSets: fact.lastSets, bestKg: fact.bestKg, nextBumpKg: fact.bumpKg, quietDay: quiet
-        ).map { set in
+        fact.prefill(item, quiet: quiet).map { set in
             // The typed value only stays while the prefill did not bump or ease the weight.
-            let kept = entered.flatMap { abs($0.kg - set.weightKg) < 0.0005 ? $0 : nil }
-            return DraftSet(id: newId(), weightKg: set.weightKg, reps: set.reps, entered: kept)
+            let kept = entered.flatMap { abs($0.kg - set.weightKg) <= Machine.toleranceKg ? $0 : nil }
+            let marked = fact.machine.flatMap { set.weightKg > 0 ? $0.entered($0.nearest(toKg: set.weightKg)) : nil }
+            return DraftSet(id: newId(), weightKg: set.weightKg, reps: set.reps, entered: marked ?? kept)
         }
     }
 
@@ -163,10 +162,11 @@ extension OpenWorkout {
             if blocks[at.block].sets[i].edited {
                 break
             }
-            if !blocks[at.block].sets[i].isDone {
+            if !blocks[at.block].sets[i].isDone && !isHeld(SetPosition(block: at.block, set: i)) {
                 blocks[at.block].sets[i].weightKg = source.weightKg
                 blocks[at.block].sets[i].reps = source.reps
                 blocks[at.block].sets[i].entered = source.entered
+                blocks[at.block].sets[i].followsHand = true
             }
         }
     }

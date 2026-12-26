@@ -10,6 +10,8 @@ public struct DraftSet: Codable, Sendable, Hashable, Identifiable {
     public var entered: EnteredWeight?
     /// True once the person changed the weight or reps, which stops it copying the set before.
     public var edited: Bool
+    /// A copy of numbers changed by hand, kept even if the original set is removed. Optional for older drafts.
+    var followsHand: Bool?
     /// Tick order in the session. Nil while the set is open.
     public var doneSeq: Int?
     public var doneDay: LocalDay?
@@ -27,6 +29,7 @@ public struct DraftSet: Codable, Sendable, Hashable, Identifiable {
         self.rpe = rpe
         self.entered = entered
         self.edited = edited
+        followsHand = false
         self.doneSeq = doneSeq
         self.doneDay = doneDay
         self.doneAt = doneAt
@@ -121,10 +124,15 @@ public struct MoveFacts: Codable, Sendable, Hashable {
     public var bumpWhy: String?
     public var weightStepKg: Double?
     public var restSeconds: Int?
+    public var machine: Machine?
+
+    /// A machine's usual gap, or the person's chosen step when no machine is saved.
+    public var stepKg: Double? { machine?.stepKg ?? weightStepKg }
 
     public init(
         move: MoveTraits, record: LiftRecord = LiftRecord(), lastSets: [SetFact] = [], bestKg: Double? = nil,
-        bumpKg: Double? = nil, bumpWhy: String? = nil, weightStepKg: Double? = nil, restSeconds: Int? = nil
+        bumpKg: Double? = nil, bumpWhy: String? = nil, weightStepKg: Double? = nil, restSeconds: Int? = nil,
+        machine: Machine? = nil
     ) {
         self.move = move
         self.record = record
@@ -134,6 +142,36 @@ public struct MoveFacts: Codable, Sendable, Hashable {
         self.bumpWhy = bumpWhy
         self.weightStepKg = weightStepKg
         self.restSeconds = restSeconds
+        self.machine = machine
+    }
+
+    /// The numbers a new workout starts with, on weights the machine has.
+    public func prefill(_ item: PlannedSets, quiet: Bool) -> [SetFact] {
+        // An easier day starts from last time. A whole gap up first would eat most of the ease.
+        let bump = quiet && machine != nil ? nil : bumpKg
+        let sets = Prefill.sets(
+            move: move, item: item, lastSets: lastSets, bestKg: bestKg, nextBumpKg: bump, quietDay: quiet
+        )
+        guard let machine else {
+            return sets
+        }
+        return sets.map { set in
+            var set = set
+            if set.weightKg > 0 {
+                set.weightKg = machine.kg(stop(on: machine, for: set.weightKg, quiet: quiet))
+            }
+            return set
+        }
+    }
+
+    /// Where a planned weight lands. A bump is worth one weight up from last time, however the gaps fall, and an easier
+    /// day never rounds back to the harder side.
+    func stop(on machine: Machine, for weightKg: Double, quiet: Bool) -> Double {
+        if !quiet, let bumpKg, bumpKg > 0 {
+            return machine.stop(fromKg: weightKg - bumpKg, by: 1)
+        }
+        let near = machine.nearest(toKg: weightKg)
+        return quiet && !machine.has(near, kg: weightKg) ? machine.stop(fromKg: weightKg, by: move.assisted ? 1 : -1) : near
     }
 }
 

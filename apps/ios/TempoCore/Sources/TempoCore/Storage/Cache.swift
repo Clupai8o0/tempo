@@ -206,7 +206,7 @@ enum Cache {
         }
         var steps: [String: Double] = [:]
         for row in try MovePrefRow.live.fetchAll(db) {
-            steps[row.exercise] = row.weightStepKg
+            steps[row.exercise] = row.value.stepKg
         }
         let insert = try db.cachedStatement(sql: "INSERT INTO next_bump VALUES (?, ?, ?)")
         for position in Set(newest.values) {

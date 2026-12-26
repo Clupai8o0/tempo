@@ -45,7 +45,7 @@ extension Store {
         }
     }
 
-    private static let jsonColumns: Set<String> = ["kit", "cues", "extra_moves", "items", "questions", "answers"]
+    private static let jsonColumns: Set<String> = ["kit", "cues", "extra_moves", "items", "questions", "answers", "machine"]
     private static let flagColumns: Set<String> = [
         "ask_rpe", "easy", "hold", "assisted", "seated", "quiet", "set_by_clinician", "has_photo", "no_auto_target",
     ]

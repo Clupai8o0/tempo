@@ -12,6 +12,8 @@ public struct DialScale: Sendable, Hashable {
     private let every: Int
     /// The first stop after 0 whose number is written.
     private let written: Int
+    private let values: [Double]?
+    private let startIndex: Int
 
     /// A dial from `bounds`, opened on `start`.
     public init(start: Double, step: Double, bounds: ClosedRange<Double>) {
@@ -20,6 +22,8 @@ public struct DialScale: Sendable, Hashable {
         self.start = start
         self.step = step
         self.bounds = bounds
+        values = nil
+        startIndex = 0
         let down = Self.count((start - bounds.lowerBound) / step)
         let up = Self.count((bounds.upperBound - start) / step)
         stops = -down...up
@@ -33,6 +37,30 @@ public struct DialScale: Sendable, Hashable {
         } ?? 0
     }
 
+    /// A dial of explicit settings. Stop 0 is start, including when it lies between settings.
+    public init(start: Double, values: [Double]) {
+        var clean = Array(Set(values.filter(\.isFinite))).sorted()
+        let start = start.isFinite ? start : (clean.first ?? 0)
+        // Keep the exact start at zero even if conversion put a setting just beside it.
+        if !clean.contains(start) {
+            if let closest = clean.indices.min(by: { abs(clean[$0] - start) < abs(clean[$1] - start) }),
+               abs(clean[closest] - start) < 0.000_5 {
+                clean.remove(at: closest)
+            }
+            clean.append(start)
+            clean.sort()
+        }
+        let index = clean.firstIndex(of: start) ?? 0
+        self.start = start
+        step = 1
+        bounds = (clean.first ?? start)...(clean.last ?? start)
+        stops = -index...(clean.count - index - 1)
+        every = 1
+        written = 0
+        self.values = clean
+        startIndex = index
+    }
+
     /// Stops needed to cover a distance; a sliver from rounding is not one.
     private static func count(_ steps: Double) -> Int {
         Int((steps - 0.000_1).rounded(.up))
@@ -40,12 +68,27 @@ public struct DialScale: Sendable, Hashable {
 
     /// The number at a stop.
     public func value(at stop: Int) -> Double {
+        if let values {
+            let held = min(max(stop, stops.lowerBound), stops.upperBound)
+            return values[startIndex + held]
+        }
         let raw = start + Double(stop) * step
         return min(max((raw * 1000).rounded() / 1000, bounds.lowerBound), bounds.upperBound)
     }
 
     /// The stop that shows a number, or nil when the number is between two stops.
     public func stop(for value: Double) -> Int? {
+        guard value.isFinite else {
+            return nil
+        }
+        if let values {
+            let exact = values.firstIndex(of: value)
+            let closest = values.indices.min { abs(values[$0] - value) < abs(values[$1] - value) }
+            guard let index = exact ?? closest, abs(values[index] - value) < 0.000_5 else {
+                return nil
+            }
+            return index - startIndex
+        }
         let near = Int(min(max(((value - start) / step).rounded(), Double(stops.lowerBound)), Double(stops.upperBound)))
         return [near, near - 1, near + 1].first { stops.contains($0) && abs(self.value(at: $0) - value) < 0.000_5 }
     }

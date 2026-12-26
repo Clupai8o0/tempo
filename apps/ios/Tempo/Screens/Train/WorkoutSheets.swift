@@ -269,7 +269,14 @@ struct MovePrefsSheet: View {
             let step = Defaults.weightStepKg(move.traits, override: pref.weightStepKg)
             let rest = Defaults.restSeconds(move.traits, override: pref.restSeconds)
             SheetBody(move.name, note: "These apply every time you do this move.") {
-                if !move.hold {
+                if let machine = pref.machine {
+                    FieldLabel("Weights on the machine")
+                    Text(machine.line)
+                        .type(.body)
+                    LinkButton("Change") {
+                        app.sheet = .machine(slug)
+                    }
+                } else if !move.hold {
                     FieldLabel("Weight step")
                     ChipFlow(options: options.map { ($0, "\(label($0)) \(app.unit.rawValue)") }) { value in
                         abs(value - step) < 0.01
@@ -287,9 +294,9 @@ struct MovePrefsSheet: View {
                     save()
                 }
                 .padding(.top, 24)
-                if pref != MovePref() {
+                if pref != MovePref(machine: pref.machine) {
                     TButton("Use the defaults", kind: .soft, fill: true) {
-                        pref = MovePref()
+                        pref = MovePref(machine: pref.machine)
                         save()
                     }
                     .padding(.top, 10)
@@ -311,9 +318,10 @@ struct MovePrefsSheet: View {
 
     private func save() {
         let saved = pref
-        let slug = slug
-        app.workout?.use(saved, for: slug)
-        app.change { try await $0.setMovePref(saved, exercise: slug, now: Date()) }
+        app.updatePref(slug) {
+            $0.weightStepKg = saved.weightStepKg
+            $0.restSeconds = saved.restSeconds
+        }
         app.sheet = nil
     }
 }

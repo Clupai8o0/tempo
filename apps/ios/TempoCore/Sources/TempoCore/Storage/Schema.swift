@@ -17,6 +17,11 @@ enum Schema {
         }
         migrator.registerMigration("v1-food", migrate: createFood)
         migrator.registerMigration("v1-cache", migrate: createCache)
+        migrator.registerMigration("v2-machine") { db in
+            try db.alter(table: "move_pref") { t in
+                t.add(column: "machine", .text)
+            }
+        }
     }
 
     private static func synced(_ db: Database, _ name: String, _ columns: (TableDefinition) -> Void) throws {

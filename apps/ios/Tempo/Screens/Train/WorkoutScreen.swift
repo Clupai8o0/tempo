@@ -125,7 +125,7 @@ struct WorkoutScreen: View {
                 let last = model.facts[block.exercise]?.lastSets
                 DialPad(
                     set: set, at: at, sets: block.sets.count, move: app.catalogue[block.exercise], last: last?[safe: at.set] ?? last?.last,
-                    unit: app.unit, step: model.weightStep(at), model: model
+                    unit: app.unit, step: model.weightStep(at), machine: model.machine(at), model: model
                 )
                 .id(set.id)
                 .transition(.opacity)
@@ -243,6 +243,10 @@ private struct BlockView: View, Equatable {
                 }
             }
             links
+            #if FOOD_AI
+            // Below the sets, so nothing moves under a thumb when it appears.
+            MachineCard(slug: block.exercise)
+            #endif
         }
         .padding(.top, 32)
     }
@@ -315,8 +319,22 @@ private struct BlockView: View, Equatable {
         guard !quiet, let kg = facts?.bumpKg, kg > 0 else {
             return nil
         }
+        if facts?.machine != nil {
+            return facts?.bumpWhy == "rpe" ? "Next weight up, top sets had room left" : "Next weight up, felt easy last time"
+        }
         return facts?.bumpWhy == "rpe" ? "+\(unit.full(kg)), top sets had room left" : "+\(unit.full(kg)), felt easy last time"
     }
+
+    /// Moves done on something with a pin. Any other loaded move has it in the menu.
+    private var hasMachine: Bool {
+        move?.hold == false && ["Machine", "Cable"].contains(move?.equipment)
+    }
+
+    #if FOOD_AI
+    private static let machineTitle = "Scan machine"
+    #else
+    private static let machineTitle = "Set machine"
+    #endif
 
     private var links: some View {
         HStack(spacing: 22) {
@@ -326,6 +344,13 @@ private struct BlockView: View, Equatable {
             .disabled(block.sets.count >= 20)
             LinkButton("Swap") {
                 app.sheet = .swap(block: index)
+            }
+            // At the largest sizes there is only room for it in the menu.
+            if hasMachine && facts?.machine == nil && typeSize < .accessibility1 {
+                LinkButton(Self.machineTitle) {
+                    app.sheet = .machine(block.exercise)
+                }
+                .accessibilityIdentifier("scan-machine")
             }
             Spacer(minLength: 0)
             Menu {
@@ -340,6 +365,11 @@ private struct BlockView: View, Equatable {
                 }
                 Button("Weight step and rest", systemImage: "timer") {
                     app.sheet = .movePrefs(block.exercise)
+                }
+                if move?.hold == false && move?.traits.isLoaded == true {
+                    Button("Weights on the machine", systemImage: "scalemass") {
+                        app.sheet = .machine(block.exercise)
+                    }
                 }
                 if block.sets.count > 1 && block.sets.contains(where: { !$0.isDone }) {
                     Button("Remove a set", systemImage: "minus") {

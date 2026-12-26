@@ -159,7 +159,7 @@ final class WorkoutModel {
         guard dialId == id, let at = dialAt else {
             return
         }
-        edit { $0.dialWeight(at, to: value, unit: app.unit) }
+        edit { $0.dialWeight(at, to: value, unit: app.unit, facts: facts) }
     }
 
     func dialReps(_ id: String, to value: Double) {
@@ -171,6 +171,10 @@ final class WorkoutModel {
 
     func weightStep(_ at: SetPosition) -> Double {
         open.weightStep(at, unit: app.unit, facts: facts) ?? 2.5
+    }
+
+    func machine(_ at: SetPosition) -> Machine? {
+        open.blocks[safe: at.block].flatMap { facts[$0.exercise]?.machine }
     }
 
     /// Gives an open set the numbers of an earlier one.
@@ -257,10 +261,21 @@ final class WorkoutModel {
         return true
     }
 
-    /// A person's own weight step or rest time counts from the next tap.
-    func use(_ pref: MovePref, for slug: String) {
+    /// A person's own weight step, rest time or machine counts from the next tap.
+    func use(_ slug: String, _ change: (inout MovePref) -> Void) {
+        guard let old = facts[slug] else {
+            return
+        }
+        var pref = MovePref(weightStepKg: old.weightStepKg, restSeconds: old.restSeconds, machine: old.machine)
+        change(&pref)
         facts[slug]?.weightStepKg = pref.weightStepKg
         facts[slug]?.restSeconds = pref.restSeconds
+        guard old.machine != pref.machine else {
+            return
+        }
+        facts[slug]?.machine = pref.machine
+        // The sets still to do start on weights this machine has.
+        edit { $0.fit(slug, facts: facts) }
     }
 
     // MARK: Holds

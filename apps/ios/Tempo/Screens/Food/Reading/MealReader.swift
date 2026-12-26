@@ -2,11 +2,13 @@
 import Foundation
 import TempoCore
 
-/// Something that can turn a photo or a few words into calories, or a scale into a weight.
-/// Reading food needs the server, so all of it stays out of builds without `FOOD_AI` (see `project.yml`).
+/// Something that can turn a photo or a few words into calories, a scale into a weight, or a gym machine into its weights.
+/// Reading needs the server, so all of it stays out of builds without `FOOD_AI` (see `project.yml`).
 protocol MealReading: Sendable {
     func meal(jpeg: Data?, note: String?) async throws -> MealDraft
     func weight(jpeg: Data) async throws -> WeightReading
+    /// `unit` is the one wanted when the machine is marked in both.
+    func machine(jpeg: Data, unit: WeightUnit) async throws -> MachineReading
 }
 
 enum MealReader {
@@ -25,19 +27,24 @@ enum ReadConsent {
     static let key = "food-reads-allowed"
 }
 
-/// The API's two reads. `token` stays nil until people can sign in, and then nothing is sent at all.
+/// The API's three reads. `token` stays nil until people can sign in, and then nothing is sent at all.
 struct ServerReader: MealReading {
-    var base = URL(string: "https://api.tempo.clupai.com/api/food/")!
+    var base = URL(string: "https://api.tempo.clupai.com/api/")!
     let token: String?
 
     func meal(jpeg: Data?, note: String?) async throws -> MealDraft {
-        let (status, data) = try await post("read-meal", FoodReads.body(jpeg: jpeg, note: note))
+        let (status, data) = try await post("food/read-meal", FoodReads.body(jpeg: jpeg, note: note))
         return try FoodReads.meal(status: status, data: data)
     }
 
     func weight(jpeg: Data) async throws -> WeightReading {
-        let (status, data) = try await post("read-scale", FoodReads.body(jpeg: jpeg))
+        let (status, data) = try await post("food/read-scale", FoodReads.body(jpeg: jpeg))
         return try FoodReads.weight(status: status, data: data)
+    }
+
+    func machine(jpeg: Data, unit: WeightUnit) async throws -> MachineReading {
+        let (status, data) = try await post("machines/read", MachineReads.body(jpeg: jpeg, preferUnit: unit))
+        return try MachineReads.reading(status: status, data: data)
     }
 
     private func post(_ path: String, _ body: Data) async throws -> (Int, Data) {
@@ -64,7 +71,7 @@ extension ReadProblem {
     var words: String {
         switch self {
         case .signedOut:
-            return "Reading food needs an account, and signing in is not here yet. Type the number for now."
+            return "Reading photos needs an account, and signing in is not here yet. Type it in for now."
         case .limit:
             return "That is all the reads for today. Typing still works."
         case .offline:
@@ -114,6 +121,13 @@ struct DemoReader: MealReading {
     func weight(jpeg: Data) async throws -> WeightReading {
         try await Task.sleep(for: .seconds(1.2))
         return WeightReading(kg: 65.8, shownAs: "65.8 kg")
+    }
+
+    /// Slow on purpose, so a test can log a set meanwhile.
+    func machine(jpeg: Data, unit: WeightUnit) async throws -> MachineReading {
+        try await Task.sleep(for: .seconds(6))
+        let stack = (1...13).map { Double($0) * 7 }
+        return MachineReading(kind: .stack, unit: .kg, weights: stack, addOn: nil, sure: true)
     }
 }
 #endif

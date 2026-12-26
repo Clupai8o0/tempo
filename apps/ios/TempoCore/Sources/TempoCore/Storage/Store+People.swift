@@ -58,21 +58,28 @@ extension Store {
         try await write(now: now) { try $0.delete(CustomMoveRow.self, where: Column("slug") == slug) }
     }
 
-    /// Sets a move's weight step and rest time; both nil removes the preference.
+    /// Sets a move's weight step, rest time and machine; all nil removes the preference.
     public func setMovePref(_ pref: MovePref, exercise: String, now: Date) async throws {
+        try await updateMovePref(exercise: exercise, now: now) { $0 = pref }
+    }
+
+    /// Changes part of a move's preference, starting from what is stored now.
+    public func updateMovePref(exercise: String, now: Date, _ edit: @escaping @Sendable (inout MovePref) -> Void) async throws {
         let catalogue = catalogue
         try await write(now: now) { write in
             let old = try MovePrefRow.live.filter(Column("exercise") == exercise).fetchOne(write.db)
-            if pref.weightStepKg == nil && pref.restSeconds == nil {
+            var pref = old?.value ?? MovePref()
+            edit(&pref)
+            if pref.weightStepKg == nil && pref.restSeconds == nil && pref.machine == nil {
                 try write.delete(MovePrefRow.self, where: Column("exercise") == exercise)
             } else {
                 try write.put(MovePrefRow(
                     id: old?.id ?? write.newId(), exercise: exercise, weightStepKg: pref.weightStepKg,
-                    restSeconds: pref.restSeconds
+                    restSeconds: pref.restSeconds, machine: pref.machine
                 ))
             }
             // The next bump is one weight step.
-            if old?.weightStepKg != pref.weightStepKg {
+            if old?.value.stepKg != pref.stepKg {
                 try Cache.rebuild(write.db, catalogue)
             }
         }

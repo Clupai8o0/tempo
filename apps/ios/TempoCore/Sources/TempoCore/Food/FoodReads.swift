@@ -74,7 +74,7 @@ public enum FoodReads {
         let error: Detail
     }
 
-    private static func decode<Value: Decodable>(_ type: Value.Type, status: Int, data: Data) throws -> Value {
+    static func decode<Value: Decodable>(_ type: Value.Type, status: Int, data: Data) throws -> Value {
         switch status {
         case 200:
             guard let value = try? JSONDecoder().decode(type, from: data) else {

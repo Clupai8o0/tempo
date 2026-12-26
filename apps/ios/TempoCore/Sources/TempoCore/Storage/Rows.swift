@@ -144,9 +144,10 @@ struct MovePrefRow: SyncedRow {
     var exercise: String
     var weightStepKg: Double?
     var restSeconds: Int?
+    var machine: Machine?
 
     var value: MovePref {
-        MovePref(weightStepKg: weightStepKg, restSeconds: restSeconds)
+        MovePref(weightStepKg: weightStepKg, restSeconds: restSeconds, machine: machine)
     }
 }
 

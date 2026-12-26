@@ -8,7 +8,7 @@ the AI needs the training data on the server.
 | | |
 |---|---|
 | Chat apps reading your training | Live. Claude and ChatGPT connect to `/mcp` with OAuth and can read and log workouts |
-| In-app AI | None |
+| In-app AI | Built, off in builds people get (`FOOD_AI`): reading a meal or a scale (D45), and reading the weights on a gym machine from a photo (D49). All wait for accounts |
 | Waitlist | API and screen designs in progress (`prototype/revamp/ai-board.html`, `POST /api/waitlist`) |
 
 ## The four features

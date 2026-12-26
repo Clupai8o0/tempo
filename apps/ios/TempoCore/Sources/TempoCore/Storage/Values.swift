@@ -68,10 +68,15 @@ public struct Plan: Codable, Sendable, Hashable, Identifiable {
 public struct MovePref: Codable, Sendable, Hashable {
     public var weightStepKg: Double?
     public var restSeconds: Int?
+    public var machine: Machine?
 
-    public init(weightStepKg: Double? = nil, restSeconds: Int? = nil) {
+    /// A machine's settings take precedence over a chosen weight step.
+    public var stepKg: Double? { machine?.stepKg ?? weightStepKg }
+
+    public init(weightStepKg: Double? = nil, restSeconds: Int? = nil, machine: Machine? = nil) {
         self.weightStepKg = weightStepKg
         self.restSeconds = restSeconds
+        self.machine = machine
     }
 }
 

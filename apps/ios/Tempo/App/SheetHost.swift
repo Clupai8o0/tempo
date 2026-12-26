@@ -23,6 +23,8 @@ enum Sheet: Identifiable, Hashable {
     case number(SetPosition, SetField)
     /// A move's own weight step and rest time.
     case movePrefs(String)
+    /// The weights a move's machine can be set to.
+    case machine(String)
     case shorthand(block: Int)
     case finish
     case leave
@@ -88,6 +90,8 @@ struct SheetView: View {
             NumberSheet(at: at, field: field)
         case .movePrefs(let slug):
             MovePrefsSheet(slug: slug)
+        case .machine(let slug):
+            MachineSheet(slug: slug)
         case .shorthand(let block):
             ShorthandSheet(block: block)
         case .finish:

@@ -146,7 +146,7 @@ private struct PreviewRow: View {
         guard !app.app.isQuiet(on: app.today), line.line.weightKg == nil, let kg = app.app.lifts[line.line.exercise]?.bumpKg, kg > 0 else {
             return nil
         }
-        return "+\(app.unit.full(kg))"
+        return app.app.prefs[line.line.exercise]?.machine == nil ? "+\(app.unit.full(kg))" : "Next weight up"
     }
 
     private func target(_ move: Move) -> String {

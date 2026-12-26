@@ -11,6 +11,7 @@ progress and food (D44, D45) for one person, all on the phone. `ARCHITECTURE.md`
 | Screens | `Tempo/Screens/<area>` |
 | Progress pictures (files on the phone, D46) | `Tempo/App/PictureBook.swift`, `Tempo/Screens/Pictures`, `TempoCore/Photos` |
 | Medals (worked out, never stored, D46) | `TempoCore/Rules/Medals.swift`, `Tempo/App/MedalWords.swift`, `Tempo/Screens/You/Medals.swift` |
+| Weights on a machine, by hand or from a photo (D49) | `Tempo/Screens/Train/Machine`, `TempoCore/Workout/Machine.swift`; the photo part only with `FOOD_AI` |
 | Reading food from a photo or words | `Tempo/Screens/Food/Reading`, only in builds with `FOOD_AI` (below) |
 | Journeys on the simulator | `maestro/` |
 | Rules and storage | `TempoCore/` Swift package; GRDB is the only dependency |
@@ -33,9 +34,9 @@ progress and food (D44, D45) for one person, all on the phone. `ARCHITECTURE.md`
 `TEMPO_IOS_BUNDLE_ID` defaults to `com.clupai.tempo`; set it if Phase 0 reserved another id.
 
 ## Photo reads are off in builds people get (`FOOD_AI`)
-Reading a meal or a scale needs the server and an account, which come with sync (phase 11). Until then the
+Reading a meal, a scale or a gym machine needs the server and an account, which come with sync (phase 11). Until then the
 code compiles only in Debug (`project.yml`), so a Release build has no network code and keeps the "Data not
-collected" label. To ship it: sign-in, migration `0009_ai_calls` and `ANTHROPIC_API_KEY` in production, new
+collected" label. To ship it: sign-in, migrations `0009_ai_calls` and `0010_ai_calls_machine`, and `ANTHROPIC_API_KEY` in production, new
 camera text (today's says the picture stays on the phone), and a new privacy label.
 
 ## Progress pictures

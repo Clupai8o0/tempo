@@ -42,6 +42,9 @@ final class AppModel {
     }
 
     let pictures = PictureBook()
+    #if FOOD_AI
+    let machines = MachineDesk()
+    #endif
 
     @ObservationIgnored private(set) var store: Store?
     @ObservationIgnored private var bundled = Catalogue(moves: [])
@@ -155,6 +158,11 @@ final class AppModel {
     /// The day may have changed while the app was away, and a rest that is still running needs a notice.
     func sceneChanged(active: Bool) {
         workout?.sceneChanged(active: active)
+        #if FOOD_AI
+        if active {
+            sendMachinePhotos()
+        }
+        #endif
         guard active, phase == .ready else {
             return
         }
@@ -222,6 +230,15 @@ final class AppModel {
         }
     }
 
+    /// Changes part of what an exercise remembers. Shown at once; the write follows and touches that part only.
+    func updatePref(_ slug: String, _ edit: @escaping @Sendable (inout MovePref) -> Void) {
+        var pref = app.prefs[slug] ?? MovePref()
+        edit(&pref)
+        app.prefs[slug] = pref
+        workout?.use(slug, edit)
+        change { try await $0.updateMovePref(exercise: slug, now: Date(), edit) }
+    }
+
     private func personSaved() {
         personEdits -= 1
     }
@@ -261,6 +278,8 @@ final class AppModel {
             #if FOOD_AI
             MealPhotos.deleteAll()
             UserDefaults.standard.removeObject(forKey: ReadConsent.key)
+            machines.putAllAway()
+            UserDefaults.standard.removeObject(forKey: MachineConsent.key)
             #endif
             workout = nil
             train = nil

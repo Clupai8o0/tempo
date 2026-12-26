@@ -23,6 +23,14 @@ extension DraftSet {
     public func shown(in unit: WeightUnit) -> Double {
         entered.flatMap { $0.unit == unit ? $0.value : nil } ?? unit.fromKg(weightKg)
     }
+
+    /// Moves the set onto the machine. A weight the machine has stays, so fitting twice changes nothing.
+    mutating func fit(_ machine: Machine, fact: MoveFacts, quiet: Bool) {
+        let near = machine.nearest(toKg: weightKg)
+        let stop = machine.has(near, kg: weightKg) ? near : fact.stop(on: machine, for: weightKg, quiet: quiet)
+        weightKg = machine.kg(stop)
+        entered = machine.entered(stop)
+    }
 }
 
 extension OpenWorkout {
@@ -30,10 +38,21 @@ extension OpenWorkout {
 
     /// Steps an open set's weight by the number the person sees in their unit.
     public mutating func adjustWeight(_ at: SetPosition, by steps: Int, unit: WeightUnit, facts: [String: MoveFacts]) {
-        guard steps != 0, exists(at), let step = weightStep(at, unit: unit, facts: facts) else {
+        guard steps != 0, exists(at), !blocks[at.block].sets[at.set].isDone, !isHeld(at) else {
             return
         }
-        dialWeight(at, to: blocks[at.block].sets[at.set].shown(in: unit) + Double(steps) * step, unit: unit)
+        if let machine = facts[blocks[at.block].exercise]?.machine {
+            let weight = blocks[at.block].sets[at.set].weightKg
+            let stop = machine.stop(fromKg: weight, by: steps)
+            // A typed weight outside the stack stays put when the tap points farther away from it.
+            if (steps > 0 && machine.kg(stop) < weight)
+                || (steps < 0 && machine.kg(stop) > weight) {
+                return
+            }
+            setStop(at, stop, machine: machine)
+        } else if let step = weightStep(at, unit: unit, facts: facts) {
+            dialWeight(at, to: blocks[at.block].sets[at.set].shown(in: unit) + Double(steps) * step, unit: unit, facts: facts)
+        }
     }
 
     /// The weight step of a set's move, in the person's unit.
@@ -41,15 +60,36 @@ extension OpenWorkout {
         guard exists(at), let fact = facts[blocks[at.block].exercise] else {
             return nil
         }
-        return unit.step(fromKg: Defaults.weightStepKg(fact.move, override: fact.weightStepKg))
+        return unit.step(fromKg: Defaults.weightStepKg(fact.move, override: fact.stepKg))
     }
 
     /// Puts an open set on a stop of the weight dial. Unlike a typed weight it is not rounded to a quarter:
     /// a kg step can be finer (0.125).
-    public mutating func dialWeight(_ at: SetPosition, to value: Double, unit: WeightUnit) {
+    public mutating func dialWeight(_ at: SetPosition, to value: Double, unit: WeightUnit, facts: [String: MoveFacts] = [:]) {
         guard exists(at), !blocks[at.block].sets[at.set].isDone, !isHeld(at), value.isFinite else {
             return
         }
+        if let machine = facts[blocks[at.block].exercise]?.machine {
+            let stops = machine.stops
+            let exact = stops.first { machine.shown($0, in: unit) == value }
+            let closest = stops.min { abs(machine.shown($0, in: unit) - value) < abs(machine.shown($1, in: unit) - value) }
+            guard let stop = exact ?? closest, abs(machine.shown(stop, in: unit) - value) < 0.000_5 else {
+                dialUnlistedWeight(at, to: value, unit: unit)
+                return
+            }
+            // Several very fine settings can share a displayed number. Keep the current setting if it already shows it.
+            let currentKg = blocks[at.block].sets[at.set].weightKg
+            let current = machine.nearest(toKg: currentKg)
+            let keep = abs(machine.kg(current) - currentKg) <= Machine.toleranceKg
+                && machine.shown(current, in: unit) == machine.shown(stop, in: unit)
+            let changed = abs(blocks[at.block].sets[at.set].shown(in: unit) - value) >= 0.000_5
+            setStop(at, keep ? current : stop, machine: machine, changed: changed)
+            return
+        }
+        dialUnlistedWeight(at, to: value, unit: unit)
+    }
+
+    private mutating func dialUnlistedWeight(_ at: SetPosition, to value: Double, unit: WeightUnit) {
         let value = min(max(value, 0), unit.maxTyped)
         guard value != blocks[at.block].sets[at.set].shown(in: unit) else {
             return
@@ -58,6 +98,53 @@ extension OpenWorkout {
         change(at) {
             $0.weightKg = entered?.kg ?? unit.toKg(value)
             $0.entered = entered
+        }
+    }
+
+    private mutating func setStop(_ at: SetPosition, _ stop: Double, machine: Machine, changed: Bool = false) {
+        let kg = machine.kg(stop)
+        let entered = machine.entered(stop)
+        let set = blocks[at.block].sets[at.set]
+        let stops = machine.stops
+        let current = stops.firstIndex(of: machine.nearest(toKg: set.weightKg))
+        let destination = stops.firstIndex(of: stop)
+        guard changed || current != destination || abs(set.weightKg - kg) > Machine.toleranceKg || set.entered != entered else {
+            // Normalize conversion rounding even when this is already the same setting.
+            blocks[at.block].sets[at.set].weightKg = kg
+            blocks[at.block].sets[at.set].entered = entered
+            return
+        }
+        change(at) {
+            $0.weightKg = kg
+            $0.entered = entered
+        }
+    }
+
+    /// Fits untouched open sets to the machine without marking them edited. Done and held sets stay as they are.
+    public mutating func fit(_ exercise: String, facts: [String: MoveFacts]) {
+        guard let fact = facts[exercise], let machine = fact.machine else {
+            return
+        }
+        for block in blocks.indices where blocks[block].exercise == exercise {
+            var hand: DraftSet?
+            for set in blocks[block].sets.indices {
+                let at = SetPosition(block: block, set: set)
+                let draft = blocks[block].sets[set]
+                if draft.edited {
+                    hand = draft
+                }
+                // Older saved drafts have no marker; recover copies while their original set is still present.
+                let legacyCopy = draft.followsHand == nil && (hand.map {
+                    abs($0.weightKg - draft.weightKg) <= Machine.toleranceKg && $0.entered == draft.entered && $0.reps == draft.reps
+                } ?? false)
+                if !draft.edited && !draft.isDone && !isHeld(at) && draft.weightKg > 0 {
+                    if legacyCopy {
+                        blocks[block].sets[set].followsHand = true
+                    } else if draft.followsHand != true {
+                        blocks[block].sets[set].fit(machine, fact: fact, quiet: quiet)
+                    }
+                }
+            }
         }
     }
 
@@ -83,6 +170,8 @@ extension OpenWorkout {
         let entered = EnteredWeight(value: value, unit: unit)
         let set = blocks[at.block].sets[at.set]
         guard set.weightKg != entered.kg || (set.entered != nil && set.entered != entered) else {
+            // Still their own number now, so a machine set later leaves it alone.
+            blocks[at.block].sets[at.set].followsHand = true
             return
         }
         change(at) {
@@ -174,5 +263,8 @@ extension OpenWorkout {
         blocks[block].sets.append(DraftSet(
             id: newId(), weightKg: last?.weightKg ?? 0, reps: last?.reps ?? 1, entered: last?.entered
         ))
+        if last?.edited == true || last?.followsHand == true {
+            blocks[block].sets[blocks[block].sets.count - 1].followsHand = true
+        }
     }
 }

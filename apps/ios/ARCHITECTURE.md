@@ -104,7 +104,7 @@ enum WeightUnit: String, Codable, Sendable, CaseIterable { case kg, lb
     static func rounded(_ typed: Double) -> Double /* nearest 0.25 */ }
 /// Everything a live session needs to know about one move, read once when the move joins the session.
 struct MoveFacts: Codable, Sendable, Hashable { var move: MoveTraits; var record: LiftRecord /* earlier finished non-quiet sessions */; var lastSets: [SetFact]
-    var bestKg: Double?; var bumpKg: Double?; var bumpWhy: String? /* rpe or easy */; var weightStepKg: Double?; var restSeconds: Int? }
+    var bestKg: Double?; var bumpKg: Double?; var bumpWhy: String? /* rpe or easy */; var weightStepKg: Double?; var restSeconds: Int?; var machine: Machine? }
 struct TickResult: Sendable { var records: [RecordKind]; var restSeconds: Int?; var next: SetPosition? }
 struct SetPosition: Codable, Sendable, Hashable { var block: Int; var set: Int }
 ```
@@ -113,13 +113,15 @@ take the day and the instant as parameters: `tick`, `untick`, `adjustWeight(by:)
 `addSet`, `removeSet`, `swap`, `addMove`, `removeMove`, `moveBlock`, `startHold`, `stopHold`, `finishHoldIfDue`. `records` on every done set is recomputed
 in tick order after an untick, a fix or a removed set. A running hold ends only when its own set is ticked, removed or swapped.
 `Dial.swift` holds the rules behind the slides: `DialScale` (the stops of a number dial), `SlideToLog.logs` (when letting go counts) and `RestSlide.seconds`.
+`Machine.swift` holds the weights a machine can be set to (D49). With one in the facts, `adjustWeight` and `dialWeight` land on its stops, `stepKg` is its usual gap,
+and `fit(_:facts:)` moves the open sets nobody has touched onto it. `MachineReads` decodes the server's answer. In the app `MachineDesk` runs the reads and only `setMachine` changes a weight.
 The views only turn points into these. A slide the system takes away ends with no speed and never logs.
 In the app `WorkoutModel` owns the value: every edit saves, and once finishing or leaving starts nothing may write the session again. `progress` gives done and total. `SessionSummary.make(...)` builds the finish page from the workout,
 the facts and the earlier session it is compared with.
 
 ## Storage/
 `Store` is a `Sendable` struct over `AppDatabase` and the bundled `Catalogue`. Every call is `async throws`, runs off the main thread, and takes `now: Date` and
-`zone: TimeZone` when it writes, so tests fix the clock. Tables are exactly `docs/22` plus the food tables below. Migrations: `v1-training`, `v1-food`, `v1-cache`.
+`zone: TimeZone` when it writes, so tests fix the clock. Tables are exactly `docs/22` plus the food tables below. Migrations: `v1-training`, `v1-food`, `v1-cache`, `v2-machine`.
 Screens never see rows: they get the plain values here. After any write the app reads `snapshot` again; only the live workout skips that.
 
 ```swift
@@ -127,7 +129,7 @@ struct Person: Codable, Sendable, Hashable { let id: String; var displayName: St
     var trainGoal: String; var kit: [String]; var unit: WeightUnit; var theme: String; var askRpe: Bool; var defaultPlanId: String? }
 struct Plan: Codable, Sendable, Hashable, Identifiable { let id: String; var name: String; var items: [PlanLine] }
 struct PlanLine: Codable, Sendable, Hashable, Identifiable { let id: String; var exercise: String; var sets: Int; var reps: Int?; var weightKg: Double?; var entered: EnteredWeight? }
-struct MovePref: Codable, Sendable, Hashable { var weightStepKg: Double?; var restSeconds: Int? }
+struct MovePref: Codable, Sendable, Hashable { var weightStepKg: Double?; var restSeconds: Int?; var machine: Machine? }
 struct DayFlag: Codable, Sendable, Hashable { var easy: Bool; var extraMoves: [String] }
 struct Hurt: Codable, Sendable, Hashable { var area: String; var untilDay: LocalDay }
 struct Snapshot: Sendable { var person: Person?; var weekGoal: Int; var plans: [Plan]; var week: [Int: String] /* ISO weekday to plan id */; var customMoves: [Move]; var prefs: [String: MovePref]

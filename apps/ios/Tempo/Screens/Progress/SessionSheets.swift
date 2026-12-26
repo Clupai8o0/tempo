@@ -275,7 +275,7 @@ struct FixSetSheet: View {
         guard let move else {
             return
         }
-        let step = app.unit.step(fromKg: Defaults.weightStepKg(move.traits, override: app.app.prefs[set.exercise]?.weightStepKg))
+        let step = app.unit.step(fromKg: Defaults.weightStepKg(move.traits, override: app.app.prefs[set.exercise]?.stepKg))
         setWeight(app.unit.fromKg(fact.weightKg) + direction * step)
     }
 

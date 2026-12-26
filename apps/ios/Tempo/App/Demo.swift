@@ -166,6 +166,7 @@ extension AppModel {
             "move": .move("barbell-bench-press-medium-grip", .library), "newMove": .newMove, "addMove": .addMove(), "weekGoal": .weekGoal,
             "hurt": .hurt, "rest": .rest, "logMeal": .logMeal(nil), "body": .body, "weighIn": .weighIn, "foodTarget": .foodTarget, "pickPlan": .pickPlan(weekday: 2),
             "milestone": .milestone(.first), "medal": .medal(.squat), "addPicture": .addPicture, "receipt": .receipt(today.weekStart + -7),
+            "machine": .machine("seated-cable-rows"),
         ]
         if let sheet = settings.string(forKey: "sheet").flatMap({ sheets[$0] }) {
             self.sheet = sheet

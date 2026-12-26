@@ -213,7 +213,8 @@ struct SummaryScreen: View {
 
     private func line(_ next: NextTime) -> String {
         let name = app.catalogue[next.exercise]?.name.lowercased() ?? "that move"
-        let more = "\(app.unit.full(next.kg)) more on \(name)"
+        let machine = app.app.prefs[next.exercise]?.machine
+        let more = machine == nil ? "\(app.unit.full(next.kg)) more on \(name)" : "The next weight up on \(name)"
         if next.why == "easy" {
             return "\(more), it felt easy."
         }

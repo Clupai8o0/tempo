@@ -101,7 +101,9 @@ struct WorkoutEditTests {
         w.setWeight(Lab.at(0, 0), typed: 60, unit: .kg)
         w.setWeight(Lab.at(0, 0), typed: .nan, unit: .kg)
         w.setReps(Lab.at(0, 0), 5, facts: facts)
-        #expect(w == before)
+        #expect(w.column(0, \.fact) == before.column(0, \.fact))
+        #expect(w.column(0, \.edited) == [false, false])
+        #expect(w.blocks[1] == before.blocks[1])
         w.setWeight(Lab.at(0, 0), typed: 80, unit: .kg)
         #expect(w.blocks[1] == before.blocks[1])
     }

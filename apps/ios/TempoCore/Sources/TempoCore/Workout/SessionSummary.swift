@@ -172,7 +172,7 @@ extension OpenWorkout {
         let finished = blocks.map { BumpBlock(exercise: $0.exercise, sets: $0.sets.filter(\.isDone).map(\.fact)) }
         let moves = facts.mapValues(\.move)
         let bumps = Bumps.next(
-            feel: feel ?? "", moves: moves, weightSteps: facts.compactMapValues(\.weightStepKg), blocks: finished
+            feel: feel ?? "", moves: moves, weightSteps: facts.compactMapValues(\.stepKg), blocks: finished
         )
         // The same pick as Bumps: the first of the heaviest sets in block order.
         var heaviest: (exercise: String, weightKg: Double)?

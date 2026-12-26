@@ -99,7 +99,8 @@ extension Store {
             return (slug, MoveFacts(
                 move: move, record: record, lastSets: lift?.lastSets ?? [],
                 bestKg: move.isLoaded && record.heaviestKg > 0 ? record.heaviestKg : nil, bumpKg: lift?.bumpKg,
-                bumpWhy: lift?.bumpWhy, weightStepKg: pref[slug]?.weightStepKg, restSeconds: pref[slug]?.restSeconds
+                bumpWhy: lift?.bumpWhy, weightStepKg: pref[slug]?.weightStepKg, restSeconds: pref[slug]?.restSeconds,
+                machine: pref[slug]?.machine
             ))
         })
     }

@@ -98,9 +98,12 @@ extension Snapshot {
     /// The sets a session would start with for one line, exactly as the workout will prefill them.
     func prefill(_ line: PlanLine, sets: Int? = nil, move: Move, on day: LocalDay) -> [SetFact] {
         let lift = lifts[line.exercise]
-        return Prefill.sets(
-            move: move.traits, item: PlannedSets(sets: sets ?? line.sets, reps: line.reps, weightKg: line.weightKg),
-            lastSets: lift?.lastSets ?? [], bestKg: lift?.record.heaviestKg, nextBumpKg: lift?.bumpKg, quietDay: isQuiet(on: day)
+        let facts = MoveFacts(
+            move: move.traits, lastSets: lift?.lastSets ?? [], bestKg: lift?.record.heaviestKg, bumpKg: lift?.bumpKg,
+            machine: prefs[line.exercise]?.machine
+        )
+        return facts.prefill(
+            PlannedSets(sets: sets ?? line.sets, reps: line.reps, weightKg: line.weightKg), quiet: isQuiet(on: day)
         )
     }
 }

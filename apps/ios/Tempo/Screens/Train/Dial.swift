@@ -6,6 +6,8 @@ struct Dial: View {
     let value: Double
     let step: Double
     let bounds: ClosedRange<Double>
+    /// The only numbers to stop on, for a machine. Nil is every step.
+    let values: [Double]?
     let label: String
     let spoken: String
     let text: (Double) -> String
@@ -23,28 +25,37 @@ struct Dial: View {
 
     /// Reps move by one or two, so they get wide stops with every number written. Weights need the reach.
     private let roomy: Bool
-    private var gap: CGFloat { roomy ? 34 : 11 }
+    private var gap: CGFloat {
+        if values != nil {
+            return 46
+        }
+        return roomy ? 34 : 11
+    }
 
     init(
-        value: Double, step: Double, bounds: ClosedRange<Double>, roomy: Bool = false, label: String, spoken: String,
+        value: Double, step: Double, bounds: ClosedRange<Double>, values: [Double]? = nil, roomy: Bool = false, label: String, spoken: String,
         text: @escaping (Double) -> String, current: @escaping () -> Double, change: @escaping (Double) -> Void
     ) {
         self.value = value
         self.step = step
         self.bounds = bounds
+        self.values = values
         self.roomy = roomy
         self.label = label
         self.spoken = spoken
         self.text = text
         self.current = current
         self.change = change
-        _scale = State(initialValue: Self.scale(on: value, step: step, bounds: bounds))
+        _scale = State(initialValue: Self.scale(on: value, step: step, bounds: bounds, values: values))
         _position = State(initialValue: ScrollPosition())
     }
 
     /// A typed number can lie outside what the dial offers. It still opens on it.
-    private static func scale(on value: Double, step: Double, bounds: ClosedRange<Double>) -> DialScale {
-        DialScale(start: value, step: step, bounds: min(bounds.lowerBound, value)...max(bounds.upperBound, value))
+    private static func scale(on value: Double, step: Double, bounds: ClosedRange<Double>, values: [Double]?) -> DialScale {
+        if let values {
+            return DialScale(start: value, values: values)
+        }
+        return DialScale(start: value, step: step, bounds: min(bounds.lowerBound, value)...max(bounds.upperBound, value))
     }
 
     var body: some View {
@@ -162,7 +173,7 @@ struct Dial: View {
                 position.scrollTo(x: offset(of: there))
             }
         } else {
-            scale = Self.scale(on: value, step: step, bounds: bounds)
+            scale = Self.scale(on: value, step: step, bounds: bounds, values: values)
             stop = 0
             position.scrollTo(x: offset(of: 0))
         }
@@ -178,6 +189,7 @@ struct DialPad: View {
     let last: SetFact?
     let unit: WeightUnit
     let step: Double
+    let machine: Machine?
     let model: WorkoutModel
     @Environment(AppModel.self) private var app
     @Environment(\.palette) private var palette
@@ -189,13 +201,14 @@ struct DialPad: View {
         VStack(spacing: 14) {
             head
             if !hold {
-                row(value: weightText, unit: weightText == "BW" ? "body" : unit.rawValue, name: "weight", field: .weight) {
+                row(value: weightText, unit: weightUnit, name: "weight", field: .weight) {
                     Dial(
-                        value: set.shown(in: unit), step: step, bounds: 0...unit.maxTyped, label: "Weight", spoken: weightText == "BW" ? "body weight" : "\(weightText) \(unit.rawValue)",
+                        value: set.shown(in: unit), step: step, bounds: 0...unit.maxTyped, values: machine?.shown(in: unit), label: "Weight", spoken: weightText == "BW" ? "body weight" : "\(weightText) \(unit.rawValue)",
                         text: Copy.number, current: { live.shown(in: unit) }
                     ) { value in
                         model.dialWeight(set.id, to: value)
                     }
+                    .id(machine)
                     .id(step)
                     .accessibilityIdentifier("dial-weight")
                 }
@@ -223,6 +236,21 @@ struct DialPad: View {
 
     private var weightText: String {
         (move?.baseKg ?? 0) <= 0 && set.weightKg == 0 ? "BW" : unit.text(set.weightKg)
+    }
+
+    /// A machine marked in the other unit has its own number here too: that is the one to look for on the stack.
+    private var weightUnit: String {
+        if weightText == "BW" {
+            return "body"
+        }
+        guard let machine, machine.unit != unit else {
+            return unit.rawValue
+        }
+        let stop = machine.nearest(toKg: set.weightKg)
+        guard abs(machine.kg(stop) - set.weightKg) < 0.01 else {
+            return unit.rawValue
+        }
+        return "\(unit.rawValue), \(Copy.number(stop)) \(machine.unit.rawValue)"
     }
 
     private var head: some View {

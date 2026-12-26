@@ -1,0 +1,67 @@
+# A photo of the machine sets its weights (debug builds), and the same by hand. Needs one picture in the simulator's library.
+appId: com.clupai.tempo
+---
+- launchApp:
+    clearState: true
+    arguments: { demo: "maya", train: "workout" }
+- assertVisible: { id: "log-slide" }
+- scrollUntilVisible:
+    element: { id: "scan-machine" }
+    centerElement: true
+- takeScreenshot: 100-scan
+- tapOn: { id: "scan-machine", index: 0 }
+- assertVisible: "Weights on the machine"
+- takeScreenshot: 101-sheet
+- tapOn: { id: "machine-photo" }
+- assertVisible: { id: "machine-yes" }
+- takeScreenshot: 102-consent
+- tapOn: { id: "machine-yes" }
+- tapOn: { id: "pick-photo" }
+- tapOn:
+    text: "Photo, .*|.*(January|February|March|April|May|June|July|August|September|October|November|December).*"
+    index: 0
+# Reading happens behind the workout: a set is logged meanwhile.
+- assertVisible: { id: "machine-reading" }
+- takeScreenshot: 103-reading
+- swipe: { start: "15%, 92%", end: "92%, 92%", duration: 500 }
+- assertVisible: { id: "rest" }
+- extendedWaitUntil:
+    visible: { id: "machine-use" }
+    timeout: 15000
+- takeScreenshot: 104-found
+- tapOn: { id: "machine-use" }
+- assertNotVisible: { id: "machine-use" }
+# 55 kg is not on a stack that goes up in 7s, so the open sets move to 56, and one step up is 63.
+- assertVisible: "56"
+- takeScreenshot: 105-used
+- tapOn: { text: "Set 3 weight.*", index: 0 }
+- assertVisible: { id: "dial-weight" }
+- takeScreenshot: 106-dial
+- swipe: { start: "75%, 73%", end: "55%, 73%", duration: 700 }
+- waitForAnimationToEnd
+- takeScreenshot: 107-dialled
+- tapOn: "Close the dials"
+# By hand, for a stack marked in pounds.
+- scrollUntilVisible:
+    element: { id: "scan-machine" }
+    centerElement: true
+- tapOn: { id: "scan-machine" }
+- tapOn: "lb"
+- tapOn: { id: "machine-lowest" }
+- inputText: "10"
+- tapOn: { id: "machine-highest" }
+- inputText: "150"
+- tapOn: { id: "machine-step" }
+- inputText: "10"
+- tapOn: "Weights on the machine"
+- assertVisible: "10 to 150 lb, 10 apart"
+- takeScreenshot: 108-by-hand
+- tapOn: { id: "machine-save" }
+# 25 kg sits between 50 and 60 lb, a little closer to 60.
+- assertVisible: "27.22"
+- takeScreenshot: 109-pounds
+- tapOn:
+    text: "Set 1 weight.*"
+    below: "Triceps Pushdown"
+- assertVisible: "kg, 60 lb"
+- takeScreenshot: 110-pounds-dial
