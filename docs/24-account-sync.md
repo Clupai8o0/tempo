@@ -78,10 +78,21 @@ Answer `{ results: [{ kind: move|session|set, id, status: ok|conflict|rejected, 
 - Pulled rows never change the phone's `plan_id`. Unknown day and zone are filled from the phone's own zone.
 - A workout with no live sets and no legacy numbers is removed on the phone.
 - `owner_id` stays the local person id in this slice. It never leaves the phone, so the rewrite in `docs/22` waits for sharing (I3).
-- The first sign-in sends everything already logged. A phone belongs to one account: signing in as someone else is refused until
-  "Delete everything", so two people's workouts never mix.
-- Sign out keeps the workouts on the phone. "Delete everything" clears the phone and signs out; the account keeps its copy, and the
+- The first sign-in sends everything already logged. A profile's database belongs to one account from then on, even after signing out,
+  so two people's workouts never mix.
+- Sign out keeps the workouts on the phone. "Delete everything" clears this profile and signs out; the account keeps its copy, and the
   screen says so. "Delete account" clears the server and keeps the phone.
+
+## Several people on one phone
+Each person has their own account. A phone can hold several profiles; most have one, and then nothing about this shows.
+- A profile is one folder: its own database, progress pictures and meal photos. The files from before are the first profile and
+  don't move. Others live in `Application Support/Profiles/<profile id>/`.
+- A small list (`profiles.json`) holds each profile's id, name, avatar, theme, last use and account. Tokens are one Keychain entry per profile.
+  Theme, text size, motion and the AI consents are per profile too.
+- Signing in on a profile with no account adopts what is there. If that account already has a profile here, the app offers that one instead.
+- Adding an account signs in first, then makes an empty profile and pulls into it.
+- Switching closes one profile and opens the other. A workout still going stays saved in its own.
+- This is not sharing (D41, `docs/20-sharing.md`): one profile never shows another's training.
 
 ## Before it can go live
 1. Human security sign-off (`CLAUDE.md`, phase 3 rule): the built-in client, `/oauth/revoke`, `DELETE /api/me`, `/api/sync`.
