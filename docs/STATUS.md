@@ -20,17 +20,24 @@ stopping where the evidence does.
       environment. **The schema head running there was not verifiable from a dev machine** (Vercel
       holds the credentials), so migrating production stays a deliberate, separate step ahead of
       any deploy that adds a table. See "Deploying a migration" under Phase 10.
+      ⤷ **26 Dec 2026:** production is at `0011_account_sync` (was 0008), backed up first and rehearsed on a restored copy.
+      `vercel env pull` and `vercel env run` never return the address: take it from the Neon console. `env run` inside
+      `apps/api` silently returns the local `.env` address instead.
 - [x] Google OAuth client (OIDC) + authorized redirect URI — **Phase 3**
       ⤷ `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` / `GOOGLE_REDIRECT_URI` set in production;
       both OAuth well-knowns serve 200 and unauthenticated `POST /mcp` returns 401 with the
       RFC 9728 `WWW-Authenticate` PRM pointer. **The human security sign-off on `docs/05` is still
       unrecorded, and production shipped without it** — that is a deviation from the Phase 3 gate,
       not a satisfied one.
+      ⤷ **26 Dec 2026:** the owner approved the sign-in security after a one-page summary, covering this server plus the
+      iPhone client, `/oauth/revoke`, `DELETE /api/me` and `/api/sync` (D50). No outside security expert has looked at it.
 - [x] Vercel Blob store (`BLOB_READ_WRITE_TOKEN`) — **Phase 4**
 - [x] OpenAI API key + GPT Image 2 access — **Phase 4**
       ⤷ `OPENAI_API_KEY` + `OPENAI_IMAGE_MODEL` set in production. Whether the **full batch** has
       been run against them is not recorded anywhere and was not verified here; the Phase 4 gate
       items below are therefore left as they stand.
+      ⤷ **26 Dec 2026:** `OPENAI_API_KEY` removed from production (owner's call: the drawing endpoint has no cap and no
+      app calls it). Saved pictures still show; `POST /api/exercises/{id}/illustration` answers 503.
 - [x] Domain / DNS for `tempo.clupai.com` + `api.tempo.clupai.com`; two Vercel projects — **Phase 10**
       ⤷ `tempo-web` + `tempo-api` under `clupai8o0s-projects`, root directories `apps/web` and
       `apps/api`. Both custom domains serve 200.
