@@ -39,7 +39,7 @@ extension Store {
             // Wipes each page as it is freed, in case there is no room to rewrite the file below.
             _ = try Row.fetchAll(db, sql: "PRAGMA secure_delete = ON")
             try db.inTransaction {
-                for name in Schema.localTables + Schema.syncedTables {
+                for name in Schema.localTables + Schema.syncedTables + Schema.syncTables {
                     try db.execute(sql: "DELETE FROM \"\(name)\"")
                 }
                 return .commit

@@ -11,11 +11,13 @@ struct SchemaTests {
         _ = try AppDatabase(queue)
         let again = try AppDatabase(queue)
         let applied = try again.writer.read { try AppDatabase.migrator.appliedIdentifiers($0) }
-        #expect(applied == ["v1-training", "v1-food", "v1-cache", "v2-machine", "v3-session-plan-name"])
+        #expect(applied == ["v1-training", "v1-food", "v1-cache", "v2-machine", "v3-session-plan-name", "v4-sync"])
         let tables = try again.writer.read { db in
             try String.fetchSet(db, sql: "SELECT name FROM sqlite_master WHERE type = 'table'")
         }
-        #expect(tables.isSuperset(of: Schema.syncedTables + Schema.localTables))
+        let listed = Schema.syncedTables + Schema.localTables + Schema.syncTables
+        #expect(tables.subtracting(["grdb_migrations"]) == Set(listed))
+        #expect(listed.count == Set(listed).count)
     }
 
     @Test("Unique keys hold over live rows only")
