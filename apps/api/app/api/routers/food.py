@@ -16,7 +16,7 @@ router = APIRouter(prefix="/api/food", tags=["food"])
 async def read_meal(
     payload: ReadMealRequest,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> MealDraftOut:
     """Estimate a meal. Nothing about it is stored."""
     return await food.read_meal(db, user_id=cu.user_id, **payload.model_dump())
@@ -26,7 +26,7 @@ async def read_meal(
 async def read_scale(
     payload: ReadScaleRequest,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> WeightReadingOut:
     """Read the weight off a scale photo. Nothing about it is stored."""
     return await food.read_scale(db, user_id=cu.user_id, **payload.model_dump())

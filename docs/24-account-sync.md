@@ -67,6 +67,9 @@ Answer `{ results: [{ kind: move|session|set, id, status: ok|conflict|rejected, 
 - Unknown exercise: `rejected`, `unknown_exercise`. A set whose session was rejected or is missing: `rejected`, `no_session`.
 - An existing session only takes `feel`, `notes`, `quiet` and `deleted`. An existing set takes weight, reps, hold, RPE, entered
   weight, notes and `deleted`. So a phone never moves or ends a workout a chat is still logging.
+- Text limits only stop nonsense (names 5,000 characters, notes 100,000), because a phone also sends back what a chat wrote. The phone
+  holds back a row over them, since one bad row refuses the whole batch. A name without a Latin letter or digit is fine.
+- The answer leaves after the save, never before it: the phone forgets a change once it hears `ok`.
 - Records are worked out again once per touched exercise, through `services/sets.recompute`.
 
 ## The phone
@@ -97,6 +100,8 @@ Each person has their own account. A phone can hold several profiles; most have 
 
 ## Before it can go live
 1. Human security sign-off (`CLAUDE.md`, phase 3 rule): the built-in client, `/oauth/revoke`, `DELETE /api/me`, `/api/sync`.
-2. Migrate production, then deploy the API.
+2. Migrate production, then deploy the API. The migration locks the training tables for a moment, so run it while nobody is
+   logging. If it stops on a lock or a deadlock it has changed nothing: run it again.
 3. Sign in with Apple beside Google, for App Store review. Needs Apple Developer setup and a nullable `google_sub`.
 4. The App Store privacy label and `docs/legal/privacy.md`.
+5. "Delete account" leaves pictures the server drew for someone's own moves in Blob. Remove them too, or show there are none.

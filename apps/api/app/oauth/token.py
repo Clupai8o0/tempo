@@ -27,7 +27,9 @@ def _field(form: FormData, key: str) -> str | None:
 
 
 @router.post("/token")
-async def token(request: Request, db: AsyncSession = Depends(get_db)) -> JSONResponse:
+async def token(
+    request: Request, db: AsyncSession = Depends(get_db, scope="function")
+) -> JSONResponse:
     form = await request.form()
     grant_type = _field(form, "grant_type")
     try:

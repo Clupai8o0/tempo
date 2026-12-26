@@ -8,13 +8,14 @@ from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
-Name = Annotated[str, StringConstraints(min_length=1, max_length=200, pattern=r"^[^\x00]*$")]
-Note = Annotated[str, StringConstraints(max_length=5000, pattern=r"^[^\x00]*$")]
-Cue = Annotated[str, StringConstraints(max_length=500, pattern=r"^[^\x00]*$")]
-Word = Annotated[str, StringConstraints(max_length=200, pattern=r"^[^\x00]*$")]
+# A chat has no length limits, and a phone sends back what a chat wrote. So these only stop nonsense:
+# one row over a limit refuses its whole batch. TempoCore's SyncLimits holds the same numbers.
+Name = Annotated[str, StringConstraints(min_length=1, max_length=5_000, pattern=r"^[^\x00]*$")]
+Note = Annotated[str, StringConstraints(max_length=100_000, pattern=r"^[^\x00]*$")]
+Word = Annotated[str, StringConstraints(max_length=5_000, pattern=r"^[^\x00]*$")]
 Count = Annotated[int, Field(ge=0, le=2147483647, strict=True)]
 Revision = Annotated[int, Field(ge=0, le=9223372036854775807, strict=True)]
-Millis = Annotated[int, Field(ge=0, le=4102444800000, strict=True)]
+Millis = Annotated[int, Field(ge=-2208988800000, le=4102444800000, strict=True)]  # 1900 to 2100
 Weight = Annotated[float, Field(ge=0, le=1e9, allow_inf_nan=False)]
 Muscle = Literal["Arms", "Back", "Chest", "Core", "Glutes", "Legs", "Shoulders"]
 Equipment = Literal[
@@ -37,7 +38,7 @@ class MoveFields(Wire):
     hold: bool = False
     assisted: bool = False
     seated: bool = False
-    cues: list[Cue] = Field(default_factory=list, max_length=20)
+    cues: list[Note] = Field(default_factory=list, max_length=1_000)
 
 
 class MoveIn(MoveFields):
@@ -68,7 +69,7 @@ class SessionFields(Wire):
     time_zone: Word | None = None
     local_day: date | None = None
     local_hour: Annotated[int, Field(ge=0, le=23, strict=True)] | None = None
-    title: Name | None = None
+    title: Word | None = None
     quiet: bool = False
     feel: Word | None = None
     source: Literal["live", "backfill", "import"]

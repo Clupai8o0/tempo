@@ -29,7 +29,7 @@ router = APIRouter(prefix="/api/corrections", tags=["corrections"])
 @router.post("/recalculate-prs", response_model=RecalculationOut)
 async def recalculate_prs(
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
     exercise_id: uuid.UUID | None = Query(default=None),
     pr_type: str | None = Query(default=None),
     dry_run: bool = Query(default=False),
@@ -44,7 +44,7 @@ async def recalculate_prs(
 @router.get("/verify-prs", response_model=IntegrityOut)
 async def verify_prs(
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
     exercise_id: uuid.UUID | None = Query(default=None),
 ) -> IntegrityOut:
     """Read-only: report any exercise whose record tables disagree with themselves."""
@@ -57,7 +57,7 @@ async def verify_prs(
 async def restore(
     payload: RestoreIn,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> RestoreOut:
     """Undo a soft delete and rebuild whatever records depended on the row being gone."""
     return RestoreOut.from_result(
@@ -74,7 +74,7 @@ async def restore(
 async def purge(
     payload: PurgeIn,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> PurgeOut:
     """Hard-delete rows soft-deleted longer ago than ``older_than_days``. Irreversible."""
     return PurgeOut.from_report(

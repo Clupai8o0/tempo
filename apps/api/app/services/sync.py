@@ -14,6 +14,7 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import clock, errors
+from app.core.slugs import slugify
 from app.models import (
     Exercise,
     ExerciseSet,
@@ -301,7 +302,11 @@ async def _insert(db: AsyncSession, table: Table, rows: list[dict[str, Any]]) ->
         return set()
     return set(
         (
-            await db.execute(pg_insert(table).on_conflict_do_nothing().returning(table.c.id), rows)
+            await db.execute(
+                pg_insert(table).on_conflict_do_nothing().returning(table.c.id),
+                # One order for everyone: two accounts sending the same ids can't wait on each other.
+                sorted(rows, key=lambda r: r["id"]),
+            )
         ).scalars()
     )
 
@@ -412,7 +417,12 @@ async def push(
             if current == sent:
                 result("move", move.id)
                 continue
-        slug = old["slug"] if old and old["name"] == move.name else exercises.custom_slug(move.name)
+        # A name with no Latin letter or digit is fine on a phone, and must not hold up the whole batch.
+        slug = (
+            old["slug"]
+            if old and old["name"] == move.name
+            else slugify(move.name) or f"move-{move.id.hex[:8]}"
+        )
         if slug in occupied and (old is None or slug != old["slug"]):
             stem = slug
             length = 8
@@ -424,12 +434,22 @@ async def push(
                     slug += f"-{len(occupied)}"
                     break
         occupied.add(slug)
+        shown = _move(old) if old else {}
         values = {
             "id": move.id,
             "name": move.name,
             "slug": slug,
-            "primary_muscles": [_SERVER_MUSCLES[move.muscle]],
-            "equipment": _SERVER_EQUIPMENT[move.equipment],
+            # The phone's groups are coarser than a chat's: "triceps, forearms" reads as Arms there.
+            "primary_muscles": (
+                old["primary_muscles"]
+                if old and shown["muscle"] == move.muscle
+                else [_SERVER_MUSCLES[move.muscle]]
+            ),
+            "equipment": (
+                old["equipment"]
+                if old and shown["equipment"] == move.equipment
+                else _SERVER_EQUIPMENT[move.equipment]
+            ),
             "instructions": move.cues,
             "app_move": {k: getattr(move, k) for k in _APP_KEYS},
             "deleted_at": _deleted(old, move.deleted, now),

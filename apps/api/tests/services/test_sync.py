@@ -139,7 +139,11 @@ async def test_pull_reads_legacy_content_beyond_device_input_limits(
         db_session, user_id=user.id, name="Chat move", instructions=["cue"] * 21
     )
     training = await sessions.create(
-        db_session, user_id=user.id, performed_at=datetime(1965, 1, 1, tzinfo=UTC), notes="x" * 5001
+        db_session,
+        user_id=user.id,
+        performed_at=datetime(1965, 1, 1, tzinfo=UTC),
+        title="",
+        notes="x" * 5001,
     )
     await sets.log_set(
         db_session,
@@ -155,6 +159,19 @@ async def test_pull_reads_legacy_content_beyond_device_input_limits(
     assert len(page.workouts[0].session.notes) == 5001
     assert len(page.workouts[0].sets[0].notes) == 5001
     assert page.workouts[0].session.started_at < 0
+    # The phone can correct any of it and send the rest back as it came.
+    moves = [
+        MoveIn(**{**m.model_dump(exclude={"rev"}), "reps": 8}, base_rev=m.rev) for m in page.moves
+    ]
+    header = page.workouts[0].session.model_dump(exclude={"rev"})
+    entry = page.workouts[0].sets[0].model_dump(exclude={"rev"})
+    back = WorkoutIn(
+        id=training.id,
+        session=SessionIn(**{**header, "quiet": True}, base_rev=page.workouts[0].session.rev),
+        sets=[SetIn(**{**entry, "reps": 6}, base_rev=page.workouts[0].sets[0].rev, set_number=1)],
+    )
+    reply = await send(db_session, user.id, back, moves=moves)
+    assert [r.status for r in reply.results] == ["ok", "ok", "ok"]
 
 
 async def test_deleted_workout_survives_purge_for_an_offline_device(
@@ -182,6 +199,99 @@ async def test_deleted_workout_survives_purge_for_an_offline_device(
     assert report.total == 0
     page = await sync.pull(db_session, user.id, cursor)
     assert page.workouts[0].session.deleted and page.workouts[0].sets[0].deleted
+
+
+async def test_a_name_without_latin_letters_syncs(db_session: AsyncSession) -> None:
+    user = await make_user(db_session)
+    own = move(name="スクワット")
+    reply = await send(db_session, user.id, moves=[own])
+    assert reply.results[0].status == "ok"
+    row = (await db_session.execute(select(Exercise).where(Exercise.id == own.id))).scalar_one()
+    assert row.name == "スクワット" and row.slug == f"move-{own.id.hex[:8]}"
+
+
+async def test_renaming_on_the_phone_keeps_a_chats_finer_muscles(db_session: AsyncSession) -> None:
+    user = await make_user(db_session)
+    chat = await exercises.create_custom(
+        db_session,
+        user_id=user.id,
+        name="Rope thing",
+        primary_muscles=["triceps", "forearms"],
+        equipment="e-z curl bar",
+    )
+    seen = (await sync.pull(db_session, user.id)).moves[0]
+    assert (seen.muscle, seen.equipment) == ("Arms", "Barbell")
+    sent = MoveIn(
+        **seen.model_dump(exclude={"rev", "name"}), name="Rope pushdown", base_rev=seen.rev
+    )
+    reply = await send(db_session, user.id, moves=[sent])
+    await db_session.refresh(chat)
+    assert (chat.name, chat.primary_muscles, chat.equipment) == (
+        "Rope pushdown",
+        ["triceps", "forearms"],
+        "e-z curl bar",
+    )
+    moved = sent.model_copy(update={"muscle": "Back", "base_rev": reply.results[0].rev})
+    await send(db_session, user.id, moves=[moved])
+    await db_session.refresh(chat)
+    assert chat.primary_muscles == ["lats"] and chat.equipment == "e-z curl bar"
+
+
+async def test_chat_corrections_leave_no_stale_pounds_or_day(db_session: AsyncSession) -> None:
+    user = await make_user(db_session)
+    await make_global_exercise(db_session, slug="bench-press")
+    work = workout(time_zone="Australia/Melbourne", local_day="2026-01-01", local_hour=11)
+    work.sets[0].weight_kg, work.sets[0].entered_weight, work.sets[0].entered_unit = (
+        45.36,
+        100,
+        "lb",
+    )
+    await send(db_session, user.id, work)
+
+    await sets.update_set(
+        db_session, user_id=user.id, set_id=work.sets[0].id, changes={"reps": 6, "weight_kg": 45.36}
+    )
+    kept = (await sync.pull(db_session, user.id)).workouts[0].sets[0]
+    assert (kept.entered_weight, kept.entered_unit) == (100, "lb")
+    await sets.update_set(
+        db_session, user_id=user.id, set_id=work.sets[0].id, changes={"weight_kg": 60}
+    )
+    await sessions.update(
+        db_session,
+        user_id=user.id,
+        session_id=work.id,
+        changes={"performed_at": datetime(2026, 1, 3, 20, tzinfo=UTC)},
+    )
+    seen = (await sync.pull(db_session, user.id)).workouts[0]
+    assert seen.sets[0].weight_kg == 60 and seen.sets[0].entered_unit is None
+    assert seen.sets[0].entered_weight is None
+    assert seen.sets[0].local_day is None
+    assert seen.sets[0].done_at == int(datetime(2026, 1, 3, 20, tzinfo=UTC).timestamp() * 1000)
+    # Unknown again: the phone reads them off the new start, in the workout's own time zone.
+    assert seen.session.local_day is None and seen.session.local_hour is None
+    assert seen.session.time_zone == "Australia/Melbourne"
+
+
+async def test_a_chat_rename_keeps_the_name_a_phone_gave_meanwhile(
+    db_session: AsyncSession,
+) -> None:
+    user = await make_user(db_session)
+    own = move(name="First name")
+    await send(db_session, user.id, moves=[own])
+    looked_up = await exercises.resolve_ref(db_session, user_id=user.id, ref="first-name")
+    # What another connection's rename leaves behind: the row moved on, the loaded object did not.
+    await db_session.execute(
+        update(Exercise)
+        .where(Exercise.id == own.id)
+        .values(name="Second name", slug="second-name")
+        .execution_options(synchronize_session=False)
+    )
+    assert looked_up.slug == "first-name"
+    await exercises.update_custom(
+        db_session, user_id=user.id, exercise_id=own.id, changes={"name": "Third name"}
+    )
+    found = await exercises.resolve_ref(db_session, user_id=user.id, ref="second-name")
+    assert found.id == own.id and found.slug == "third-name"
 
 
 async def test_foreign_ids_reject_without_changing_rows(db_session: AsyncSession) -> None:

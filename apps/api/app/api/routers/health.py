@@ -12,7 +12,7 @@ router = APIRouter(tags=["health"])
 
 
 @router.get("/api/health")
-async def health_check(db: AsyncSession = Depends(get_db)) -> dict[str, str]:
+async def health_check(db: AsyncSession = Depends(get_db, scope="function")) -> dict[str, str]:
     """Confirm the process is up and the database answers."""
     await health.ping(db)
     return {"status": "ok", "db": "ok"}

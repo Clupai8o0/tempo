@@ -21,7 +21,7 @@ async def volume(
     date_to: datetime = Query(alias="to"),
     exercise_id: uuid.UUID | None = Query(default=None),
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> VolumeOut:
     buckets = await analytics.volume(
         db, user_id=cu.user_id, date_from=date_from, date_to=date_to, exercise_id=exercise_id
@@ -37,7 +37,7 @@ async def volume(
 async def frequency(
     weeks: int = Query(default=8, ge=1, le=52),
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> FrequencyOut:
     counts = await analytics.frequency(db, user_id=cu.user_id, weeks=weeks)
     return FrequencyOut(

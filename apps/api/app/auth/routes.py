@@ -66,7 +66,7 @@ async def login_google(
 @router.get("/callback/google")
 async def callback_google(
     request: Request,
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
     code: str | None = Query(default=None),
     state: str | None = Query(default=None),
     error: str | None = Query(default=None),

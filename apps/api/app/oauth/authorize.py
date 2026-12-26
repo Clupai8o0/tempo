@@ -50,7 +50,7 @@ async def authorize(
     code_challenge: str | None = Query(default=None),
     code_challenge_method: str | None = Query(default=None),
     resource: str | None = Query(default=None),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> Response:
     try:
         auth_request = await oauth_service.build_authorization_request(
@@ -92,7 +92,7 @@ async def authorize_consent(
     request: Request,
     approval: str = Form(...),
     decision: str = Form(...),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> Response:
     payload = _read_consent(approval)
     if payload is None:

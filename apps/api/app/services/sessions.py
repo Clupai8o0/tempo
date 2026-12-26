@@ -40,6 +40,7 @@ from datetime import UTC, datetime, timedelta
 from typing import TYPE_CHECKING, Any
 
 from sqlalchemy import func, select
+from sqlalchemy import update as sql_update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import clock, errors
@@ -291,6 +292,7 @@ async def update(
     """
     await lock_user(db, user_id)
     session = await _owned(db, user_id, session_id)
+    started = session.performed_at
     for key, value in changes.items():
         if key not in _UPDATABLE:
             raise errors.validation(f"Field '{key}' is not updatable")
@@ -299,6 +301,15 @@ async def update(
         setattr(session, key, value)
     if clear_notes:
         session.notes = None
+    if session.performed_at != started:
+        # The day and hour a phone wrote down belong to the old start. A pull works them out again.
+        session.local_day = session.local_hour = None
+        await db.execute(
+            sql_update(ExerciseSet)
+            .where(ExerciseSet.session_id == session_id, ExerciseSet.user_id == user_id)
+            .values(done_at=ExerciseSet.done_at + (session.performed_at - started), local_day=None)
+            .execution_options(synchronize_session=False)
+        )
 
     stated_end = changes.get("ended_at") is not None
     if (

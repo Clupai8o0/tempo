@@ -12,7 +12,9 @@ router = APIRouter(prefix="/oauth", tags=["oauth"])
 
 
 @router.post("/revoke")
-async def revoke(request: Request, db: AsyncSession = Depends(get_db)) -> Response:
+async def revoke(
+    request: Request, db: AsyncSession = Depends(get_db, scope="function")
+) -> Response:
     form = await request.form()
     try:
         await oauth.revoke(db, token=_field(form, "token"), client_id=_field(form, "client_id"))

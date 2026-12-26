@@ -63,7 +63,7 @@ class CurrentUser:
 async def current_user(
     request: Request,
     response: Response,
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> CurrentUser:
     """Resolve the caller from a bearer token or the web session cookie; 401 if neither.
 
@@ -87,7 +87,6 @@ async def current_user(
     info = auth_session.read_session(request)
     if info is not None:
         if not await users.exists(db, info.user_id):
-            auth_session.clear_session_cookie(response)
             raise errors.unauthorized("Account no longer exists")
         if request.method in _UNSAFE_METHODS and request.headers.get(CLIENT_HEADER) is None:
             raise errors.forbidden("Missing X-Tempo-Client header for a cookie-authenticated write")

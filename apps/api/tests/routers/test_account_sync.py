@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+from collections.abc import AsyncIterator
 from typing import Any
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
+from app.api import deps
 from app.core.config import get_settings
+from app.main import create_app
 from app.models import (
     AiCall,
     Exercise,
@@ -23,7 +26,7 @@ from app.models import (
     WorkoutSession,
 )
 from app.services import oauth, sets, users
-from httpx import AsyncClient
+from httpx import ASGITransport, AsyncClient
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -36,6 +39,45 @@ from tests._factories import (
     make_user,
 )
 from tests.services.test_sync import move, workout
+
+
+async def test_a_change_is_saved_before_the_phone_hears_ok(db_session: AsyncSession) -> None:
+    # A phone forgets what it was told is safe, so a save that fails afterwards would lose it.
+    user = await make_user(db_session)
+    order: list[str] = []
+
+    async def saving() -> AsyncIterator[AsyncSession]:
+        yield db_session
+        order.append("saved")
+
+    application = create_app()
+    application.dependency_overrides[deps.get_db] = saving
+
+    async def watched(scope: Any, receive: Any, send: Any) -> None:
+        async def note(message: Any) -> None:
+            order.append(message["type"])
+            await send(message)
+
+        await application(scope, receive, note)
+
+    async with AsyncClient(
+        transport=ASGITransport(app=watched), base_url="http://testserver"
+    ) as client:
+        _, tokens = await mint_access_token(db_session, user_id=user.id, client_id="tempo-ios")
+        for request in (
+            client.post("/api/sync", json={}, headers=bearer(tokens.access_token)),
+            client.post(
+                "/oauth/token",
+                data={
+                    "grant_type": "refresh_token",
+                    "refresh_token": tokens.refresh_token,
+                    "client_id": "tempo-ios",
+                },
+            ),
+        ):
+            order.clear()
+            assert (await request).status_code == 200
+            assert order[:2] == ["saved", "http.response.start"] and order.count("saved") == 1
 
 
 @pytest.mark.parametrize("scope,method", [("workouts.read", "post"), ("workouts.write", "get")])
@@ -65,7 +107,7 @@ async def test_sync_scope_boundary(
         ("reps", -1),
         ("hold_seconds", 2147483648),
         ("notes", "bad\x00value"),
-        ("notes", "n" * 5001),
+        ("notes", "n" * 100_001),
         ("done_at", 999999999999999999),
         ("seq", -1),
         ("set_number", 0),
@@ -81,11 +123,10 @@ async def test_invalid_set_is_422(app_client: AsyncClient, field: str, value: An
 @pytest.mark.parametrize(
     "field,value",
     [
-        ("name", "n" * 201),
+        ("name", "n" * 5_001),
         ("name", "bad\x00value"),
-        ("name", "!!!"),
-        ("cues", ["x"] * 21),
-        ("cues", ["x" * 501]),
+        ("cues", ["x"] * 1_001),
+        ("cues", ["x" * 100_001]),
         ("cues", ["bad\x00cue"]),
         ("muscle", "Unknown"),
         ("base_kg", "NaN"),
@@ -101,11 +142,11 @@ async def test_invalid_move_is_422(app_client: AsyncClient, field: str, value: A
 @pytest.mark.parametrize(
     "field,value",
     [
-        ("started_at", -1),
+        ("started_at", -3_000_000_000_000),
         ("ended_at", 0),
         ("local_hour", 24),
         ("source", "unknown"),
-        ("title", "x" * 201),
+        ("title", "x" * 5_001),
         ("time_zone", "bad\x00zone"),
     ],
 )
@@ -248,6 +289,38 @@ async def test_a_cookie_that_outlived_its_account_signs_in_again(
         cookies=cookies,
     )
     assert approved.status_code == 401
+
+
+async def test_a_read_only_phone_sign_in_cannot_delete_the_account(
+    unauth_client: AsyncClient, db_session: AsyncSession
+) -> None:
+    user = await make_user(db_session)
+    _, tokens = await mint_access_token(
+        db_session, user_id=user.id, scope="workouts.read", client_id="tempo-ios"
+    )
+    refused = await unauth_client.delete("/api/me", headers=bearer(tokens.access_token))
+    assert refused.status_code == 403
+    assert await users.exists(db_session, user.id)
+
+
+async def test_renewing_after_the_account_is_gone_is_a_plain_refusal(
+    db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    user = await make_user(db_session)
+    user_id = user.id
+    _, tokens = await mint_access_token(db_session, user_id=user_id, client_id="tempo-ios")
+    lock = oauth.lock_refresh_chain
+
+    async def deleted_while_waiting(db: AsyncSession, chain_id: Any) -> None:
+        await lock(db, chain_id)
+        await users.delete_account(db, user_id)
+
+    monkeypatch.setattr(oauth, "lock_refresh_chain", deleted_while_waiting)
+    with pytest.raises(oauth.OAuthError) as refused:
+        await oauth.refresh_access_token(
+            db_session, refresh_token=tokens.refresh_token, client_id="tempo-ios"
+        )
+    assert refused.value.error == "invalid_grant"
 
 
 @pytest.mark.parametrize("via", ["session", "tempo-ios"])

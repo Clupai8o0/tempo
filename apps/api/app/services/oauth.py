@@ -380,9 +380,21 @@ async def refresh_access_token(
     if row.client_id != client_id:
         raise OAuthError("invalid_grant", "refresh token was issued to a different client")
 
-    await _lock_refresh_chain(db, row.chain_id)
-    await db.refresh(row)
+    was_live = row.revoked_at is None
+    await lock_refresh_chain(db, row.chain_id)
+    row = (
+        await db.execute(
+            select(OAuthRefreshToken)
+            .where(OAuthRefreshToken.id == row.id)
+            .execution_options(populate_existing=True)
+        )
+    ).scalar_one_or_none()
+    if row is None:  # The account was deleted while this waited.
+        raise OAuthError("invalid_grant", "refresh token not found")
     now = datetime.now(UTC)
+    if row.revoked_at is not None and was_live:
+        # Two requests of one app sent it at the same moment and the other won. Its new tokens stay good.
+        raise OAuthError("invalid_grant", "refresh token has already been used")
     if row.revoked_at is not None:
         # Reuse of an already-rotated token → token theft. Burn the whole lineage.
         await _revoke_chain(db, chain_id=row.chain_id, user_id=row.user_id, client_id=row.client_id)
@@ -531,7 +543,7 @@ async def _revoke_chain(
 ) -> None:
     """Token-theft response: revoke every refresh token in the chain + the client's live
     access tokens, forcing a full re-authorization."""
-    await _lock_refresh_chain(db, chain_id)
+    await lock_refresh_chain(db, chain_id)
     now = datetime.now(UTC)
     await db.execute(
         update(OAuthRefreshToken)
@@ -553,6 +565,6 @@ async def _revoke_chain(
     await db.flush()
 
 
-async def _lock_refresh_chain(db: AsyncSession, chain_id: uuid.UUID) -> None:
+async def lock_refresh_chain(db: AsyncSession, chain_id: uuid.UUID) -> None:
     # A rotation must not insert a descendant after a revocation's statement snapshot.
     await db.execute(select(func.pg_advisory_xact_lock(chain_id.int & ((1 << 63) - 1))))

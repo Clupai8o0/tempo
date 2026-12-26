@@ -306,6 +306,8 @@ async def update_custom(
     """
     await lock_user(db, user_id)
     exercise = await _owned_custom(db, user_id, exercise_id)
+    # A phone may have renamed it since the caller looked it up, and the name it replaces needs an alias.
+    await db.refresh(exercise)
 
     for key, value in changes.items():
         if key not in _CUSTOM_UPDATABLE:

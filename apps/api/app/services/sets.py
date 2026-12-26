@@ -852,6 +852,12 @@ async def update_set(
             raise errors.validation(f"Field '{key}' is not updatable")
         if key in ("weight_kg", "rpe"):
             value = _to_decimal(value)
+        before = exercise_set.weight_kg
+        if key == "weight_kg" and (
+            value is None or before is None or float(value) != float(before)
+        ):
+            # What was typed on the phone, perhaps in pounds, no longer says the same weight.
+            exercise_set.entered_weight = exercise_set.entered_unit = None
         setattr(exercise_set, key, value)
 
     _require_measurement(exercise_set.weight_kg, exercise_set.reps, exercise_set.hold_seconds)
