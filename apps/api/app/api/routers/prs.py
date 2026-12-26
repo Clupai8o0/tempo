@@ -25,7 +25,7 @@ router = APIRouter(prefix="/api/prs", tags=["prs"])
 @router.get("", response_model=PrListOut)
 async def list_prs(
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
     exercise_id: uuid.UUID | None = Query(default=None),
 ) -> PrListOut:
     rows = await prs.list_prs(db, user_id=cu.user_id, exercise_id=exercise_id)
@@ -36,7 +36,7 @@ async def list_prs(
 async def log_pr(
     payload: PrCreate,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> PrOut:
     """Record a PR by hand — the REST twin of the MCP ``log_pr`` tool.
 
@@ -62,7 +62,7 @@ async def update_pr(
     pr_id: uuid.UUID,
     payload: PrUpdate,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> PrOut:
     """Correct a hand-entered record in place, without the delete-and-reinsert dance."""
     row = await prs.update_pr(
@@ -81,7 +81,7 @@ async def update_pr(
 async def delete_pr(
     pr_id: uuid.UUID,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> PrDeleteOut:
     """Withdraw a hand-entered record; the next best becomes current rather than leaving a gap."""
     standing = await prs.delete_pr(db, user_id=cu.user_id, pr_id=pr_id)
@@ -92,7 +92,7 @@ async def delete_pr(
 async def delete_pr_history_entry(
     entry_id: uuid.UUID,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> PrHistoryItem:
     """Remove one chronology entry, then rebuild the record from what is left."""
     entry = await prs.delete_history_entry(db, user_id=cu.user_id, entry_id=entry_id)
@@ -104,7 +104,7 @@ async def pr_history(
     exercise_id: uuid.UUID = Query(...),
     pr_type: str = Query(...),
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
     include_deleted: bool = Query(default=False),
     include_uncounted: bool = Query(default=False),
 ) -> PrHistoryOut:

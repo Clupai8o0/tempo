@@ -14,14 +14,30 @@ from datetime import datetime
 from typing import Any
 
 from sqlalchemy import ColumnElement, Select, and_, func, or_, select
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import clock, errors
 from app.core.slugs import slugify
 from app.models import Exercise, ExerciseSet, ExerciseSlugAlias, PlannedSet
+from app.services.locks import lock_user
 
 _CUSTOM_SOURCE = "custom"
+
+
+def custom_slug(name: str) -> str:
+    """The same readable-name rule for chat corrections and device sync."""
+    value = slugify(name)
+    if not value:
+        raise errors.validation("Exercise name must contain at least one letter or number")
+    return value
+
+
+async def remember_slugs(db: AsyncSession, aliases: list[dict[str, Any]]) -> None:
+    """Keep old references in one write; the first claimant keeps an alias."""
+    if aliases:
+        await db.execute(pg_insert(ExerciseSlugAlias).on_conflict_do_nothing(), aliases)
 
 
 def _visible_to(user_id: uuid.UUID) -> ColumnElement[bool]:
@@ -201,7 +217,8 @@ async def create_custom(
     instructions: list[str] | None = None,
 ) -> Exercise:
     """Create a custom exercise owned by ``user_id``. Raises ``conflict`` on slug clash."""
-    final_slug = slugify(slug or name)
+    await lock_user(db, user_id)
+    final_slug = custom_slug(slug or name)
     if not final_slug:
         raise errors.validation("Exercise name must contain at least one letter or number")
 
@@ -287,7 +304,10 @@ async def update_custom(
     fixing a typo in a name should not 404 every reference to it. The exercise's own ``slug`` is
     always the current one, so nothing about display or new links changes.
     """
+    await lock_user(db, user_id)
     exercise = await _owned_custom(db, user_id, exercise_id)
+    # A phone may have renamed it since the caller looked it up, and the name it replaces needs an alias.
+    await db.refresh(exercise)
 
     for key, value in changes.items():
         if key not in _CUSTOM_UPDATABLE:
@@ -295,7 +315,7 @@ async def update_custom(
         setattr(exercise, key, value)
 
     if "name" in changes:
-        new_slug = slugify(exercise.name)
+        new_slug = custom_slug(exercise.name)
         if not new_slug:
             raise errors.validation("Exercise name must contain at least one letter or number")
         if new_slug != exercise.slug:
@@ -326,22 +346,15 @@ async def update_custom(
 
 async def _remember_slug(db: AsyncSession, exercise: Exercise, slug: str) -> None:
     """Keep ``slug`` resolvable after a rename, unless something already owns it."""
-    taken = (
-        await db.execute(
-            select(ExerciseSlugAlias.id).where(
-                ExerciseSlugAlias.created_by_user_id == exercise.created_by_user_id,
-                ExerciseSlugAlias.slug == slug,
-            )
-        )
-    ).first()
-    if taken is not None:
-        return  # a previous rename already claimed it; the older reference wins
-    db.add(
-        ExerciseSlugAlias(
-            exercise_id=exercise.id,
-            created_by_user_id=exercise.created_by_user_id,
-            slug=slug,
-        )
+    await remember_slugs(
+        db,
+        [
+            {
+                "exercise_id": exercise.id,
+                "created_by_user_id": exercise.created_by_user_id,
+                "slug": slug,
+            }
+        ],
     )
 
 
@@ -402,6 +415,7 @@ async def delete_custom(
     — ``corrections.purge`` skips an exercise anything still points at, rather than attempting the
     ``DELETE`` and raising a foreign-key violation.
     """
+    await lock_user(db, user_id)
     exercise = await _owned_custom(db, user_id, exercise_id)
 
     live_sets = (

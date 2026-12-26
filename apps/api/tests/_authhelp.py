@@ -54,13 +54,14 @@ async def mint_access_token(
     user_id: uuid.UUID,
     scope: str = "workouts.read workouts.write",
     resource: str | None = None,
+    client_id: str | None = None,
 ) -> tuple[OAuthClient, oauth_service.IssuedTokens]:
     """Register a client and mint a token pair directly (bypasses the interactive flow)."""
     client = await register_claude_client(db)
     tokens = await oauth_service._issue_token_pair(  # test seam into the issuance internals
         db,
         user_id=user_id,
-        client_id=client.client_id,
+        client_id=client_id or client.client_id,
         scope=scope,
         resource=resource or get_settings().mcp_resource,
     )

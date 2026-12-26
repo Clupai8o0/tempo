@@ -24,7 +24,7 @@ router = APIRouter(prefix="/api/exercises", tags=["exercises"])
 @router.get("", response_model=ExerciseListOut)
 async def list_exercises(
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
     page: Pagination = Depends(pagination),
     q: str | None = Query(default=None, description="Free-text match on name"),
     muscle: str | None = Query(default=None),
@@ -55,7 +55,7 @@ async def list_exercises(
 async def create_exercise(
     payload: ExerciseCreate,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> ExerciseDetailOut:
     exercise = await exercises.create_custom(db, user_id=cu.user_id, **payload.model_dump())
     return ExerciseDetailOut.model_validate(exercise)
@@ -65,7 +65,7 @@ async def create_exercise(
 async def get_exercise_by_slug(
     slug: str,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> ExerciseDetailOut:
     """Resolve a url-safe slug to its exercise (the web Library's detail-page lookup)."""
     exercise = await exercises.get_by_slug(db, user_id=cu.user_id, slug=slug)
@@ -76,7 +76,7 @@ async def get_exercise_by_slug(
 async def get_exercise(
     exercise_id: uuid.UUID,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> ExerciseDetailOut:
     exercise = await exercises.get(db, user_id=cu.user_id, exercise_id=exercise_id)
     return ExerciseDetailOut.model_validate(exercise)
@@ -87,7 +87,7 @@ async def update_exercise(
     exercise_id: uuid.UUID,
     payload: ExerciseUpdate,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> ExerciseDetailOut:
     """Edit a **custom** exercise. Renaming regenerates the slug, keeping the old one as an alias."""
     exercise = await exercises.update_custom(
@@ -103,7 +103,7 @@ async def update_exercise(
 async def delete_exercise(
     exercise_id: uuid.UUID,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
     reassign_to: uuid.UUID | None = Query(default=None),
     dry_run: bool = Query(default=False),
 ) -> ExerciseDeleteOut:
@@ -130,7 +130,7 @@ async def delete_exercise(
 async def ensure_illustration(
     exercise_id: uuid.UUID,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> ExerciseDetailOut:
     """On-demand fallback (docs/06): generate + persist this exercise's illustration if missing.
 

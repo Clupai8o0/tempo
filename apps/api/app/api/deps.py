@@ -25,6 +25,7 @@ from app.core.config import get_settings
 from app.core.db import get_sessionmaker
 from app.oauth import resource
 from app.services import oauth as oauth_service
+from app.services import users
 
 # Header carried by browser calls (CORS-exposed); the CSRF signal for cookie-authed mutations.
 CLIENT_HEADER = "X-Tempo-Client"
@@ -56,12 +57,13 @@ class CurrentUser:
     user_id: uuid.UUID
     scopes: frozenset[str]
     via: str  # 'session' (cookie) | 'bearer' (OAuth token)
+    client_id: str | None = None
 
 
 async def current_user(
     request: Request,
     response: Response,
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> CurrentUser:
     """Resolve the caller from a bearer token or the web session cookie; 401 if neither.
 
@@ -75,10 +77,17 @@ async def current_user(
         )
         if principal is None:
             raise errors.unauthorized("Invalid or expired access token")
-        return CurrentUser(user_id=principal.user_id, scopes=principal.scopes, via="bearer")
+        return CurrentUser(
+            user_id=principal.user_id,
+            scopes=principal.scopes,
+            via="bearer",
+            client_id=principal.client_id,
+        )
 
     info = auth_session.read_session(request)
     if info is not None:
+        if not await users.exists(db, info.user_id):
+            raise errors.unauthorized("Account no longer exists")
         if request.method in _UNSAFE_METHODS and request.headers.get(CLIENT_HEADER) is None:
             raise errors.forbidden("Missing X-Tempo-Client header for a cookie-authenticated write")
         if auth_session.should_renew(info):  # sliding-session renewal (best-effort)

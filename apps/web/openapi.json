@@ -51,6 +51,18 @@
           }
         }
       },
+      "delete": {
+        "tags": [
+          "me"
+        ],
+        "summary": "Delete Me",
+        "operationId": "delete_me_api_me_delete",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        }
+      },
       "patch": {
         "tags": [
           "me"
@@ -2269,6 +2281,228 @@
         }
       }
     },
+    "/api/food/read-meal": {
+      "post": {
+        "tags": [
+          "food"
+        ],
+        "summary": "Read Meal",
+        "description": "Estimate a meal. Nothing about it is stored.",
+        "operationId": "read_meal_api_food_read_meal_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReadMealRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MealDraftOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/food/read-scale": {
+      "post": {
+        "tags": [
+          "food"
+        ],
+        "summary": "Read Scale",
+        "description": "Read the weight off a scale photo. Nothing about it is stored.",
+        "operationId": "read_scale_api_food_read_scale_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReadScaleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeightReadingOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/machines/read": {
+      "post": {
+        "tags": [
+          "machines"
+        ],
+        "summary": "Read Machine",
+        "description": "Read machine settings from a photo. Nothing about the photo is stored.",
+        "operationId": "read_machine_api_machines_read_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReadMachineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MachineReadingOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sync": {
+      "get": {
+        "tags": [
+          "sync"
+        ],
+        "summary": "Pull",
+        "operationId": "pull_api_sync_get",
+        "parameters": [
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 0,
+              "default": 0,
+              "title": "After"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PullOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "sync"
+        ],
+        "summary": "Push",
+        "operationId": "push_api_sync_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PushIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/oauth/login/google": {
       "get": {
         "tags": [
@@ -2714,6 +2948,25 @@
           }
         }
       }
+    },
+    "/oauth/revoke": {
+      "post": {
+        "tags": [
+          "oauth"
+        ],
+        "summary": "Revoke",
+        "operationId": "revoke_oauth_revoke_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2812,6 +3065,10 @@
             "type": "string",
             "title": "Registration Endpoint"
           },
+          "revocation_endpoint": {
+            "type": "string",
+            "title": "Revocation Endpoint"
+          },
           "response_types_supported": {
             "items": {
               "type": "string"
@@ -2854,6 +3111,7 @@
           "authorization_endpoint",
           "token_endpoint",
           "registration_endpoint",
+          "revocation_endpoint",
           "response_types_supported",
           "grant_types_supported",
           "code_challenge_methods_supported",
@@ -3927,6 +4185,67 @@
         ],
         "title": "LoggedSetsOut"
       },
+      "MachineReadingOut": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "stack",
+              "dumbbells",
+              "unmarked",
+              "plates",
+              "none"
+            ],
+            "title": "Kind"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "kg",
+                  "lb"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "weights": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Weights"
+          },
+          "add_on": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Add On"
+          },
+          "sure": {
+            "type": "boolean",
+            "title": "Sure"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "unit",
+          "weights",
+          "add_on",
+          "sure"
+        ],
+        "title": "MachineReadingOut"
+      },
       "MeOut": {
         "properties": {
           "id": {
@@ -4012,6 +4331,112 @@
         "title": "MeUpdate",
         "description": "Patch the current user's display preferences (Settings \u2192 units, docs/07)."
       },
+      "MealDraftOut": {
+        "properties": {
+          "is_food": {
+            "type": "boolean",
+            "title": "Is Food"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "estimate_kcal": {
+            "type": "integer",
+            "title": "Estimate Kcal"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MealItemOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/MealQuestionOut"
+            },
+            "type": "array",
+            "title": "Questions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "is_food",
+          "title",
+          "estimate_kcal",
+          "items",
+          "questions"
+        ],
+        "title": "MealDraftOut"
+      },
+      "MealItemOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kcal": {
+            "type": "integer",
+            "title": "Kcal"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "kcal"
+        ],
+        "title": "MealItemOut"
+      },
+      "MealOptionOut": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "kcal_delta": {
+            "type": "integer",
+            "title": "Kcal Delta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "kcal_delta"
+        ],
+        "title": "MealOptionOut"
+      },
+      "MealQuestionOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/MealOptionOut"
+            },
+            "type": "array",
+            "title": "Options"
+          },
+          "default_index": {
+            "type": "integer",
+            "title": "Default Index"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "options",
+          "default_index"
+        ],
+        "title": "MealQuestionOut"
+      },
       "MetricResultOut": {
         "properties": {
           "exercise_id": {
@@ -4070,6 +4495,188 @@
         ],
         "title": "MetricResultOut",
         "description": "What a rebuild produced for one (exercise, metric)."
+      },
+      "MoveIn": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "deleted": {
+            "type": "boolean",
+            "title": "Deleted",
+            "default": false
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[^\\x00]*$",
+            "title": "Name"
+          },
+          "muscle": {
+            "type": "string",
+            "enum": [
+              "Arms",
+              "Back",
+              "Chest",
+              "Core",
+              "Glutes",
+              "Legs",
+              "Shoulders"
+            ],
+            "title": "Muscle"
+          },
+          "equipment": {
+            "type": "string",
+            "enum": [
+              "Bands",
+              "Barbell",
+              "Bodyweight",
+              "Cable",
+              "Dumbbell",
+              "Kettlebell",
+              "Machine",
+              "Other"
+            ],
+            "title": "Equipment"
+          },
+          "base_kg": {
+            "type": "number",
+            "maximum": 1000000000.0,
+            "minimum": 0.0,
+            "title": "Base Kg",
+            "default": 0
+          },
+          "reps": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Reps",
+            "default": 10
+          },
+          "hold": {
+            "type": "boolean",
+            "title": "Hold",
+            "default": false
+          },
+          "assisted": {
+            "type": "boolean",
+            "title": "Assisted",
+            "default": false
+          },
+          "seated": {
+            "type": "boolean",
+            "title": "Seated",
+            "default": false
+          },
+          "cues": {
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "pattern": "^[^\\x00]*$"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Cues"
+          },
+          "base_rev": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9.223372036854776e+18,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Rev"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "muscle",
+          "equipment"
+        ],
+        "title": "MoveIn"
+      },
+      "MoveOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "rev": {
+            "type": "integer",
+            "title": "Rev"
+          },
+          "deleted": {
+            "type": "boolean",
+            "title": "Deleted"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "muscle": {
+            "type": "string",
+            "title": "Muscle"
+          },
+          "equipment": {
+            "type": "string",
+            "title": "Equipment"
+          },
+          "base_kg": {
+            "type": "number",
+            "title": "Base Kg"
+          },
+          "reps": {
+            "type": "integer",
+            "title": "Reps"
+          },
+          "hold": {
+            "type": "boolean",
+            "title": "Hold"
+          },
+          "assisted": {
+            "type": "boolean",
+            "title": "Assisted"
+          },
+          "seated": {
+            "type": "boolean",
+            "title": "Seated"
+          },
+          "cues": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Cues"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "rev",
+          "deleted",
+          "name",
+          "muscle",
+          "equipment",
+          "base_kg",
+          "reps",
+          "hold",
+          "assisted",
+          "seated",
+          "cues"
+        ],
+        "title": "MoveOut"
       },
       "PlannedItemOut": {
         "properties": {
@@ -5167,6 +5774,41 @@
         "title": "ProtectedResourceMetadata",
         "description": "RFC 9728 PRM (``/.well-known/oauth-protected-resource``)."
       },
+      "PullOut": {
+        "properties": {
+          "moves": {
+            "items": {
+              "$ref": "#/components/schemas/MoveOut"
+            },
+            "type": "array",
+            "title": "Moves"
+          },
+          "workouts": {
+            "items": {
+              "$ref": "#/components/schemas/WorkoutOut"
+            },
+            "type": "array",
+            "title": "Workouts"
+          },
+          "next": {
+            "type": "integer",
+            "title": "Next"
+          },
+          "more": {
+            "type": "boolean",
+            "title": "More"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "moves",
+          "workouts",
+          "next",
+          "more"
+        ],
+        "title": "PullOut"
+      },
       "PurgeIn": {
         "properties": {
           "older_than_days": {
@@ -5216,6 +5858,215 @@
           "dry_run"
         ],
         "title": "PurgeOut"
+      },
+      "PushIn": {
+        "properties": {
+          "moves": {
+            "items": {
+              "$ref": "#/components/schemas/MoveIn"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Moves"
+          },
+          "workouts": {
+            "items": {
+              "$ref": "#/components/schemas/WorkoutIn"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Workouts"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "PushIn"
+      },
+      "PushOut": {
+        "properties": {
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/PushResult"
+            },
+            "type": "array",
+            "title": "Results"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "results"
+        ],
+        "title": "PushOut"
+      },
+      "PushResult": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "move",
+              "session",
+              "set"
+            ],
+            "title": "Kind"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "conflict",
+              "rejected"
+            ],
+            "title": "Status"
+          },
+          "rev": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rev"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "id_taken",
+                  "unknown_exercise",
+                  "no_session"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "id",
+          "status"
+        ],
+        "title": "PushResult"
+      },
+      "ReadMachineRequest": {
+        "properties": {
+          "image_base64": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Base64"
+          },
+          "media_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Media Type"
+          },
+          "prefer_unit": {
+            "type": "string",
+            "enum": [
+              "kg",
+              "lb"
+            ],
+            "title": "Prefer Unit",
+            "default": "kg"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ReadMachineRequest"
+      },
+      "ReadMealRequest": {
+        "properties": {
+          "image_base64": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Base64"
+          },
+          "media_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Media Type"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ReadMealRequest"
+      },
+      "ReadScaleRequest": {
+        "properties": {
+          "image_base64": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Base64"
+          },
+          "media_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Media Type"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ReadScaleRequest"
       },
       "RecalculationOut": {
         "properties": {
@@ -5519,6 +6370,172 @@
         ],
         "title": "SessionDetailOut",
         "description": "Session plus its sets grouped by exercise (ordered by set number)."
+      },
+      "SessionIn": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "deleted": {
+            "type": "boolean",
+            "title": "Deleted",
+            "default": false
+          },
+          "started_at": {
+            "type": "integer",
+            "maximum": 4102444800000.0,
+            "minimum": 0.0,
+            "title": "Started At"
+          },
+          "ended_at": {
+            "type": "integer",
+            "maximum": 4102444800000.0,
+            "minimum": 0.0,
+            "title": "Ended At"
+          },
+          "time_zone": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "pattern": "^[^\\x00]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Time Zone"
+          },
+          "local_day": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Local Day"
+          },
+          "local_hour": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 23.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Local Hour"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1,
+                "pattern": "^[^\\x00]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "quiet": {
+            "type": "boolean",
+            "title": "Quiet",
+            "default": false
+          },
+          "feel": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "pattern": "^[^\\x00]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feel"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "live",
+              "backfill",
+              "import"
+            ],
+            "title": "Source"
+          },
+          "legacy_sets": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Legacy Sets"
+          },
+          "legacy_volume_kg": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Legacy Volume Kg"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 5000,
+                "pattern": "^[^\\x00]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "base_rev": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9.223372036854776e+18,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Rev"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "started_at",
+          "ended_at",
+          "source"
+        ],
+        "title": "SessionIn"
       },
       "SessionListOut": {
         "properties": {
@@ -5993,6 +7010,173 @@
         "title": "SetCreate",
         "description": "Log a set within a session (the session id comes from the path)."
       },
+      "SetIn": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "deleted": {
+            "type": "boolean",
+            "title": "Deleted",
+            "default": false
+          },
+          "exercise": {
+            "type": "string",
+            "maxLength": 200,
+            "pattern": "^[^\\x00]*$",
+            "title": "Exercise"
+          },
+          "block": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Block"
+          },
+          "seq": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Seq"
+          },
+          "done_at": {
+            "type": "integer",
+            "maximum": 4102444800000.0,
+            "minimum": 0.0,
+            "title": "Done At"
+          },
+          "local_day": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Local Day"
+          },
+          "weight_kg": {
+            "type": "number",
+            "maximum": 1000000000.0,
+            "minimum": 0.0,
+            "title": "Weight Kg"
+          },
+          "reps": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reps"
+          },
+          "hold_seconds": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hold Seconds"
+          },
+          "rpe": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rpe"
+          },
+          "entered_weight": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entered Weight"
+          },
+          "entered_unit": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "kg",
+                  "lb"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entered Unit"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 5000,
+                "pattern": "^[^\\x00]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "base_rev": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9.223372036854776e+18,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Rev"
+          },
+          "set_number": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 1.0,
+            "title": "Set Number"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "exercise",
+          "block",
+          "seq",
+          "done_at",
+          "weight_kg",
+          "set_number"
+        ],
+        "title": "SetIn"
+      },
       "SetOut": {
         "properties": {
           "id": {
@@ -6433,6 +7617,292 @@
         ],
         "title": "SkillsOverviewOut"
       },
+      "SyncSessionOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "rev": {
+            "type": "integer",
+            "title": "Rev"
+          },
+          "deleted": {
+            "type": "boolean",
+            "title": "Deleted"
+          },
+          "started_at": {
+            "type": "integer",
+            "title": "Started At"
+          },
+          "ended_at": {
+            "type": "integer",
+            "title": "Ended At"
+          },
+          "time_zone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Time Zone"
+          },
+          "local_day": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Local Day"
+          },
+          "local_hour": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Local Hour"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "quiet": {
+            "type": "boolean",
+            "title": "Quiet"
+          },
+          "feel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feel"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "live",
+              "backfill",
+              "import"
+            ],
+            "title": "Source"
+          },
+          "legacy_sets": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Legacy Sets"
+          },
+          "legacy_volume_kg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Legacy Volume Kg"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "rev",
+          "deleted",
+          "started_at",
+          "ended_at",
+          "time_zone",
+          "local_day",
+          "local_hour",
+          "title",
+          "quiet",
+          "feel",
+          "source",
+          "legacy_sets",
+          "legacy_volume_kg",
+          "notes"
+        ],
+        "title": "SyncSessionOut"
+      },
+      "SyncSetOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "rev": {
+            "type": "integer",
+            "title": "Rev"
+          },
+          "deleted": {
+            "type": "boolean",
+            "title": "Deleted"
+          },
+          "exercise": {
+            "type": "string",
+            "title": "Exercise"
+          },
+          "block": {
+            "type": "integer",
+            "title": "Block"
+          },
+          "seq": {
+            "type": "integer",
+            "title": "Seq"
+          },
+          "done_at": {
+            "type": "integer",
+            "title": "Done At"
+          },
+          "local_day": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Local Day"
+          },
+          "weight_kg": {
+            "type": "number",
+            "title": "Weight Kg"
+          },
+          "reps": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reps"
+          },
+          "hold_seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hold Seconds"
+          },
+          "rpe": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rpe"
+          },
+          "entered_weight": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entered Weight"
+          },
+          "entered_unit": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "kg",
+                  "lb"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entered Unit"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "rev",
+          "deleted",
+          "exercise",
+          "block",
+          "seq",
+          "done_at",
+          "local_day",
+          "weight_kg",
+          "reps",
+          "hold_seconds",
+          "rpe",
+          "entered_weight",
+          "entered_unit",
+          "notes"
+        ],
+        "title": "SyncSetOut"
+      },
       "ValidationError": {
         "properties": {
           "loc": {
@@ -6541,6 +8011,98 @@
           "items"
         ],
         "title": "VolumeOut"
+      },
+      "WeightReadingOut": {
+        "properties": {
+          "kg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kg"
+          },
+          "shown_as": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shown As"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kg",
+          "shown_as"
+        ],
+        "title": "WeightReadingOut"
+      },
+      "WorkoutIn": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "session": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SessionIn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sets": {
+            "items": {
+              "$ref": "#/components/schemas/SetIn"
+            },
+            "type": "array",
+            "maxItems": 2000,
+            "title": "Sets"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "title": "WorkoutIn"
+      },
+      "WorkoutOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "session": {
+            "$ref": "#/components/schemas/SyncSessionOut"
+          },
+          "sets": {
+            "items": {
+              "$ref": "#/components/schemas/SyncSetOut"
+            },
+            "type": "array",
+            "title": "Sets"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "session",
+          "sets"
+        ],
+        "title": "WorkoutOut"
       }
     }
   }

@@ -40,6 +40,9 @@ from app.models import (
     OAuthRefreshToken,
 )
 
+# Tempo's own iPhone app, added by migration 0011. It never registers itself.
+APP_CLIENT_ID = "tempo-ios"
+
 logger = get_logger("tempo.oauth")
 
 # Scopes advertised in the AS/PRM metadata (docs/05 B1). Dot form is the wire contract.
@@ -160,7 +163,7 @@ async def _enforce_registration_rate_limit(db: AsyncSession) -> None:
         await db.execute(
             select(func.count())
             .select_from(OAuthClient)
-            .where(OAuthClient.created_at >= window_start)
+            .where(OAuthClient.created_at >= window_start, OAuthClient.is_dynamic.is_(True))
         )
     ).scalar_one()
     if recent >= settings.oauth_registration_rate_limit_per_minute:
@@ -377,7 +380,21 @@ async def refresh_access_token(
     if row.client_id != client_id:
         raise OAuthError("invalid_grant", "refresh token was issued to a different client")
 
+    was_live = row.revoked_at is None
+    await lock_refresh_chain(db, row.chain_id)
+    row = (
+        await db.execute(
+            select(OAuthRefreshToken)
+            .where(OAuthRefreshToken.id == row.id)
+            .execution_options(populate_existing=True)
+        )
+    ).scalar_one_or_none()
+    if row is None:  # The account was deleted while this waited.
+        raise OAuthError("invalid_grant", "refresh token not found")
     now = datetime.now(UTC)
+    if row.revoked_at is not None and was_live:
+        # Two requests of one app sent it at the same moment and the other won. Its new tokens stay good.
+        raise OAuthError("invalid_grant", "refresh token has already been used")
     if row.revoked_at is not None:
         # Reuse of an already-rotated token → token theft. Burn the whole lineage.
         await _revoke_chain(db, chain_id=row.chain_id, user_id=row.user_id, client_id=row.client_id)
@@ -443,6 +460,35 @@ async def resolve_access_token(
     )
 
 
+async def has_app(db: AsyncSession, user_id: uuid.UUID) -> bool:
+    """Whether this person ever signed in on an iPhone. Signing out there keeps its place in the sync."""
+    return (
+        await db.execute(
+            select(OAuthRefreshToken.id)
+            .where(
+                OAuthRefreshToken.user_id == user_id, OAuthRefreshToken.client_id == APP_CLIENT_ID
+            )
+            .limit(1)
+        )
+    ).first() is not None
+
+
+async def revoke(db: AsyncSession, *, token: str | None, client_id: str | None) -> None:
+    """RFC 7009: a refresh credential revokes its chain without revealing token existence."""
+    if not token or not client_id:
+        raise OAuthError("invalid_request", "token and client_id are required")
+    row = (
+        await db.execute(
+            select(OAuthRefreshToken).where(
+                OAuthRefreshToken.token_hash == security.hash_token(token),
+                OAuthRefreshToken.client_id == client_id,
+            )
+        )
+    ).scalar_one_or_none()
+    if row is not None:
+        await _revoke_chain(db, chain_id=row.chain_id, user_id=row.user_id, client_id=row.client_id)
+
+
 # ── internals ─────────────────────────────────────────────────────────────────────────
 async def _issue_token_pair(
     db: AsyncSession,
@@ -497,6 +543,7 @@ async def _revoke_chain(
 ) -> None:
     """Token-theft response: revoke every refresh token in the chain + the client's live
     access tokens, forcing a full re-authorization."""
+    await lock_refresh_chain(db, chain_id)
     now = datetime.now(UTC)
     await db.execute(
         update(OAuthRefreshToken)
@@ -516,3 +563,8 @@ async def _revoke_chain(
         .values(revoked_at=now)
     )
     await db.flush()
+
+
+async def lock_refresh_chain(db: AsyncSession, chain_id: uuid.UUID) -> None:
+    # A rotation must not insert a descendant after a revocation's statement snapshot.
+    await db.execute(select(func.pg_advisory_xact_lock(chain_id.int & ((1 << 63) - 1))))

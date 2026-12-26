@@ -16,7 +16,7 @@ router = APIRouter(prefix="/api/machines", tags=["machines"])
 async def read_machine(
     payload: ReadMachineRequest,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> MachineReadingOut:
     """Read machine settings from a photo. Nothing about the photo is stored."""
     return await machines.read_machine(db, user_id=cu.user_id, **payload.model_dump())

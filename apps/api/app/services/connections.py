@@ -23,6 +23,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import errors
 from app.models import OAuthAccessToken, OAuthClient, OAuthRefreshToken
+from app.services import oauth
 
 
 @dataclass(frozen=True)
@@ -145,6 +146,14 @@ async def revoke_connection(
     if client is None:
         raise errors.not_found("Connection not found", client_id=client_id)
 
+    # An app renewing at this moment must not come out with a token this never saw.
+    chains = await db.execute(
+        select(OAuthRefreshToken.chain_id)
+        .where(OAuthRefreshToken.user_id == user_id, OAuthRefreshToken.client_id == client_id)
+        .distinct()
+    )
+    for chain_id in sorted(chains.scalars()):
+        await oauth.lock_refresh_chain(db, chain_id)
     now = datetime.now(UTC)
     access = await db.execute(
         update(OAuthAccessToken)

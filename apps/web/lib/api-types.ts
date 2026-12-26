@@ -35,7 +35,8 @@ export interface paths {
         get: operations["read_me_api_me_get"];
         put?: never;
         post?: never;
-        delete?: never;
+        /** Delete Me */
+        delete: operations["delete_me_api_me_delete"];
         options?: never;
         head?: never;
         /** Update Me */
@@ -686,6 +687,84 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/food/read-meal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Read Meal
+         * @description Estimate a meal. Nothing about it is stored.
+         */
+        post: operations["read_meal_api_food_read_meal_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/food/read-scale": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Read Scale
+         * @description Read the weight off a scale photo. Nothing about it is stored.
+         */
+        post: operations["read_scale_api_food_read_scale_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/machines/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Read Machine
+         * @description Read machine settings from a photo. Nothing about the photo is stored.
+         */
+        post: operations["read_machine_api_machines_read_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Pull */
+        get: operations["pull_api_sync_get"];
+        put?: never;
+        /** Push */
+        post: operations["push_api_sync_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/oauth/login/google": {
         parameters: {
             query?: never;
@@ -848,6 +927,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/oauth/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Revoke */
+        post: operations["revoke_oauth_revoke_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -912,6 +1008,8 @@ export interface components {
             token_endpoint: string;
             /** Registration Endpoint */
             registration_endpoint: string;
+            /** Revocation Endpoint */
+            revocation_endpoint: string;
             /** Response Types Supported */
             response_types_supported: string[];
             /** Grant Types Supported */
@@ -1272,6 +1370,22 @@ export interface components {
             /** Items */
             items: components["schemas"]["LoggedSetOut"][];
         };
+        /** MachineReadingOut */
+        MachineReadingOut: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "stack" | "dumbbells" | "unmarked" | "plates" | "none";
+            /** Unit */
+            unit: ("kg" | "lb") | null;
+            /** Weights */
+            weights: number[];
+            /** Add On */
+            add_on: number | null;
+            /** Sure */
+            sure: boolean;
+        };
         /** MeOut */
         MeOut: {
             /**
@@ -1306,6 +1420,44 @@ export interface components {
              */
             unit_pref: "kg" | "lb";
         };
+        /** MealDraftOut */
+        MealDraftOut: {
+            /** Is Food */
+            is_food: boolean;
+            /** Title */
+            title: string;
+            /** Estimate Kcal */
+            estimate_kcal: number;
+            /** Items */
+            items: components["schemas"]["MealItemOut"][];
+            /** Questions */
+            questions: components["schemas"]["MealQuestionOut"][];
+        };
+        /** MealItemOut */
+        MealItemOut: {
+            /** Name */
+            name: string;
+            /** Kcal */
+            kcal: number;
+        };
+        /** MealOptionOut */
+        MealOptionOut: {
+            /** Label */
+            label: string;
+            /** Kcal Delta */
+            kcal_delta: number;
+        };
+        /** MealQuestionOut */
+        MealQuestionOut: {
+            /** Id */
+            id: string;
+            /** Text */
+            text: string;
+            /** Options */
+            options: components["schemas"]["MealOptionOut"][];
+            /** Default Index */
+            default_index: number;
+        };
         /**
          * MetricResultOut
          * @description What a rebuild produced for one (exercise, metric).
@@ -1328,6 +1480,90 @@ export interface components {
             entries: number;
             /** Changed */
             changed: boolean;
+        };
+        /** MoveIn */
+        MoveIn: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Deleted
+             * @default false
+             */
+            deleted?: boolean;
+            /** Name */
+            name: string;
+            /**
+             * Muscle
+             * @enum {string}
+             */
+            muscle: "Arms" | "Back" | "Chest" | "Core" | "Glutes" | "Legs" | "Shoulders";
+            /**
+             * Equipment
+             * @enum {string}
+             */
+            equipment: "Bands" | "Barbell" | "Bodyweight" | "Cable" | "Dumbbell" | "Kettlebell" | "Machine" | "Other";
+            /**
+             * Base Kg
+             * @default 0
+             */
+            base_kg?: number;
+            /**
+             * Reps
+             * @default 10
+             */
+            reps?: number;
+            /**
+             * Hold
+             * @default false
+             */
+            hold?: boolean;
+            /**
+             * Assisted
+             * @default false
+             */
+            assisted?: boolean;
+            /**
+             * Seated
+             * @default false
+             */
+            seated?: boolean;
+            /** Cues */
+            cues?: string[];
+            /** Base Rev */
+            base_rev?: number | null;
+        };
+        /** MoveOut */
+        MoveOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Rev */
+            rev: number;
+            /** Deleted */
+            deleted: boolean;
+            /** Name */
+            name: string;
+            /** Muscle */
+            muscle: string;
+            /** Equipment */
+            equipment: string;
+            /** Base Kg */
+            base_kg: number;
+            /** Reps */
+            reps: number;
+            /** Hold */
+            hold: boolean;
+            /** Assisted */
+            assisted: boolean;
+            /** Seated */
+            seated: boolean;
+            /** Cues */
+            cues: string[];
         };
         /**
          * PlannedItemOut
@@ -1703,6 +1939,17 @@ export interface components {
             /** Bearer Methods Supported */
             bearer_methods_supported: string[];
         };
+        /** PullOut */
+        PullOut: {
+            /** Moves */
+            moves: components["schemas"]["MoveOut"][];
+            /** Workouts */
+            workouts: components["schemas"]["WorkoutOut"][];
+            /** Next */
+            next: number;
+            /** More */
+            more: boolean;
+        };
         /** PurgeIn */
         PurgeIn: {
             /** Older Than Days */
@@ -1725,6 +1972,69 @@ export interface components {
             };
             /** Dry Run */
             dry_run: boolean;
+        };
+        /** PushIn */
+        PushIn: {
+            /** Moves */
+            moves?: components["schemas"]["MoveIn"][];
+            /** Workouts */
+            workouts?: components["schemas"]["WorkoutIn"][];
+        };
+        /** PushOut */
+        PushOut: {
+            /** Results */
+            results: components["schemas"]["PushResult"][];
+        };
+        /** PushResult */
+        PushResult: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "move" | "session" | "set";
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "ok" | "conflict" | "rejected";
+            /** Rev */
+            rev?: number | null;
+            /** Reason */
+            reason?: ("id_taken" | "unknown_exercise" | "no_session") | null;
+        };
+        /** ReadMachineRequest */
+        ReadMachineRequest: {
+            /** Image Base64 */
+            image_base64?: string | null;
+            /** Media Type */
+            media_type?: string | null;
+            /**
+             * Prefer Unit
+             * @default kg
+             * @enum {string}
+             */
+            prefer_unit?: "kg" | "lb";
+        };
+        /** ReadMealRequest */
+        ReadMealRequest: {
+            /** Image Base64 */
+            image_base64?: string | null;
+            /** Media Type */
+            media_type?: string | null;
+            /** Note */
+            note?: string | null;
+        };
+        /** ReadScaleRequest */
+        ReadScaleRequest: {
+            /** Image Base64 */
+            image_base64?: string | null;
+            /** Media Type */
+            media_type?: string | null;
         };
         /** RecalculationOut */
         RecalculationOut: {
@@ -1842,6 +2152,51 @@ export interface components {
             created_at: string;
             /** Exercises */
             exercises: components["schemas"]["ExerciseSetGroup"][];
+        };
+        /** SessionIn */
+        SessionIn: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Deleted
+             * @default false
+             */
+            deleted?: boolean;
+            /** Started At */
+            started_at: number;
+            /** Ended At */
+            ended_at: number;
+            /** Time Zone */
+            time_zone?: string | null;
+            /** Local Day */
+            local_day?: string | null;
+            /** Local Hour */
+            local_hour?: number | null;
+            /** Title */
+            title?: string | null;
+            /**
+             * Quiet
+             * @default false
+             */
+            quiet?: boolean;
+            /** Feel */
+            feel?: string | null;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "live" | "backfill" | "import";
+            /** Legacy Sets */
+            legacy_sets?: number | null;
+            /** Legacy Volume Kg */
+            legacy_volume_kg?: number | null;
+            /** Notes */
+            notes?: string | null;
+            /** Base Rev */
+            base_rev?: number | null;
         };
         /** SessionListOut */
         SessionListOut: {
@@ -1994,6 +2349,47 @@ export interface components {
             /** Client Key */
             client_key?: string | null;
         };
+        /** SetIn */
+        SetIn: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Deleted
+             * @default false
+             */
+            deleted?: boolean;
+            /** Exercise */
+            exercise: string;
+            /** Block */
+            block: number;
+            /** Seq */
+            seq: number;
+            /** Done At */
+            done_at: number;
+            /** Local Day */
+            local_day?: string | null;
+            /** Weight Kg */
+            weight_kg: number;
+            /** Reps */
+            reps?: number | null;
+            /** Hold Seconds */
+            hold_seconds?: number | null;
+            /** Rpe */
+            rpe?: number | null;
+            /** Entered Weight */
+            entered_weight?: number | null;
+            /** Entered Unit */
+            entered_unit?: ("kg" | "lb") | null;
+            /** Notes */
+            notes?: string | null;
+            /** Base Rev */
+            base_rev?: number | null;
+            /** Set Number */
+            set_number: number;
+        };
         /** SetOut */
         SetOut: {
             /**
@@ -2123,6 +2519,81 @@ export interface components {
             /** Items */
             items: components["schemas"]["SkillOverviewItem"][];
         };
+        /** SyncSessionOut */
+        SyncSessionOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Rev */
+            rev: number;
+            /** Deleted */
+            deleted: boolean;
+            /** Started At */
+            started_at: number;
+            /** Ended At */
+            ended_at: number;
+            /** Time Zone */
+            time_zone: string | null;
+            /** Local Day */
+            local_day: string | null;
+            /** Local Hour */
+            local_hour: number | null;
+            /** Title */
+            title: string | null;
+            /** Quiet */
+            quiet: boolean;
+            /** Feel */
+            feel: string | null;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "live" | "backfill" | "import";
+            /** Legacy Sets */
+            legacy_sets: number | null;
+            /** Legacy Volume Kg */
+            legacy_volume_kg: number | null;
+            /** Notes */
+            notes: string | null;
+        };
+        /** SyncSetOut */
+        SyncSetOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Rev */
+            rev: number;
+            /** Deleted */
+            deleted: boolean;
+            /** Exercise */
+            exercise: string;
+            /** Block */
+            block: number;
+            /** Seq */
+            seq: number;
+            /** Done At */
+            done_at: number;
+            /** Local Day */
+            local_day: string | null;
+            /** Weight Kg */
+            weight_kg: number;
+            /** Reps */
+            reps: number | null;
+            /** Hold Seconds */
+            hold_seconds: number | null;
+            /** Rpe */
+            rpe: number | null;
+            /** Entered Weight */
+            entered_weight: number | null;
+            /** Entered Unit */
+            entered_unit: ("kg" | "lb") | null;
+            /** Notes */
+            notes: string | null;
+        };
         /** ValidationError */
         ValidationError: {
             /** Location */
@@ -2166,6 +2637,35 @@ export interface components {
             date_to: string;
             /** Items */
             items: components["schemas"]["VolumeItem"][];
+        };
+        /** WeightReadingOut */
+        WeightReadingOut: {
+            /** Kg */
+            kg: number | null;
+            /** Shown As */
+            shown_as: string | null;
+        };
+        /** WorkoutIn */
+        WorkoutIn: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            session?: components["schemas"]["SessionIn"] | null;
+            /** Sets */
+            sets?: components["schemas"]["SetIn"][];
+        };
+        /** WorkoutOut */
+        WorkoutOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            session: components["schemas"]["SyncSessionOut"];
+            /** Sets */
+            sets: components["schemas"]["SyncSetOut"][];
         };
     };
     responses: never;
@@ -2215,6 +2715,24 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["MeOut"];
                 };
+            };
+        };
+    };
+    delete_me_api_me_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -3629,6 +4147,170 @@ export interface operations {
             };
         };
     };
+    read_meal_api_food_read_meal_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReadMealRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MealDraftOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_scale_api_food_read_scale_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReadScaleRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeightReadingOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_machine_api_machines_read_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReadMachineRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MachineReadingOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    pull_api_sync_get: {
+        parameters: {
+            query?: {
+                after?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PullOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    push_api_sync_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PushIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PushOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     login_google_oauth_login_google_get: {
         parameters: {
             query?: {
@@ -3858,6 +4540,26 @@ export interface operations {
         };
     };
     token_oauth_token_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    revoke_oauth_revoke_post: {
         parameters: {
             query?: never;
             header?: never;

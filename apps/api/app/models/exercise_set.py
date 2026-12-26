@@ -7,12 +7,15 @@ PR detection without a join back through ``workout_sessions``.
 from __future__ import annotations
 
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 
 from sqlalchemy import (
+    BigInteger,
     Boolean,
     CheckConstraint,
+    Date,
+    DateTime,
     ForeignKey,
     Index,
     Integer,
@@ -34,6 +37,8 @@ from app.models.soft_delete import (
 class ExerciseSet(Base):
     __tablename__ = "exercise_sets"
     __table_args__ = (
+        CheckConstraint("entered_unit IN ('kg','lb')", name="entered_unit"),
+        Index("exercise_sets_sync_idx", "user_id", "rev"),
         CheckConstraint("rpe is null or (rpe >= 1 and rpe <= 10)", name="rpe"),
         CheckConstraint(
             "pr_type in ('weight','reps','hold_time','first_log') or pr_type is null",
@@ -47,6 +52,13 @@ class ExerciseSet(Base):
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
+    rev: Mapped[int] = mapped_column(BigInteger, nullable=False, server_default="0")
+    block: Mapped[int | None] = mapped_column(Integer)
+    seq: Mapped[int | None] = mapped_column(Integer)
+    done_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    local_day: Mapped[date | None] = mapped_column(Date)
+    entered_weight: Mapped[Decimal | None] = mapped_column(Numeric)
+    entered_unit: Mapped[str | None] = mapped_column(Text)
     user_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("users.id", ondelete="CASCADE"), nullable=False
     )

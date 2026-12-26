@@ -24,7 +24,7 @@ router = APIRouter(prefix="/oauth", tags=["oauth"])
 @router.post("/register")
 async def register_client(
     body: ClientRegistrationRequest,
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> JSONResponse:
     try:
         client = await oauth_service.register_client(

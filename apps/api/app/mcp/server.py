@@ -1149,6 +1149,9 @@ async def purge_deleted(older_than_days: int, dry_run: bool = False) -> dict[str
     ``restore`` cannot bring anything back. Nothing runs it on a timer. ``older_than_days`` must
     be at least 1; a purge with no window would take back the undo that soft delete exists to
     provide. ``dry_run`` reports the counts and erases nothing.
+
+    For someone who uses Tempo on an iPhone, deleted sessions, sets and exercises are kept, so the
+    phone still learns that they are gone. They stay out of every read, and count as 0 here.
     """
     runtime.require_scope(WRITE_SCOPE)
     async with runtime.open_session() as db:

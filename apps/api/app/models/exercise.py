@@ -12,6 +12,7 @@ from datetime import datetime
 from typing import Any
 
 from sqlalchemy import (
+    BigInteger,
     CheckConstraint,
     ForeignKey,
     Index,
@@ -28,6 +29,12 @@ from app.models.soft_delete import deleted_at_col, deleted_at_index
 class Exercise(Base):
     __tablename__ = "exercises"
     __table_args__ = (
+        Index(
+            "exercises_sync_idx",
+            "created_by_user_id",
+            "rev",
+            postgresql_where=text("created_by_user_id IS NOT NULL"),
+        ),
         CheckConstraint("force in ('push','pull','static') or force is null", name="force"),
         CheckConstraint(
             "level in ('beginner','intermediate','expert') or level is null", name="level"
@@ -73,6 +80,9 @@ class Exercise(Base):
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
+    rev: Mapped[int] = mapped_column(BigInteger, nullable=False, server_default="0")
+    app_move: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    client_key: Mapped[str | None] = mapped_column(Text)
     slug: Mapped[str] = mapped_column(Text, nullable=False)
     name: Mapped[str] = mapped_column(Text, nullable=False)
     category: Mapped[str | None] = mapped_column(Text)

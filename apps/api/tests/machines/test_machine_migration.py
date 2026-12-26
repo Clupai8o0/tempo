@@ -76,7 +76,8 @@ async def test_downgrade_waits_for_an_inflight_machine_reservation(
     machine_migration_db: str,
 ) -> None:
     url = machine_migration_db
-    _dbadmin.upgrade(url, "head")
+    # Test 0010's lock, without later downgrades waiting on unrelated foreign keys first.
+    _dbadmin.upgrade(url, "0010_ai_calls_machine")
     conn = await asyncpg.connect(url)
     user_id = uuid.uuid4()
     await conn.execute(

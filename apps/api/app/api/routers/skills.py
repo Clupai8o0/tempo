@@ -21,7 +21,7 @@ router = APIRouter(prefix="/api/skills", tags=["skills"])
 @router.get("", response_model=SkillsOverviewOut)
 async def skills_overview(
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> SkillsOverviewOut:
     pairs = await skills.overview(db, user_id=cu.user_id)
     return SkillsOverviewOut(items=[SkillOverviewItem.from_pair(p) for p in pairs])
@@ -31,7 +31,7 @@ async def skills_overview(
 async def skill_detail(
     slug: str,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> SkillDetailOut:
     pair = await skills.detail(db, user_id=cu.user_id, slug=slug)
     return SkillDetailOut.from_pair(pair)
@@ -42,7 +42,7 @@ async def upsert_skill_progress(
     slug: str,
     payload: SkillProgressUpsert,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> SkillProgressOut:
     progress = await skills.upsert_progress(
         db,

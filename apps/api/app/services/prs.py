@@ -39,6 +39,7 @@ from app.models import (
 )
 from app.services import exercises as exercises_service
 from app.services import sets as sets_service
+from app.services.locks import lock_user
 
 
 @dataclass(frozen=True)
@@ -142,6 +143,7 @@ async def log_manual_pr(
 
     ``client_key`` makes the call idempotent for a retry that never saw its response.
     """
+    await lock_user(db, user_id)
     require_pr_type(pr_type)
 
     if client_key is not None:
@@ -285,6 +287,7 @@ async def update_pr(
     the replay reads, so writing it is what makes the correction stick. The record row is then
     rebuilt from it.
     """
+    await lock_user(db, user_id)
     record = await get_pr(db, user_id=user_id, pr_id=pr_id)
     if record.source != "manual":
         raise errors.validation(
@@ -370,6 +373,7 @@ async def delete_history_entry(
     recalculation regenerates it from the set that earned it. Delete the set instead. Saying so is
     better than accepting the call and silently undoing it a moment later.
     """
+    await lock_user(db, user_id)
     entry = await get_history_entry(db, user_id=user_id, entry_id=entry_id)
     if entry.source == "auto":
         raise errors.validation(
@@ -401,6 +405,7 @@ async def delete_pr(
     this refuses and points at ``delete_set``. Returns the record now standing, or ``None`` if
     nothing supports one.
     """
+    await lock_user(db, user_id)
     record = await get_pr(db, user_id=user_id, pr_id=pr_id)
     if record.source != "manual":
         raise errors.validation(

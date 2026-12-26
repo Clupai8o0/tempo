@@ -991,12 +991,6 @@ async def test_restoring_a_session_reopens_lines_whose_sets_were_adopted(
         reps=5,
         client_key="k",
     )
-    stamp = datetime.now(tz=UTC)
-    await sessions.delete(db_session, user_id=user.id, session_id=session.id, at=stamp)
-    # While the session is away, the set is restored on its own and taken by the other line.
-    await corrections.restore(
-        db_session, user_id=user.id, entity_type="planned_set", entity_id=lines[1].id
-    )
     logged = await sets.log_set(
         db_session,
         user_id=user.id,
@@ -1005,6 +999,15 @@ async def test_restoring_a_session_reopens_lines_whose_sets_were_adopted(
         set_number=9,
         weight_kg=90,
         reps=5,
+    )
+    stamp = datetime.now(tz=UTC)
+    await sessions.delete(db_session, user_id=user.id, session_id=session.id, at=stamp)
+    # While the session is away, the set is restored on its own and taken by the other line.
+    await corrections.restore(
+        db_session, user_id=user.id, entity_type="planned_set", entity_id=lines[1].id
+    )
+    await corrections.restore(
+        db_session, user_id=user.id, entity_type="set", entity_id=logged.set.id
     )
     lines[1].completed_set_id = logged.set.id
     await db_session.flush()

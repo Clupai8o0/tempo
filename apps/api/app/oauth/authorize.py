@@ -29,6 +29,7 @@ from app.core.logging import get_logger
 from app.oauth.errors import redirect_with_error
 from app.pages import consent_page, error_page
 from app.services import oauth as oauth_service
+from app.services import users
 from app.services.oauth import AuthorizationRequest, OAuthError
 
 router = APIRouter(prefix="/oauth", tags=["oauth"])
@@ -49,7 +50,7 @@ async def authorize(
     code_challenge: str | None = Query(default=None),
     code_challenge_method: str | None = Query(default=None),
     resource: str | None = Query(default=None),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> Response:
     try:
         auth_request = await oauth_service.build_authorization_request(
@@ -70,8 +71,9 @@ async def authorize(
         return error_page("Authorization error", exc.description, status=400)
 
     # Require an authenticated web session; otherwise log in and return to this exact URL.
+    # A cookie can outlive its account: deleting that on a phone does not reach this browser.
     user_id = auth_session.read_session_user_id(request)
-    if user_id is None:
+    if user_id is None or not await users.exists(db, user_id):
         login_url = (
             f"{get_settings().public_base_url}/oauth/login/google"
             f"?{urlencode({'return_to': str(request.url)})}"
@@ -90,7 +92,7 @@ async def authorize_consent(
     request: Request,
     approval: str = Form(...),
     decision: str = Form(...),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> Response:
     payload = _read_consent(approval)
     if payload is None:
@@ -100,7 +102,11 @@ async def authorize_consent(
 
     # The approval must belong to the *currently* logged-in user (defence in depth).
     session_user = auth_session.read_session_user_id(request)
-    if session_user is None or str(session_user) != payload.get("uid"):
+    if (
+        session_user is None
+        or str(session_user) != payload.get("uid")
+        or not await users.exists(db, session_user)
+    ):
         return error_page("Authorization error", "Please sign in and try again.", status=401)
 
     redirect_uri = str(payload["redirect_uri"])

@@ -36,7 +36,7 @@ router = APIRouter(prefix="/api/sessions", tags=["sessions"])
 @router.get("", response_model=SessionListOut)
 async def list_sessions(
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
     page: Pagination = Depends(pagination),
     type: str | None = Query(default=None),
     date_from: datetime | None = Query(default=None, alias="from"),
@@ -63,7 +63,7 @@ async def list_sessions(
 async def create_session(
     payload: SessionCreate,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> SessionOut:
     session = await sessions.create(db, user_id=cu.user_id, **payload.model_dump())
     return SessionOut.model_validate(session)
@@ -73,7 +73,7 @@ async def create_session(
 @router.get("/active", response_model=ActiveSessionOut)
 async def get_active_session(
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> ActiveSessionOut:
     """The in-progress session, or `null`. May finish sessions abandoned >12 h (see the service)."""
     active = await sessions.get_active_session(db, user_id=cu.user_id)
@@ -92,7 +92,7 @@ async def get_active_session(
 async def create_session_with_sets(
     payload: SessionWithSetsCreate,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> SessionWithSetsOut:
     """Create a session and its sets in one transaction — all or nothing."""
     body = payload.model_dump()
@@ -114,7 +114,7 @@ async def create_session_with_sets(
 async def plan_session(
     payload: PlannedSessionCreate,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> PlannedSessionOut:
     """Create a session and its prescription in one transaction — a workout not yet performed."""
     body = payload.model_dump()
@@ -132,7 +132,7 @@ async def plan_session(
 async def get_planned_session(
     session_id: uuid.UUID,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> PlannedSessionOut:
     """A session's prescription in performance order, each line with its completion state."""
     plan = await plans.get_plan(db, user_id=cu.user_id, session_id=session_id)
@@ -144,7 +144,7 @@ async def add_planned_sets(
     session_id: uuid.UUID,
     payload: PlannedSetsCreate,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> PlannedSessionOut:
     """Append lines to an existing session's prescription, transactionally."""
     await plans.add_planned_sets(
@@ -161,7 +161,7 @@ async def add_planned_sets(
 async def session_progress(
     session_id: uuid.UUID,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> SessionProgressOut:
     """Planned vs completed for one session, what is left, and what is next."""
     report = await plans.progress(db, user_id=cu.user_id, session_id=session_id)
@@ -172,7 +172,7 @@ async def session_progress(
 async def get_session(
     session_id: uuid.UUID,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> SessionDetailOut:
     detail = await sessions.get(db, user_id=cu.user_id, session_id=session_id)
     return SessionDetailOut.from_detail(detail)
@@ -183,7 +183,7 @@ async def update_session(
     session_id: uuid.UUID,
     payload: SessionUpdate,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> SessionOut:
     changes = payload.model_dump(exclude_unset=True)
     clear_notes = bool(changes.pop("clear_notes", False))
@@ -201,7 +201,7 @@ async def update_session(
 async def delete_session(
     session_id: uuid.UUID,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
     cascade: bool = Query(default=True),
     dry_run: bool = Query(default=False),
 ) -> SessionDeleteOut:
@@ -222,7 +222,7 @@ async def delete_session(
 async def finish_session(
     session_id: uuid.UUID,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> FinishedSessionOut:
     """Close a session, store its duration, and report adherence. Idempotent."""
     finished = await sessions.finish_session(db, user_id=cu.user_id, session_id=session_id)
@@ -234,7 +234,7 @@ async def log_sets(
     session_id: uuid.UUID,
     payload: SetBulkCreate,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> LoggedSetsOut:
     """Log many sets into one session transactionally, with a PR verdict for each."""
     logged = await sets.log_sets(
@@ -251,7 +251,7 @@ async def log_set(
     session_id: uuid.UUID,
     payload: SetCreate,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> LoggedSetOut:
     logged = await sets.log_set(
         db,

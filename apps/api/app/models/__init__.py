@@ -29,6 +29,7 @@ from app.models.personal_record import (
 from app.models.planned_set import PlannedSet
 from app.models.skill import Skill, SkillProgress
 from app.models.user import User
+from app.models.user_sync import UserSync
 from app.models.workout_session import WorkoutSession
 
 __all__ = [
@@ -51,5 +52,6 @@ __all__ = [
     "Skill",
     "SkillProgress",
     "User",
+    "UserSync",
     "WorkoutSession",
 ]

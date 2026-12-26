@@ -20,7 +20,7 @@ router = APIRouter(prefix="/api/connections", tags=["connections"])
 @router.get("", response_model=ConnectionListOut)
 async def list_connections(
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> ConnectionListOut:
     items = await connections.list_connections(db, user_id=cu.user_id)
     return ConnectionListOut(items=[ConnectionOut.model_validate(c) for c in items])
@@ -30,7 +30,7 @@ async def list_connections(
 async def revoke_connection(
     client_id: str,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> RevokeConnectionOut:
     result = await connections.revoke_connection(db, user_id=cu.user_id, client_id=client_id)
     return RevokeConnectionOut(

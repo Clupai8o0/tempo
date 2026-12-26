@@ -24,7 +24,7 @@ async def update_planned_set(
     planned_set_id: uuid.UUID,
     payload: PlannedSetUpdate,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> PlannedSetOut:
     """Correct one line of a prescription. Never touches what was logged against it."""
     changes = payload.model_dump(exclude_unset=True)
@@ -43,7 +43,7 @@ async def update_planned_set(
 async def delete_planned_set(
     planned_set_id: uuid.UUID,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> PlannedSetOut:
     """Soft-delete one prescribed line.
 
@@ -60,7 +60,7 @@ async def complete_planned_set(
     planned_set_id: uuid.UUID,
     payload: PlannedSetComplete,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> CompletedPlannedSetOut:
     """Log what was actually done against a prescribed line; normal PR detection applies."""
     completion = await plans.complete(

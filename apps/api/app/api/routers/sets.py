@@ -19,7 +19,7 @@ async def update_set(
     set_id: uuid.UUID,
     payload: SetUpdate,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> LoggedSetOut:
     logged = await sets.update_set(
         db,
@@ -34,7 +34,7 @@ async def update_set(
 async def delete_set(
     set_id: uuid.UUID,
     cu: CurrentUser = Depends(current_user),
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db, scope="function"),
 ) -> SetOut:
     """Soft-delete a set and recompute its exercise's records.
 

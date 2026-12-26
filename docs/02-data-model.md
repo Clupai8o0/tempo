@@ -34,6 +34,14 @@ users ──┬──< workout_sessions ──┬──< exercise_sets >── e
 
 ## Core domain tables
 
+Account sync (migration `0011`, contract `24`): `user_sync(user_id, rev)` orders changes;
+sessions, sets and own exercises have trigger-owned `rev` and owner/revision indexes.
+Sessions add `time_zone`, `local_day`, `local_hour`, `quiet`, `feel`, `source`, `legacy_sets`,
+`legacy_volume_kg`; sets add `block`, `seq`, `done_at`, `local_day`, `entered_weight`, `entered_unit`.
+Own exercises add `app_move` JSON and `client_key`; existing rows are numbered before triggers start.
+Once someone has signed in on an iPhone, their deleted rows survive `purge_deleted`: an offline phone learns of a deletion only from the row.
+Internal session flag `sync_ready` gives a workout dated ahead a fresh revision when it may be sent (14 hours before its start).
+
 ### `users`
 Real accounts. Identity comes from Google OIDC; no passwords stored.
 
